@@ -122,6 +122,31 @@ python3 scripts/reproduce.py TR-17 SK-760
 
 [SK-760](paired_deletion.rs) omits one group of two rows at a time from two fixed score vectors. Removing group 21 changes the AUC difference from +0.156250 to −0.166667. The weighted score, filtered score and independent pair count agree. [Try both examples](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html).
 
+### Check every omitted group with two sorts
+
+The [Rust reference](checks/auc_groups.rs) for [SK-760](https://github.com/dmoliveira/scikit-learn-in-rust/issues/760) sorts each set of scores once. Within a tie, each positive and negative pair gets half credit. For a group that drops out, subtract all wins involving its negatives. Then subtract wins involving its positives only when the negative belongs to a different group. This counts pairs inside the omitted group exactly once. A remainder with only one label has no AUC.
+
+Run from this repository with Rust 1.90 or later. The first check needs only the standard library. It verifies the counts by directly comparing every positive with every negative on small synthetic cases. Scores include ties and signed zeros. Group IDs include the largest possible unsigned index.
+
+~~~bash
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings --test reproductions/checks/auc_groups.rs -o "$work/counts"
+"$work/counts"
+~~~
+
+The [second check](checks/auc_upstream.rs) calls the Rust API from [PR #765](https://github.com/dmoliveira/scikit-learn-in-rust/pull/765). To run against the complete source tree, continue in the same shell. This uses a disposable checkout and Cargo’s locked dependencies.
+
+~~~bash
+git clone --no-checkout https://github.com/dmoliveira/scikit-learn-in-rust.git "$work/library"
+git -C "$work/library" checkout --detach a57fa7b54ca1184ce65f2ac6bdcb66584d152356
+mkdir -p "$work/library/examples/auc_upstream"
+cp reproductions/checks/auc_groups.rs "$work/library/examples/auc_upstream/"
+cp reproductions/checks/auc_upstream.rs "$work/library/examples/auc_upstream/main.rs"
+(cd "$work/library" && cargo run --release --locked --example auc_upstream)
+~~~
+
+We tested the ranking module and its two ranking helpers at this revision in isolation. Among 20,736 four-row inputs, 18,144 contained both classes. Every one of the 34,020 group omissions matched the reference, including 18,468 with an undefined result. Defined differences agreed to within 3 × 10⁻¹⁶. The first and second labels are 2 and 5. The two models always use the same rows. This comparison holds predictions fixed and tests sensitivity to a single group. Several groups changing together could still overturn the result.
+
 ## Category combinations and continuous targets
 
 ~~~sh

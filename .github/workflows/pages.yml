@@ -22,6 +22,7 @@ jobs:
       - run: node --check docs/assets/auc.js && node --check docs/assets/calibration.js && node --check docs/assets/offset.js && node --check docs/assets/devices.js && node --check docs/assets/blends.js && node --check docs/assets/iterations.js
       - run: node --test tests/scores.test.js
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/linked.rs -o "$RUNNER_TEMP/linked" && "$RUNNER_TEMP/linked"
+      - run: rustc --edition 2024 -D warnings --test reproductions/checks/auc_groups.rs -o "$RUNNER_TEMP/auc_groups" && "$RUNNER_TEMP/auc_groups"
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
