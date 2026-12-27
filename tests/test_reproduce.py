@@ -17,7 +17,7 @@ class ReproductionTests(unittest.TestCase):
     def test_index_lists_every_issue_and_matches_sources(self):
         projects, cases = reproduce.manifest()
         self.assertTrue(
-            {"TR-11", "SK-754", "TR-12", "SK-755", "TR-13", "SK-756", "TR-14", "SK-757"} <= set(cases)
+            {"TR-11", "SK-754", "TR-12", "SK-755", "TR-13", "SK-756", "TR-14", "SK-757", "TR-15", "SK-758"} <= set(cases)
         )
         out = io.StringIO()
         with (

@@ -1,5 +1,21 @@
 # Experiment log 🧪
 
+## December 27, 2026 · Spaceship Titanic
+
+[Rolling leaderboard](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) at 16:19 UTC · 368 of 2,322 teams · [folds and resources](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) · [two interactive examples](https://dmoliveira.github.io/kaggle-rust-lab/splits.html)
+
+| Entry | Random, seed 42 | Grouped, seed 42 | Grouped, all seeds | Reserved | Public ↑ | Gap to 0.96539 |
+|---|---:|---:|---:|---:|---:|---:|
+| TabRivet | 0.81698 | 0.81491 | 0.81491 | 0.82509 | 0.80664 | 0.15875 |
+| Scikit-learn in Rust | 0.82020 | 0.81525 | 0.81729 | 0.82624 | 0.80897 | 0.15642 |
+| Combined | 0.81974 | 0.81732 | 0.81809 | 0.82969 | 0.80991 | 0.15548 |
+
+All scores are accuracies. We split by complete travel groups because no travel group or known cabin crossed between training and test files. After a descriptive audit, we kept a fold of 1,738 passengers out of selection. We repeated grouped validation at seeds 42, 73 and 101. Random passenger folds permitted group overlap for 3,530 observations. The two seed-42 experiments each cover the same 8,693 passengers, with five training partitions per model. Differences between individual folds do not isolate the effect of related passengers.
+
+The five TabRivet configurations use different encodings of location and spending. The five Scikit-learn in Rust configurations vary tree capacity and input features. Extra neighborhood statistics fitted inside the training folds failed to improve the strongest tree result on development. All three submissions used a cutoff of 0.5 on the averaged probabilities. At 25% TabRivet the blend beat each library on the reserved fold, in pooled and average accuracy, and in 10 and 8 of the 15 paired folds respectively.
+
+The gap to the [self-reported 0.82020 approach](https://github.com/jclopezsDS/kaggle-spaceship-titanic) is 0.01029. The leader’s implementation remains unknown. Public reproducibility material includes [TR-15, SK-758 and the linked-ID checks](reproductions/README.md#split-linked-groups-and-choose-an-accuracy-cutoff).
+
 ## December 27, 2026 · House Prices
 
 [Practice leaderboard](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) at 15:57 UTC · 604 of 4,215 teams · [fold scores and costs](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) · [interactive example](https://dmoliveira.github.io/kaggle-rust-lab/prices.html)

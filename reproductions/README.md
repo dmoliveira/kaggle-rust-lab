@@ -87,3 +87,17 @@ python3 scripts/reproduce.py TR-14 SK-757
 [TR-14](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/14) writes a small, generated CSV in a new temporary directory, trains and reloads two synthetic regressors and removes that directory. The runner puts all temporary files under its disposable build root. No external inputs are required. The models see log1p labels. Inference correctly returns values in those units, so the caller must apply the matching inverse. The requested improvement would make this part of the saved model. Check the final example carefully. The arithmetic mean of 9 and 99 is 54, but the inverse of the mean transformed amount is about 30.6228.
 
 [SK-757](https://github.com/dmoliveira/scikit-learn-in-rust/issues/757) checks the logarithmic error calculation for a target that includes zero. It uses two actions supported today, transforming the values in Rust and calling the existing streaming statistics. The ranking reverses. A second example checks weighted output aggregation and uneven shards.
+
+## Split linked groups and choose an accuracy cutoff
+
+```sh
+python3 scripts/reproduce.py TR-15 SK-758
+rustc --edition 2024 -D warnings --test reproductions/checks/linked.rs -o ./linked-tests
+./linked-tests
+```
+
+[TR-15](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/15) uses four fictional sites. Each has two labs and two shared instruments. An exact pair can be unique even when both of its identifiers recur. Assigning whole sites to folds removes all overlap. Try the [small reference implementation](checks/linked.rs) to compute the grouping column from the links alone. Key columns have separate namespaces. Missing optional keys form no connections. Rows lacking every key, empty strings and untrimmed strings fail explicitly. The implementation is in memory and caps distinct keys. A production reader would also need to bound the total size of key text.
+
+Its four tests include 1,296 ordered four-row configurations. In each, we compare connectivity with a separate exhaustive transitive closure. Each row has one of two primary IDs, plus one of two secondary IDs or an absent value. A fully connected graph must refuse a two-fold split. The test also covers duplicates, row order and transitive links that connect rows sharing no direct key.
+
+[SK-758](https://github.com/dmoliveira/scikit-learn-in-rust/issues/758) holds all responses fixed. With two validation rows in one fold and ten in another, weighting folds equally chooses 0.5 and gets 9/12 right. Weighting the same accuracies by row count chooses 0.7 and gets 11/12 right. Reversing the grid preserves both winners. Row weighting recovers pooled accuracy for disjoint folds. It cannot generally recover pooled AUC or F1.

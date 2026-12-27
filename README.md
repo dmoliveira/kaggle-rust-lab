@@ -24,6 +24,7 @@ The table compares each Rust library with **first place on the same public leade
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.81133](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.80136 | 0.78019 | 0.00997 |
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | — | 0.11995 |
+| [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -68,6 +69,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[When is 30.62 closer than 54?](https://dmoliveira.github.io/kaggle-rust-lab/prices.html)** · Our best House Prices score was 0.11995, a gap of 0.01379 to [Feiyang Chen’s self-reported 0.10616](https://chen-feiyang.github.io/posts/hpart/). Several teams tie at 0.00000 on the rolling leaderboard. The write-up gives us a separate reference with a documented method.
 
+**[Who gets a vote in validation?](https://dmoliveira.github.io/kaggle-rust-lab/splits.html)** · Keeping travel parties together changed the order of the top two entries on one five-fold repeat. The Spaceship Titanic blend changed 52 test decisions for a net gain of four correct predictions.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |
@@ -80,6 +83,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Very small, nonconstant targets cause the streaming summary to report a perfect fit for sign-reversed predictions. | [Scikit-learn in Rust #756](https://github.com/dmoliveira/scikit-learn-in-rust/issues/756) |
 | Reloaded regression models preserve the units of the labels. A log transform needs a matching inverse. | [TabRivet #14](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/14) |
 | Two forecasts reverse their order under logarithmic error. Averaging across outputs needs an explicit convention. | [Scikit-learn in Rust #757](https://github.com/dmoliveira/scikit-learn-in-rust/issues/757) |
+| In 64 synthetic splits, using the exact pair of IDs always left at least one shared ID across folds. | [TabRivet #15](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/15) |
+| Changing the weight of unequal folds changes which cutoff gives the best accuracy. | [Scikit-learn in Rust #758](https://github.com/dmoliveira/scikit-learn-in-rust/issues/758) |
 
 ## 🧪 Reproduce a comparison
 

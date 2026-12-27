@@ -110,6 +110,34 @@
         "outputs=(1.200566134,0.000000000) average_of_roots=0.600283067 root_of_average=0.848928455"
       ],
       "sha256": "a3b012539229e8fb2aaf764605c3a70cc72858c7e46cd4707f2ba8ddd1398802"
+    },
+    {
+      "id": "TR-15",
+      "example": "linked_groups",
+      "kind": "enhancement",
+      "summary": "Check whether any of several grouping keys crosses the split",
+      "expected": [
+        "lab: split_ids_at_42=(0, 4) exposed_plans=64/64 rows_per_fold=4",
+        "instrument: split_ids_at_42=(4, 0) exposed_plans=64/64 rows_per_fold=4",
+        "pair: split_ids_at_42=(7, 5) exposed_plans=64/64 rows_per_fold=4",
+        "component: split_ids_at_42=(0, 0) exposed_plans=0/64 rows_per_fold=4"
+      ],
+      "sha256": "6eb781941c1f1787149312b147404062aea5cd4609384f0fd61d0f0b1bb8b2d7"
+    },
+    {
+      "id": "SK-758",
+      "example": "pooled_threshold",
+      "kind": "enhancement",
+      "summary": "Compare fold and row weighting when selecting a decision cutoff",
+      "expected": [
+        "cut=0.5 folds=[1.0, 0.7] mean=0.850000 pooled=0.750000",
+        "cut=0.7 folds=[0.5, 1.0] mean=0.750000 pooled=0.916667",
+        "equal_folds=0.5 pooled=0.7 fits=3",
+        "cut=0.7 folds=[0.5, 1.0] mean=0.750000 pooled=0.916667",
+        "cut=0.5 folds=[1.0, 0.7] mean=0.850000 pooled=0.750000",
+        "equal_folds=0.5 pooled=0.7 fits=3"
+      ],
+      "sha256": "1056f2e6a8502ddaf9a2c08ac2afe95cc560c99b7fec78e240079102ec63d357"
     }
   ]
 }

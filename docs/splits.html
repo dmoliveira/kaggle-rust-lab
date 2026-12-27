@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Who gets a vote in validation? · Kaggle Rust Lab</title>
+    <meta name="description" content="How connected groups and unequal folds change a binary classification experiment. Try two synthetic examples and see three Spaceship Titanic submissions.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/splits.css?v=cf691951946a">
+    <script defer src="assets/splits.js?v=84b31b5895ae"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 06 &nbsp; / &nbsp; Spaceship Titanic &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Who gets a vote in validation?</h1>
+      <p class="standfirst">
+        Imagine you and a friend share a cabin. If the model has already seen your friend,
+        predicting your outcome may be easier. What if the next passengers all arrive in new groups?
+      </p>
+      <div class="jump">
+        <a href="#travel">Compare the splits</a>
+        <a href="#links">Connect two IDs</a>
+        <a href="#threshold">Move the cutoff</a>
+        <a href="#repeat">Reproduce the results</a>
+      </div>
+      <section id="travel">
+        <h2>A test for new travel parties</h2>
+        <p>
+          <a href="https://www.kaggle.com/competitions/spaceship-titanic/overview">Spaceship Titanic</a>
+          scores the share of passengers classified correctly. The labeled and test sets had no
+          travel group or known cabin in common. We kept each party together during validation.
+          Giving every passenger a random fold would have answered a different question.
+        </p>
+        <p>
+          In the random split, <strong>3,530 of 8,693</strong> passengers had a travel companion
+          in the training fold. With the same seed and five folds, the Scikit-learn in Rust score
+          went from 82.02% for random passengers to 81.53% for whole groups. The blend went from
+          81.97% to 81.73%. The order flipped. Both splits have sampling variation, so this
+          comparison alone cannot identify the cause.
+        </p>
+        <aside>
+          On the reserved split, TabRivet got 1,434 passengers right, Scikit-learn in Rust
+          got 1,436 and the blend got 1,442. We submitted all three. On Kaggle, the
+          blend placed <strong>368th of 2,322</strong> teams at 16:19 UTC. Its 0.80991
+          accuracy trailed first place by 0.15548.
+          <a href="journal.html#space-05">See the scores, folds and resource use →</a>
+        </aside>
+        <p>
+          Only 52 of 4,277 test decisions changed when we added TabRivet to the stronger
+          individual entry. The full-test accuracies imply a net improvement of four correct
+          predictions. A small change in score can hide many reversals in both directions.
+        </p>
+        <p>
+          The winning method is unknown on this rolling board. A
+          <a href="https://github.com/jclopezsDS/kaggle-spaceship-titanic">separate write-up reporting 0.82020</a>
+          describes reducing a large feature set by permutation importance. To test that idea,
+          we would choose the features in an inner group split and score the smaller model on
+          groups excluded from that choice.
+        </p>
+        <p>
+          The validation experiment has limits. We reviewed the overall training distribution
+          before setting aside one group split. Model selection used the other 6,955 passengers.
+          Only the 1,738 on the reserved split stayed out of that selection. The 15 fold scores
+          come from three overlapping repeats. The apparent gains can change on another sample.
+        </p>
+      </section>
+      <section id="links">
+        <h2>How two good IDs can make one bad split</h2>
+        <p>
+          In our data, every known cabin belonged to one party. That let one grouping
+          column protect both relationships. What if several groups share equipment?
+          Consider four imaginary research sites. Two labs at each site use the same two
+          instruments. We need the next measurement to come from a new lab and a new instrument.
+        </p>
+        <figure class="split-demo" hidden>
+          <figcaption>01 &nbsp; / &nbsp; Each letter is the fold holding that observation</figcaption>
+          <div class="modes" role="group" aria-label="Grouping method">
+            <button type="button" data-grouping="lab">Lab</button>
+            <button type="button" data-grouping="instrument">Instrument</button>
+            <button type="button" data-grouping="pair">Exact pair</button>
+            <button type="button" data-grouping="component">Linked IDs</button>
+          </div>
+          <div id="campus"></div>
+          <strong id="split-count" aria-live="polite"></strong>
+          <small>Each square is one measurement. Within each site, rows are labs and columns
+            are instruments. Look for a change of letter within a row or a column.</small>
+        </figure>
+        <p>
+          We used TabRivet’s planner with seed 42. All four plans give each fold exactly four
+          measurements. Grouping by the exact pair still splits seven of eight labs and five
+          of eight instruments. Two measurements can share a lab while having different pairs.
+          The same problem appears across all 64 seeds we tried.
+        </p>
+        <p>
+          Start with any record. Follow every connection it has to another lab or instrument,
+          then follow the connections from there. All the reachable records form a
+          <strong>connected component</strong>. Use its ID as a single group key.
+          If that connects the entire dataset, there is no honest two-way split with these constraints.
+        </p>
+      </section>
+      <section id="threshold">
+        <h2>Should every fold decide equally?</h2>
+        <p>
+          A binary classifier predicts a score. A cutoff turns it into a yes or no.
+          In a separate twelve-row example, four scores equal 0.6. One is a positive in a
+          two-row fold, and three are negatives in a ten-row fold. All other decisions are correct
+          at both 0.5 and 0.7.
+        </p>
+        <figure class="split-demo" hidden>
+          <figcaption>02 &nbsp; / &nbsp; Change the influence of the two-row fold</figcaption>
+          <label for="influence">Small fold’s weight <output id="small-weight" for="influence">50.0%</output></label>
+          <input id="influence" min="0" max="120" value="60" type="range" step="1">
+          <div class="modes" role="group" aria-label="Weighting rule">
+            <button type="button" data-influence="60">Equal folds</button>
+            <button type="button" data-influence="45">Break-even</button>
+            <button type="button" data-influence="20">Equal rows</button>
+          </div>
+          <div class="compare"><span>Accuracy at 0.5</span><b id="low-score"></b></div>
+          <div class="vote" aria-hidden="true"><div id="low-bar"></div></div>
+          <div class="compare"><span>Accuracy at 0.7</span><b id="high-score"></b></div>
+          <div class="vote" aria-hidden="true"><div id="high-bar"></div></div>
+          <strong id="best-cut" aria-live="polite"></strong>
+          <small>Only the weight changes. The 12 predictions remain fixed.</small>
+        </figure>
+        <p>
+          At 0.5 the small fold gets 2 of 2 right, and the large one gets 7 of 10.
+          Their average accuracy is 85%. Raising the cutoff loses one small-fold decision
+          and gains three large-fold decisions. The average falls to 75%, even as the number
+          correct rises from <strong>9 of 12 to 11 of 12</strong>.
+        </p>
+        <p>
+          The Scikit-learn in Rust cutoff search gives each fold the same weight. This can
+          be useful when each fold represents a site that matters equally. If each row carries
+          the same value, weight accuracy by fold size. For metrics such as AUC,
+          combine the held-out predictions and recompute the score to get a pooled result.
+        </p>
+      </section>
+      <section id="repeat">
+        <h2>Run both Rust examples</h2>
+        <p>
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/15">TabRivet #15</a>
+          includes the four sites and a 64-seed audit.
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/758">Scikit-learn in Rust #758</a>
+          includes the twelve responses and repeats the search in reverse cutoff order.
+        </p>
+        <pre><code>python3 scripts/reproduce.py TR-15 SK-758</code></pre>
+        <p>
+          We also wrote a small Rust routine that derives the components from the IDs and
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/linked.rs">tested all 1,296 configurations</a>
+          of a four-row example. You can run these synthetic checks without competition data.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="prices.html">← Price predictions</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

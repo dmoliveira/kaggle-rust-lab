@@ -393,5 +393,136 @@
         "url": "https://chen-feiyang.github.io/posts/hpart/"
       }
     ]
+  },
+  {
+    "id": "space-05",
+    "competition": "spaceship-titanic",
+    "title": "Spaceship Titanic",
+    "date": "2026-12-27",
+    "metric": "Accuracy",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T16:19Z",
+    "publicLeader": 0.96539,
+    "place": 368,
+    "teams": 2322,
+    "precision": 5,
+    "split": "Five folds of whole travel parties, repeated with seeds 42, 73 and 101. We held 42/5 out of model selection. The other folds overlap with development. Every submission used the same probability cutoff of 0.5.",
+    "learning": "The blend won on the reserved split and on 8 of 15 folds against Scikit-learn in Rust. On the full Kaggle test set, the two submissions differed on 52 decisions. Their scores imply a net gain of four correct predictions. The public leader’s method is unknown.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "Five neural ensembles with varied input encodings",
+        "scores": [
+          0.8250863061,
+          0.8148361127,
+          0.8067855089,
+          0.8211615871,
+          0.8066743383,
+          0.8170310702,
+          0.8079355952,
+          0.815986199,
+          0.8171362852,
+          0.8164556962,
+          0.8210586881,
+          0.8234617596,
+          0.8085106383,
+          0.7998849914,
+          0.8216340621
+        ],
+        "mean": 0.8149092559,
+        "sd": 0.0073726238,
+        "publicScore": 0.80664,
+        "privateScore": null,
+        "seconds": 79.77628,
+        "peakMiB": 14.4062
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Five histogram gradient boosting configurations",
+        "scores": [
+          0.8262370541,
+          0.807360552,
+          0.8090856814,
+          0.8274870615,
+          0.8060989643,
+          0.8141542002,
+          0.8108108108,
+          0.8240368028,
+          0.8274870615,
+          0.8245109321,
+          0.8181818182,
+          0.8113858539,
+          0.8234617596,
+          0.8016101208,
+          0.8273878021
+        ],
+        "mean": 0.8172864317,
+        "sd": 0.0090640468,
+        "publicScore": 0.80897,
+        "privateScore": null,
+        "seconds": 57.93023,
+        "peakMiB": 30.5
+      }
+    ],
+    "foldLabels": [
+      "42/5",
+      "42/1",
+      "42/2",
+      "42/3",
+      "42/4",
+      "73/5",
+      "73/1",
+      "73/2",
+      "73/3",
+      "73/4",
+      "101/5",
+      "101/1",
+      "101/2",
+      "101/3",
+      "101/4"
+    ],
+    "ongoing": true,
+    "blends": [
+      {
+        "name": "Combined entry",
+        "method": "25% TabRivet and 75% Scikit-learn in Rust",
+        "scores": [
+          0.829689298,
+          0.8079355952,
+          0.8131109833,
+          0.8315123634,
+          0.8043728423,
+          0.8158803222,
+          0.8108108108,
+          0.8246118459,
+          0.8263369753,
+          0.8239355581,
+          0.8158803222,
+          0.8154111558,
+          0.8240368028,
+          0.8010350776,
+          0.8268124281
+        ],
+        "mean": 0.8180914921,
+        "sd": 0.00944052,
+        "publicScore": 0.80991,
+        "privateScore": null
+      }
+    ],
+    "references": [
+      {
+        "label": "TR#15",
+        "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/15"
+      },
+      {
+        "label": "SK#758",
+        "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/758"
+      },
+      {
+        "label": "Published 0.82020 approach",
+        "url": "https://github.com/jclopezsDS/kaggle-spaceship-titanic"
+      }
+    ]
   }
 ]

@@ -203,3 +203,25 @@ test('different price metrics reverse the ranking and tie at different amounts',
   assert.throws(() => compareMisses(-1));
   assert.throws(() => compareMisses(NaN));
 });
+
+const { overlap, cutoff } = require('../docs/assets/splits.js');
+
+test('all four plans balance rows but only one keeps both keys together at seed 42', () => {
+  for (const [plan, a, b] of [['lab',0,4],['instrument',4,0],['pair',7,5],['component',0,0]]) {
+    const result = overlap(plan);
+    assert.equal(result.labs, a);
+    assert.equal(result.tools, b);
+    for (let k = 0; k < 4; k++) assert.equal(result.folds.filter((f) => f === k).length, 4);
+  }
+  assert.throws(() => overlap('toString'));
+});
+
+test('the small fold changes the preferred cutoff at exactly 37.5 percent weight', () => {
+  assert.equal(cutoff(0.5).winner, '0.5');
+  assert.equal(cutoff(0.375).winner, 'Tie');
+  const row = cutoff(2 / 12);
+  assert.equal(row.winner, '0.7');
+  assert.ok(Math.abs(row.low - 9 / 12) < 1e-13);
+  assert.ok(Math.abs(row.high - 11 / 12) < 1e-13);
+  for (const bad of [-0.01, 1.01, NaN, Infinity]) assert.throws(() => cutoff(bad));
+});
