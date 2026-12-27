@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts import catalog, scan, workspace
+from scripts import assets, catalog, scan, workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -175,6 +175,13 @@ class TestSurvey(unittest.TestCase):
                         self.assertGreaterEqual(m[k], 0)
             for key in ("publicScore", "privateScore"):
                 self.assertTrue(r.get(key) is None or math.isfinite(r[key]))
+
+    def test_site_dependencies(self):
+        for page in assets.pages():
+            text = page.read_text()
+            self.assertEqual(
+                text, assets.stamp(text), f"Run scripts/assets.py to update {page}"
+            )
 
     def test_published_assets_and_links(self):
         pages = {}

@@ -5,7 +5,7 @@ const tag = (name, text) => {
   return element;
 };
 async function renderTargets() {
-  const { boards } = await (await fetch('data/targets.json')).json();
+  const { boards } = await (await fetch('data/targets.json?v=b1a7c9db4afe')).json();
   const table = document.createElement('table');
   const head = table.createTHead().insertRow();
   for (const text of ['Public board', 'Teams', 'Public', '1st', '3rd', '10th'])
@@ -29,7 +29,7 @@ async function renderTargets() {
   document.querySelector('#targets').replaceChildren(table);
 }
 async function renderResults() {
-  const runs = await (await fetch('data/results.json')).json();
+  const runs = await (await fetch('data/results.json?v=37517e5f3dc6')).json();
   if (runs.length) document.querySelector('#emptyResults').hidden = true;
   for (const r of runs) {
     const box = tag('article', '');

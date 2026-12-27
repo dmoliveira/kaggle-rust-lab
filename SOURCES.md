@@ -54,6 +54,6 @@ python3 scripts/scan.py "$file" > ".local/candidates-$stamp.json"
 
 1. Compare the candidate set to the two live directories. Check the dataset’s update time and any new, missing or changed slugs. The scanner filters enabled and deadline dates. Review any expired entry deadline independently.
 2. Update the reviewed rows in [competitions.json](docs/data/competitions.json) by slug. Retain the original dates in older release tags. Review sizes, estimated space, notes, access, format, fit, priority, metadata overrides and any publishing constraints. The script deliberately emits candidate facts only. It cannot decide eligibility.
-3. Refresh the board snapshot, article, counts and regression tests together. Run `python3 scripts/catalog.py` followed by the README checks. Inspect the staged diff for sensitive material before publishing.
+3. Refresh the board snapshot, article, counts and regression tests together. Run `python3 scripts/catalog.py` and `python3 scripts/assets.py` followed by the README checks. The second command versions asset and data URLs by content so browsers refresh changed files. Inspect the staged diff for sensitive material before publishing.
 
 Apache 2.0 applies to the cited Meta Kaggle source. Competition-specific licenses and rules continue to govern source data and submissions. This project does not redistribute those materials.
