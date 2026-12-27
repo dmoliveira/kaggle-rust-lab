@@ -1,0 +1,9 @@
+{
+  "observed": "2026-12-27T11:59Z",
+  "boards": [
+    {"slug":"playground-series-s6e12","label":"Employee Attrition","metric":"ROC AUC","teams":3057,"publicPercent":20,"first":"0.84711","third":"0.84610","tenth":"0.84576"},
+    {"slug":"secom-defect-detection-challenge","label":"SECOM Defects","metric":"ROC AUC","teams":23,"publicPercent":50,"first":"0.81133","third":"0.80386","tenth":"0.76214"},
+    {"slug":"strela-challenge","label":"Strela","metric":"Host score","teams":283,"publicPercent":37,"first":"0.21493","third":"0.21401","tenth":"0.21146"},
+    {"slug":"large-scale-loan-repayment-modeling-challenge","label":"Loan Repayment","metric":"ROC AUC","teams":16,"publicPercent":30,"first":"0.74343","third":"0.74226","tenth":"0.73668"}
+  ]
+}

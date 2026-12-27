@@ -1,0 +1,216 @@
+import csv
+import io
+import json
+import math
+import unittest
+from collections import Counter
+from datetime import date
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from scripts import catalog, scan, workspace
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+
+
+def load(name):
+    return json.loads((DOCS / "data" / (name + ".json")).read_text())
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.ids = [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        self.links.extend(a[key] for key in ("href", "src") if key in a)
+
+
+class TestSurvey(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = load("competitions")
+        cls.rows = cls.data["rows"]
+        cls.slugs = {r["slug"] for r in cls.rows}
+
+    def test_directory(self):
+        self.assertEqual(len(self.slugs), len(self.rows))
+        self.assertEqual(len(self.rows), 506)
+        self.assertEqual(scan.fingerprint(self.rows), self.data["directoryCheck"])
+        self.assertEqual(self.data["directoryCheck"], 2499014893)
+        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 483)
+        self.assertEqual(sum(r["format"] == "Hackathon" for r in self.rows), 28)
+        self.assertEqual(sum(r["tier"] for r in self.rows), 5)
+        self.assertEqual(
+            [r["priority"] for r in self.rows if "priority" in r], list(range(1, 24))
+        )
+        for row in self.rows:
+            self.assertRegex(row["slug"], r"^[A-Za-z0-9_-]+$")
+            self.assertLessEqual(row["start"], self.data["asOf"])
+            self.assertGreater(row["deadline"], self.data["asOf"])
+            self.assertNotIn(row.get("access"), [None, "Approved"])
+            self.assertTrue(
+                {
+                    "rules",
+                    "overview",
+                    "user",
+                    "email",
+                    "token",
+                    "description",
+                }.isdisjoint(k.lower() for k in row)
+            )
+
+    def test_sizes(self):
+        self.assertEqual(
+            Counter(r["storage"] for r in self.rows),
+            {"Fits": 471, "Stage": 3, "Over budget": 3, "Unknown": 29},
+        )
+        self.assertEqual(self.data["budgetGiB"] * workspace.GIB, workspace.CAP)
+        self.assertEqual(self.data["reserveGiB"] * workspace.GIB, workspace.RESERVE)
+        for r in self.rows:
+            self.assertEqual(r["working"], workspace.footprint(r))
+            self.assertEqual(r["storage"], workspace.storage(r))
+        adequate = [
+            r
+            for r in self.rows
+            if r["storage"] in ("Stage", "Fits")
+            and r["access"] not in ("Course check", "Hold")
+            and r["fit"] == "Direct"
+        ]
+        self.assertEqual(len(adequate), 134)
+        self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 201)
+        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 21)
+
+    def test_budget_edges(self):
+        test = {"archive": 400, "extracted": 800}
+        for budget, label in [
+            (1999, "Over budget"),
+            (2000, "Stage"),
+            (3999, "Stage"),
+            (4000, "Fits"),
+        ]:
+            self.assertEqual(workspace.storage(test, budget), label)
+        for size in (None, 0, 212, 300):
+            self.assertEqual(workspace.storage(dict(test, archive=size)), "Unknown")
+        for env in (
+            {},
+            {"RUST_LAB_MOUNT": "/", "RUST_LAB_DIR": "/anything"},
+            {"RUST_LAB_MOUNT": str(ROOT), "RUST_LAB_DIR": str(ROOT / "datasets")},
+        ):
+            with self.assertRaises(ValueError):
+                workspace.location(env)
+        with self.assertRaises(ValueError):
+            workspace.prepare(ROOT, ROOT, "../foo", ["datasets"])
+
+    def test_scanner(self):
+        keys = [
+            "Slug",
+            "Title",
+            "EnabledDate",
+            "DeadlineDate",
+            "ProhibitNewEntrantsDeadlineDate",
+            "HostSegmentTitle",
+            "TotalTeams",
+            "MaxTeamSize",
+            "MaxDailySubmissions",
+            "TotalCompressedBytes",
+            "TotalUncompressedBytes",
+            "OnlyAllowKernelSubmissions",
+            "EvaluationAlgorithmName",
+            "RewardType",
+            "RewardQuantity",
+            "CanQualifyTiers",
+            "Rules",
+        ]
+        file = io.StringIO()
+        w = csv.DictWriter(file, fieldnames=keys)
+        w.writeheader()
+        for slug, start, finish in [("old", 1, 2), ("current", 2, 3), ("future", 3, 4)]:
+            w.writerow(
+                {
+                    "Slug": slug,
+                    "Title": "Example\x00 title",
+                    "EnabledDate": f"01/0{start}/2026 00:00:00",
+                    "DeadlineDate": f"01/0{finish}/2026 00:00:00",
+                    "Rules": "Do not export",
+                }
+            )
+        file.seek(0)
+        rows = list(scan.select(file, "2026-01-02T00:00:00Z"))
+        self.assertEqual([r["slug"] for r in rows], ["current"])
+        self.assertEqual(rows[0]["title"], "Example title")
+        self.assertNotIn("Rules", rows[0])
+
+    def test_markdown(self):
+        self.assertEqual((ROOT / "CATALOG.md").read_text(), catalog.render(self.data))
+
+    def test_public_targets(self):
+        boards = load("targets")["boards"]
+        self.assertEqual(len(boards), 4)
+        for item in boards:
+            self.assertIn(item["slug"], self.slugs)
+            self.assertGreaterEqual(float(item["first"]), float(item["third"]))
+            self.assertGreaterEqual(float(item["third"]), float(item["tenth"]))
+            self.assertTrue(0 < item["publicPercent"] < 100)
+
+    def test_run_records(self):
+        for r in load("results"):
+            self.assertIn(r["competition"], self.slugs)
+            date.fromisoformat(r["date"])
+            for key in ["split", "learning", "metric"]:
+                self.assertTrue(r[key].strip())
+            self.assertEqual(
+                {m["name"] for m in r["models"]},
+                {"TabRivet", "Scikit-learn in Rust", "XGBoost gbtree"},
+            )
+            for m in r["models"]:
+                for k in ("mean", "sd", "seconds", "peakMiB"):
+                    self.assertTrue(math.isfinite(m[k]))
+                    if k != "mean":
+                        self.assertGreaterEqual(m[k], 0)
+            for key in ("publicScore", "privateScore"):
+                self.assertTrue(r.get(key) is None or math.isfinite(r[key]))
+
+    def test_published_assets_and_links(self):
+        pages = {}
+        expected = {
+            "index.html",
+            "journal.html",
+            "assets/hero.png",
+            "assets/board.js",
+            "assets/lab.css",
+            "assets/results.js",
+            "data/competitions.json",
+            "data/targets.json",
+            "data/results.json",
+        }
+        actual = {
+            p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*") if p.is_file()
+        }
+        self.assertEqual(expected, actual)
+        for page in DOCS.glob("*.html"):
+            parser = Links()
+            parser.feed(page.read_text())
+            self.assertEqual(len(parser.ids), len(set(parser.ids)))
+            pages[page.name] = parser
+        for name, parser in pages.items():
+            for link in parser.links:
+                u = urlsplit(link)
+                if u.scheme:
+                    self.assertEqual(u.scheme, "https")
+                    continue
+                path = u.path or name
+                if path == "./":
+                    path = "index.html"
+                self.assertIn(path, expected)
+                if u.fragment:
+                    self.assertIn(u.fragment, pages[path].ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

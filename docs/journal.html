@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Where should two Rust libraries compete? · Kaggle Rust Lab</title>
+    <meta
+      name="description"
+      content="The first Kaggle Rust Lab survey. Four public leaderboard targets, an experiment design and an honest storage budget."
+    />
+    <link rel="stylesheet" href="assets/lab.css" />
+    <script defer src="assets/results.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a
+        ><a href="./#explore">Explorer</a><a href="journal.html" aria-current="page">Field notes</a
+        ><a href="#results">Results</a
+        ><a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 01 &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Where should two Rust libraries compete?</h1>
+      <p class="standfirst">
+        One competition closes in four days. Another gives us months to learn why a handful of
+        failed chips are hard to detect. The second may teach us more.
+      </p>
+      <div class="jump">
+        <a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        ><a href="#experiment">Experiment</a><a href="#results">Lab results</a>
+      </div>
+      <section id="boards">
+        <h2>What a top finish takes today</h2>
+        <p>
+          These are other teams’ public scores observed on December 27. Follow a competition name
+          for the current board. Its public fraction is approximate. The private test split
+          determines the final standings.
+        </p>
+        <div class="scores" id="targets">
+          <a href="data/targets.json">See the recorded board positions</a>
+        </div>
+        <p class="muted">
+          The recorded leaderboard team counts above can differ from the previous day’s metadata
+          used in the <a href="./#explore">explorer</a>. The meaning of each score depends on the
+          competition. None of the four is marked as tier qualifying in Meta Kaggle.
+        </p>
+      </section>
+      <section id="attrition">
+        <h2>01 · Start with employee attrition</h2>
+        <p>
+          At the
+          <a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard"
+            >top of the Playground board</a
+          >, first and tenth were separated by <strong>0.00135 ROC AUC</strong>. Only about one row
+          in five contributes to that public score. A tiny gain could disappear when the rest of the
+          labels arrive.
+        </p>
+        <p>
+          Start with a stratified split. Check for repeated entities and exact duplicate feature
+          rows before locking folds. Keep related observations together. Predict a probability for
+          <code>attrition</code> and preserve the sample submission order. Compare out-of-fold
+          predictions before spending any of the five daily submissions. Entry and submission close
+          together on <strong>31 December at 23:59 UTC</strong>.
+        </p>
+        <aside>
+          <strong>Why first?</strong> The 34 MiB archive expands to about 145 MiB. Even with scratch
+          space, this is a short path from a schema check to a reproducible classification
+          experiment. The reward is swag. The interesting question is whether the two Rust models
+          make different errors.
+        </aside>
+      </section>
+      <section id="secom">
+        <h2>02 · Give SECOM the longer study</h2>
+        <p>
+          The
+          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge"
+            >SECOM challenge</a
+          >
+          has hundreds of sensor measurements, missing readings and rare defects. The 23-team board
+          makes a top-three attempt worth exploring. Two entries share the lead, and the third-place
+          mark is <strong>0.80386</strong>.
+        </p>
+        <p>
+          Try a constant baseline, median imputation, then missingness indicators. Fit each
+          transformation inside the training fold. Report the positive count in each validation
+          fold. If a sensor is entirely missing in a fold, log how each pipeline treats it. The
+          smallest useful library improvement might be a warning about that sensor.
+        </p>
+        <p>
+          Compare unweighted and balanced fits on the same rows. Run repeated stratified folds only
+          when every fold can support both classes. Keep the source data private under the
+          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/rules"
+            >host’s redistribution terms</a
+          >. The scheduled close is March 6, 2027 at 17:00 UTC.
+        </p>
+      </section>
+      <section id="strela">
+        <h2>03 · Separate prize work from public code</h2>
+        <p>
+          The
+          <a href="https://www.kaggle.com/competitions/strela-challenge">Strela Challenge</a> offers
+          $10,000 and 145 anonymous features. The scoring formula is unpublished. A local regression
+          score can help diagnose failures but cannot reproduce the leaderboard.
+        </p>
+        <p>
+          The
+          <a href="https://www.kaggle.com/competitions/strela-challenge/rules">event rules</a>
+          require solo participation and restrict sharing code and data outside the competition
+          forum. The host reruns selected solutions on fresh rows. Keep the entire competition
+          implementation private. Use independently created fixtures for any general library
+          investigation.
+        </p>
+      </section>
+      <section id="loans">
+        <h2>04 · Stress-test the wide table</h2>
+        <p>
+          The
+          <a
+            href="https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge"
+            >loan repayment challenge</a
+          >
+          has more than 1,100 anonymized numeric features and a later test period. The 16-team field
+          is a chance at a meaningful placing. The archive and extracted files already take about
+          16.85 GiB together.
+        </p>
+        <p>
+          For scale, 500,000 × 1,100 values alone occupy 2.05 GiB as float32 or 4.10 GiB as float64.
+          Parsing, copies, preprocessing, model state and validation rows add to that. Pilot one
+          fold and measure peak memory. Use an explicit time key if available. Without a reliable
+          ordering variable, label any validation proxy as a limitation.
+        </p>
+      </section>
+      <section>
+        <h2>Medals and practice have different goals</h2>
+        <p>
+          <a href="https://www.kaggle.com/competitions/novartis-breastcancer">Novartis</a> is our
+          longer-term tier-qualifying option. Enter by March 11, 2027, before the March 18 final.
+          Its files are small, but its stratified concordance metric requires correct treatment of
+          censoring, pairs and ties. A general ranker needs adaptation and a tested notebook build.
+          Another tier option,
+          <a href="https://www.kaggle.com/competitions/name-that-llm">Name That LLM</a>, closes
+          entry January 6 and favors text methods.
+        </p>
+        <p>
+          <a href="https://www.kaggle.com/competitions/dal-tabular-turing"
+            >Dal Tabular Turing Test</a
+          >
+          ends first, on December 28 at 20:59:59 UTC. Covering 38 tables and a multi-part metric in
+          the remaining time makes it a risky first build.
+          <a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques"
+            >House Prices</a
+          >
+          is an ongoing regression rehearsal. It gives us time to test log-target handling and
+          output order without deadline pressure.
+        </p>
+      </section>
+      <section id="method">
+        <h2>The storage calculation</h2>
+        <p>
+          Our reference machine has an 18-core Apple M5 Pro CPU and 64 GiB of shared memory. The
+          20-core Apple GPU supports Metal. Assume a CPU baseline and check hosted notebook
+          requirements separately. We use an external network volume for data, caches and scratch.
+          It had roughly 70 GiB free during the scan.
+        </p>
+        <p>
+          Reserve at least 20 GiB, cap one job at 48 GiB and budget one archive plus two copies of
+          the extracted data. One copy represents features and temporary files. In the explorer,
+          <strong>Stage</strong> means the estimate exceeds half of the selected budget. The slider
+          lets you try another allocation.
+        </p>
+        <figure>
+          <figcaption>Working GiB · dark line at 48 GiB</figcaption>
+          <div class="bars">
+            <span>AudioSet</span>
+            <div><i style="width: 99.73%"></i></div>
+            <b>95.74</b> <span>ELIVA26 Ink</span>
+            <div><i style="width: 79.33%"></i></div>
+            <b>76.16</b> <span>Phantom Sounds</span>
+            <div><i style="width: 50.28%"></i></div>
+            <b>48.27</b> <span>ModAI HW01</span>
+            <div><i class="under" style="width: 39.79%"></i></div>
+            <b>38.20</b> <span>Crypto Forecast</span>
+            <div><i class="under" style="width: 31.14%"></i></div>
+            <b>29.89</b> <span>Loan Repayment</span>
+            <div><i class="under" style="width: 29.71%"></i></div>
+            <b>28.52</b>
+          </div>
+        </figure>
+        <p>
+          Of 506 listings, 471 fit within 24 GiB, three need staging, three exceed 48 GiB and 29
+          have missing or placeholder sizes. The largest listed extracted set is about 34.21 GiB.
+          All known extracted sets fit individually on the share. Extra files can reverse that
+          decision, particularly for
+          <a href="https://www.kaggle.com/competitions/audioset-leaderboard/data">AudioSet</a>,
+          whose training and validation assets are separate. A large image or agent task can also be
+          impractical to train even when the files fit.
+        </p>
+        <p>
+          <a href="./?storage=Over+budget&amp;order=large#explore">Over budget, largest first →</a>
+          &nbsp; <a href="./?storage=Unknown#explore">Unverified sizes →</a> &nbsp;
+          <a href="./?access=Hold#explore">Entry holds →</a>
+        </p>
+        <h3>What counted as open?</h3>
+        <p>
+          We checked both pages of Kaggle’s
+          <a
+            href="https://www.kaggle.com/competitions?listOption=active&amp;participationFilter=open"
+            >main directory</a
+          >
+          and all 25 pages of its separate
+          <a
+            href="https://www.kaggle.com/competitions?listOption=active&amp;participationFilter=open&amp;hostSegmentIdFilter=10"
+            >Community view</a
+          >. Both filters were Active and Open to Everyone. The unique link count and sorted slug
+          checksum matched the active records from the December 26 update of
+          <a href="https://www.kaggle.com/datasets/kaggle/meta-kaggle">Meta Kaggle</a>.
+        </p>
+        <p>
+          We assigned 23 priorities by deadline, model fit, achievable validation, field size,
+          resource needs and article value. The remaining rows sort by storage, access, fit and
+          cutoff. The 201 direct matches are provisional assessments from task metadata. We screened
+          host terms for restrictions and reviewed the leading candidates more closely. An open
+          listing still needs an individual eligibility check. For example,
+          <a
+            href="https://www.kaggle.com/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection/rules"
+            >OFC</a
+          >
+          mentions invitations and
+          <a href="https://www.kaggle.com/competitions/predict-next-day-peak-load/rules"
+            >Next-Day Peak Load</a
+          >
+          bars LLM use.
+        </p>
+      </section>
+      <section id="experiment">
+        <h2>How a run becomes an article</h2>
+        <ol>
+          <li>
+            Freeze the data version, fold assignments, target, metric, seed list and CPU budget.
+            Start with seed 42. Repeat promising comparisons with 73 and 101.
+          </li>
+          <li>
+            Compare
+            <a
+              href="https://github.com/dmoliveira/scikit-learn-in-rust/tree/1472e28f26cc3d497faf41ce3c9ac7bd3c32f08c"
+              >Scikit-learn in Rust</a
+            >
+            logistic regression or ridge,
+            <a
+              href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/369a5d0a964382f21549b67597c6e6445a49892e"
+              >TabRivet</a
+            >
+            and XGBoost <code>gbtree</code>. Give them the same raw features, folds and scoring
+            code. Record model-specific transformations explicitly.
+          </li>
+          <li>
+            Record fold scores, variance, fit time, peak RSS, prediction throughput and latency
+            percentiles. Separate cold network reads from model time. A blend earns a trial only
+            when out-of-fold errors differ and held-out performance improves.
+          </li>
+          <li>
+            Reproduce a failure with a synthetic fixture. Test the smallest proposed fix against the
+            prior commit on the same folds. Describe regressions alongside improvements. Check
+            publication terms before posting.
+          </li>
+        </ol>
+      </section>
+      <section id="results">
+        <h2>Lab results</h2>
+        <p id="emptyResults">
+          Survey complete. No model runs or submissions are recorded yet. The first comparison will
+          cover Employee Attrition, subject to entry and data access.
+        </p>
+        <div id="resultsList"></div>
+        <p>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/EXPERIMENTS.md"
+            >Experiment log and reporting protocol →</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="./">← Competition explorer</a> · <a href="data/targets.json">Board snapshot</a> ·
+      <a href="data/results.json">Lab results JSON</a> · Independent research, unaffiliated with
+      Kaggle
+    </footer>
+  </body>
+</html>

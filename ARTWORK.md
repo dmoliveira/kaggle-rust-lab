@@ -1,0 +1,7 @@
+# Banner
+
+[Original generated illustration](docs/assets/hero.png) for the GitHub README and Pages masthead. Generated with the built-in OpenAI image generation tool on 27 December 2026.
+
+## Prompt
+
+A wide cinematic landscape 3:1 horizontal banner illustration for the independent open-source research project Kaggle Rust Lab. Bold, sophisticated retro Swiss scientific expedition poster meets a 1970s screen print. Deep ink navy night-sky full bleed. On the LEFT 45 percent, set exactly the words “Kaggle” then “Rust Lab” on a second line, in large beautifully kerned heavy warm ivory geometric sans-serif display type, left-aligned with generous margins. No other writing. On the RIGHT, a vivid vermilion-orange stylized crab, distinctive friendly angular shell and two raised claws, climbing up a sharply rising teal alpine mountain ridge towards a tiny triangular orange survey flag at the summit. The mountain is made of finely engraved turquoise topographic contour lines and a delicate gridded mesh with a few warm orange circular data points. A huge pale apricot setting sun clipped by layers of distant misty teal peaks. Simplified graphic screen-printed vector shapes with subtle paper grain, crisp focal shapes, powerful contrast and refined editorial detail. Keep headline and crab fully inside the central 70 percent of the height to allow a wide crop. Full bleed, no mockup, no border, no badges, no logos, no extra words or letters.

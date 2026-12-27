@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kaggle Rust Lab · Competition explorer</title>
+    <meta
+      name="description"
+      content="Compare 506 public Kaggle listings by dataset size, entry deadline and suitability for TabRivet and Scikit-learn in Rust."
+    />
+    <meta
+      property="og:image"
+      content="https://dmoliveira.github.io/kaggle-rust-lab/assets/hero.png"
+    />
+    <link rel="stylesheet" href="assets/lab.css" />
+    <script defer src="assets/board.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a
+        ><a aria-current="page" href="#explore">Explorer</a><a href="journal.html">Field notes</a
+        ><a href="journal.html#results">Results</a
+        ><a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1 class="sr">Kaggle Rust Lab</h1>
+      <img
+        class="banner"
+        src="assets/hero.png"
+        alt="Kaggle Rust Lab. A crab climbs a mountain of contour lines toward a summit flag."
+        width="2172"
+        height="724"
+      />
+      <div class="intro">
+        <p>
+          Where can
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning">TabRivet</a>
+          and
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Scikit-learn in Rust</a>
+          compete?
+        </p>
+        <span class="eyebrow">Survey · 27 Dec 2026 UTC</span>
+      </div>
+      <section class="picks" aria-label="Three recommended competitions">
+        <a href="journal.html#attrition"
+          ><b>01 &nbsp; / &nbsp; First sprint</b>
+          <h2>Employee Attrition</h2>
+          <p>ROC AUC · 323 MiB working space</p>
+          <span>31 Dec 2026 ↗</span></a
+        >
+        <a href="journal.html#secom"
+          ><b>02 &nbsp; / &nbsp; Best small field</b>
+          <h2>SECOM Defects</h2>
+          <p>23 teams · rare positives · 13 MiB</p>
+          <span>6 Mar 2027 ↗</span></a
+        >
+        <a href="journal.html#strela"
+          ><b>03 &nbsp; / &nbsp; Private prize run</b>
+          <h2>Strela Challenge</h2>
+          <p>$10,000 · solo · hidden score</p>
+          <span>31 Mar 2027 ↗</span></a
+        >
+      </section>
+      <section id="explore">
+        <div class="headline">
+          <h2>Competition explorer</h2>
+          <a href="journal.html#method">How we ranked the field →</a>
+        </div>
+        <p class="explain">
+          The directory snapshot covers 23 main and 483 community listings. A disk estimate covers
+          one competition at a time. Confirm entry, permitted tools and publication rights with each
+          host.
+        </p>
+        <div class="numbers" id="summary" aria-label="Filter by storage requirement"></div>
+        <div class="tools">
+          <label
+            >Find a competition<input id="query" type="search" placeholder="Title, metric or slug"
+          /></label>
+          <label
+            >Rust fit<select id="fit">
+              <option value="">All tasks</option>
+              <option>Direct</option>
+              <option>Adapt</option>
+              <option>Specialist</option>
+              <option>Review</option>
+            </select></label
+          >
+          <label
+            >Participation<select id="access">
+              <option value="">All listings</option>
+              <option value="candidates">Candidates only</option>
+              <option>Review rules</option>
+              <option>Conditions</option>
+              <option>Course check</option>
+              <option>Hold</option>
+            </select></label
+          >
+          <label
+            >Directory<select id="category">
+              <option value="">All categories</option>
+              <option value="Main">All main</option>
+              <option>Featured</option>
+              <option>Getting Started</option>
+              <option>Playground</option>
+              <option>Research</option>
+              <option>Community</option>
+            </select></label
+          >
+          <label
+            >Order by<select id="order">
+              <option value="rank">Lab priority</option>
+              <option value="entry">Next cutoff</option>
+              <option value="large">Largest first</option>
+              <option value="small">Smallest first</option>
+              <option value="teams">Fewest teams</option>
+              <option value="money">Prize pool</option>
+              <option value="title">Name</option>
+            </select></label
+          >
+        </div>
+        <div class="line">
+          <label class="budget"
+            >Run budget <input type="range" id="budget" min="1" max="120" step="1" value="48" />
+            <output for="budget" id="capacity">48 GiB</output></label
+          >
+          <label><input type="checkbox" id="tier" /> Tier qualifying</label>
+          <label><input type="checkbox" id="prize" /> Cash prize</label>
+          <label><input type="checkbox" id="open" /> Cutoff ahead</label>
+          <button id="reset">Reset</button>
+        </div>
+        <details class="key">
+          <summary>Reading the estimates and participation flags</summary>
+          <p>
+            Working space = archive + twice the extracted size. One extra copy covers a first round
+            of features or scratch files. <b>Stage</b> uses over half the selected budget.
+            <b>Over budget</b> needs more space or a different workflow. <b>Unknown</b> includes
+            missing sizes and files of 300 bytes or less. Excludes weights, hidden test data and
+            external resources. File size cannot predict peak RAM.
+          </p>
+          <p>
+            <b>Direct</b> suggests a table model. <b>Adapt</b> needs feature engineering, a
+            different objective or runtime integration. <b>Specialist</b> favors another approach.
+            <b>Review</b> means the modality is unclear. These judgments are provisional.
+          </p>
+          <p>
+            <b>Candidates only</b> hides course checks and holds. A <b>hold</b> can mean host
+            restrictions, a superseded listing or a conflict with this research workflow.
+            <b>Conditions</b> flags a known constraint. All entries need a fresh rules review. The
+            cutoff filter uses your device clock and the earlier of entry and final dates. A missing
+            entry date does not guarantee entry is still possible.
+          </p>
+        </details>
+        <div class="split">
+          <strong id="count" role="status">Loading the snapshot…</strong>
+          <div>
+            <a href="data/competitions.json" download>JSON</a> ·
+            <button id="save" class="link">Export filtered CSV ↓</button>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            JavaScript enables filtering. Read the
+            <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/CATALOG.md"
+              >ordered list on GitHub</a
+            >
+            instead.
+          </p></noscript
+        >
+        <div id="table">
+          <div class="row head" aria-hidden="true">
+            <span>Competition / details</span><span>Entry &amp; final · UTC</span
+            ><span>Working space</span><span>Rust fit</span><span>Entry review</span>
+          </div>
+          <div id="rows"></div>
+        </div>
+        <div class="split bottom">
+          <button id="prev">← Previous</button><strong id="page"></strong
+          ><button id="next">Next →</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Independent research by <a href="https://github.com/dmoliveira">dmoliveira</a> ·
+      <a href="https://www.kaggle.com/datasets/kaggle/meta-kaggle">Meta Kaggle</a> ·
+      <a href="https://www.kaggle.com/competitions?listOption=active&amp;participationFilter=open"
+        >Kaggle directory</a
+      >
+      · <a href="https://github.com/dmoliveira/kaggle-rust-lab/releases">Releases</a>
+    </footer>
+  </body>
+</html>
