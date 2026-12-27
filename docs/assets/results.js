@@ -73,7 +73,9 @@ function modelPanel(run, m, blend = false) {
     field('Our private score', number(final.score, run.precision));
     field('Final gap', final.gap < 0 ? 'Refresh board' : number(final.gap, run.precision));
   }
-  div.append(heading, description, numbers);
+  div.append(heading);
+  if (m.method) div.append(description);
+  div.append(numbers);
   return div;
 }
 function resultCard(r) {
@@ -96,6 +98,11 @@ function resultCard(r) {
     const date = tag('p', position + time);
     date.className = 'entry-date';
     box.append(date);
+  }
+  if (r.publicScoresOnly) {
+    const label = tag('span', 'Public scores only');
+    label.className = 'public-only';
+    box.append(label);
   }
   const models = tag('div', '');
   models.className = 'entry-grid';
@@ -141,11 +148,43 @@ function resultCard(r) {
   }
   return box;
 }
+function bestOnBoard(r) {
+  const scored = [...r.models, ...(r.blends || [])].filter((m) => Number.isFinite(m.publicScore));
+  const sign = r.direction === 'higher' ? 1 : -1;
+  if (!scored.length) return null;
+  const best = Math.max(...scored.map((m) => m.publicScore * sign)) * sign;
+  return {
+    best, metric: r.metric, direction: r.direction,
+    names: scored.filter((m) => m.publicScore === best).map((m) => m.name),
+    gap: scoreGap(r.publicLeader, best, r.direction),
+  };
+}
+function resultLink(r) {
+  const link = tag('a', '');
+  link.href = '#' + r.id;
+  const best = bestOnBoard(r);
+  const rank = Number.isInteger(r.place) && Number.isInteger(r.teams)
+    ? '#' + r.place.toLocaleString('en-US') + ' / ' + r.teams.toLocaleString('en-US')
+    : 'See results';
+  const text = tag('div', '');
+  text.append(tag('b', r.title), tag('span', best ? best.names.join(' + ') : 'Pending'));
+  const score = tag('div', '');
+  if (best) {
+    score.append(tag('b', number(best.best, r.precision)),
+      tag('span', best.metric + (best.direction === 'higher' ? ' ↑' : ' ↓')));
+  }
+  const position = tag('strong', rank);
+  link.append(text, score, position);
+  return link;
+}
 async function renderResults() {
   const response = await fetch('data/results.json?v=9113170ee7f6');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);
+  const menu = document.querySelector('#resultIndex');
+  menu.replaceChildren(...runs.map(resultLink));
+  menu.hidden = !runs.length;
   document.querySelector('#resultsList').replaceChildren(...cards);
   const empty = document.querySelector('#emptyResults');
   empty.hidden = Boolean(cards.length);
@@ -153,7 +192,7 @@ async function renderResults() {
   const target = cards.find((card) => '#' + card.id === window.location.hash);
   if (target) target.scrollIntoView({ block: 'start' });
 }
-if (typeof module !== 'undefined') module.exports = { scoreGap, standings, publicGap, number };
+if (typeof module !== 'undefined') module.exports = { scoreGap, standings, publicGap, number, bestOnBoard };
 if (typeof document !== 'undefined') {
   // Let the survey table above the results take its final height before navigating.
   renderTargets().catch(() => {}).then(renderResults).catch(() => {

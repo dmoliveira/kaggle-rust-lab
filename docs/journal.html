@@ -8,8 +8,8 @@
       name="description"
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
-    <link rel="stylesheet" href="assets/lab.css?v=e6c47e5a8b71" />
-    <script defer src="assets/results.js?v=0e4ccb4580d3"></script>
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523" />
+    <script defer src="assets/results.js?v=2e572c2e74a0"></script>
   </head>
   <body>
     <header>
@@ -278,9 +278,10 @@
         <h2>Lab results</h2>
         <p>
           Each card compares our entries with first place on the same public board. Team rank
-          belongs to our best entry at the time shown. Expand the folds to see whether a
-          difference held up across splits.
+          belongs to our best entry at the time shown. Choose a competition for the scores
+          from each library and any combined entry. Expand the folds where the rules permit.
         </p>
+        <div id="resultIndex" aria-label="Best public entry by competition" role="navigation" hidden></div>
         <p class="muted">
           Rust wall time sums the training, prediction and timing runs for each entry across
           folds, including any fitted Rust transforms. Peak RSS is the largest resident memory

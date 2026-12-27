@@ -109,3 +109,18 @@ test('the article displays the same ranks and AUC values as the run register', (
   assert.equal(ordered('validation')[0].i, 2);
   assert.deepEqual(ordered('days').map((m) => m.score), [0.67186, 0.66283, 0.65726]);
 });
+
+test('the results index distinguishes winners, ties, blends and missing scores', () => {
+  const { bestOnBoard } = require('../docs/assets/results.js');
+  const record = { metric: 'RMSE', direction: 'lower', publicLeader: 0.25,
+    models: [{ name: 'A', publicScore: 0.75 }, { name: 'B', publicScore: null, mean: 0.1 }],
+    blends: [{ name: 'Both', publicScore: 0.5 }] };
+  assert.deepEqual(bestOnBoard(record), {
+    best: 0.5, names: ['Both'], metric: 'RMSE', direction: 'lower', gap: 0.25,
+  });
+  record.models[1].publicScore = 0.5;
+  assert.deepEqual(bestOnBoard(record).names, ['B', 'Both']);
+  record.direction = 'higher';
+  assert.deepEqual(bestOnBoard(record).names, ['A']);
+  assert.equal(bestOnBoard({ models: [{}] }), null);
+});

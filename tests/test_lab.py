@@ -235,7 +235,16 @@ class TestSurvey(unittest.TestCase):
                 if m.get("privateScore") is not None:
                     self.assertTrue(math.isfinite(m["privateScore"]))
                     self.assertIsNotNone(r.get("privateWinner"))
+            if r.get("publicScoresOnly"):
+                for m in r["models"] + r.get("blends", []):
+                    self.assertEqual(set(m), {"name", "publicScore", "privateScore"})
+                    self.assertTrue(math.isfinite(m["publicScore"]))
+                self.assertFalse(r.get("foldLabels"))
+            if r["competition"] == "strela-challenge":
+                self.assertTrue(r.get("publicScoresOnly"))
             for m in r["models"]:
+                if r.get("publicScoresOnly"):
+                    continue
                 for k in ("mean", "sd", "seconds", "peakMiB"):
                     self.assertTrue(math.isfinite(m[k]))
                     if k != "mean":
