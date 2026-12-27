@@ -66,6 +66,16 @@ class TestSurvey(unittest.TestCase):
                 }.isdisjoint(k.lower() for k in row)
             )
 
+    def test_reviewed_host_limits(self):
+        by_slug = {r["slug"]: r for r in self.rows}
+        for slug, max_team, daily in [
+            ("playground-series-s6e12", 3, 5),
+            ("secom-defect-detection-challenge", 3, 5),
+            ("strela-challenge", 1, 3),
+        ]:
+            row = by_slug[slug]
+            self.assertEqual((row["maxTeam"], row["daily"]), (max_team, daily))
+
     def test_sizes(self):
         self.assertEqual(
             Counter(r["storage"] for r in self.rows),

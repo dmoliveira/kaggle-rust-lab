@@ -252,7 +252,7 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 async function init() {
-  const res = await fetch('data/competitions.json?v=da5d028f3a8c');
+  const res = await fetch('data/competitions.json?v=a6daec44f7e7');
   if (!res.ok) throw Error(String(res.status));
   rows = (await res.json()).rows;
   for (const kind of kinds) {
