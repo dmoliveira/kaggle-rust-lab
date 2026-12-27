@@ -5,7 +5,8 @@
 [Field note 04](https://dmoliveira.github.io/kaggle-rust-lab/scale.html) uses two independent synthetic examples. Both were built in locked release mode and rechecked with one and two Rayon threads.
 
 - **Correctness.** At scales 2⁻⁵⁴⁰ and 2⁻⁶⁰⁰, the [streaming summary](https://github.com/dmoliveira/scikit-learn-in-rust/issues/756) returned R² = 1 for a signal with all signs reversed. Its true value is −3. The independent batch RMSE stayed correct in all four cases. This reproduces a floating-point edge case. We have no evidence of an effect on submitted results.
-- **Diagnostics.** The [weighted TabRivet example](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13) shows that two different forecasts can have exactly the same errors while one follows the signal and the other reverses it. Signed correlation would distinguish these cases, subject to a clear rule for constant targets or predictions.
+- The [weighted regression checks](reproductions/README.md#verify-a-correction-for-sk-756) include a case where each weighted square rounds to zero and the weighted mean square has a representable answer. The original build passed two controls and failed nine additional checks.
+- **Diagnostics.** The [weighted TabRivet example](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13) shows that two different forecasts can have exactly the same errors while one follows the signal and the other reverses it. Signed correlation would distinguish these cases, subject to a clear rule for constant targets or predictions. [Six reference checks](reproductions/README.md#check-the-proposed-tabrivet-correlation-metric) include two folds with perfect individual correlations and a negative pooled correlation.
 
 
 ## December 27, 2026 · SECOM Defects

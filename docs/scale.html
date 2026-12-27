@@ -192,6 +192,21 @@
           problem from a direction problem. An exact fit and a tripled forecast both have
           correlation +1, so error still matters.
         </p>
+        <h3>What happens when two perfect folds meet?</h3>
+        <p>
+          In fold A, actual values 0 and 1 receive predictions 10 and 11.
+          In fold B, actual values 10 and 11 receive predictions 0 and 1.
+          Each fold has correlation +1 because adding a constant preserves direction.
+          The offsets go in opposite directions, so the lower-valued group receives
+          every high prediction.
+        </p>
+        <p>
+          Across all four rows, both means are 5.5. The centered cross-product sum
+          is −99 and each centered sum of squares is 101. The pooled correlation
+          is <strong>−99 / 101 ≈ −0.9802</strong>. This is why we label a fold
+          average separately from the pooled score. Try the
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/tr_13.rs">six reference tests</a>.
+        </p>
       </section>
       <section id="repeat">
         <h2>Run the Rust examples</h2>

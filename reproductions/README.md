@@ -56,3 +56,22 @@ cargo test --release --locked --features serde --test sk_756 -- --test-threads=1
 For a candidate revision, repeat in a fresh directory using its commit in the fetch command. A correct implementation should preserve both controls and pass all nine additional tests. The cases cover merging summaries, unequal weights, a zero-weight outlier, two output scales, constant targets, tiny residuals, serialized state and the public R² wrapper.
 
 One case makes the distinction between an underflowing intermediate value and a representable result explicit. Use targets of ±2⁻⁴⁰⁰, reverse the predictions and assign equal weights of 2⁻³⁰⁰. Each weighted square is 2⁻¹⁰⁹⁸, below the smallest positive binary64 number. The weighted mean square is **2⁻⁷⁹⁸**, a normal binary64 result. Multiplying every sample weight by the same positive factor should leave this mean unchanged. [Try the scale experiment](https://dmoliveira.github.io/kaggle-rust-lab/scale.html).
+
+## Check the proposed TabRivet correlation metric
+
+The [six reference tests](checks/tr_13.rs) exercise TabRivet's current weighted error report. A separate calculation supplies the proposed signed Pearson correlation for [TR-13](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13). The current API returns RMSE, MAE and R². The tests distinguish what the library already produces from the proposed result.
+
+```sh
+lab="$PWD"
+case_dir="$(mktemp -d)"
+git -C "$case_dir" init -q
+git -C "$case_dir" fetch --depth=1 https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning.git 7677442ac0fd55df2424152bd5b9e192569b882a
+git -C "$case_dir" checkout -q --detach FETCH_HEAD
+mkdir -p "$case_dir/tests"
+cp "$lab/reproductions/checks/tr_13.rs" "$case_dir/tests/"
+cd "$case_dir"
+RAYON_NUM_THREADS=1 cargo test --release --locked --test tr_13
+RAYON_NUM_THREADS=2 cargo test --release --locked --test tr_13
+```
+
+All six tests pass on both runs. To evaluate a future streaming implementation, compare its return value with `reference(rows)` in the test helper. Keep the independent calculation and the analytic answers. A two-fold example gives a perfect correlation in each fold and a negative one in the pool. The test also checks when correlation is undefined, the permitted weight range, large offsets, small units and invariance to row order and splitting weights.
