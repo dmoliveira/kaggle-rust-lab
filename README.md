@@ -40,7 +40,7 @@ Kaggle listed **23 main and 483 community events** under Active and Open to Ever
 
 The planning estimate is **archive + 2 × extracted bytes**. Even the largest known extracted set fits alone on the reference share. Full staging, extra datasets, model weights and peak RAM are separate considerations. The explorer lets you adjust the budget and export any selection as CSV.
 
-- [Direct Rust candidates](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates#explore) include 133 small fits, one larger staged run and four with unverified sizes.
+- [134 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 133 small fits and one larger staged run. Four more candidates have unverified sizes.
 - [Participation holds](https://dmoliveira.github.io/kaggle-rust-lab/?access=Hold#explore) and [course checks](https://dmoliveira.github.io/kaggle-rust-lab/?access=Course+check#explore) are separate from disk limits.
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 

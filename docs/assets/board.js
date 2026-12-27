@@ -2,7 +2,7 @@
 const el = (id) => document.getElementById(id);
 const GiB = 1024 ** 3;
 const fields = ['query', 'fit', 'access', 'category', 'order', 'budget', 'tier', 'prize', 'open'];
-const kinds = ['All', 'Fits', 'Stage', 'Over budget', 'Unknown'];
+const kinds = ['All', 'Within budget', 'Fits', 'Stage', 'Over budget', 'Unknown'];
 const pageSize = 20;
 let rows = [],
   subset = [],
@@ -172,8 +172,10 @@ function update() {
       (!el('prize').checked || cash(r)) &&
       (!el('open').checked || Date.parse(cutoff(r)) > now),
   );
-  const count = (kind) =>
-    kind === 'All' ? filtered.length : filtered.filter((r) => storage(r) === kind).length;
+  const matches = (r, kind) =>
+    kind === 'All' ||
+    (kind === 'Within budget' ? ['Fits', 'Stage'].includes(storage(r)) : storage(r) === kind);
+  const count = (kind) => filtered.filter((r) => matches(r, kind)).length;
   el('capacity').value = el('budget').value + ' GiB';
   for (const b of el('summary').children) {
     b.setAttribute('aria-pressed', String(selected === b.dataset.kind));
@@ -195,7 +197,7 @@ function update() {
     title: (a, b) => a.title.localeCompare(b.title),
   }[el('order').value];
   subset = filtered
-    .filter((r) => selected === 'All' || storage(r) === selected)
+    .filter((r) => matches(r, selected))
     .sort(
       (a, b) => order(a, b) || cutoff(a).localeCompare(cutoff(b)) || a.slug.localeCompare(b.slug),
     );
@@ -260,6 +262,7 @@ async function init() {
     b.onclick = () => {
       selected = kind;
       if (kind === 'Over budget') el('order').value = 'large';
+      if (kind === 'All' || kind === 'Within budget') el('order').value = 'rank';
       update();
     };
     el('summary').appendChild(b);
