@@ -1,5 +1,17 @@
 # Experiment log 🧪
 
+## December 27, 2026 · Strela Challenge
+
+[Kaggle standings](https://www.kaggle.com/competitions/strela-challenge/leaderboard) at 15:39 UTC · 193 of 286 teams · [public comparison](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03)
+
+| Entry | Public score ↑ | Gap to tenth (0.21190) | Gap to first (0.21493) |
+|---|---:|---:|---:|
+| TabRivet | 0.19319 | 0.01871 | 0.02174 |
+| Scikit-learn in Rust | 0.19573 | 0.01617 | 0.01920 |
+| Combined | 0.19702 | 0.01488 | 0.01791 |
+
+Combining the entries closed 0.00129 of the 0.01920 gap to first. Kaggle shows about 37% of test rows on this leaderboard. The metric and the leading method are undisclosed. We report official public scores only and keep the implementation and local results private under the [event rules](https://www.kaggle.com/competitions/strela-challenge/rules).
+
 ## December 27, 2026 · Regression score checks
 
 [Field note 04](https://dmoliveira.github.io/kaggle-rust-lab/scale.html) uses two independent synthetic examples. Both were built in locked release mode and rechecked with one and two Rayon threads.

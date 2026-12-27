@@ -215,5 +215,51 @@
       "101/4",
       "101/5"
     ]
+  },
+  {
+    "id": "strela-03",
+    "competition": "strela-challenge",
+    "title": "Strela Challenge",
+    "date": "2026-12-27",
+    "metric": "Host score",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T15:39Z",
+    "publicLeader": 0.21493,
+    "place": 193,
+    "teams": 286,
+    "precision": 5,
+    "split": "Kaggle shows public scores. The host keeps the formula private. We keep code, competition files and local results private under the event rules.",
+    "learning": "The combined entry gained 0.00129 over our stronger individual entry. It still trailed tenth by 0.01488. About 37% of test rows count toward this public board. The remaining rows can change the order.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "publicScore": 0.19319,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "publicScore": 0.19573,
+        "privateScore": null
+      }
+    ],
+    "publicScoresOnly": true,
+    "blends": [
+      {
+        "name": "Combined entry",
+        "publicScore": 0.19702,
+        "privateScore": null
+      }
+    ],
+    "references": [
+      {
+        "label": "Host rules",
+        "url": "https://www.kaggle.com/competitions/strela-challenge/rules"
+      },
+      {
+        "label": "Host on rerunning solutions",
+        "url": "https://www.kaggle.com/competitions/strela-challenge/discussion/771983"
+      }
+    ]
   }
 ]

@@ -178,7 +178,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=9113170ee7f6');
+  const response = await fetch('data/results.json?v=e2767984c54a');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);
@@ -196,7 +196,8 @@ if (typeof module !== 'undefined') module.exports = { scoreGap, standings, publi
 if (typeof document !== 'undefined') {
   // Let the survey table above the results take its final height before navigating.
   renderTargets().catch(() => {}).then(renderResults).catch(() => {
-    document.querySelector('#emptyResults').textContent =
-      'The run register could not load. Use the JSON link below.';
+    const error = document.querySelector('#emptyResults');
+    error.hidden = false;
+    error.textContent = 'Detailed cards could not load. The public score summaries appear below.';
   });
 }

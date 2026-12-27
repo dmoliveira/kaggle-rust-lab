@@ -277,6 +277,25 @@ class TestSurvey(unittest.TestCase):
                 text, assets.stamp(text), f"Run scripts/assets.py to update {page}"
             )
 
+    def test_summary_fallback(self):
+        rows = load("results")
+        text = assets.summaries(rows)
+        self.assertIn(text, (DOCS / "journal.html").read_text())
+        parser = Links()
+        parser.feed(text)
+        self.assertEqual(parser.ids, [row["id"] for row in rows])
+        for row in rows:
+            section = text.split(f'id="{row["id"]}"')[1].split("</article>")[0]
+            for model in row["models"] + row.get("blends", []):
+                if model.get("publicScore") is not None:
+                    expected = format(model["publicScore"], f'.{row["precision"]}f')
+                    self.assertIn(f"{model['name']} <b>{expected}</b>", section)
+        sample = dict(rows[0], title="<b>unsafe</b>", direction="lower")
+        self.assertIn("&lt;b&gt;unsafe&lt;/b&gt;", assets.summaries([sample]))
+        self.assertIn("↓", assets.summaries([sample]))
+        with self.assertRaises(ValueError):
+            assets.stamp(assets.START + assets.START + assets.END)
+
     def test_published_assets_and_links(self):
         pages = {}
         expected = {

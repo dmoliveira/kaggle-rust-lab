@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523" />
-    <script defer src="assets/results.js?v=2e572c2e74a0"></script>
+    <script defer src="assets/results.js?v=b920f33a84d2"></script>
   </head>
   <body>
     <header>
@@ -90,24 +90,29 @@
         </p>
       </section>
       <section id="strela">
-        <h2>03 · Separate prize work from public code</h2>
+        <h2>03 · How far did the blend move us?</h2>
         <p>
-          The
-          <a href="https://www.kaggle.com/competitions/strela-challenge">Strela Challenge</a> offers
-          $10,000 and 145 anonymous features. The scoring formula is unpublished. A local regression
-          score can help diagnose failures but cannot reproduce the leaderboard.
+          At <a href="https://www.kaggle.com/competitions/strela-challenge/leaderboard">Strela</a>,
+          our two Rust entries scored 0.19319 and 0.19573. Their combination reached
+          <strong>0.19702</strong> and ranked 193rd of 286 teams at 15:39 UTC on December 27.
+          Combining them closed about 7% of the gap between our better individual entry
+          and first place. <a href="#strela-03">Compare all three scores →</a>
         </p>
         <p>
-          The
-          <a href="https://www.kaggle.com/competitions/strela-challenge/rules">event rules</a>
-          require solo participation and restrict sharing code and data outside the competition
-          forum. The host reruns selected solutions on fresh rows. Keep the entire competition
-          implementation private. Use independently created fixtures for any general library
-          investigation.
+          Tenth place rose from 0.21146 in the morning snapshot to 0.21190.
+          First held at 0.21493. A moving cutoff matters when the improvement is small.
+          The public board uses about 37% of the test data, and the host keeps the
+          scoring formula private. No local score can establish a final rank.
+        </p>
+        <p>
+          The <a href="https://www.kaggle.com/competitions/strela-challenge/rules">rules</a>
+          require solo participation and restrict sharing code and data outside the
+          competition forum. The host can request a rerun on fresh inputs. We kept the
+          implementation private. The competition closes March 31, 2027.
         </p>
       </section>
       <section id="loans">
-        <h2>04 · Stress-test the wide table</h2>
+        <h2>When a wide table needs more room</h2>
         <p>
           The
           <a
@@ -297,10 +302,28 @@
           reading for a single Rust process. Both exclude the Python coordinator. Shared CPU load
           varied, so these figures describe individual runs and cannot establish a speed winner.
         </p>
-        <p id="emptyResults">
+        <p id="emptyResults" hidden>
           Loading reviewed results. The full register is also available in JSON below.
         </p>
-        <div id="resultsList"></div>
+        <div id="resultsList">
+          <!-- Reviewed score summaries -->
+          <article id="attrition-01" class="entry-card">
+            <h3>Employee Attrition</h3>
+            <p>ROC AUC ↑ · Rank 1,925 of 3,064 · 2026-12-27 13:59 UTC</p>
+            <p>Public leader <b>0.84711</b> · TabRivet <b>0.83678</b> · Scikit-learn in Rust <b>0.83698</b> · Combined entry <b>0.83730</b></p>
+          </article>
+          <article id="secom-02" class="entry-card">
+            <h3>SECOM Defects</h3>
+            <p>ROC AUC ↑ · Rank 4 of 23 · 2026-12-27 14:19 UTC</p>
+            <p>Public leader <b>0.81133</b> · TabRivet <b>0.73536</b> · Scikit-learn in Rust <b>0.80136</b> · Combined entry <b>0.78019</b></p>
+          </article>
+          <article id="strela-03" class="entry-card">
+            <h3>Strela Challenge</h3>
+            <p>Host score ↑ · Rank 193 of 286 · 2026-12-27 15:39 UTC</p>
+            <p>Public leader <b>0.21493</b> · TabRivet <b>0.19319</b> · Scikit-learn in Rust <b>0.19573</b> · Combined entry <b>0.19702</b></p>
+          </article>
+          <!-- End score summaries -->
+        </div>
         <p>
           <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/EXPERIMENTS.md"
             >Experiment log and reporting protocol →</a
@@ -311,7 +334,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=9113170ee7f6">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=e2767984c54a">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>
