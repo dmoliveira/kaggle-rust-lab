@@ -1,5 +1,13 @@
 # Experiment log 🧪
 
+## December 27, 2026 · Regression score checks
+
+[Field note 04](https://dmoliveira.github.io/kaggle-rust-lab/scale.html) uses two independent synthetic examples. Both were built in locked release mode and rechecked with one and two Rayon threads.
+
+- **Correctness.** At scales 2⁻⁵⁴⁰ and 2⁻⁶⁰⁰, the [streaming summary](https://github.com/dmoliveira/scikit-learn-in-rust/issues/756) returned R² = 1 for a signal with all signs reversed. Its true value is −3. The independent batch RMSE stayed correct in all four cases. This reproduces a floating-point edge case. We have no evidence of an effect on submitted results.
+- **Diagnostics.** The [weighted TabRivet example](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13) shows that two different forecasts can have exactly the same errors while one follows the signal and the other reverses it. Signed correlation would distinguish these cases, subject to a clear rule for constant targets or predictions.
+
+
 ## December 27, 2026 · SECOM Defects
 
 [Kaggle standings](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) at 14:19 UTC · 4 of 23 teams · [validation folds and resources](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) · [interactive study](https://dmoliveira.github.io/kaggle-rust-lab/groups.html)

@@ -1,0 +1,86 @@
+.article figure {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+}
+.units, .math-sequence, .readings {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.units button {
+  padding: 6px 2px;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.math-sequence {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.math-sequence div, .readings div {
+  padding: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  background: #e7f1ea;
+  border-radius: 6px;
+}
+.math-sequence b, .readings b {
+  margin-top: 6px;
+  display: block;
+  color: var(--sea);
+  font: 600 clamp(16px, 2.5vw, 21px) var(--mono);
+}
+.lost .math-sequence div:not(:first-child) { background: #ffeadb; }
+.lost .math-sequence div:not(:first-child) b, .lost td:last-child { color: var(--rust); }
+.scale-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.scale-table :is(th, td) {
+  text-align: right;
+  font-size: 15px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.scale-table th:first-child { text-align: left; }
+.scale-table td:last-child { font-weight: bold; }
+.article #scale-note, .article #signal-note {
+  margin: 14px 0 2px;
+  padding: 10px 0 0;
+  font-weight: 600;
+}
+#scale-demo small { display: block; color: var(--muted); margin-top: 8px; }
+#direction-demo label { display: block; margin: 15px 0 0; font-weight: 600; }
+#factor-value {
+  display: inline-block;
+  min-width: 4ch;
+  color: var(--rust);
+  text-align: center;
+  font-family: var(--mono);
+}
+#factor { display: block; margin: 0 0 8px; width: 100%; padding: 0; }
+#direction-demo svg { display: block; width: 100%; margin: 12px auto; max-width: 530px; }
+.labels { font: 16px var(--mono); fill: var(--muted); }
+.guides, .zero, .signal, #forecast { fill: none; stroke-width: 1; stroke: var(--line); }
+.zero { stroke: #829992; }
+.signal { stroke: var(--sea); stroke-dasharray: 8 6; stroke-width: 5; }
+.points { fill: var(--rust); }
+#forecast { stroke: var(--rust); stroke-width: 2; }
+.scale-key {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--sea);
+  margin: 0 0 16px;
+}
+.scale-key b { color: var(--rust); }
+@media (max-width: 630px) {
+  .units, .math-sequence, .readings { gap: 5px; }
+  .math-sequence { grid-template-columns: 1fr; }
+  .math-sequence div { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 9px; }
+  .math-sequence b { margin: 0; font-size: 14px; }
+  .readings, #direction-demo .units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readings div { padding: 9px; }
+  .scale-table :is(th,td) { font-size: 13px; padding: 8px 4px; }
+  .labels { font-size: 20px; }
+}

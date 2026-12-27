@@ -124,3 +124,39 @@ test('the results index distinguishes winners, ties, blends and missing scores',
   assert.deepEqual(bestOnBoard(record).names, ['A']);
   assert.equal(bestOnBoard({ models: [{}] }), null);
 });
+
+const { scaleCheck, forecast } = require('../docs/assets/scale.js');
+test('the four measured scales separate a representable error from its rounded square', () => {
+  for (const power of [0, -500, -540, -600]) {
+    const r = scaleCheck(power);
+    assert.ok(r.error > 0);
+    assert.equal(r.error / r.scale, 2);
+    assert.equal(r.root / r.scale, r.rmseRatio);
+    assert.equal(r.rmseRatio, power >= -500 ? 2 : 0);
+    assert.equal(r.r2, power >= -500 ? -3 : 1);
+  }
+  for (const x of [1, NaN, -538]) assert.throws(() => scaleCheck(x));
+});
+
+test('weighted alignment reproduces every point of the simulated slider', () => {
+  assert.equal(forecast(0).correlation, null);
+  const signal = [-1, -1, 0, 0, 0, 0, 0, 1, 1];
+  for (let tick = -30; tick <= 30; tick++) {
+    const multiplier = tick / 10;
+    const out = forecast(multiplier);
+    const residual = signal.map((y) => y - multiplier * y);
+    const squared = residual.reduce((a, x) => a + x * x, 0);
+    const absolute = residual.reduce((a, x) => a + Math.abs(x), 0);
+    assert.ok(Math.abs(out.rmse - Math.sqrt(squared / 9)) < 1e-12);
+    assert.ok(Math.abs(out.mae - absolute / 9) < 1e-12);
+    assert.ok(Math.abs(out.r2 - (1 - squared / 4)) < 1e-12);
+    assert.equal(out.correlation, tick ? Math.sign(tick) : null);
+  }
+  for (const point of [-1, 3]) {
+    const f = forecast(point);
+    assert.deepEqual([f.rmse.toFixed(6), f.mae.toFixed(6), f.r2], ['1.333333', '0.888889', -3]);
+  }
+  assert.equal(forecast(-1).correlation, -1);
+  assert.equal(forecast(3).correlation, 1);
+  for (const x of [Infinity, 4, NaN, '1']) assert.throws(() => forecast(x));
+});

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How can a backwards forecast earn a perfect score? · Kaggle Rust Lab</title>
+    <meta name="description" content="Two synthetic regression experiments on underflow, weighted error, R² and signed correlation. Includes interactive examples and tested Rust reproductions.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/scale.css?v=f733f2e938ed">
+    <script defer src="assets/scale.js?v=2f6e67ea6af4"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 04 &nbsp; / &nbsp; Rust metrics &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>How can a backwards forecast earn a perfect score?</h1>
+      <p class="standfirst">
+        We gave a regression scorer four numbers and reversed every sign. It returned R² of
+        −3. Then we changed the units. The same mistake earned 1.0.
+      </p>
+      <div class="jump">
+        <a href="#tiny">Change the units</a>
+        <a href="#alignment">Flip the forecast</a>
+        <a href="#repeat">Run the Rust examples</a>
+      </div>
+      <section id="tiny">
+        <h2>The value survives. Its square disappears.</h2>
+        <p>
+          Let the true values alternate between <em>−s</em> and <em>+s</em>. Each prediction
+          is the negative of the truth. Every error has magnitude <em>2s</em>, so the root
+          mean squared error (RMSE) must be <em>2s</em>. Dividing by <em>s</em> should always give 2.
+        </p>
+        <p>
+          The mean of the targets is zero. Predicting zero gives a sum of squared errors of
+          4<em>s</em>². Our backwards forecast gives 16<em>s</em>². Dividing those sums before
+          evaluating R² gives <strong>1 − 16/4 = −3</strong>. The units cancel.
+        </p>
+        <figure id="scale-demo">
+          <figcaption>01 &nbsp; / &nbsp; Four observations, four choices of unit</figcaption>
+          <div class="units" role="group" aria-label="Choose the size of s">
+            <button type="button" data-power="0" aria-pressed="false">2⁰</button>
+            <button type="button" data-power="-500" aria-pressed="false">2⁻⁵⁰⁰</button>
+            <button type="button" data-power="-540" aria-pressed="true">2⁻⁵⁴⁰</button>
+            <button type="button" data-power="-600" aria-pressed="false">2⁻⁶⁰⁰</button>
+          </div>
+          <div class="math-sequence" aria-label="Floating point operations">
+            <div>Absolute error <b id="magnitude">2⁻⁵³⁹</b></div>
+            <div>Squared in f64 <b id="squared">0</b></div>
+            <div>Square root <b id="root-value">0</b></div>
+          </div>
+          <div class="scale-table">
+            <table>
+              <thead>
+                <tr><th>Check</th><th>Expected</th><th>Rust summary</th></tr>
+              </thead>
+              <tbody>
+                <tr><th>RMSE / s</th><td>2</td><td id="scaled-rmse">0</td></tr>
+                <tr><th>R²</th><td>−3</td><td id="scaled-r2">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="scale-note" role="status">The streaming summary lost both the target spread and the errors.</p>
+          <small>The table reports the pinned Rust runs. The diagram calculates the intermediate values in your browser.</small>
+        </figure>
+        <p>
+          At 2<sup>−540</sup> the residual is a perfectly ordinary finite floating-point
+          value. Its square is smaller than half of the smallest positive number a 64-bit
+          float can represent. Rounding turns that square into zero. The target spread
+          disappears as well.
+        </p>
+        <p>
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/19ceb1634f6d590695d2fc98608a6b8229e14ae7/src/metrics/regression_stats.rs#L337-L374">RegressionStats</a>
+          interprets zero spread and zero error as a perfectly predicted constant. Turning off
+          the finite fallback exposes an undefined ratio. The separate
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/115">batch RMSE implementation</a>
+          returned the correct root at all four scales.
+        </p>
+        <aside>
+          <strong>One way to avoid the loss.</strong> Divide each residual by the largest
+          absolute one, square the normalized values and take their root mean square. Multiply by
+          that largest magnitude at the end. If every error is zero, return zero directly.
+          A streaming implementation must also rescale its running total when the maximum grows.
+        </aside>
+      </section>
+      <section id="alignment">
+        <h2>When correct scores still leave a question</h2>
+        <p>
+          Consider a new signal with values −1, 0 and 1. Give those values weights 2, 5 and 2.
+          Compare two forecasts. The first triples the signal. The second reverses it.
+          Both miss each nonzero point by two units.
+        </p>
+        <figure id="direction-demo">
+          <figcaption>02 &nbsp; / &nbsp; Same errors, opposite directions</figcaption>
+          <label for="factor">Forecast = <output id="factor-value" for="factor">−1</output> × actual value</label>
+          <input id="factor" type="range" min="-3" max="3" value="-1" step="0.1">
+          <div class="units" role="group" aria-label="Forecast presets">
+            <button type="button" data-factor="-1" aria-pressed="true">Reverse</button>
+            <button type="button" data-factor="0" aria-pressed="false">Zero</button>
+            <button type="button" data-factor="1" aria-pressed="false">Exact</button>
+            <button type="button" data-factor="3" aria-pressed="false">Triple</button>
+          </div>
+          <svg viewBox="0 0 480 240" role="img" aria-labelledby="signal-title signal-details">
+            <title id="signal-title">Forecast and actual values</title>
+            <desc id="signal-details">The forecast reverses every sign.</desc>
+            <path d="M58 22H454 M58 83H454 M58 144H454 M58 205H454" class="guides"/>
+            <path d="M58 113.5H454" class="zero"/>
+            <g class="labels" text-anchor="end">
+              <text x="46" y="28">3</text>
+              <text x="46" y="89">1</text>
+              <text x="46" y="120">0</text>
+              <text x="46" y="150">−1</text>
+              <text x="46" y="211">−3</text>
+            </g>
+            <g class="labels" text-anchor="middle">
+              <text x="86" y="233">−1</text>
+              <text x="256" y="233">0</text>
+              <text x="426" y="233">+1</text>
+            </g>
+            <path d="M86 144L256 113.5 426 83" class="signal"/>
+            <path d="M86 83L256 113.5 426 144" id="forecast"/>
+            <g class="points">
+              <circle id="point-low" cx="86" cy="83" r="6"/>
+              <circle cx="256" cy="113.5" r="6"/>
+              <circle id="point-high" cx="426" cy="144" r="6"/>
+            </g>
+          </svg>
+          <div class="scale-key"><span>--- Actual</span><b>● Forecast</b></div>
+          <div class="readings">
+            <div>MAE <b id="mae">0.889</b></div>
+            <div>RMSE <b id="rmse">1.333</b></div>
+            <div>R² <b id="r2">−3.000</b></div>
+            <div>Pearson r <b id="cor">−1</b></div>
+          </div>
+          <p id="signal-note" role="status">The forecast moves in the opposite direction.</p>
+        </figure>
+        <p>
+          Try <strong>Triple</strong> and <strong>Reverse</strong>. Mean absolute error, RMSE
+          and R² stay the same. Pearson correlation switches sign. A forecast of zero gets
+          smaller errors here and has no variation, so its correlation is undefined.
+        </p>
+        <p>
+          TabRivet gets all three error-based measures right. We requested a separate signed
+          measure of alignment for held-out predictions. It would help distinguish a scaling
+          problem from a direction problem. An exact fit and a tripled forecast both have
+          correlation +1, so error still matters.
+        </p>
+      </section>
+      <section id="repeat">
+        <h2>Run the Rust examples</h2>
+        <p>
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/756">Scikit-learn in Rust #756</a>
+          checks vector input, unit weights and a merge of four single-row summaries.
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13">TabRivet #13</a>
+          checks unequal weights and adds a zero-weight outlier. Splitting the weight at +1
+          across two identical observations preserves all three error scores.
+        </p>
+        <p>
+          Both reports contain a complete Rust program, a pinned revision, build commands and
+          the observed output. All values here are synthetic. We found no evidence that the
+          extreme-scale failure changed a competition score.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="groups.html">← Grouped validation</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

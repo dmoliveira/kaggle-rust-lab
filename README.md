@@ -16,7 +16,7 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for fold scores, resource use, rank and the time of observation. We’ll add the private gap to the verified winning solution after final scoring.
+The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We’ll add the private gap to the verified winning solution after final scoring.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
@@ -62,12 +62,16 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[When lower loss costs a place](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html)** · Move four synthetic predictions between checkpoints and watch one reversal change ROC AUC. Then reproduce the two Rust experiments.
 
+**[How can a backwards forecast earn a perfect score?](https://dmoliveira.github.io/kaggle-rust-lab/scale.html)** · Change the units to reproduce a numerical failure. Then compare forecasts that miss by the same amount in opposite directions.
+
 | Finding | How to reproduce |
 |---|---|
 | Log loss and AUC choose different checkpoints in a four-row example. | [TabRivet #11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11) |
 | On a seeded synthetic holdout, the best loss and AUC occur at different stages of histogram boosting. | [Scikit-learn in Rust #754](https://github.com/dmoliveira/scikit-learn-in-rust/issues/754) |
 | On a synthetic batch split, row counts balance but 58 of 64 seeds give a fold with no positive. | [TabRivet #12](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12) |
 | Stratifying individual rows separates members of the same batch. Grouping alone can leave classes out. | [Scikit-learn in Rust #755](https://github.com/dmoliveira/scikit-learn-in-rust/issues/755) |
+| Two weighted forecasts have identical RMSE, MAE and R², but opposite signed correlation. | [TabRivet #13](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13) |
+| Very small, nonconstant targets cause the streaming summary to report a perfect fit for sign-reversed predictions. | [Scikit-learn in Rust #756](https://github.com/dmoliveira/scikit-learn-in-rust/issues/756) |
 
 ## 🧪 Reproduce a comparison
 
