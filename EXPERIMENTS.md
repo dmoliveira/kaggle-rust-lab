@@ -1,5 +1,52 @@
 # Experiment log 🧪
 
+## December 27, 2026 · GPU Hotspot
+
+[Leaderboard](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) at 18:21 UTC · 3 of 17 teams · [public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10)
+
+| Scikit-learn in Rust entry | Public RMSE ↓ | Gap to first (0.80748) |
+|---|---:|---:|
+| First | 5.05112 | 4.24364 |
+| Second | 5.01451 | 4.20703 |
+| Third | 0.81693 | 0.00945 |
+
+The second entry placed ninth of 16 teams at 18:01 UTC. Twenty minutes later the third entry placed third, 0.00467 behind second. This comparison covers about 30% of the test devices. The other devices determine the final standings. We evaluated TabRivet locally and keep both pipelines private. The [instrument examples](https://dmoliveira.github.io/kaggle-rust-lab/devices.html) use synthetic readings.
+
+## December 27, 2026 · Schedule Delay
+
+[Leaderboard](https://www.kaggle.com/competitions/schedule-delay/leaderboard) at 17:37 UTC · 1 of 9 teams · [five windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html)
+
+| Entry | Mean RMSE ↓ | Pooled RMSE ↓ | Reserved RMSE ↓ | Public RMSE ↓ |
+|---|---:|---:|---:|---:|
+| TabRivet | 1.304626 | 1.305081 | 1.347228 | 1.29265 |
+| Scikit-learn in Rust | 1.299512 | 1.299964 | 1.342472 | 1.29003 |
+
+The 1,198 reserved trips come from the intervals closest to a gap in the timetable. In a separate controlled comparison on those intervals, predicting the delay reduced histogram regression error from 235.77 to 1.43 minutes. We restored the scheduled time before scoring. A blend beat Ridge on only one of five pairs of intervals, so we kept the two independent submissions. Second place also displayed 1.29003. The public board covers 1,200 trips and the private board covers 2,800.
+
+## December 27, 2026 · Bank Churn
+
+[Leaderboard](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) at 17:22 UTC · 7 of 15 teams · [group sensitivity check](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html#bank)
+
+| Entry | Mean AUC ↑ | Pooled AUC ↑ | Reserved AUC ↑ | Public AUC ↑ |
+|---|---:|---:|---:|---:|
+| TabRivet | 0.937561 | 0.937738 | 0.941748 | 0.92548 |
+| Scikit-learn in Rust | 0.938281 | 0.938261 | 0.941881 | 0.92565 |
+| 12.5% TabRivet blend | 0.938273 | 0.938247 | 0.941985 | Withheld |
+
+We grouped all folds and stopping splits by customer key and omitted names and keys as features. The best blend on the reserved split fell behind the stronger independent model on both mean and pooled AUC. One group out of 1,266 reversed the reserved order on deletion. The first-place public score was 0.92838. Only about 20% of test rows counted.
+
+## December 27, 2026 · HackIEEE
+
+[Leaderboard](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) at 17:09 UTC · 33 of 37 teams · [public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07)
+
+TabRivet scored 0.91904 AUC and Scikit-learn in Rust scored 0.91818. We fixed both files before checking the public labels supplied by the host. Tenth place scored 0.92238, second 0.92486 and first 1.00000. The gap to tenth was 0.00334. We keep implementation and local comparisons private.
+
+## December 27, 2026 · Dal Tabular Turing Test
+
+[Leaderboard](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) at 16:52 UTC · 133 of 271 teams · [public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06)
+
+The three Scikit-learn in Rust entries scored 0.874, 0.882 and 0.884 mean AUC. TabRivet stayed local. Tenth scored 0.984 and first scored 0.989. The 0.010 improvement closed less than a tenth of the gap from our first entry to the leader. The public board covers about one fifth of the test data. The [host’s clarification](https://www.kaggle.com/competitions/dal-tabular-turing/discussion/773090) describes the code publication condition for the final top ten.
+
 ## December 27, 2026 · Spaceship Titanic
 
 [Rolling leaderboard](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) at 16:19 UTC · 368 of 2,322 teams · [folds and resources](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) · [two interactive examples](https://dmoliveira.github.io/kaggle-rust-lab/splits.html)
