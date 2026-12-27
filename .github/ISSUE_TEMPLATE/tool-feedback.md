@@ -7,6 +7,10 @@ title: "[Tool] "
 
 Which tool, revision, task, metric and expected behavior?
 
+## Competition evidence
+
+Link the matching leaderboard or a published solution with its rank. Which part of the approach is documented, and which part is your hypothesis?
+
 ## Reproduction
 
 Include the smallest synthetic example and a command. Keep source rows, restricted implementation details, credentials and identifying paths private.

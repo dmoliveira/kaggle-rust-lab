@@ -158,6 +158,17 @@ class TestSurvey(unittest.TestCase):
             self.assertGreaterEqual(float(item["third"]), float(item["tenth"]))
             self.assertTrue(0 < item["publicPercent"] < 100)
 
+    def test_readme_leaders(self):
+        readme = (ROOT / "README.md").read_text()
+        for row in load("targets")["boards"]:
+            lines = [
+                line
+                for line in readme.splitlines()
+                if f"/{row['slug']}/leaderboard)" in line
+            ]
+            self.assertEqual(len(lines), 1)
+            self.assertIn(row["first"], lines[0])
+
     def test_run_records(self):
         for r in load("results"):
             self.assertIn(r["competition"], self.slugs)
@@ -166,15 +177,23 @@ class TestSurvey(unittest.TestCase):
                 self.assertTrue(r[key].strip())
             self.assertEqual(
                 {m["name"] for m in r["models"]},
-                {"TabRivet", "Scikit-learn in Rust", "XGBoost gbtree"},
+                {"TabRivet", "Scikit-learn in Rust"},
             )
             for m in r["models"]:
                 for k in ("mean", "sd", "seconds", "peakMiB"):
                     self.assertTrue(math.isfinite(m[k]))
                     if k != "mean":
                         self.assertGreaterEqual(m[k], 0)
-            for key in ("publicScore", "privateScore"):
+                for key in ("publicScore", "privateScore"):
+                    self.assertTrue(m.get(key) is None or math.isfinite(m[key]))
+            self.assertIn(r["direction"], ("higher", "lower"))
+            self.assertEqual(len(r["models"]), 2)
+            for key in ("publicLeader", "privateWinner"):
                 self.assertTrue(r.get(key) is None or math.isfinite(r[key]))
+            if r.get("solutionUrl"):
+                url = urlsplit(r["solutionUrl"])
+                self.assertTrue(url.scheme == "https" and url.hostname)
+                self.assertTrue(r["solutionLabel"].strip())
 
     def test_site_dependencies(self):
         for page in assets.pages():

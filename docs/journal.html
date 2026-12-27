@@ -9,7 +9,7 @@
       content="The first Kaggle Rust Lab survey. Four public leaderboard targets, an experiment design and an honest storage budget."
     />
     <link rel="stylesheet" href="assets/lab.css?v=50af6fcfc52b" />
-    <script defer src="assets/results.js?v=818e69f44f4f"></script>
+    <script defer src="assets/results.js?v=32136f91da63"></script>
   </head>
   <body>
     <header>
@@ -32,11 +32,13 @@
         ><a href="#experiment">Experiment</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
-        <h2>What a top finish takes today</h2>
+        <h2>The best public scores so far</h2>
         <p>
           These are other teams’ public scores observed on December 27. Follow a competition name
           for the current board. Its public fraction is approximate. The private test split
-          determines the final standings.
+          determines the final standings. We measure each library’s public gap to first place here.
+          Once the winner is verified, we compare private scores separately. A score alone cannot
+          tell us how a team built its solution.
         </p>
         <div class="scores" id="targets">
           <a href="data/targets.json?v=b1a7c9db4afe">See the recorded board positions</a>
@@ -79,8 +81,8 @@
             >SECOM challenge</a
           >
           has hundreds of sensor measurements, missing readings and rare defects. The 23-team board
-          makes a top-three attempt worth exploring. Two entries share the lead, and the third-place
-          mark is <strong>0.80386</strong>.
+          makes a top-three attempt worth exploring. Two entries share the lead at
+          <strong>0.81133 ROC AUC</strong>.
         </p>
         <p>
           Try a constant baseline, median imputation, then missingness indicators. Fit each
@@ -235,7 +237,13 @@
         </p>
       </section>
       <section id="experiment">
-        <h2>How a run becomes an article</h2>
+        <h2>What can we learn from the winner?</h2>
+        <p>
+          Start with a published solution. If the winner has not described the method, cite the
+          highest-ranked documented approach we can verify and state its placement. Test one idea at
+          a time. A change belongs in a library only when we can show what it improves and how to
+          reproduce the effect.
+        </p>
         <ol>
           <li>
             Freeze the data version, fold assignments, target, metric, seed list and CPU budget.
@@ -247,13 +255,13 @@
               href="https://github.com/dmoliveira/scikit-learn-in-rust/tree/1472e28f26cc3d497faf41ce3c9ac7bd3c32f08c"
               >Scikit-learn in Rust</a
             >
-            logistic regression or ridge,
+            and
             <a
               href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/369a5d0a964382f21549b67597c6e6445a49892e"
               >TabRivet</a
             >
-            and XGBoost <code>gbtree</code>. Give them the same raw features, folds and scoring
-            code. Record model-specific transformations explicitly.
+            on the same raw features, folds and scoring code. Test each change against the previous
+            revision of that library. Record model-specific transformations explicitly.
           </li>
           <li>
             Record fold scores, variance, fit time, peak RSS, prediction throughput and latency
@@ -269,6 +277,10 @@
       </section>
       <section id="results">
         <h2>Lab results</h2>
+        <p>
+          Each result will show how many points TabRivet and Scikit-learn in Rust trail the best
+          solution on the same board. Local validation measures the effect of each code change.
+        </p>
         <p id="emptyResults">
           Survey complete. No model runs or submissions are recorded yet. The first comparison will
           cover Employee Attrition, subject to entry and data access.
@@ -282,9 +294,10 @@
       </section>
     </main>
     <footer>
-      <a href="./">← Competition explorer</a> · <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=37517e5f3dc6">Lab results JSON</a> · Independent research, unaffiliated with
-      Kaggle
+      <a href="./">← Competition explorer</a> ·
+      <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
+      <a href="data/results.json?v=37517e5f3dc6">Lab results JSON</a> · Independent research,
+      unaffiliated with Kaggle
     </footer>
   </body>
 </html>

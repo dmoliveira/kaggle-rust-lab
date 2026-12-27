@@ -28,18 +28,37 @@ async function renderTargets() {
   }
   document.querySelector('#targets').replaceChildren(table);
 }
+function scoreGap(reference, score, direction) {
+  if (!Number.isFinite(reference) || !Number.isFinite(score)) return null;
+  if (direction === 'higher') return reference - score;
+  if (direction === 'lower') return score - reference;
+  throw new Error('Missing metric direction');
+}
+function standings(run, model) {
+  return [
+    { label: 'Public leader', reference: run.publicLeader, score: model.publicScore },
+    { label: 'Final winner', reference: run.privateWinner, score: model.privateScore },
+  ].map((board) => ({ ...board, gap: scoreGap(board.reference, board.score, run.direction) }));
+}
 async function renderResults() {
   const runs = await (await fetch('data/results.json?v=37517e5f3dc6')).json();
   if (runs.length) document.querySelector('#emptyResults').hidden = true;
   for (const r of runs) {
     const box = tag('article', '');
-    box.append(tag('h3', r.competition + ' · ' + r.date), tag('p', r.metric + ' · ' + r.split));
-    for (const m of r.models)
+    const board = tag('a', 'Kaggle standings ↗');
+    board.href =
+      'https://www.kaggle.com/competitions/' + encodeURIComponent(r.competition) + '/leaderboard';
+    box.append(
+      tag('h3', r.competition + ' · ' + r.date),
+      tag('p', r.metric + ' · ' + r.split),
+      board,
+    );
+    for (const m of r.models) {
+      box.append(tag('h4', m.name));
       box.append(
         tag(
           'p',
-          m.name +
-            ' · CV ' +
+          'Local validation ' +
             m.mean +
             ' ± ' +
             m.sd +
@@ -50,21 +69,38 @@ async function renderResults() {
             ' MiB peak',
         ),
       );
-    box.append(
-      tag(
-        'p',
-        'Public score ' +
-          (r.publicScore ?? 'pending') +
-          ' · Private score ' +
-          (r.privateScore ?? 'pending'),
-      ),
-      tag('p', r.learning),
-    );
+      for (const b of standings(r, m)) {
+        let gap = 'pending';
+        if (b.gap !== null)
+          gap = b.gap < 0 ? 'refresh standings' : String(Number(b.gap.toPrecision(8)));
+        box.append(
+          tag(
+            'p',
+            b.label +
+              ' ' +
+              (b.reference ?? 'pending') +
+              ' · Our score ' +
+              (b.score ?? 'pending') +
+              ' · Gap ' +
+              gap,
+          ),
+        );
+      }
+    }
+    if (r.solutionUrl) {
+      const source = tag('a', r.solutionLabel + ' ↗');
+      source.href = r.solutionUrl;
+      box.append(source);
+    }
+    box.append(tag('p', r.learning));
     document.querySelector('#resultsList').append(box);
   }
 }
-renderTargets().catch(() => {});
-renderResults().catch(() => {
-  document.querySelector('#emptyResults').textContent =
-    'The run register could not load. Use the JSON link below.';
-});
+if (typeof module !== 'undefined') module.exports = { scoreGap, standings };
+if (typeof document !== 'undefined') {
+  renderTargets().catch(() => {});
+  renderResults().catch(() => {
+    document.querySelector('#emptyResults').textContent =
+      'The run register could not load. Use the JSON link below.';
+  });
+}

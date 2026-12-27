@@ -13,11 +13,26 @@ The [public targets](docs/data/targets.json) are reference marks. The [run regis
 | 5 | House Prices | Regression rehearsal | Check target transforms, unseen levels and submission IDs against the sample schema. |
 | 6 | Spaceship Titanic | Group leakage | Compare random splits with booking-group splits. Use the grouped result for model selection. |
 
+## How we measure the gap
+
+For each library, submit its own predictions where permitted. Record the leading score, board URL, metric, observation time, our score and place together. An ensemble gets a separate record. Never attribute its score to either library. During a competition use public standings. After official verification use the winning private score and our private score. If the event has no comparable numerical score, write a qualitative assessment against the judging criteria instead.
+
+| Metric | Points behind the best solution |
+|---|---|
+| Higher is better, such as ROC AUC | Leading score minus our score |
+| Lower is better, such as RMSE | Our score minus leading score |
+
+Zero means tied at displayed precision. A negative gap means the comparison needs a refreshed leader or a review of the board and timestamp. Missing scores stay pending. Local validation never fills a missing leaderboard score.
+
+**Study the method separately.** Cite a first-party solution write-up or an openly licensed notebook with a verifiable placing. Record the place and whether the finish is provisional or final. If the winner does not publish a method, use the best documented approach and label its actual rank. Never infer a technique from a score. Respect competition-specific restrictions on code and data.
+
+For each idea, record the source, the improvement hypothesis for each Rust library, a one-change experiment, the previous and revised commits, paired score changes, performance costs and a decision to adopt, revise or reject. Link a synthetic regression test and upstream issue or pull request when a gap is reproducible. Measure how much of the competition gap closed on the same board when there is a new submission.
+
 ## Protocol
 
 1. Confirm entry, data access, permitted tools and publication terms. Retain the rules date privately. Pin the dataset version, file digests, library commits, compiler, feature definitions, device and thread count.
 2. Freeze a single split manifest outside the repo. Reserve the same validation rows for each implementation. Fit transforms on training rows only. Use group or temporal folds when the sampling process calls for them. Start with five folds and seed 42 where class counts permit. Repeat promising changes with seeds 73 and 101.
-3. Run a constant predictor as a sanity check. Match Scikit-learn in Rust logistic regression or ridge, TabRivet and XGBoost `gbtree` on the same raw inputs, target, split and evaluation function. Count failed trials and equalize tuning time. Keep both a fixed preprocessing experiment and a clearly labeled model-specific one.
+3. Run a constant predictor as a sanity check. Evaluate Scikit-learn in Rust and TabRivet on the same raw inputs, target, split and evaluation function. Count failed trials and equalize tuning time. Keep both a fixed preprocessing experiment and a clearly labeled model-specific one.
 4. Record per-fold and pooled out-of-fold scores, means and sample standard deviations. Use paired fold differences. Do not compare leaderboard values with validation as if the samples were identical. Keep the final evaluation separate from model selection.
 5. Time cold I/O, preprocessing, fitting and prediction separately. Record CPU threads, peak resident memory, cache state, batch size, rows/second, and p50, p95 and p99 latency after warm-up. Do one run at a time. Preserve failures and all full configurations privately alongside raw JSONL measurements.
 6. Track the public score, public place and team count with a timestamp when allowed. Add the private result after final scoring. Retest fixes against the previous implementation on the same observations. Give articles the original hypothesis, evidence, measured limitations and follow-up test.
@@ -37,4 +52,11 @@ These are questions to test. No defect has been established.
 
 Keep nonpublic results, fold assignments, code under sharing restrictions and all row-level artifacts off GitHub. A public issue must contain only a minimal independently constructed example. Do not report sample-level errors, protected feature names or participant identities. Use the issue template after verifying the event's rules.
 
-After a reviewed comparison, add one object to `docs/data/results.json`. The site renders the register. Use the competition slug, UTC date, metric, common split label, the three named model entries and one supported learning. Each model entry includes `name`, `mean`, `sd`, `seconds` and `peakMiB`. The two optional scores `publicScore` and `privateScore` are numbers or null. Use `null` while unavailable. Link the associated article and run ID here. Keep unpublished run details on the private volume.
+After a reviewed comparison, add a record to `docs/data/results.json`. The site displays each library’s public and private gaps independently. Include these fields.
+
+- `competition` is the catalog slug. Supply `date` in UTC, `metric`, `direction` (`higher` or `lower`), `split` and `learning`.
+- `publicLeader` and `privateWinner` are the matching scores on those boards, or null. Use the record date as the score snapshot date. Only set the private winner once the final result is verified.
+- `models` contains one entry each for `TabRivet` and `Scikit-learn in Rust`. Each has `name`, local `mean`, `sd`, `seconds` and `peakMiB`, plus optional `publicScore` and `privateScore`. Leave missing scores null.
+- When available, include a verified `solutionUrl` and a `solutionLabel` describing the author’s placing and board. Summarize the tested change and its effect in `learning`.
+
+Link the article, run ID, submission dates and relevant issue here. Keep unpublished run details on the private volume.
