@@ -129,7 +129,7 @@ class ReproductionTests(unittest.TestCase):
     def test_deduplicate_requests_and_apply_build_settings(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
-            patch.object(reproduce, "prepare") as prepare,
+            patch.object(reproduce, "prepare", side_effect=lambda *args: args[2].mkdir()) as prepare,
             patch.object(reproduce, "run_case") as run_case,
             contextlib.redirect_stdout(io.StringIO()),
         ):
@@ -146,6 +146,30 @@ class ReproductionTests(unittest.TestCase):
             self.assertEqual(env["CARGO_NET_OFFLINE"], "true")
             self.assertEqual(env["RAYON_NUM_THREADS"], "2")
             self.assertFalse(root.parent.exists())
+
+    def test_all_selected_examples_exist_before_first_cargo_invocation(self):
+        def run(item, folder, env):
+            names = sorted(p.name for p in (folder / "examples").glob("*.rs"))
+            self.assertEqual(names, ["group_coverage.rs", "rank_selection.rs"])
+        with (
+            patch.object(reproduce, "prepare", side_effect=lambda *args: args[2].mkdir()),
+            patch.object(reproduce, "run_case", side_effect=run) as run_case,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(reproduce.main(["TR-11", "TR-12"]), 0)
+            self.assertEqual(run_case.call_count, 2)
+
+    def test_stage_keeps_existing_examples(self):
+        _, cases = reproduce.manifest()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            examples = root / "examples"
+            examples.mkdir()
+            existing = examples / "rank_selection.rs"
+            existing.write_text("upstream")
+            with self.assertRaises(FileExistsError):
+                reproduce.stage_case(cases["TR-11"], root)
+            self.assertEqual(existing.read_text(), "upstream")
 
     def test_git_source_is_pinned_and_untouched(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -19,7 +19,7 @@ For the build, install Git, stable Rust with Cargo, and the usual system linker.
 
 ## What a match means
 
-The runner verifies the examples against the SHA-256 digests in [manifest.json](manifest.json), fetches each [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning) or [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust) commit into a temporary Git checkout, adds the selected examples there and runs Cargo. No files in either source checkout change. Run only code and dependencies you trust.
+The runner verifies the examples against the SHA-256 digests in [manifest.json](manifest.json), fetches each [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning) or [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust) commit into a temporary Git checkout, installs every selected example before the first Cargo invocation and checks the output of each run. Staging them together lets Cargo reuse a library build when the build script watches the source directory. No files in either source checkout change. Run only code and dependencies you trust.
 
 A match means **the reported observation was reproduced**. For example, [SK-756](https://github.com/dmoliveira/scikit-learn-in-rust/issues/756) succeeds here when a sign-reversed forecast triggers the reported scoring bug at a small scale. A corrected library should return a different answer. An enhancement example can reproduce a limitation in an otherwise correct API.
 

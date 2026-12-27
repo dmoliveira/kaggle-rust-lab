@@ -108,7 +108,8 @@ def check_output(item, actual):
         raise ValueError(f"Output differs for {item['id']}")
 
 
-def run_case(item, folder, env):
+def stage_case(item, folder):
+    """Install all selected examples before Cargo reads the source tree."""
     name = item["example"]
     example = folder / "examples" / f"{name}.rs"
     if example.parent.is_symlink():
@@ -116,6 +117,10 @@ def run_case(item, folder, env):
     example.parent.mkdir(exist_ok=True)
     with example.open("xb") as out:
         out.write((EXAMPLES / example.name).read_bytes())
+
+
+def run_case(item, folder, env):
+    name = item["example"]
     result = subprocess.run(
         ["cargo", "run", "--quiet", "--release", "--locked", "--example", name],
         cwd=folder,
@@ -192,6 +197,10 @@ def main(argv=None):
             env["CARGO_NET_OFFLINE"] = "true"
         for code in required:
             prepare(code, projects[code], root / code, sources[code])
+        # A build script may watch the package directory. Adding examples
+        # between Cargo invocations can then rebuild the entire library.
+        for key in selected:
+            stage_case(cases[key], root / key.split("-")[0])
         for key in selected:
             run_case(cases[key], root / key.split("-")[0], env)
     print(f"{len(selected)} reported outputs reproduced.")
