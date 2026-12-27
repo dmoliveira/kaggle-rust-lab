@@ -138,6 +138,35 @@
         "equal_folds=0.5 pooled=0.7 fits=3"
       ],
       "sha256": "1056f2e6a8502ddaf9a2c08ac2afe95cc560c99b7fec78e240079102ec63d357"
+    },
+    {
+      "id": "TR-16",
+      "example": "per_class_ranking",
+      "kind": "enhancement",
+      "summary": "Report class ranking quality when a validation class is absent",
+      "expected": [
+        "multiclass auc=None ap=None",
+        "class=0 positives=2 auc=0.812500 ap=0.750000",
+        "class=1 positives=1 auc=0.600000 ap=0.333333",
+        "class=2 positives=3 auc=0.666667 ap=0.833333",
+        "class=3 positives=0 auc=undefined",
+        "defined=3/4 macro=0.693056 weighted=0.704167"
+      ],
+      "sha256": "d0548bf5e5220153d24e76bc99f989d424d3e3c1a7595953bc20a6ff1db588ae"
+    },
+    {
+      "id": "SK-759",
+      "example": "group_auc",
+      "kind": "enhancement",
+      "summary": "Separate pooled, equal-group and equal-pair ROC AUC",
+      "expected": [
+        "group=7 n=1 m=1 auc=0.000000",
+        "group=19 n=3 m=3 auc=0.944444",
+        "group=52 n=0 m=1 undefined",
+        "defined=2/3 equal_groups=0.472222 equal_pairs=0.850000",
+        "pooled_before=0.775000 pooled_after=0.725000"
+      ],
+      "sha256": "6bec070a76caff859c021f8c7ac07b7390b92dcf352ae5a9e5ed3ed7eedc69d0"
     }
   ]
 }

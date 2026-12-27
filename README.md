@@ -25,6 +25,7 @@ The table compares each Rust library with **first place on the same public leade
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | — | 0.11995 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
+| [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.989](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.874 | 0.884 | 0.105 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -38,7 +39,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
-**Closest deadline.** [Dal Tabular Turing Test](https://www.kaggle.com/competitions/dal-tabular-turing) closes December 28 at 20:59:59 UTC. Its 38 tables and two-part evaluation make it a high-effort sprint. For a rehearsal without deadline pressure, [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) needs about 2 MiB of working space.
+**Dal closes December 28 at 20:59:59 UTC.** Our [three Scikit-learn in Rust entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) scored 0.874, 0.882 and 0.884. The combined column shows the stronger of two ensembles built with that library. TabRivet stayed local. Only about 20% of the test rows determine the current public score.
 
 **Tier progress.** None of the four initial target competitions is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
 
@@ -71,6 +72,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Who gets a vote in validation?](https://dmoliveira.github.io/kaggle-rust-lab/splits.html)** · Keeping travel parties together changed the order of the top two entries on one five-fold repeat. The Spaceship Titanic blend changed 52 test decisions for a net gain of four correct predictions.
 
+**[Same order, different AUC](https://dmoliveira.github.io/kaggle-rust-lab/auc.html)** · Move the scores on one production line to see which pairs change the pooled result. Then change how much each class contributes when a fourth class has no observations.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |
@@ -85,6 +88,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Two forecasts reverse their order under logarithmic error. Averaging across outputs needs an explicit convention. | [Scikit-learn in Rust #757](https://github.com/dmoliveira/scikit-learn-in-rust/issues/757) |
 | In 64 synthetic splits, using the exact pair of IDs always left at least one shared ID across folds. | [TabRivet #15](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/15) |
 | Changing the weight of unequal folds changes which cutoff gives the best accuracy. | [Scikit-learn in Rust #758](https://github.com/dmoliveira/scikit-learn-in-rust/issues/758) |
+| One class has no observations. Averaging the other three by class or support gives 0.693056 or 0.704167. | [TabRivet #16](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/16) |
+| The same within-line rankings give 0.472222 with equal line weights and 0.850000 with equal pair weights. | [Scikit-learn in Rust #759](https://github.com/dmoliveira/scikit-learn-in-rust/issues/759) |
 
 ## 🧪 Reproduce a comparison
 

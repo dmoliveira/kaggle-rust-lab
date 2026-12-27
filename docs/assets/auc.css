@@ -1,0 +1,40 @@
+.auc-demo { border: 1px solid var(--line); border-radius: 12px; font-size: 16px; }
+.auc-label, .actions { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.auc-label output, .auc-label b { color: var(--sea); font: 700 19px var(--mono); }
+.auc-demo #offset { width: 100%; padding: 0; margin: 4px 0; accent-color: var(--sea); }
+.actions { justify-content: flex-start; }
+.actions button { font-weight: 600; padding: 6px 13px; }
+.actions label { display: flex; gap: 7px; align-items: center; margin-left: auto; font-size: 14px; }
+.auc-demo input[type="checkbox"] { min-height: 0; width: 17px; height: 17px; margin: 0; accent-color: var(--sea); }
+#matrix { width: 100%; min-width: 0; table-layout: fixed; border-spacing: 4px; border-collapse: separate; margin: 18px 0 8px; }
+#matrix th, #matrix td { text-align: center; font: 600 14px var(--mono); color: var(--ink); white-space: normal; padding: 9px 1px; border: 0; position: static; border-radius: 5px; }
+#matrix th { background: #f2f1e9; text-transform: none; letter-spacing: normal; }
+#matrix th span { display: block; color: var(--muted); margin-top: 3px; font-weight: 500; }
+#matrix .same { box-shadow: inset 0 0 0 2px var(--ink); }
+#matrix td { font-size: 18px; }
+#matrix .win { background: #bce7d0; }
+#matrix .loss { background: #ffd6be; }
+#matrix .tie { background: #ffea98; }
+#matrix.dim .other { background: #f6f5ed; color: #64737b; }
+.auc-demo .key, .readings small { color: var(--muted); font-size: 14px; }
+.readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 12px; gap: 10px; }
+.readings b { display: block; font: 700 21px var(--mono); color: var(--sea); padding: 3px 0; }
+.readings div:first-child b { color: var(--rust); }
+.auc-demo select { display: block; margin-top: 7px; width: 100%; min-width: 0; font-size: 15px; }
+.weights { display: grid; grid-template-columns: 4em 1fr 5.2em; gap: 12px; align-items: center; margin: 24px 0; font-size: 15px; }
+.weights div { background: #edf0eb; border-radius: 3px; }
+.weights i { display: block; height: 14px; background: var(--sea); border-radius: 3px; }
+.weights b { font: 600 14px var(--mono); text-align: right; }
+@media(max-width: 560px) {
+  .article .auc-demo { padding: 14px 10px; }
+  .actions label { margin-left: 0; }
+  #matrix { border-spacing: 2px; }
+  #matrix th { font-size: 11px; }
+  #matrix td { font-size: 16px; }
+  .auc-label { font-size: 14px; gap: 4px; }
+  .auc-demo select { font-size: 13px; padding: 6px 5px; }
+  .readings { grid-template-columns: 1fr; gap: 14px; }
+  .readings div { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .readings b { font-size: 18px; }
+  .readings small { grid-column: 1/-1; }
+}

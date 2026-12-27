@@ -524,5 +524,59 @@
         "url": "https://github.com/jclopezsDS/kaggle-spaceship-titanic"
       }
     ]
+  },
+  {
+    "id": "dal-06",
+    "competition": "dal-tabular-turing",
+    "title": "Dal Tabular Turing Test",
+    "date": "2026-12-27",
+    "metric": "Mean AUC",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T16:52Z",
+    "publicLeader": 0.989,
+    "place": 133,
+    "teams": 271,
+    "precision": 3,
+    "split": "The public standings cover about 20% of the test data. Scikit-learn in Rust produced all three entries. We tested TabRivet locally. The training code and validation results stay private during the competition.",
+    "learning": "The strongest entry gained 0.010 over our first submission. It trailed tenth place by 0.100. The final standings depend on the remaining test data.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "publicScore": null,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "publicScore": 0.874,
+        "privateScore": null
+      }
+    ],
+    "publicScoresOnly": true,
+    "unsubmitted": [
+      "TabRivet"
+    ],
+    "blends": [
+      {
+        "name": "Rust ensemble B",
+        "publicScore": 0.882,
+        "privateScore": null
+      },
+      {
+        "name": "Rust ensemble C",
+        "publicScore": 0.884,
+        "privateScore": null
+      }
+    ],
+    "references": [
+      {
+        "label": "Evaluation and code requirements",
+        "url": "https://www.kaggle.com/competitions/dal-tabular-turing/overview"
+      },
+      {
+        "label": "Host clarification",
+        "url": "https://www.kaggle.com/competitions/dal-tabular-turing/discussion/773090"
+      }
+    ]
   }
 ]

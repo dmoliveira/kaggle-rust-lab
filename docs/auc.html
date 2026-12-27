@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Same order, different AUC · Kaggle Rust Lab</title>
+    <meta name="description" content="Move one production line’s scores and see how 20 pairs produce three different AUCs. Two synthetic examples with Rust checks.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/auc.css?v=962920506d0c">
+    <script defer src="assets/auc.js?v=ea42854346ba"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 07 &nbsp; / &nbsp; Evaluation in Rust &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Same order, different AUC</h1>
+      <p class="standfirst">A factory adds two points to every inspection score on one line.
+        Each inspector sees the exact same priority order. Why does the factory’s AUC fall from 0.775 to 0.725?</p>
+      <div class="jump">
+        <a href="#pairs">Move one line</a>
+        <a href="#classes">Change the weights</a>
+        <a href="#verify">Check it in Rust</a>
+      </div>
+      <section id="pairs">
+        <h2>Which parts can trade places?</h2>
+        <p>Our toy factory has four defective parts and five good ones. Each defective part
+          makes a pair with every good part. ROC AUC is the share of pairs where the defective
+          part scores higher. A tie earns half a point. The scores can be any finite numbers.</p>
+        <figure class="auc-demo" id="pair-demo">
+          <figcaption>01 &nbsp; / &nbsp; Four positives × five negatives</figcaption>
+          <label class="auc-label" for="offset">Shift every score on line 19 <output id="shift" for="offset">0.00</output></label>
+          <input id="offset" type="range" min="-200" max="200" step="5" value="0">
+          <div class="actions">
+            <button type="button" data-shift="0">Reset</button>
+            <button type="button" data-shift="200">Add two points</button>
+            <label><input type="checkbox" id="dim"> Dim other lines</label>
+          </div>
+          <table id="matrix" aria-label="Pair credits. Rows are defective parts and columns are good parts.">
+            <thead id="matrix-head"></thead><tbody id="matrix-body"></tbody>
+          </table>
+          <p class="key">Outlined cells compare parts on the same line. Each header shows the line and score.</p>
+          <div class="readings" aria-live="polite">
+            <div>All pairs<b id="pooled">0.775000</b><small id="total">15.5 points from 20 pairs</small></div>
+            <div>Within each line<b id="same-weight">0.850000</b><small>One vote per pair</small></div>
+            <div>Average of lines<b id="mean-line">0.472222</b><small>One vote per line</small></div>
+          </div>
+          <noscript>Only the pooled score changes with the shift. The within-line scores below use the same ten pairs.</noscript>
+        </figure>
+        <p>Line 7 gets its single pair wrong. Line 19 gets eight of nine pairs right and
+          ties the ninth. Line 52 has just one good part, so its own AUC is undefined.
+          Including its good part still makes sense if the factory has one queue.</p>
+        <ul>
+          <li><strong>One queue across the factory.</strong> Use all 20 pairs.
+            Moving line 19 up changes which parts go first across lines. The net change is a loss of one point.</li>
+          <li><strong>Separate queues, equal pairs.</strong> Count the ten outlined
+            comparisons. Dividing 8.5 by 10 gives 0.85.</li>
+          <li><strong>Separate queues, equal lines.</strong> Give as much weight to the
+            line with one pair as to the line with nine. Their mean is (0 + 8.5 / 9) / 2,
+            about 0.4722. Report that two of three lines contributed.</li>
+        </ul>
+        <aside>Before selecting a model, decide who shares a queue. Then state which comparisons count
+          and how much each one weighs. One number can hide a lot of choices.</aside>
+      </section>
+      <section id="classes">
+        <h2>What if a class is missing?</h2>
+        <p>A second example has six observations and four possible classes. For each class,
+          compare its score on actual members with its score on all other observations.
+          Class 3 has no positives, so it offers no pairs. Its absence tells us nothing
+          about how well the classifier would rank it.</p>
+        <figure class="auc-demo" id="weight-demo">
+          <figcaption>02 &nbsp; / &nbsp; One class against all others</figcaption>
+          <label for="average">Contribution to the average</label>
+          <select id="average">
+            <option value="equal">Equal weight per defined class</option>
+            <option value="support">Weight by positive count</option>
+          </select>
+          <div class="weights">
+            <span>Class 0</span><div><i class="class-weight"></i></div><b>0.812500</b>
+            <span>Class 1</span><div><i class="class-weight"></i></div><b>0.600000</b>
+            <span>Class 2</span><div><i class="class-weight"></i></div><b>0.666667</b>
+            <span>Class 3</span><div><i class="class-weight"></i></div><b>Undefined</b>
+          </div>
+          <div class="auc-label" aria-live="polite"><span id="weights">Class weights</span> <b id="macro">0.693056</b></div>
+        </figure>
+        <p>The first class wins six comparisons and ties one out of eight.
+          The second wins three out of five. The third wins six out of nine.
+          Equal weights give 0.693056. Weighting them by the positive counts of two,
+          one and three gives 0.704167. Treating the absent class as a failed fourth test
+          would drag the equal-weight score down to 0.519792.</p>
+      </section>
+      <section id="verify">
+        <h2>Check both answers in Rust</h2>
+        <p>The current TabRivet classification report exposes binary ranking metrics.
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/16">Issue #16</a>
+          shows how to combine four binary accumulators and track the missing class.
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/759">Scikit-learn in Rust #759</a>
+          checks the factory example against direct pair counting. Both examples use synthetic inputs.</p>
+        <pre><code>python3 scripts/reproduce.py TR-16 SK-759</code></pre>
+        <p>Run the command from the
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab checkout</a>.
+          We tested both programs on the pinned revisions with one and two threads.</p>
+      </section>
+    </main>
+    <footer>
+      <a href="splits.html">← Group validation</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

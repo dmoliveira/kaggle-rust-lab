@@ -252,7 +252,15 @@ class TestSurvey(unittest.TestCase):
             if r.get("publicScoresOnly"):
                 for m in r["models"] + r.get("blends", []):
                     self.assertEqual(set(m), {"name", "publicScore", "privateScore"})
-                    self.assertTrue(math.isfinite(m["publicScore"]))
+                    if m["name"] in r.get("unsubmitted", []):
+                        self.assertIsNone(m["publicScore"])
+                        self.assertIsNone(m["privateScore"])
+                    else:
+                        self.assertTrue(math.isfinite(m["publicScore"]))
+                withheld = r.get("unsubmitted", [])
+                self.assertLess(len(withheld), len(r["models"]))
+                self.assertEqual(len(set(withheld)), len(withheld))
+                self.assertTrue(set(withheld) <= {m["name"] for m in r["models"]})
                 self.assertFalse(r.get("foldLabels"))
             if r["competition"] == "strela-challenge":
                 self.assertTrue(r.get("publicScoresOnly"))
@@ -309,6 +317,9 @@ class TestSurvey(unittest.TestCase):
             "groups.html",
             "scale.html",
             "prices.html",
+            "auc.html",
+            "assets/auc.css",
+            "assets/auc.js",
             "splits.html",
             "assets/splits.css",
             "assets/splits.js",

@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523" />
-    <script defer src="assets/results.js?v=72e0348b9d62"></script>
+    <script defer src="assets/results.js?v=5e721aa2f59a"></script>
   </head>
   <body>
     <header>
@@ -304,6 +304,14 @@
           <a href="splits.html">Explore the Spaceship Titanic study and try two validation rules →</a>
         </p>
       </section>
+      <section id="auc-study">
+        <h2>Why did AUC change when every line kept its order?</h2>
+        <p>
+          The answer lies in which pairs you count. Explore the two synthetic Rust examples
+          behind our reports on grouped scores and missing classes.
+          <a href="auc.html">Shift a production line and try two ways to average the scores →</a>
+        </p>
+      </section>
       <section id="results">
         <h2>Lab results</h2>
         <p>
@@ -348,6 +356,11 @@
             <p>Accuracy ↑ · Rank 368 of 2,322 · 2026-12-27 16:19 UTC</p>
             <p>Public leader <b>0.96539</b> · TabRivet <b>0.80664</b> · Scikit-learn in Rust <b>0.80897</b> · Combined entry <b>0.80991</b></p>
           </article>
+          <article id="dal-06" class="entry-card">
+            <h3>Dal Tabular Turing Test</h3>
+            <p>Mean AUC ↑ · Rank 133 of 271 · 2026-12-27 16:52 UTC</p>
+            <p>Public leader <b>0.989</b> · Scikit-learn in Rust <b>0.874</b> · Rust ensemble B <b>0.882</b> · Rust ensemble C <b>0.884</b></p>
+          </article>
           <!-- End score summaries -->
         </div>
         <p>
@@ -360,7 +373,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=2ff892c7fca6">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=940d9e9e4b18">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

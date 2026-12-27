@@ -101,3 +101,13 @@ rustc --edition 2024 -D warnings --test reproductions/checks/linked.rs -o ./link
 Its four tests include 1,296 ordered four-row configurations. In each, we compare connectivity with a separate exhaustive transitive closure. Each row has one of two primary IDs, plus one of two secondary IDs or an absent value. A fully connected graph must refuse a two-fold split. The test also covers duplicates, row order and transitive links that connect rows sharing no direct key.
 
 [SK-758](https://github.com/dmoliveira/scikit-learn-in-rust/issues/758) holds all responses fixed. With two validation rows in one fold and ten in another, weighting folds equally chooses 0.5 and gets 9/12 right. Weighting the same accuracies by row count chooses 0.7 and gets 11/12 right. Reversing the grid preserves both winners. Row weighting recovers pooled accuracy for disjoint folds. It cannot generally recover pooled AUC or F1.
+
+## Check which comparisons count in ROC AUC
+
+```sh
+python3 scripts/reproduce.py TR-16 SK-759
+```
+
+For [TR-16](per_class_ranking.rs), three of four classes have positives and negatives. The program checks each defined score against direct pair counting and prints two ways to average them.
+
+For [SK-759](group_auc.rs), a shift on one production line takes pooled AUC from 0.775 to 0.725. Both within-line averages stay fixed. [Move the scores](https://dmoliveira.github.io/kaggle-rust-lab/auc.html) to see which comparisons changed.

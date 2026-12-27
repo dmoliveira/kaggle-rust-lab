@@ -59,7 +59,9 @@ function modelPanel(run, m, blend = false) {
     row.append(tag('dt', label), tag('dd', value));
     numbers.append(row);
   };
-  if (m.validationOnly) {
+  if (run.unsubmitted?.includes(m.name)) {
+    field('Kaggle entry', 'Local test only');
+  } else if (m.validationOnly) {
     field('Kaggle entry', 'Withheld');
   } else {
     field('Public score', number(m.publicScore, run.precision));
@@ -182,7 +184,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=2ff892c7fca6');
+  const response = await fetch('data/results.json?v=940d9e9e4b18');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

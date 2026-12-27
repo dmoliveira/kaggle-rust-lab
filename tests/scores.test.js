@@ -225,3 +225,39 @@ test('the small fold changes the preferred cutoff at exactly 37.5 percent weight
   assert.ok(Math.abs(row.high - 11 / 12) < 1e-13);
   for (const bad of [-0.01, 1.01, NaN, Infinity]) assert.throws(() => cutoff(bad));
 });
+
+const { pairAudit, perClass } = require('../docs/assets/auc.js');
+
+test('line-specific shifts keep all ten within-line comparisons fixed', () => {
+  const a = pairAudit(0);
+  assert.equal(a.pooled, 0.775);
+  assert.equal(pairAudit(200).pooled, 0.725);
+  assert.equal(a.equalPairs, 0.85);
+  assert.equal(a.equalGroups, 17 / 36);
+  assert.deepEqual(a.groups, [
+    { id: 7, pairs: 1, wins: 0 },
+    { id: 19, pairs: 9, wins: 8.5 },
+    { id: 52, pairs: 0, wins: 0 },
+  ]);
+  for (let offset = -200; offset <= 200; offset += 5) {
+    const b = pairAudit(offset);
+    assert.equal(b.rows, 20);
+    assert.equal(b.equalPairs, a.equalPairs);
+    assert.equal(b.equalGroups, a.equalGroups);
+    assert.deepEqual(b.groups, a.groups);
+    assert.equal(b.matrix.flat().filter((v) => v.same).length, 10);
+    assert.equal(b.matrix[1][1].credit, 0.5);
+  }
+  assert.throws(() => pairAudit(201), RangeError);
+  assert.throws(() => pairAudit(0.5), RangeError);
+});
+
+test('an absent class has zero weight under both averaging schemes', () => {
+  const mean = perClass('equal'), weighted = perClass('support');
+  assert.deepEqual(mean.weights, [1, 1, 1, 0]);
+  assert.deepEqual(weighted.weights, [2, 1, 3, 0]);
+  assert.equal(mean.values[3], null);
+  assert.equal(mean.result.toFixed(6), '0.693056');
+  assert.equal(weighted.result.toFixed(6), '0.704167');
+  assert.throws(() => perClass('zero'));
+});
