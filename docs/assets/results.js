@@ -114,11 +114,11 @@ function resultCard(r) {
     ];
     const table = tag('table', '');
     const head = table.createTHead().insertRow();
-    for (const text of ['Fold', ...evaluated.map((m) => m.name)]) head.append(tag('th', text));
+    for (const text of [r.foldLabels ? 'Seed/fold' : 'Fold', ...evaluated.map((m) => m.name)]) head.append(tag('th', text));
     const body = table.createTBody();
     r.models[0].scores.forEach((_, i) => {
       const row = body.insertRow();
-      row.append(tag('th', String(i + 1)));
+      row.append(tag('th', r.foldLabels?.[i] || String(i + 1)));
       for (const m of evaluated) row.insertCell().textContent = number(m.scores[i], r.precision);
     });
     details.append(table);
@@ -142,7 +142,7 @@ function resultCard(r) {
   return box;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=d0508c1cb5c3');
+  const response = await fetch('data/results.json?v=9113170ee7f6');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

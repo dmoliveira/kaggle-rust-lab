@@ -21,6 +21,7 @@ The table compares each Rust library with **first place on the same public leade
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
 | [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84711](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.00981 |
+| [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.81133](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.80136 | 0.78019 | 0.00997 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -32,7 +33,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
 
-For SECOM, our first question is whether missing sensor readings themselves carry signal. We’ll compare TabRivet’s treatment of missing values with explicit missingness indicators, then run the same test in Scikit-learn in Rust. This is our hypothesis until a team documents its approach.
+**SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
 **Closest deadline.** [Dal Tabular Turing Test](https://www.kaggle.com/competitions/dal-tabular-turing) closes December 28 at 20:59:59 UTC. Its 38 tables and two-part evaluation make it a high-effort sprint. For a rehearsal without deadline pressure, [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) needs about 2 MiB of working space.
 
@@ -65,6 +66,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 |---|---|
 | Log loss and AUC choose different checkpoints in a four-row example. | [TabRivet #11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11) |
 | On a seeded synthetic holdout, the best loss and AUC occur at different stages of histogram boosting. | [Scikit-learn in Rust #754](https://github.com/dmoliveira/scikit-learn-in-rust/issues/754) |
+| On a synthetic batch split, row counts balance but 58 of 64 seeds give a fold with no positive. | [TabRivet #12](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12) |
+| Stratifying individual rows separates members of the same batch. Grouping alone can leave classes out. | [Scikit-learn in Rust #755](https://github.com/dmoliveira/scikit-learn-in-rust/issues/755) |
 
 ## 🧪 Reproduce a comparison
 

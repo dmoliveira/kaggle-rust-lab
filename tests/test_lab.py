@@ -216,6 +216,9 @@ class TestSurvey(unittest.TestCase):
             )
             folds = [len(m.get("scores", [])) for m in r["models"]]
             self.assertEqual(folds[0], folds[1])
+            if "foldLabels" in r:
+                self.assertEqual(len(r["foldLabels"]), folds[0])
+                self.assertEqual(len(set(r["foldLabels"])), folds[0])
             for m in r["models"] + r.get("blends", []):
                 self.assertTrue(m["name"].strip())
                 if m in r.get("blends", []):
@@ -261,6 +264,9 @@ class TestSurvey(unittest.TestCase):
             "index.html",
             "journal.html",
             "ranking.html",
+            "groups.html",
+            "assets/groups.js",
+            "assets/groups.css",
             "assets/ranking.css",
             "assets/ranking.js",
             "assets/hero.png",

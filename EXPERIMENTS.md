@@ -1,5 +1,22 @@
 # Experiment log 🧪
 
+## December 27, 2026 · SECOM Defects
+
+[Kaggle standings](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) at 14:19 UTC · 4 of 23 teams · [validation folds and resources](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) · [interactive study](https://dmoliveira.github.io/kaggle-rust-lab/groups.html)
+
+| Entry | Timestamp AUC | Whole-day AUC | Kaggle public | Gap to 0.81133 |
+|---|---:|---:|---:|---:|
+| TabRivet | 0.74174 | 0.66283 | 0.73536 | 0.07597 |
+| Scikit-learn in Rust | 0.76865 | 0.65726 | 0.80136 | 0.00997 |
+| Combined | 0.78061 | 0.67186 | 0.78019 | 0.03114 |
+
+Five folds kept repeated timestamps together. We used seeds 42, 73 and 101. The day-level test grouped entire dates for five folds at seed 42. Comparing the columns shows how much the choice of holdout can change our expectations. The local development scores reuse observations. The public result covers only part of the test set.
+
+- In the missing-data pilot, adding indicators to median-filled inputs gave +0.01571 AUC to Extra Trees and −0.00074 to TabRivet. The trees scored 0.75163 with native handling and 0.75146 with flags.
+- The tree entry averaged three representations. Adding 25% TabRivet improved the local mean by 0.01196 and won 12 of 15 paired folds. On the public board the same blend lost 0.02117. The strongest of our entries trailed third by 0.00250. The leading solution is undisclosed.
+- Rare positives made group assignment worth testing independently. [TabRivet #12](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12) and [Scikit-learn in Rust #755](https://github.com/dmoliveira/scikit-learn-in-rust/issues/755) reproduce the class-coverage problem on 20 synthetic batches. Each includes the exact Rust program and a feasible five-fold allocation.
+
+
 ## December 27, 2026 · Employee Attrition
 
 [Kaggle standings](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) at 13:59 UTC · 1,925 of 3,064 teams · [fold scores and resource use](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) · [analysis](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html)

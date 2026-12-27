@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=e6c47e5a8b71" />
-    <script defer src="assets/results.js?v=d2670c325b04"></script>
+    <script defer src="assets/results.js?v=0e4ccb4580d3"></script>
   </head>
   <body>
     <header>
@@ -74,28 +74,19 @@
         </aside>
       </section>
       <section id="secom">
-        <h2>02 · Give SECOM the longer study</h2>
+        <h2>02 · SECOM put the tree model fourth</h2>
         <p>
-          The
-          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge"
-            >SECOM challenge</a
-          >
-          has hundreds of sensor measurements, missing readings and rare defects. The 23-team board
-          makes a top-three attempt worth exploring. Two entries share the lead at
-          <strong>0.81133 ROC AUC</strong>.
+          Our class-balanced Extra Trees entry scored <strong>0.80136 ROC AUC</strong> on the
+          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard">public board</a>
+          at 14:19 UTC on December 27. The 23-team field had two leaders at 0.81133.
+          A blend that led in twelve local comparisons trailed our tree model by 0.02117 on Kaggle.
         </p>
         <p>
-          Try a constant baseline, median imputation, then missingness indicators. Fit each
-          transformation inside the training fold. Report the positive count in each validation
-          fold. If a sensor is entirely missing in a fold, log how each pipeline treats it. The
-          smallest useful library improvement might be a warning about that sensor.
-        </p>
-        <p>
-          Compare unweighted and balanced fits on the same rows. Run repeated stratified folds only
-          when every fold can support both classes. Keep the source data private under the
-          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/rules"
-            >host’s redistribution terms</a
-          >. The scheduled close is March 6, 2027 at 17:00 UTC.
+          Holding out whole days instead of timestamps changed the picture again.
+          <a href="groups.html">Compare the three rankings and try the batch splitter →</a>
+          The examples use synthetic groups. We keep the data private under the
+          <a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/rules">host’s rules</a>.
+          The scheduled close is March 6, 2027 at 17:00 UTC.
         </p>
       </section>
       <section id="strela">
@@ -310,7 +301,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=d0508c1cb5c3">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=9113170ee7f6">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

@@ -68,3 +68,44 @@ test('public gaps respect precision, zero, missing values and board direction', 
   assert.equal(number(0), '0.00000');
   assert.equal(number(undefined), 'Pending');
 });
+
+const { batchFolds, ordered } = require('../docs/assets/groups.js');
+test('each Rust splitter keeps batches intact and can still lose a class', () => {
+  for (const plan of ['tr', 'sk', 'example']) {
+    let invalid = 0;
+    for (let seed = 0; seed < 64; seed++) {
+      const folds = batchFolds(plan, seed);
+      assert.equal(folds.length, 5);
+      assert.ok(folds.every((x) => x.batches.length === 4));
+      assert.equal(folds.reduce((total, x) => total + x.positive, 0), 5);
+      assert.deepEqual(
+        folds.flatMap((x) => x.batches).sort((a, b) => a - b),
+        Array.from({ length: 20 }, (_, i) => i),
+      );
+      if (folds.some((x) => !x.positive)) invalid++;
+    }
+    assert.equal(invalid, plan === 'example' ? 0 : 58);
+  }
+  const counts = (plan, seed) => batchFolds(plan, seed).map((x) => x.positive);
+  assert.deepEqual(counts('tr', 42), [1, 0, 2, 1, 1]);
+  assert.deepEqual(counts('sk', 42), [1, 1, 1, 1, 1]);
+  assert.deepEqual(counts('sk', 0), [0, 2, 1, 1, 1]);
+  for (const bad of [-1, NaN, 64, 0.5]) assert.throws(() => counts('tr', bad));
+});
+
+test('the article displays the same ranks and AUC values as the run register', () => {
+  const record = require('../docs/data/results.json').find((r) => r.id === 'secom-02');
+  const entries = [...record.models, ...record.blends];
+  for (const [sample, field] of [['public', 'publicScore'], ['validation', 'mean']]) {
+    const values = ordered(sample);
+    assert.equal(values.length, 3);
+    for (const [rank, { name, score, i }] of values.entries()) {
+      assert.equal(entries[i].name, name);
+      assert.equal(score.toFixed(5), entries[i][field].toFixed(5));
+      if (rank) assert.ok(values[rank - 1].score > score);
+    }
+  }
+  assert.equal(ordered('public')[0].i, 1);
+  assert.equal(ordered('validation')[0].i, 2);
+  assert.deepEqual(ordered('days').map((m) => m.score), [0.67186, 0.66283, 0.65726]);
+});

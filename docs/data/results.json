@@ -85,5 +85,135 @@
         "url": "https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649"
       }
     ]
+  },
+  {
+    "id": "secom-02",
+    "competition": "secom-defect-detection-challenge",
+    "title": "SECOM Defects",
+    "date": "2026-12-27",
+    "metric": "ROC AUC",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T14:19Z",
+    "publicLeader": 0.81133,
+    "place": 4,
+    "teams": 23,
+    "precision": 5,
+    "split": "Five folds repeated with seeds 42, 73 and 101. We kept equal timestamps together and balanced the positive counts. The 15 scores overlap. Their sample standard deviation describes variation across folds.",
+    "learning": "The blend beat Extra Trees in 12 of 15 folds. Kaggle reversed that order. The independent Scikit-learn in Rust entry ranked fourth at the time shown. When we held out entire days, the blend fell from 0.78061 to 0.67186 AUC.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "A compact network with six shared members",
+        "scores": [
+          0.8403720463,
+          0.7952537238,
+          0.6042553191,
+          0.8210047968,
+          0.7622340426,
+          0.7129210659,
+          0.7053191489,
+          0.8310708899,
+          0.656904822,
+          0.7230235043,
+          0.7286038879,
+          0.7340372046,
+          0.7777777778,
+          0.7406914894,
+          0.6925590749
+        ],
+        "mean": 0.7417352529,
+        "sd": 0.0653735184,
+        "publicScore": 0.73536,
+        "privateScore": null,
+        "seconds": 2.21354,
+        "peakMiB": 10.4219
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Class-balanced Extra Trees with three input variants",
+        "scores": [
+          0.7973856209,
+          0.7527139611,
+          0.7134308511,
+          0.8433476395,
+          0.7573138298,
+          0.7130467572,
+          0.7497340426,
+          0.7951231775,
+          0.6817722797,
+          0.8580395299,
+          0.7400908861,
+          0.7701106083,
+          0.8165064103,
+          0.7380319149,
+          0.8031674208
+        ],
+        "mean": 0.7686543286,
+        "sd": 0.0498301363,
+        "publicScore": 0.80136,
+        "privateScore": null,
+        "seconds": 24.39288,
+        "peakMiB": 35.3594
+      }
+    ],
+    "blends": [
+      {
+        "name": "Combined entry",
+        "method": "25% TabRivet and 75% Scikit-learn in Rust",
+        "scores": [
+          0.8441427853,
+          0.7965160313,
+          0.6837765957,
+          0.8543297147,
+          0.779787234,
+          0.7295123177,
+          0.7715425532,
+          0.8459024635,
+          0.6874526635,
+          0.8141025641,
+          0.7591517294,
+          0.7760180995,
+          0.8309294872,
+          0.7542553191,
+          0.7817998994
+        ],
+        "mean": 0.7806146305,
+        "sd": 0.0531623627,
+        "publicScore": 0.78019,
+        "privateScore": null
+      }
+    ],
+    "references": [
+      {
+        "label": "TR#12",
+        "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12"
+      },
+      {
+        "label": "SK#755",
+        "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/755"
+      },
+      {
+        "label": "Participant’s Extra Trees baseline",
+        "url": "https://www.kaggle.com/competitions/secom-defect-detection-challenge/discussion/743323"
+      }
+    ],
+    "foldLabels": [
+      "42/1",
+      "42/2",
+      "42/3",
+      "42/4",
+      "42/5",
+      "73/1",
+      "73/2",
+      "73/3",
+      "73/4",
+      "73/5",
+      "101/1",
+      "101/2",
+      "101/3",
+      "101/4",
+      "101/5"
+    ]
   }
 ]
