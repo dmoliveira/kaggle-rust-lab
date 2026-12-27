@@ -617,5 +617,132 @@
         "url": "https://www.kaggle.com/competitions/hack-ieee-ml-challenge/rules"
       }
     ]
+  },
+  {
+    "id": "bank-08",
+    "competition": "the-bank-churn-prediction-challenge",
+    "title": "Bank Churn",
+    "date": "2026-12-27",
+    "metric": "ROC AUC",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T17:22Z",
+    "publicLeader": 0.92838,
+    "place": 7,
+    "teams": 15,
+    "precision": 5,
+    "split": "Five folds grouped by customer ID, repeated with seeds 8827, 107 and 211. We reserved 8827/1 before model selection. Other folds overlap development. We excluded identifiers and names. The public leaderboard covers about 20% of the test set.",
+    "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. We finished this round 0.00014 behind fifth. The current leader’s method is unverified.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "Six neural ensembles using scalar and piecewise features",
+        "scores": [
+          0.9417475993,
+          0.9378957327,
+          0.9353752073,
+          0.9397203011,
+          0.9343469369,
+          0.9448103896,
+          0.9312124745,
+          0.9344629776,
+          0.9337828409,
+          0.941756473,
+          0.9376923203,
+          0.9418690555,
+          0.942372171,
+          0.9325121297,
+          0.9338609314
+        ],
+        "mean": 0.9375611694,
+        "sd": 0.0042480864,
+        "publicScore": 0.92548,
+        "privateScore": null,
+        "seconds": 84.01037,
+        "peakMiB": 13.0156
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Four regularized logistic regressions and two histogram boosters",
+        "scores": [
+          0.9418813874,
+          0.9392281523,
+          0.9359595307,
+          0.9394909502,
+          0.9352479584,
+          0.9456622644,
+          0.9315257842,
+          0.9348814065,
+          0.9358269474,
+          0.9425052764,
+          0.9387783242,
+          0.9430506871,
+          0.9426745593,
+          0.9334097381,
+          0.9340868694
+        ],
+        "mean": 0.9382806557,
+        "sd": 0.0042179301,
+        "publicScore": 0.92565,
+        "privateScore": null,
+        "seconds": 18.30917,
+        "peakMiB": 43.6562
+      }
+    ],
+    "foldLabels": [
+      "8827/1",
+      "8827/2",
+      "8827/3",
+      "8827/4",
+      "8827/5",
+      "107/1",
+      "107/2",
+      "107/3",
+      "107/4",
+      "107/5",
+      "211/1",
+      "211/2",
+      "211/3",
+      "211/4",
+      "211/5"
+    ],
+    "blends": [
+      {
+        "name": "Combined entry",
+        "method": "12.5% TabRivet and 87.5% Scikit-learn in Rust",
+        "scores": [
+          0.9419844587,
+          0.9392172308,
+          0.9360265057,
+          0.9395557964,
+          0.9351913032,
+          0.9456295,
+          0.931594726,
+          0.9349326009,
+          0.935622605,
+          0.9424957201,
+          0.9386588706,
+          0.9429898628,
+          0.9427380403,
+          0.9333708304,
+          0.9340895998
+        ],
+        "mean": 0.9382731767,
+        "sd": 0.0042211516,
+        "publicScore": null,
+        "privateScore": null,
+        "validationOnly": true
+      }
+    ],
+    "references": [
+      {
+        "label": "Community event",
+        "url": "https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/overview"
+      },
+      {
+        "label": "Group sensitivity example",
+        "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/760"
+      }
+    ]
   }
 ]

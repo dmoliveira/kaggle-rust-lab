@@ -38,6 +38,17 @@ class ReproductionTests(unittest.TestCase):
             text = example.read_text()
             self.assertIn("fn main()", text)
             self.assertNotRegex(text, r"/Volumes/|/Users/|\.parquet|include_bytes!|kaggle\.com")
+            if key == "TR-18":
+                # Two generated files. Rust's TempDir cleans up the directory on drop.
+                self.assertEqual(
+                    cases[key]["sha256"],
+                    "a6bd90c19b3d58f6be1b45906e1de8bdb9e5f5da348b9748aebfe4aa12cf7465",
+                )
+                self.assertIn("let tmp = tempfile::tempdir().unwrap()", text)
+                self.assertEqual(text.count("tmp.path().join("), 2)
+                self.assertEqual(text.count("fs::write("), 2)
+                self.assertNotIn("remove_dir_all", text)
+                continue
             if key == "TR-14":
                 # Reviewed byte-for-byte. This example only writes generated input and
                 # output in its own fresh temporary tree to exercise CSV inference.

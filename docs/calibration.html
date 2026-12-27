@@ -79,6 +79,20 @@
         <p>Choose run 21. Removing either part alone brings the two inspectors to a tie. Removing both leaves nine pairs. A earns one point and B earns two and a half, so B leads by 1.5 ÷ 9, about 0.1667. None of the eight single removals puts B ahead.</p>
         <p>Both original AUCs are low by design. This example isolates how one group affects the difference between two fixed sets of forecasts. Refitting the models without each group would answer another question.</p>
       </section>
+      <section id="bank">
+        <h2>One pair mattered in Bank Churn</h2>
+        <p>On 3,000 reserved rows, Scikit-learn in Rust scored 0.941881 and TabRivet scored 0.941748.
+          We repeated the comparison once per customer ID, holding both models’ forecasts fixed.
+          Just one of the 1,266 exclusions reversed the order. Removing that two-row group put
+          TabRivet ahead by 0.000007. We verified the reduced score on the remaining 2,998 rows
+          with both Rust libraries and a separate pair counter.</p>
+        <p>These IDs come from synthetic data. They can repeat with different names.
+          We left both fields out of the models and kept repeated IDs in the same fold.
+          The <a href="journal.html#bank-08">official public results</a> were also close.
+          The two submissions differed by 0.00017 ROC AUC. The public board covers about a fifth of the test set.</p>
+        <aside>Use this check to qualify a claim about a lead. We kept every eligible observation in the
+          experiment and made no changes to either submission based on the exclusions.</aside>
+      </section>
       <section id="rerun">
         <h2>Check the two calculations in Rust</h2>
         <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/17">TabRivet #17</a> compares the library’s confidence report with a direct count of events. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/760">Scikit-learn in Rust #760</a> checks the group comparison three ways, using zero weights, removing rows and counting pairs by hand.</p>

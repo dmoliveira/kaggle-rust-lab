@@ -1,0 +1,3090 @@
+{
+  "platform": "Darwin arm64",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "revision": "19ceb1634f6d590695d2fc98608a6b8229e14ae7",
+  "rows": 8192,
+  "features": 3,
+  "repeats": 4,
+  "trials": 16,
+  "sha256": {
+    "source": "19b16026027724f58f203e6eb070a2d1bf71be268444fb30ce364d8cff724a7c",
+    "patched": "ae3aeb72b1a38971f8026d0568a0a3d85c7d0b3318a6be6eb74e6624ab0c8d04",
+    "tests": "3ebb118d45d4aacb5ae24f0f9a5ac11256f190d755e1c838e4a25e9e1589be95",
+    "patch": "2815f7c07fdadc41b6809b9605db7b1f9ade90c5ca17e01630186cc863047df1",
+    "probe": "ab320b4fa0dbaf711c623cedf631edc8572ca47c954ca294da83b0a3cc4dbc97"
+  },
+  "observations": [
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1526459,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1480042,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1462208,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1265250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1216292,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1190541,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1179375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1173375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1177375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1161417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1198625,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1431000,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 1373416,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 1296125,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 1234666,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 1193625,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 1128208,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 1126666,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 1122917,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 1111083,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 1097875,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 1101916,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 1105917,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 1100125,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 1113291,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 1103541,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 1112041,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 1114084,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 1105667,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 1104166,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 1114958,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 1109542,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 1109500,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 1103208,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 1359750,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 1313583,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 1244542,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 1200875,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 1170042,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 1153125,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 1152458,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 1133917,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 1158417,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 1131333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 1139583,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 1151750,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 1132125,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 0,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 1132125,
+      "mismatches": 16384
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1315166,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1252834,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1208791,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1204459,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1255875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1371458,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1304833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1240625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1203334,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1179625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1141583,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1146708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 1174709,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 1362750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 1316000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 1254000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 1152625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 1119417,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 1094792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 1080333,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 1068833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 1064042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 1071166,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 1062292,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 1059917,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 1061084,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 1063125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 1062542,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 1070209,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 1061500,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 1061917,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 1060000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 1114875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 1326125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 1251708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 1182750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 1142000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 1104500,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 1096792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 1087041,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 1079875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 1342166,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 1274583,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 1227959,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 1208959,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 1180250,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 1169750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 1158166,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1318833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1238125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1189666,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1166333,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1120125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1108958,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1100166,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1095667,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1098458,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1351042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1315708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1237667,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 1187958,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 1150125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 1108417,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 1054625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 1013000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 1005417,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 991042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 1002917,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 998625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 1006750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 999209,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 1019750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 1001667,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 999375,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 990708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 998417,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 994542,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 994042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 1001792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 998083,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 993042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 989209,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 1002500,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 993875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 1006291,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 1000084,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 1007125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 989125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 993291,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 991458,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 986083,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 987875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 1203459,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 1208667,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 1123833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 1099834,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1155500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1105042,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1047917,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1030041,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1004375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1210833,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1252791,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1225875,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1151875,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1108708,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1084000,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1070125,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 1056375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 1102042,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 1143416,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 1088125,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 987792,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 965875,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 962584,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 944792,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 945791,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 959500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 950625,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 945625,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 939958,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 952208,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 944375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 950292,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 954417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 965708,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 938375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 947125,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 951458,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 947666,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 942625,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 945292,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 940791,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 939875,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 940916,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 933250,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 930916,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 965792,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 1076250,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 1038333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 1021333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 1057666,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 1022458,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 1,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 989709,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1086250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1017500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 978750,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 950667,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 931542,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 928541,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 925666,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 916834,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 919209,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1133417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1081334,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1020958,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 985500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 972375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 954792,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 953666,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 911583,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 900791,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 896333,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 898333,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 897375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 898709,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 898000,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 896917,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 894417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 897375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 898500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 901417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 937292,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 1080250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 1035250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 985791,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 921500,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 898708,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 897125,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 898291,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 885583,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 886167,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 1090083,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 1048792,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 980084,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 940000,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 933333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 939333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 884208,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 885041,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 880333,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 2,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 900000,
+      "mismatches": 16384
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1137667,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1067625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1030167,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1008375,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1001208,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1206750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1138459,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1080042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1043333,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1022000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1007750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1004291,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 988875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 988000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 988750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 979208,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 950375,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 1157542,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 1119167,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 1047292,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 995125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 966833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 954000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 935916,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 935250,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 928083,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 940042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 1159375,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 1111833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 1044125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 999708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 969209,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 951542,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 951750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 943625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 948250,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 961583,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 998584,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 948708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 953792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 935792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 940792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 941791,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 942125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 930250,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 931208,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 930167,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 931375,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1133833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1080542,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1052584,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1038875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1015500,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 1011583,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 1009292,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1000250,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1002708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1007084,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1002125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1002208,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 998666,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 1000458,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 1007000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 1137125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 993167,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 982708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 963958,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 957083,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 952916,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 955000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 959875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 969500,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 1059833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 1012292,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 986875,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 960917,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 958333,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 953458,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 941708,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 932750,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 1008666,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 943541,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 889083,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 887792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 880042,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 886041,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 877333,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 866000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 864833,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 865167,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 866792,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 877000,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 875625,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 876125,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 880208,
+      "mismatches": 0
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 884375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 1,
+      "nanos": 1059541,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 2,
+      "nanos": 1110625,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 3,
+      "nanos": 1046500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 4,
+      "nanos": 1078375,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 5,
+      "nanos": 1008083,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 6,
+      "nanos": 965667,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 7,
+      "nanos": 936209,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 8,
+      "nanos": 1052083,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 9,
+      "nanos": 1060459,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 10,
+      "nanos": 1063875,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 11,
+      "nanos": 1055917,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 12,
+      "nanos": 1015250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 13,
+      "nanos": 960417,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 14,
+      "nanos": 940667,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 15,
+      "nanos": 920833,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "binary",
+      "trial": 16,
+      "nanos": 925583,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 1,
+      "nanos": 1009042,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 2,
+      "nanos": 977250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 3,
+      "nanos": 959291,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 4,
+      "nanos": 934500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 5,
+      "nanos": 922750,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 6,
+      "nanos": 920667,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 7,
+      "nanos": 918709,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 8,
+      "nanos": 912250,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 9,
+      "nanos": 912500,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 10,
+      "nanos": 917333,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 11,
+      "nanos": 1073083,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 12,
+      "nanos": 1033292,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 13,
+      "nanos": 978291,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 14,
+      "nanos": 962000,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 15,
+      "nanos": 948291,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "ordinary",
+      "trial": 16,
+      "nanos": 936084,
+      "mismatches": 0
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 1,
+      "nanos": 923792,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 2,
+      "nanos": 924208,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 3,
+      "nanos": 924875,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 4,
+      "nanos": 1066625,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 5,
+      "nanos": 1037209,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 6,
+      "nanos": 964000,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 7,
+      "nanos": 914334,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 8,
+      "nanos": 863792,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 9,
+      "nanos": 852875,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 10,
+      "nanos": 855500,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 11,
+      "nanos": 842500,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 12,
+      "nanos": 839291,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 13,
+      "nanos": 836667,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 14,
+      "nanos": 833000,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 15,
+      "nanos": 837750,
+      "mismatches": 16384
+    },
+    {
+      "variant": "original",
+      "round": 3,
+      "case": "tiny",
+      "trial": 16,
+      "nanos": 832459,
+      "mismatches": 16384
+    }
+  ]
+}

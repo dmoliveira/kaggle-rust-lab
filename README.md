@@ -27,6 +27,7 @@ The table compares each Rust library with **first place on the same public leade
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.989](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.874 | 0.884 | 0.105 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
+| [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92565 | — | 0.00273 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -39,6 +40,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
 
 **SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
+
+**[Bank Churn placed seventh of 15](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08)** on the public board. Scikit-learn in Rust scored 0.92565 and TabRivet 0.92548, a difference of 0.00017. [One two-row group](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html#bank) reversed the order on the reserved split when we omitted it from scoring.
 
 **Dal closes December 28 at 20:59:59 UTC.** Our [three Scikit-learn in Rust entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) scored 0.874, 0.882 and 0.884. The combined column shows the stronger of two ensembles built with that library. TabRivet stayed local. Only about 20% of the test rows determine the current public score.
 
@@ -95,6 +98,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | The same within-line rankings give 0.472222 with equal line weights and 0.850000 with equal pair weights. | [Scikit-learn in Rust #759](https://github.com/dmoliveira/scikit-learn-in-rust/issues/759) |
 | Four forecasts have zero calibration error for the predicted class and 0.25 for the probability of class 1. | [TabRivet #17](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/17) |
 | Removing one group reverses a comparison of two ROC AUCs. No single row does. | [Scikit-learn in Rust #760](https://github.com/dmoliveira/scikit-learn-in-rust/issues/760) |
+| Every category has the same frequency in both batches. Half the new rows contain pairs unseen during training. | [TabRivet #18](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/18) |
+| Rescaling a continuous target can turn eight cross-fitted encodings and eight query values into NaNs. | [Scikit-learn in Rust #761](https://github.com/dmoliveira/scikit-learn-in-rust/issues/761) |
 
 ## 🧪 Reproduce a comparison
 

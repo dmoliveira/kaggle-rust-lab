@@ -1,0 +1,118 @@
+--- a/src/preprocessing/target.rs
++++ b/src/preprocessing/target.rs
+@@ -75,9 +75,47 @@
+     n: usize,
+     mean: f64,
+     m2: f64,
++    // True when the centered differences were multiplied by 2^768
++    // before squaring. Means and counts stay in their original units.
++    raised: bool,
+ }
+
+ impl Stats {
++    // When |delta| < 2^-450, a raised square is below 2^636.
++    // Even usize::MAX such terms have ample headroom on a 64-bit host.
++    const SMALL: f64 = f64::from_bits((1023 - 450) << 52);
++    const UP: f64 = f64::from_bits((1023 + 768) << 52);
++    const DOWN: f64 = f64::from_bits((1023 - 768) << 52);
++
++    fn may_raise(self) -> bool {
++        self.raised || self.m2 == 0.
++    }
++
++    fn ordinary(self) -> f64 {
++        if self.raised {
++            self.m2 * Self::DOWN * Self::DOWN
++        } else {
++            self.m2
++        }
++    }
++
++    fn push(&mut self, value: f64) {
++        let delta = value - self.mean;
++        self.n += 1;
++        self.mean += delta / self.n as f64;
++        let residual = value - self.mean;
++        if delta == 0. || residual == 0. {
++            return;
++        }
++        if self.may_raise() && delta.abs() < Self::SMALL {
++            self.raised = true;
++            self.m2 += (delta * Self::UP) * (residual * Self::UP);
++        } else {
++            self.m2 = self.ordinary() + delta * residual;
++            self.raised = false;
++        }
++    }
++
+     fn merge(self, b: Self) -> Self {
+         if self.n == 0 {
+             return b;
+@@ -88,10 +126,17 @@
+         let n = self.n + b.n;
+         let r = b.n as f64 / n as f64;
+         let delta = b.mean - self.mean;
++        let raised = self.may_raise() && b.may_raise() && delta.abs() < Self::SMALL;
++        let (m2, diff) = if raised {
++            (self.m2 + b.m2, delta * Self::UP)
++        } else {
++            (self.ordinary() + b.ordinary(), delta)
++        };
+         Self {
+             n,
+             mean: self.mean + delta * r,
+-            m2: self.m2 + b.m2 + delta * delta * (self.n as f64 * r),
++            m2: m2 + diff * diff * (self.n as f64 * r),
++            raised,
+         }
+     }
+
+@@ -106,7 +151,16 @@
+             return prior.mean;
+         } else {
+             let variance = prior.m2 / prior.n as f64;
+-            variance / (variance + self.m2 / n / n)
++            // The category and the corresponding prior can have different
++            // accumulated scales. Form the ratio in a common unit.
++            let within = if self.raised == prior.raised || self.m2 == 0. {
++                self.m2 / n / n
++            } else if self.raised {
++                self.ordinary() / n / n
++            } else {
++                (self.m2 / n / n * Self::UP) * Self::UP
++            };
++            variance / (variance + within)
+         };
+         self.mean * weight + prior.mean * (1. - weight)
+     }
+@@ -126,11 +180,7 @@
+     for group in rows.chunk_by(|&i, &j| folds[i] == folds[j]) {
+         let mut part = Stats::default();
+         for &i in group {
+-            let v = value(i);
+-            let delta = v - part.mean;
+-            part.n += 1;
+-            part.mean += delta / part.n as f64;
+-            part.m2 += delta * (v - part.mean);
++            part.push(value(i));
+         }
+         scratch.push((group.len(), all, part));
+         all = all.merge(part);
+@@ -363,8 +413,17 @@
+                     }
+                 }
+             }
++            if !table.iter().all(|v| v.is_finite()) {
++                return Err("non-finite target encoding");
++            }
+             categories.push(keys);
+             encodings.push(table);
++        }
++        if output
++            .as_ref()
++            .is_some_and(|rows| !rows.iter().all(|v| v.is_finite()))
++        {
++            return Err("non-finite cross-fitted target encoding");
+         }
+         let fit = TargetMap {
+             categories,

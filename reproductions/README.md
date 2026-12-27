@@ -121,3 +121,13 @@ python3 scripts/reproduce.py TR-17 SK-760
 [TR-17](positive_calibration.rs) takes four delivery forecasts. Accuracy and confidence both equal 75%. The observed event rates exceed the probabilities of class 1 by 25 percentage points in both bins. The two error summaries answer different questions.
 
 [SK-760](paired_deletion.rs) omits one group of two rows at a time from two fixed score vectors. Removing group 21 changes the AUC difference from +0.156250 to −0.166667. The weighted score, filtered score and independent pair count agree. [Try both examples](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html).
+
+## Category combinations and continuous targets
+
+~~~sh
+python3 scripts/reproduce.py TR-18 SK-761
+~~~
+
+[TR-18](novel_pairs.rs) creates a training file and a comparison file in a temporary directory using Rust's `tempfile` crate. Both category columns retain identical counts. A separate set of tuples shows that two of four observed combinations are new. The current row summary is correct for its documented per-column scope.
+
+[SK-761](encoding_scale.rs) uses finite continuous targets. At 2⁻⁵³⁷, both output matrices of the target encoder contain NaNs. At 2⁻⁵³⁸, all values are finite but map both categories to the same prior. This case arose during a separate library check. The Bank Churn entries used binary labels. [Run the candidate repair and compare both builds](sk-761/README.md).

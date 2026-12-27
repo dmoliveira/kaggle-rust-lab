@@ -193,6 +193,32 @@
         "without_group=21 auc_a_minus_b=-0.166667"
       ],
       "sha256": "03ca6d5f9a42c1f5357fbc2caa3bef3390a7ac141bc5bec74ee7a187984798f9"
+    },
+    {
+      "id": "TR-18",
+      "example": "novel_pairs",
+      "kind": "enhancement",
+      "summary": "Count unseen pairs of individually familiar categories",
+      "expected": [
+        "line levels=2 unseen=0 counts_match=true",
+        "dock levels=2 unseen=0 counts_match=true",
+        "novel_input=0 novel_joint=2/4"
+      ],
+      "sha256": "a6bd90c19b3d58f6be1b45906e1de8bdb9e5f5da348b9748aebfe4aa12cf7465"
+    },
+    {
+      "id": "SK-761",
+      "example": "encoding_scale",
+      "kind": "correctness",
+      "summary": "Check target encoding after a change of units",
+      "expected": [
+        "k=0 smooth=None train_nan=0 query_nan=0 train_wrong=0 query_wrong=0",
+        "k=-536 smooth=None train_nan=0 query_nan=0 train_wrong=0 query_wrong=0",
+        "k=-537 smooth=None train_nan=8 query_nan=8 train_wrong=8 query_wrong=8",
+        "k=-538 smooth=None train_nan=0 query_nan=0 train_wrong=8 query_wrong=8",
+        "k=-537 smooth=Some(0.0) train_nan=0 query_nan=0 train_wrong=0 query_wrong=0"
+      ],
+      "sha256": "aafcebc4b4c03c5ef2f83f3c91ec7696f82032ed981b75cf703693b89e16d37c"
     }
   ]
 }
