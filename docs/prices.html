@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When is 30.62 closer than 54? · Kaggle Rust Lab</title>
+    <meta name="description" content="Two interactive examples of log error, the held-out split that changed our House Prices submissions and two reproducible Rust proposals.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/prices.css?v=9bcf8c66dea4">
+    <script defer src="assets/prices.js?v=d457617b4a67"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 05 &nbsp; / &nbsp; House Prices &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>When is 30.62 closer than 54?</h1>
+      <p class="standfirst">
+        Imagine a sale with two equally likely prices, 9 and 99. You can make one prediction.
+        The best answer depends on how the buyer scores your mistake.
+      </p>
+      <div class="jump">
+        <a href="#price">Move the midpoint</a>
+        <a href="#rank">Reverse the ranking</a>
+        <a href="#trial">See the Kaggle result</a>
+        <a href="#rust">Run the Rust examples</a>
+      </div>
+      <section id="price">
+        <h2>What is the distance between two prices?</h2>
+        <p>
+          On an ordinary number line, 54 is 45 units from either outcome. It minimizes
+          the average squared error. On a log scale, equal distances correspond to equal
+          ratios. With <code>log1p</code> we add one before taking the natural log, so
+          the endpoints become 10 and 100. Their geometric mean is √1,000.
+          Subtract one to return to the original scale and you get <strong>30.6228</strong>.
+        </p>
+        <figure>
+          <figcaption>01 &nbsp; / &nbsp; One prediction for two possible sale prices</figcaption>
+          <div class="price-controls" hidden>
+            <label for="share">Chance of selling at 99 <output for="share" id="chance">50%</output></label>
+            <input type="range" id="share" min="0" max="100" step="1" value="50">
+          </div>
+          <div class="value-track first">
+            <div>Mean price <b id="amount">54.0000</b></div>
+            <i aria-hidden="true"><span id="amount-mark" style="left:50%"></span></i>
+            <small><span>9</span><span>Log error <strong id="ordinary-error">1.277414</strong></span><span>99</span></small>
+          </div>
+          <div class="value-track">
+            <div>Mean on the log scale, converted back <b id="logarithmic">30.6228</b></div>
+            <i aria-hidden="true"><span id="logarithmic-mark" style="left:24.0253%"></span></i>
+            <small><span>9</span><span>Log error <strong id="log-error">1.151293</strong></span><span>99</span></small>
+          </div>
+          <p class="price-caption">
+            Both markers use an ordinary price axis. The error below each is the square root of the
+            probability-weighted mean squared difference in <code>log1p</code> units. Lower wins.
+          </p>
+        </figure>
+        <p>
+          The slider changes how often each outcome occurs. At either end, there is no
+          uncertainty and the predictions coincide. Between them, the arithmetic mean
+          always sits above the log-based prediction. A blend of two trained models is a
+          different problem. We still have to test the weights on unseen observations.
+        </p>
+      </section>
+      <section id="rank">
+        <h2>Which error would you rather make?</h2>
+        <p>
+          Consider four invented targets of 0, 1, 99 and 9,999. Model A overestimates
+          the first target by one. Model B overestimates the last by 50. Both get
+          the remaining three exactly right. The ordinary root mean squared error (RMSE)
+          prefers A. Root mean squared logarithmic error (RMSLE) prefers B.
+        </p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; One small miss against one large miss</figcaption>
+          <div class="price-controls" hidden>
+            <label for="miss">Extra amount predicted by B <output id="distance" for="miss">50</output></label>
+            <input type="range" id="miss" min="0" max="12000" step="1" value="50">
+            <div class="price-presets" role="group" aria-label="Choose the size of the second error">
+              <button type="button" data-miss="0">0</button>
+              <button type="button" data-miss="1">1</button>
+              <button type="button" data-miss="50">50</button>
+              <button type="button" data-miss="10000">10,000</button>
+              <button type="button" data-miss="12000">12,000</button>
+            </div>
+          </div>
+          <table class="price-table">
+            <thead><tr><th scope="col">Error ↓</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Best</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">RMSE</th><td>0.500000</td><td id="raw-value">25.000000</td><td id="raw-choice">A</td></tr>
+              <tr><th scope="row">RMSLE</th><td>0.346574</td><td id="log-value">0.002494</td><td id="log-choice">B</td></tr>
+            </tbody>
+          </table>
+          <p class="price-caption">
+            The RMSE tie comes at 1. The RMSLE tie comes at 10,000. There, adding one
+            makes both erroneous forecasts exactly twice their respective targets.
+          </p>
+        </figure>
+      </section>
+      <section id="trial">
+        <h2>Why our best average stayed off Kaggle</h2>
+        <p>
+          Before testing ideas, we set aside 292 of the 1,460 labeled homes. We used
+          the remaining homes to choose three neural ensembles in TabRivet, two
+          support vector regressors and a histogram boosting model in Scikit-learn in Rust.
+          We then fixed a blend with a 25% share for TabRivet.
+        </p>
+        <p>
+          The blend had to beat both libraries on the reserved split, in pooled error,
+          on most of the 15 folds and by more than 0.0001 on the mean.
+          Only the reserved split was separate from development.
+        </p>
+        <figure>
+          <figcaption>03 &nbsp; / &nbsp; Four different tests, lower is better</figcaption>
+          <table class="price-table">
+            <thead><tr><th scope="col">Test</th><th scope="col">TabRivet</th><th scope="col">Scikit<br>Rust</th><th scope="col">Blend</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fold mean</th><td>0.11754</td><td>0.11576</td><td>0.11523</td></tr>
+              <tr><th scope="row">Reserved</th><td>0.10814</td><td>0.11123</td><td>0.10941</td></tr>
+              <tr><th scope="row">2010 sales</th><td>0.10582</td><td>0.10349</td><td>0.10314</td></tr>
+              <tr><th scope="row">Kaggle</th><td>0.12464</td><td>0.11995</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="price-caption">
+            Scikit Rust refers to Scikit-learn in Rust. The last column shows a local
+            experiment. We submitted the two separate entries and kept the blend private.
+            <a href="journal.html#house-04">Inspect all 15 folds and process costs →</a>
+          </p>
+        </figure>
+        <p>
+          Averaging on the log scale lowered the mean error of the Scikit-learn in Rust models
+          from 0.11601 to 0.11576. Four unusually large homes accounted for about 19% of that
+          library’s pooled squared log error. We kept every validation home. Each score
+          reflects a different question, from a reserved random sample to selling in a later year.
+        </p>
+        <aside>
+          <strong>A detail worth checking.</strong>
+          The <a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/overview/description">competition overview</a>
+          describes taking the log of each price. We scored each positive prediction with both
+          log and log1p. All three local means changed by less than a millionth.
+          On the zero in the example above, plain log would be undefined.
+        </aside>
+        <p>
+          Our best score ranked 604th of 4,215 teams at 15:57 UTC. The
+          <a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard">rolling board</a>
+          displayed several zeros. It tells us little about how to improve the models.
+          <a href="https://chen-feiyang.github.io/posts/hpart/">Feiyang Chen’s write-up</a>
+          reports 0.10616, a gap of 0.01379. A useful follow-up would compare a stack
+          trained on out-of-fold predictions with the fixed average, keeping the same
+          reserved-split rule on fresh data.
+        </p>
+      </section>
+      <section id="rust">
+        <h2>Run the Rust examples</h2>
+        <p>
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/14">TabRivet #14</a>
+          shows why a saved model needs to remember an external target transform.
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/757">Scikit-learn in Rust #757</a>
+          checks two scoring orders and how to combine errors over multiple outputs.
+          Both are proposals for features. Both use synthetic data.
+        </p>
+        <pre><code>python3 scripts/reproduce.py TR-14 SK-757</code></pre>
+        <p>
+          Use the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab repository</a>
+          for pinned revisions and expected outputs. We also repeated the 108 fits in the
+          private comparison from a clean build. Both submitted files matched byte for byte.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="scale.html">← Regression scores</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

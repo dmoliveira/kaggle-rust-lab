@@ -17,7 +17,7 @@ class ReproductionTests(unittest.TestCase):
     def test_index_lists_every_issue_and_matches_sources(self):
         projects, cases = reproduce.manifest()
         self.assertTrue(
-            {"TR-11", "SK-754", "TR-12", "SK-755", "TR-13", "SK-756"} <= set(cases)
+            {"TR-11", "SK-754", "TR-12", "SK-755", "TR-13", "SK-756", "TR-14", "SK-757"} <= set(cases)
         )
         out = io.StringIO()
         with (
@@ -37,9 +37,21 @@ class ReproductionTests(unittest.TestCase):
             example = reproduce.EXAMPLES / (cases[key]["example"] + ".rs")
             text = example.read_text()
             self.assertIn("fn main()", text)
+            self.assertNotRegex(text, r"/Volumes/|/Users/|\.parquet|include_bytes!|kaggle\.com")
+            if key == "TR-14":
+                # Reviewed byte-for-byte. This example only writes generated input and
+                # output in its own fresh temporary tree to exercise CSV inference.
+                self.assertEqual(
+                    cases[key]["sha256"],
+                    "8286041b8fd362b7dc1d6972dfbb72f43801806b07a5d7a7056b2998269bfa5c",
+                )
+                self.assertIn("std::env::temp_dir()", text)
+                self.assertIn("fs::create_dir(&root).unwrap()", text)
+                self.assertIn("fs::remove_dir_all(root).unwrap()", text)
+                continue
             self.assertNotRegex(
                 text,
-                r"(?:/Volumes/|/Users/|\.parquet|\.csv|std::(?:fs|process)|include_bytes!|kaggle\.com)",
+                r"(?:\.csv|std::(?:fs|process))",
             )
 
     def test_manifest_rejects_untrusted_edits(self):

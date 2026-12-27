@@ -77,3 +77,13 @@ RAYON_NUM_THREADS=2 cargo test --release --locked --test tr_13
 ```
 
 All six tests pass on both runs. To evaluate a future streaming implementation, compare its return value with `reference(rows)` in the test helper. Keep the independent calculation and the analytic answers. A two-fold example gives a perfect correlation in each fold and a negative one in the pool. The test also checks when correlation is undefined, the permitted weight range, large offsets, small units and invariance to row order and splitting weights.
+
+## Follow a logarithmic target through training and scoring
+
+```sh
+python3 scripts/reproduce.py TR-14 SK-757
+```
+
+[TR-14](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/14) writes a small, generated CSV in a new temporary directory, trains and reloads two synthetic regressors and removes that directory. The runner puts all temporary files under its disposable build root. No external inputs are required. The models see log1p labels. Inference correctly returns values in those units, so the caller must apply the matching inverse. The requested improvement would make this part of the saved model. Check the final example carefully. The arithmetic mean of 9 and 99 is 54, but the inverse of the mean transformed amount is about 30.6228.
+
+[SK-757](https://github.com/dmoliveira/scikit-learn-in-rust/issues/757) checks the logarithmic error calculation for a target that includes zero. It uses two actions supported today, transforming the values in Rust and calling the existing streaming statistics. The ranking reverses. A second example checks weighted output aggregation and uneven shards.

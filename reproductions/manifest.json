@@ -86,6 +86,30 @@
         "2^-600  reference/s=2  stream/s=0  R2=1.000000  EV=1.000000  raw_R2=NaN"
       ],
       "sha256": "d2cdcc8e817d8e82b172e0a633b6cb7133becee9bf02d4c402c37e35dc957602"
+    },
+    {
+      "id": "TR-14",
+      "example": "transformed_price",
+      "kind": "enhancement",
+      "summary": "Keep log target units attached to saved predictions",
+      "expected": [
+        "Standard restored_batches_match=true csv_midpoint=4.4079 external_expm1=81.0977",
+        "Robust restored_batches_match=true csv_midpoint=4.2802 external_expm1=71.2561",
+        "mean_of_amounts=54.0000 inverse_of_mean_log=30.6228"
+      ],
+      "sha256": "8286041b8fd362b7dc1d6972dfbb72f43801806b07a5d7a7056b2998269bfa5c"
+    },
+    {
+      "id": "SK-757",
+      "example": "logarithmic_error",
+      "kind": "enhancement",
+      "summary": "Compare weighted log error before and after output averaging",
+      "expected": [
+        "A RMSE=0.500000 log1p_RMSE=0.346573590",
+        "B RMSE=25.000000 log1p_RMSE=0.002493771",
+        "outputs=(1.200566134,0.000000000) average_of_roots=0.600283067 root_of_average=0.848928455"
+      ],
+      "sha256": "a3b012539229e8fb2aaf764605c3a70cc72858c7e46cd4707f2ba8ddd1398802"
     }
   ]
 }

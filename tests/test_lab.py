@@ -233,6 +233,10 @@ class TestSurvey(unittest.TestCase):
                 self.assertTrue(m["name"].strip())
                 if m in r.get("blends", []):
                     self.assertNotIn(m["name"], {"TabRivet", "Scikit-learn in Rust"})
+                if m.get("validationOnly"):
+                    self.assertIsNone(m["publicScore"])
+                    self.assertIsNone(m["privateScore"])
+                    self.assertTrue(m["scores"])
                 if m.get("scores"):
                     self.assertEqual(len(m["scores"]), folds[0])
                     self.assertGreaterEqual(len(m["scores"]), 2)
@@ -304,6 +308,9 @@ class TestSurvey(unittest.TestCase):
             "ranking.html",
             "groups.html",
             "scale.html",
+            "prices.html",
+            "assets/prices.css",
+            "assets/prices.js",
             "assets/scale.css",
             "assets/scale.js",
             "assets/groups.js",

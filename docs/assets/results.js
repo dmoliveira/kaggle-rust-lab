@@ -59,8 +59,12 @@ function modelPanel(run, m, blend = false) {
     row.append(tag('dt', label), tag('dd', value));
     numbers.append(row);
   };
-  field('Public score', number(m.publicScore, run.precision));
-  field('Gap to first', publicGap(run, m));
+  if (m.validationOnly) {
+    field('Kaggle entry', 'Withheld');
+  } else {
+    field('Public score', number(m.publicScore, run.precision));
+    field('Gap to first', publicGap(run, m));
+  }
   if (Number.isFinite(m.mean)) {
     const spread = Number.isFinite(m.sd) ? ' ± ' + number(m.sd, run.precision) : '';
     field('Local validation', number(m.mean, run.precision) + spread);
@@ -142,7 +146,7 @@ function resultCard(r) {
   }
   if (sources.length) box.append(links);
   if (r.privateWinner == null) {
-    const pending = tag('small', 'Final standings pending');
+    const pending = tag('small', r.ongoing ? 'Ongoing practice leaderboard' : 'Final standings pending');
     pending.className = 'entry-status';
     box.append(pending);
   }
@@ -178,7 +182,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=e2767984c54a');
+  const response = await fetch('data/results.json?v=3334b254c4b1');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

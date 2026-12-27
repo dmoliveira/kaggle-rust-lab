@@ -1,5 +1,21 @@
 # Experiment log 🧪
 
+## December 27, 2026 · House Prices
+
+[Practice leaderboard](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) at 15:57 UTC · 604 of 4,215 teams · [fold scores and costs](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) · [interactive example](https://dmoliveira.github.io/kaggle-rust-lab/prices.html)
+
+| Entry | Mean RMSLE ↓ | Pooled ↓ | Reserved ↓ | Later year ↓ | Kaggle ↓ |
+|---|---:|---:|---:|---:|---:|
+| TabRivet | 0.11754 | 0.11932 | 0.10814 | 0.10582 | 0.12464 |
+| Scikit-learn in Rust | 0.11576 | 0.11686 | 0.11123 | 0.10349 | 0.11995 |
+| 25% TabRivet blend | 0.11523 | 0.11651 | 0.10941 | 0.10314 | Withheld |
+
+We reserved 20% of labels before any model selection. The blend beat TabRivet in ten of fifteen folds and Scikit-learn in Rust in nine. It missed our required improvement over both on the reserved split. Only that split was independent of development. We also held out an entire later year for a time-based check. Comparing mean log predictions with mean price predictions on the same folds reduced mean RMSLE by 0.00001 for TabRivet and 0.00025 for Scikit-learn in Rust. All validation rows count.
+
+The top several teams displayed 0.00000 on the full test set. Our best entry was 0.01379 above the separately [documented 0.10616](https://chen-feiyang.github.io/posts/hpart/). That figure comes from the author. We have no verified winning solution for this ongoing competition.
+
+A clean build repeated all 90 primary fits and 18 controls, matching four split files, 108 prediction arrays and both submitted CSVs byte for byte. The public [TR-14 and SK-757 reproductions](reproductions/README.md) isolate target inversion and logarithmic error on invented inputs. We keep the competition pipeline and original outputs private.
+
 ## December 27, 2026 · Strela Challenge
 
 [Kaggle standings](https://www.kaggle.com/competitions/strela-challenge/leaderboard) at 15:39 UTC · 193 of 286 teams · [public comparison](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03)

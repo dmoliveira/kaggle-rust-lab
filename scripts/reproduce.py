@@ -181,6 +181,9 @@ def main(argv=None):
         target = args.target_dir.resolve() if args.target_dir else root / "target"
         env = dict(
             os.environ,
+            TMPDIR=str(root),
+            TMP=str(root),
+            TEMP=str(root),
             RAYON_NUM_THREADS=str(args.threads),
             CARGO_TARGET_DIR=str(target),
             CARGO_BUILD_JOBS=os.getenv("CARGO_BUILD_JOBS", "2"),

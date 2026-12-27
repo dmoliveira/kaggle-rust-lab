@@ -261,5 +261,137 @@
         "url": "https://www.kaggle.com/competitions/strela-challenge/discussion/771983"
       }
     ]
+  },
+  {
+    "id": "house-04",
+    "competition": "house-prices-advanced-regression-techniques",
+    "title": "House Prices",
+    "date": "2026-12-27",
+    "metric": "RMSLE",
+    "direction": "lower",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T15:57Z",
+    "publicLeader": 0.0,
+    "place": 604,
+    "teams": 4215,
+    "precision": 5,
+    "split": "Five folds per seed, with seeds 42, 73 and 101. The first row, 42/5, was reserved before model selection. The other folds overlap with development. Every validation home counts. We report root mean squared log error with log1p. Using log instead changed each mean by less than 0.000001.",
+    "learning": "The blend led on average, then lost to TabRivet on the reserved split. We submitted just the two independent entries. Kaggle uses the full test set here. Several teams display 0.00000. We are 0.01379 above the separate 0.10616 result reported by Feiyang Chen, whose method is documented.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "Three shared neural ensembles with Huber loss",
+        "scores": [
+          0.108143729,
+          0.1048498927,
+          0.1464594673,
+          0.1207432754,
+          0.1074879186,
+          0.0989432964,
+          0.1369624332,
+          0.1098562307,
+          0.1402562274,
+          0.1098397924,
+          0.0995304857,
+          0.1111709444,
+          0.1156347657,
+          0.0863066732,
+          0.1669229335
+        ],
+        "mean": 0.1175405377,
+        "sd": 0.0212756243,
+        "publicScore": 0.12464,
+        "privateScore": null,
+        "seconds": 18.92323,
+        "peakMiB": 11.875
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Two support vector regressors and histogram gradient boosting",
+        "scores": [
+          0.1112281336,
+          0.1058726412,
+          0.1414540305,
+          0.1137206504,
+          0.108219515,
+          0.1030922519,
+          0.1310424757,
+          0.1074172877,
+          0.1303659366,
+          0.1132667142,
+          0.0928216346,
+          0.1152764742,
+          0.1148505309,
+          0.0950790696,
+          0.152676119
+        ],
+        "mean": 0.1157588977,
+        "sd": 0.0165624481,
+        "publicScore": 0.11995,
+        "privateScore": null,
+        "seconds": 31.47084,
+        "peakMiB": 29.0625
+      }
+    ],
+    "foldLabels": [
+      "42/5",
+      "42/1",
+      "42/2",
+      "42/3",
+      "42/4",
+      "73/5",
+      "73/1",
+      "73/2",
+      "73/3",
+      "73/4",
+      "101/5",
+      "101/1",
+      "101/2",
+      "101/3",
+      "101/4"
+    ],
+    "ongoing": true,
+    "blends": [
+      {
+        "name": "Blend · validation only",
+        "method": "25% TabRivet and 75% Scikit-learn in Rust in log space",
+        "scores": [
+          0.1094136341,
+          0.1044362022,
+          0.141971391,
+          0.1144755623,
+          0.107153217,
+          0.1008940753,
+          0.1317826157,
+          0.1068283917,
+          0.132132049,
+          0.1115859011,
+          0.0930699031,
+          0.1133747998,
+          0.1141784742,
+          0.0916462964,
+          0.1554751246
+        ],
+        "mean": 0.1152278425,
+        "sd": 0.0178321014,
+        "publicScore": null,
+        "privateScore": null,
+        "validationOnly": true
+      }
+    ],
+    "references": [
+      {
+        "label": "TR#14",
+        "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/14"
+      },
+      {
+        "label": "SK#757",
+        "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/757"
+      },
+      {
+        "label": "Feiyang Chen’s write-up",
+        "url": "https://chen-feiyang.github.io/posts/hpart/"
+      }
+    ]
   }
 ]

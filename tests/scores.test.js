@@ -171,3 +171,35 @@ test('weight cancellation survives the exact binary64 rounding boundary', () => 
   assert.equal(weightCheck(-276).product, Number.MIN_VALUE);
   for (const x of [NaN, -341, 1, -200.5, '5']) assert.throws(() => weightCheck(x));
 });
+
+const { midpoints, compareMisses } = require('../docs/assets/prices.js');
+
+test('the price example minimizes expected loss on each scale', () => {
+  const midpoint = midpoints(0.5);
+  assert.equal(midpoint.amount, 54);
+  assert.ok(Math.abs(midpoint.logarithmic - Math.sqrt(1000) + 1) < 1e-13);
+  for (const s of [0, 0.01, 0.3, 0.5, 0.95, 1]) {
+    const { amount, logarithmic, ordinary, spread } = midpoints(s);
+    const loss = (guess, fn) =>
+      Math.hypot(Math.sqrt(1 - s) * (fn(guess) - fn(9)), Math.sqrt(s) * (fn(guess) - fn(99)));
+    assert.ok(logarithmic <= amount);
+    assert.ok(loss(amount, Number) <= loss(logarithmic, Number));
+    assert.ok(Math.abs(loss(amount, Math.log1p) - ordinary) < 1e-14);
+    assert.ok(Math.abs(loss(logarithmic, Math.log1p) - spread) < 1e-14);
+    assert.ok(spread <= ordinary);
+  }
+  for (const invalid of [-0.1, NaN, Infinity, 1.001]) assert.throws(() => midpoints(invalid));
+});
+
+test('different price metrics reverse the ranking and tie at different amounts', () => {
+  for (const [miss, winner, logWinner] of [
+    [0, 'B', 'B'], [1, 'Tie', 'B'], [50, 'A', 'B'], [10000, 'A', 'Tie'], [12000, 'A', 'A'],
+  ]) {
+    const d = compareMisses(miss);
+    assert.equal(d.rawWinner, winner);
+    assert.equal(d.logWinner, logWinner);
+    assert.ok(Math.abs(d.log[1] - (Math.log1p(9999 + miss) - Math.log1p(9999)) / 2) < 1e-14);
+  }
+  assert.throws(() => compareMisses(-1));
+  assert.throws(() => compareMisses(NaN));
+});
