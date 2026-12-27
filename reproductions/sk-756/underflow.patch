@@ -1,0 +1,426 @@
+diff --git a/src/metrics/regression_stats.rs b/src/metrics/regression_stats.rs
+index 0f14ff0ac5e27c9f7ffb1730e3c178165bab56ed..294e23cfd4886c590a279dfbc80cc6baef1e77e5 100644
+--- a/src/metrics/regression_stats.rs
++++ b/src/metrics/regression_stats.rs
+@@ -23,6 +23,132 @@ fn finite_nonnegative(v: f64) -> bool {
+     v.is_finite() & (v >= 0.)
+ }
+
++// Scalar energy = value * 2^shift. Keep the ordinary f64 fast path and
++// the established overflow policy. Store an exponent only for the tiny tail.
++#[derive(Clone, Copy, Debug, Default)]
++struct Energy(f64, i32);
++
++#[cfg(feature = "serde")]
++fn ordinary(shift: &i32) -> bool {
++    *shift == 0
++}
++
++impl Energy {
++    fn valid(self) -> bool {
++        (self.1 == 0 && finite_nonnegative(self.0))
++            || ((-3222..-1022).contains(&self.1) && (1.0..2.0).contains(&self.0))
++    }
++
++    // Positive finite input, including subnormal numbers.
++    #[inline]
++    fn split(x: f64) -> (f64, i32) {
++        let (x, k) = if x < f64::MIN_POSITIVE {
++            (x * 18_014_398_509_481_984., -54)
++        } else {
++            (x, 0)
++        };
++        let bits = x.to_bits();
++        (
++            f64::from_bits((bits & ((1_u64 << 52) - 1)) | (1023_u64 << 52)),
++            ((bits >> 52) as i32) - 1023 + k,
++        )
++    }
++
++    fn parts(self) -> (f64, i32) {
++        let (a, e) = Self::split(self.0);
++        (a, e + self.1)
++    }
++
++    fn normal(m: f64, e: i32) -> Self {
++        let (a, k) = Self::split(m);
++        let q = k + e;
++        if q >= -1022 {
++            Self(a * 2_f64.powi(q), 0)
++        } else {
++            Self(a, q)
++        }
++    }
++
++    #[inline]
++    fn weighted(w: f64, d: f64) -> Self {
++        let plain = w * d * d;
++        if plain < f64::MIN_POSITIVE && d != 0. && w > 0. {
++            Self::tiny(w, d.abs())
++        } else {
++            Self(plain, 0)
++        }
++    }
++
++    #[cold]
++    fn tiny(w: f64, d: f64) -> Self {
++        let (a, i) = Self::split(w);
++        let (b, j) = Self::split(d);
++        Self::normal(a * b * b, i + 2 * j)
++    }
++
++    #[inline]
++    fn plus(self, other: Self) -> Self {
++        if (self.1 | other.1) == 0 {
++            return Self(self.0 + other.0, 0);
++        }
++        self.add_tiny(other)
++    }
++
++    #[cold]
++    fn add_tiny(self, other: Self) -> Self {
++        if self.0 == 0. || !other.0.is_finite() {
++            return other;
++        }
++        if other.0 == 0. || !self.0.is_finite() {
++            return self;
++        }
++        let (a, i) = self.parts();
++        let (b, j) = other.parts();
++        let top = i.max(j);
++        Self::normal(Self::rescale(a, i - top) + Self::rescale(b, j - top), top)
++    }
++
++    fn rescale(m: f64, k: i32) -> f64 {
++        if k < -1075 {
++            return 0.;
++        }
++        if k < -1022 {
++            return (m * 2_f64.powi(k + 1022)) * f64::MIN_POSITIVE;
++        }
++        if k > 1023 {
++            return f64::INFINITY;
++        }
++        m * f64::from_bits(((k + 1023) as u64) << 52)
++    }
++
++    fn divide(self, other: Self, root: bool) -> f64 {
++        if self.0 == 0. || other.0 == 0. {
++            return self.0 / other.0;
++        }
++        if (self.1 | other.1) == 0 {
++            let v = self.0 / other.0;
++            if !root {
++                return v;
++            }
++            if v.is_normal() {
++                return v.sqrt();
++            }
++        }
++        let (a, i) = self.parts();
++        let (b, j) = other.parts();
++        let (m, k) = Self::split(a / b);
++        let q = i - j + k;
++        if root {
++            Self::rescale(
++                (if q & 1 != 0 { m * 2. } else { m }).sqrt(),
++                q.div_euclid(2),
++            )
++        } else {
++            Self::rescale(m, q)
++        }
++    }
++}
++
+ // Keep the mean relative to the first nonzero-weight value. A large
+ // constant offset then cancels before any small increments are added.
+ #[derive(Clone, Copy, Debug, Default, PartialEq)]
+@@ -31,17 +157,31 @@ struct Moments {
+     base: f64,
+     offset: f64,
+     scatter: f64,
++    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "ordinary"))]
++    scatter_shift: i32,
+ }
+
+ impl Moments {
++    fn scatter(&self) -> Energy {
++        Energy(self.scatter, self.scatter_shift)
++    }
++
+     fn is_valid(&self) -> bool {
+-        self.base.is_finite() & self.offset.is_finite() & finite_nonnegative(self.scatter)
++        self.base.is_finite() & self.offset.is_finite() & self.scatter().valid()
+     }
+
+-    fn merge(&mut self, other: Self, fraction: f64, correction: f64) {
++    fn merge<const CAREFUL: bool>(&mut self, other: Self, fraction: f64, correction: f64) {
+         let d = (other.base - self.base) + (other.offset - self.offset);
+         self.offset += fraction * d;
+-        self.scatter += other.scatter + correction * d * d;
++        if !CAREFUL {
++            self.scatter += other.scatter + correction * d * d;
++            return;
++        }
++        let total = self
++            .scatter()
++            .plus(other.scatter().plus(Energy::weighted(correction, d)));
++        self.scatter = total.0;
++        self.scatter_shift = total.1;
+     }
+ }
+
+@@ -55,17 +195,23 @@ struct Output {
+     under: f64,
+     over: f64,
+     squared: f64,
++    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "ordinary"))]
++    squared_shift: i32,
+     relative: f64,
+ }
+
+ impl Output {
++    fn squared(&self) -> Energy {
++        Energy(self.squared, self.squared_shift)
++    }
++
+     #[inline]
+     fn validate(&self) -> Result<()> {
+         let valid = self.truth.is_valid()
+             & self.error.is_valid()
+             & finite_nonnegative(self.under)
+             & finite_nonnegative(self.over)
+-            & finite_nonnegative(self.squared)
++            & self.squared().valid()
+             & finite_nonnegative(self.relative);
+         if !valid {
+             return Err("regression summary overflow; rescale targets or weights");
+@@ -73,8 +219,13 @@ impl Output {
+         Ok(())
+     }
+
+-    fn observation(y: f64, p: f64, w: f64) -> Self {
++    fn observation<const CAREFUL: bool>(y: f64, p: f64, w: f64) -> Self {
+         let d = y - p;
++        let e = if CAREFUL {
++            Energy::weighted(w, d)
++        } else {
++            Energy(w * d * d, 0)
++        };
+         Self {
+             truth: Moments {
+                 base: y,
+@@ -86,32 +237,48 @@ impl Output {
+             },
+             under: w * d.max(0.),
+             over: w * (-d).max(0.),
+-            squared: w * d * d,
++            squared: e.0,
++            squared_shift: e.1,
+             relative: (w * d.abs()) / y.abs().max(f64::EPSILON),
+         }
+     }
+-    fn merge(&mut self, other: Self, fraction: f64, correction: f64) {
+-        self.truth.merge(other.truth, fraction, correction);
+-        self.error.merge(other.error, fraction, correction);
++    fn merge<const CAREFUL: bool>(&mut self, other: Self, fraction: f64, correction: f64) {
++        self.truth
++            .merge::<CAREFUL>(other.truth, fraction, correction);
++        self.error
++            .merge::<CAREFUL>(other.error, fraction, correction);
+         self.under += other.under;
+         self.over += other.over;
+-        self.squared += other.squared;
+         self.relative += other.relative;
++        if !CAREFUL {
++            self.squared += other.squared;
++            return;
++        }
++        let total = self.squared().plus(other.squared());
++        self.squared = total.0;
++        self.squared_shift = total.1;
+     }
+
+     // Check even excluded rows, but skip their residuals: two finite
+     // values can have a difference outside the range of f64.
+     #[inline]
+-    fn observe(&mut self, y: f64, p: f64, weight: f64, mass: f64, fraction: f64) -> Result<()> {
++    fn observe<const CAREFUL: bool>(
++        &mut self,
++        y: f64,
++        p: f64,
++        weight: f64,
++        mass: f64,
++        fraction: f64,
++    ) -> Result<()> {
+         if !(y.is_finite() & p.is_finite()) {
+             return Err("expected finite observations and predictions");
+         }
+         if weight > 0. {
+-            let row = Self::observation(y, p, weight);
++            let row = Self::observation::<CAREFUL>(y, p, weight);
+             if mass == 0. {
+                 *self = row;
+             } else {
+-                self.merge(row, fraction, mass * fraction);
++                self.merge::<CAREFUL>(row, fraction, mass * fraction);
+             }
+         }
+         Ok(())
+@@ -120,7 +287,7 @@ impl Output {
+     #[inline]
+     fn try_merge(&mut self, other: Self, fraction: f64, correction: f64) -> Result<()> {
+         let mut next = *self;
+-        next.merge(other, fraction, correction);
++        next.merge::<true>(other, fraction, correction);
+         next.validate()?;
+         *self = next;
+         Ok(())
+@@ -189,10 +356,51 @@ impl RegressionStats {
+         )
+     }
+
++    // All added energies are nonnegative. Retain the fast reduction for
++    // ordinary batches. Replay a batch if a scatter or sum is close to zero.
++    // 2^-900 leaves margin for below-range terms across a usize of rows.
+     fn from_views(
+         y: ArrayView2<'_, f64>,
+         p: ArrayView2<'_, f64>,
+         w: Option<&Vector>,
++    ) -> Result<Self> {
++        let fast = Self::from_views_inner::<false>(y, p, w)?;
++        const LIMIT: f64 = f64::from_bits((1023 - 900) << 52);
++        if fast.mass > 0. {
++            for (j, o) in fast.outputs.iter().enumerate() {
++                if o.squared >= LIMIT && o.truth.scatter >= LIMIT && o.error.scatter >= LIMIT {
++                    continue;
++                }
++                // A zero can also be exact. Scan the affected column before repeating
++                // the reduction for a perfect prediction, fixed bias or constant target.
++                let suspect = (o.squared > 0. && o.squared < LIMIT)
++                    || (o.truth.scatter > 0. && o.truth.scatter < LIMIT)
++                    || (o.error.scatter > 0. && o.error.scatter < LIMIT)
++                    || y.column(j)
++                        .iter()
++                        .zip(p.column(j))
++                        .enumerate()
++                        .any(|(i, (&v, &u))| {
++                            if w.is_some_and(|weight| weight[i] == 0.) {
++                                return false;
++                            }
++                            let d = v - u;
++                            (o.squared == 0. && d != 0.)
++                                || (o.truth.scatter == 0. && v != o.truth.base)
++                                || (o.error.scatter == 0. && d != o.error.base)
++                        });
++                if suspect {
++                    return Self::from_views_inner::<true>(y, p, w);
++                }
++            }
++        }
++        Ok(fast)
++    }
++
++    fn from_views_inner<const CAREFUL: bool>(
++        y: ArrayView2<'_, f64>,
++        p: ArrayView2<'_, f64>,
++        w: Option<&Vector>,
+     ) -> Result<Self> {
+         if y.is_empty() || y.dim() != p.dim() {
+             return Err("expected matching nonempty regression arrays");
+@@ -221,7 +429,7 @@ impl RegressionStats {
+             let mut summary = Output::default();
+             for (i, (&v, &u)) in a.iter().zip(b).enumerate() {
+                 let (weight, mass, fraction) = step(i, state.mass);
+-                summary.observe(v, u, weight, state.mass, fraction)?;
++                summary.observe::<CAREFUL>(v, u, weight, state.mass, fraction)?;
+                 state.mass = mass;
+             }
+             *out = summary;
+@@ -229,7 +437,7 @@ impl RegressionStats {
+             for (i, (a, b)) in y.rows().into_iter().zip(p.rows()).enumerate() {
+                 let (weight, mass, fraction) = step(i, state.mass);
+                 for ((&v, &u), out) in a.iter().zip(b).zip(&mut state.outputs) {
+-                    out.observe(v, u, weight, state.mass, fraction)?;
++                    out.observe::<CAREFUL>(v, u, weight, state.mass, fraction)?;
+                 }
+                 state.mass = mass;
+             }
+@@ -259,7 +467,7 @@ impl RegressionStats {
+         if !y.is_finite() || !predicted.is_finite() {
+             return Err("expected finite observations and predictions");
+         }
+-        let row = Output::observation(y, predicted, 1.);
++        let row = Output::observation::<true>(y, predicted, 1.);
+         if self.mass == 0. || self.outputs.len() != 1 {
+             return self.merge_outputs(1, 1., &[row]);
+         }
+@@ -319,11 +527,11 @@ impl RegressionStats {
+             } else {
+                 // Preflight every column before writing any, without a scratch vector.
+                 for (mut next, &b) in self.outputs.iter().copied().zip(outputs) {
+-                    next.merge(b, fraction, correction);
++                    next.merge::<true>(b, fraction, correction);
+                     next.validate()?;
+                 }
+                 for (a, &b) in self.outputs.iter_mut().zip(outputs) {
+-                    a.merge(b, fraction, correction);
++                    a.merge::<true>(b, fraction, correction);
+                 }
+             }
+         }
+@@ -350,23 +558,20 @@ impl RegressionStats {
+                     (q * out.under + (1. - q) * out.over) / self.mass
+                 }
+                 Pinball(_) => return Err("expected a quantile in [0, 1]"),
+-                Mse => out.squared / self.mass,
+-                Rmse => (out.squared / self.mass).sqrt(),
++                Mse => out.squared().divide(Energy(self.mass, 0), false),
++                Rmse => out.squared().divide(Energy(self.mass, 0), true),
+                 Mape => out.relative / self.mass,
+                 R2 | ExplainedVariance => {
+                     let loss = if metric == R2 {
+-                        out.squared
++                        out.squared()
+                     } else {
+-                        out.error.scatter
++                        out.error.scatter()
+                     };
+-                    let total = out.truth.scatter;
+-                    if !loss.is_finite() || !total.is_finite() {
+-                        return Err("regression scatter overflow");
+-                    }
+-                    if total == 0. && force_finite {
+-                        f64::from(loss == 0.)
++                    let total = out.truth.scatter();
++                    if total.0 == 0. && force_finite {
++                        f64::from(loss.0 == 0.)
+                     } else {
+-                        1. - loss / total
++                        1. - loss.divide(total, false)
+                     }
+                 }
+             };
+@@ -407,7 +612,21 @@ impl RegressionStats {
+         ) {
+             return Err("variance weighting requires R2 or explained variance");
+         }
+-        let weights = Vector::from_iter(self.outputs.iter().map(|o| o.truth.scatter));
++        // Preserve relative variances even when every scatter is subnormal.
++        let max_shift = self
++            .outputs
++            .iter()
++            .filter(|o| o.truth.scatter > 0.)
++            .map(|o| o.truth.scatter().parts().1)
++            .max()
++            .unwrap_or(0);
++        let weights = Vector::from_iter(self.outputs.iter().map(|o| {
++            if o.truth.scatter == 0. {
++                return 0.;
++            }
++            let (m, k) = o.truth.scatter().parts();
++            Energy::rescale(m, k - max_shift)
++        }));
+         self.average(
+             metric,
+             force_finite,

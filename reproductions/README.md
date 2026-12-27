@@ -57,6 +57,8 @@ For a candidate revision, repeat in a fresh directory using its commit in the fe
 
 One case makes the distinction between an underflowing intermediate value and a representable result explicit. Use targets of ±2⁻⁴⁰⁰, reverse the predictions and assign equal weights of 2⁻³⁰⁰. Each weighted square is 2⁻¹⁰⁹⁸, below the smallest positive binary64 number. The weighted mean square is **2⁻⁷⁹⁸**, a normal binary64 result. Multiplying every sample weight by the same positive factor should leave this mean unchanged. [Try the scale experiment](https://dmoliveira.github.io/kaggle-rust-lab/scale.html).
 
+The [prototype and timing study](sk-756/) includes the patch, both builds, all eleven outcomes and 640 measurements. Run both variants with `python3 scripts/check_underflow.py --output underflow-run.json` from the lab root.
+
 ## Check the proposed TabRivet correlation metric
 
 The [six reference tests](checks/tr_13.rs) exercise TabRivet's current weighted error report. A separate calculation supplies the proposed signed Pearson correlation for [TR-13](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/13). The current API returns RMSE, MAE and R². The tests distinguish what the library already produces from the proposed result.
