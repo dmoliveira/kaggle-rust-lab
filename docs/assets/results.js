@@ -115,6 +115,11 @@ function resultCard(r) {
   for (const m of r.models) models.append(modelPanel(r, m));
   box.append(models);
   for (const m of r.blends || []) box.append(modelPanel(r, m, true));
+  for (const m of r.otherEntries || []) {
+    const extra = modelPanel(r, m);
+    extra.classList.add('entry-other');
+    box.append(extra);
+  }
   const protocol = tag('p', r.split);
   protocol.className = 'entry-protocol';
   box.append(protocol, tag('p', r.learning));
@@ -127,7 +132,7 @@ function resultCard(r) {
     ];
     const table = tag('table', '');
     const head = table.createTHead().insertRow();
-    for (const text of [r.foldLabels ? 'Seed/fold' : 'Fold', ...evaluated.map((m) => m.name)]) head.append(tag('th', text));
+    for (const text of [r.foldHeading || (r.foldLabels ? 'Seed/fold' : 'Fold'), ...evaluated.map((m) => m.name)]) head.append(tag('th', text));
     const body = table.createTBody();
     r.models[0].scores.forEach((_, i) => {
       const row = body.insertRow();
@@ -155,7 +160,7 @@ function resultCard(r) {
   return box;
 }
 function bestOnBoard(r) {
-  const scored = [...r.models, ...(r.blends || [])].filter((m) => Number.isFinite(m.publicScore));
+  const scored = [...r.models, ...(r.blends || []), ...(r.otherEntries || [])].filter((m) => Number.isFinite(m.publicScore));
   const sign = r.direction === 'higher' ? 1 : -1;
   if (!scored.length) return null;
   const best = Math.max(...scored.map((m) => m.publicScore * sign)) * sign;
@@ -184,7 +189,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=d63d5416e5d7');
+  const response = await fetch('data/results.json?v=6a1f5affa26b');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

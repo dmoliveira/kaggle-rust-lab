@@ -1,0 +1,50 @@
+.article figure { border: 1px solid var(--line); border-radius: 14px; font-size: 16px; }
+.settings, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.settings label { display: block; font-weight: 620; }
+.settings input, .settings select { display: block; width: 100%; margin: 4px 0; min-width: 0; font-size: 16px; }
+.settings input { padding: 0; accent-color: var(--sea); }
+.settings output { color: var(--sea); font: bold 16px var(--mono); }
+.instrument { background: var(--bg); padding: 12px 16px; border-radius: 9px; margin: 12px 0; }
+.instrument > div:first-child, .legend { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 10px; }
+.article figure small, .article figure caption { color: var(--muted); font-size: 14px; }
+.stems { display: flex; position: relative; justify-content: space-around; margin-top: 11px; height: 106px; }
+.stems:before { content: ''; position: absolute; height: 1px; background: #829897; top: 50%; width: 100%; }
+.stems span { position: relative; padding: 0 8px; border-radius: 5px; color: white; font: 700 16px/1.6 var(--mono); }
+.positive { background: var(--ink); align-self: flex-start; }
+.negative { background: var(--ink); align-self: flex-end; }
+.stems span:after { content: ''; position: absolute; left: calc(50% - 2px); width: 4px; height: 28px; background: inherit; }
+.positive:after { top: 100%; }
+.negative:after { bottom: 100%; }
+.unused { background: #efeee6; }
+.unused .stems span { background: #626f72; }
+#common { display: block; font: 650 16px/1.65 var(--mono); }
+.bar { height: 21px; border-radius: 5px; overflow: hidden; margin: 14px 0 7px; background: var(--sea); }
+.bar i { display: block; background: var(--rust); height: 100%; width: 25%; }
+.legend span { color: var(--rust); }
+.legend span + span { color: var(--sea); }
+.article figure p { margin: 14px 0 9px; line-height: 1.5; }
+.article figure code { white-space: normal; font: 600 14px/1.5 var(--mono); }
+#history table { width: 100%; text-align: right; font: 15px/1.5 var(--mono); border-collapse: collapse; }
+#history caption { margin-top: 10px; text-align: left; }
+#history caption, #history th { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+#history th:first-child { text-align: left; }
+#history th, #history td { padding: 9px 5px; border-bottom: 1px solid var(--line); }
+#history tr > :nth-child(4) { color: var(--rust); }
+#history tr > :nth-child(5) { color: var(--sea); }
+#history .watch { font-weight: bold; background: #e4f1e9; }
+#restore { color: var(--sea); font-weight: 600; }
+@media(max-width: 640px) {
+  .article figure { padding: 12px; font-size: 15px; }
+  .settings { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pair { gap: 7px; }
+  .instrument { padding: 9px; }
+  .instrument b, .instrument small, #common { font-size: 13px; }
+  #history table { font-size: 13px; }
+  #history th, #history td { padding: 8px 3px; }
+}
+@media(max-width: 400px) {
+  #history table { font-size: 12px; }
+  #history th, #history td { padding: 7px 2px; }
+  #history thead th { width: 20%; }
+  .legend { font-size: 14px; }
+}

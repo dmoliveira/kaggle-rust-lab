@@ -29,8 +29,9 @@ The table compares each Rust library with **first place on the same public leade
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92565 | — | 0.00273 |
 | [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
+| [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 5.01451 | — | 4.20703 |
 
-Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
+Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. Each library column shows its best individual submission. The combined column covers blends and ensembles.
 
 A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json)
 
@@ -83,6 +84,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Zero calibration error, 25 points off](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html)** · Change four delivery outcomes to separate event probabilities from confidence. Then remove a pair of related observations to see an AUC comparison reverse.
 
+**[Two instruments, the same error](https://dmoliveira.github.io/kaggle-rust-lab/devices.html)** · Keep the RMSE fixed and change how much comes from calibration. Move one reading in time to catch a feature that sees the future.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |
@@ -105,6 +108,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Rescaling a continuous target can turn eight cross-fitted encodings and eight query values into NaNs. | [Scikit-learn in Rust #761](https://github.com/dmoliveira/scikit-learn-in-rust/issues/761) |
 | Restoring each meter’s starting reading preserves RMSE while R² rises from −0.2 to 0.990083. | [TabRivet #19](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19) |
 | A large common offset changes a two-row Ridge slope from 1/2 to 1/3 in a single batch. | [Scikit-learn in Rust #762](https://github.com/dmoliveira/scikit-learn-in-rust/issues/762) |
+| Two sets of measurements have the same RMSE, MAE and R². Only one has a fixed bias for each instrument. | [TabRivet #20](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20) |
+| A valid panel split still allows a global moving average to carry a future reading into the past. | [Scikit-learn in Rust #763](https://github.com/dmoliveira/scikit-learn-in-rust/issues/763) |
 
 ## 🧪 Reproduce a comparison
 

@@ -870,6 +870,7 @@ footer {
 .entry-model dl div:first-child dd {
   font-size: 17px;
 }
+.entry-card .entry-other,
 .entry-card .entry-blend {
   margin-top: 12px;
   background: #eef1f1;

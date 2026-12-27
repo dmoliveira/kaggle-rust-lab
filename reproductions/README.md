@@ -141,3 +141,13 @@ python3 scripts/reproduce.py TR-19 SK-762
 [TR-19](known_offset.rs) uses four synthetic meters to show why a known starting reading must travel with each row. Restoring the readings preserves both RMSE and MAE while R² changes. Reversing the readings produces four finite outputs with a much larger error. [Try the four settings](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#meter-demo).
 
 [SK-762](ridge_origin.rs) translates two adjacent inputs by powers of two. At 2⁵², both inputs remain distinct, while their mean falls between representable values. The single batch returns a slope of 1/3. Merging two singletons returns the exact reference to the displayed precision, 1/2.
+
+## Diagnose repeated measurements and isolate their histories
+
+~~~sh
+python3 scripts/reproduce.py TR-20 SK-763
+~~~
+
+[TR-20](group_error.rs) measures error within each instrument and between instruments. Three predictors score the same on the standard regression metrics. Only the first has zero variation within an instrument. The fixture includes unequal weights and a group with no positive weight.
+
+[SK-763](panel_filter.rs) holds out two instruments and filters readings with a half-life of one tick. A global filter can bring both an unrelated instrument and a future observation into the result. The reference updates each instrument in time order and returns results in input order. These are independent examples of requested features.

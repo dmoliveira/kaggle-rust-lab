@@ -193,7 +193,7 @@ class TestSurvey(unittest.TestCase):
                 values = [m["publicScore"] for m in models if m.get("publicScore") is not None]
                 return opt(values) if values else None
             self.assertEqual(cells[5], display(best(row.get("blends", []))))
-            winner = best(row["models"] + row.get("blends", []))
+            winner = best(row["models"] + row.get("blends", []) + row.get("otherEntries", []))
             if winner is not None:
                 self.assertEqual(opt(winner, row["publicLeader"]), row["publicLeader"])
                 self.assertEqual(cells[6], display(abs(winner - row["publicLeader"])))
@@ -229,7 +229,7 @@ class TestSurvey(unittest.TestCase):
             if "foldLabels" in r:
                 self.assertEqual(len(r["foldLabels"]), folds[0])
                 self.assertEqual(len(set(r["foldLabels"])), folds[0])
-            for m in r["models"] + r.get("blends", []):
+            for m in r["models"] + r.get("blends", []) + r.get("otherEntries", []):
                 self.assertTrue(m["name"].strip())
                 if m in r.get("blends", []):
                     self.assertNotIn(m["name"], {"TabRivet", "Scikit-learn in Rust"})
@@ -250,7 +250,7 @@ class TestSurvey(unittest.TestCase):
                     self.assertTrue(math.isfinite(m["privateScore"]))
                     self.assertIsNotNone(r.get("privateWinner"))
             if r.get("publicScoresOnly"):
-                for m in r["models"] + r.get("blends", []):
+                for m in r["models"] + r.get("blends", []) + r.get("otherEntries", []):
                     self.assertEqual(set(m), {"name", "publicScore", "privateScore"})
                     if m["name"] in r.get("unsubmitted", []):
                         self.assertIsNone(m["publicScore"])
@@ -298,7 +298,7 @@ class TestSurvey(unittest.TestCase):
         self.assertEqual(parser.ids, [row["id"] for row in rows])
         for row in rows:
             section = text.split(f'id="{row["id"]}"')[1].split("</article>")[0]
-            for model in row["models"] + row.get("blends", []):
+            for model in row["models"] + row.get("blends", []) + row.get("otherEntries", []):
                 if model.get("publicScore") is not None:
                     expected = format(model["publicScore"], f'.{row["precision"]}f')
                     self.assertIn(f"{model['name']} <b>{expected}</b>", section)
@@ -320,6 +320,9 @@ class TestSurvey(unittest.TestCase):
             "calibration.html",
             "assets/calibration.css",
             "assets/calibration.js",
+            "devices.html",
+            "assets/devices.js",
+            "assets/devices.css",
             "offset.html",
             "assets/offset.css",
             "assets/offset.js",

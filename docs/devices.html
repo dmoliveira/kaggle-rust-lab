@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two instruments, the same error · Kaggle Rust Lab</title>
+    <meta name="description" content="Move the errors between two instruments, then catch a moving average using a future reading. Two synthetic experiments from the Rust library issue trackers.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/devices.css?v=0809cc4a8b35">
+    <script defer src="assets/devices.js?v=c8731dd5e96f"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 10 &nbsp; / &nbsp; Repeated measurements &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Two instruments, the same error</h1>
+      <p class="standfirst">Every reading misses by two units. One instrument is always high. The other alternates between high and low. Which one would you recalibrate?</p>
+      <div class="jump"><a href="#split">Split the error</a><a href="#clock">Change a future reading</a><a href="#run">Run both in Rust</a></div>
+      <section id="split">
+        <h2>What does a score of two hide?</h2>
+        <p>Instrument A measures 4 and 8. Instrument B measures 40 and 80. The signs below show the prediction minus the measurement. Change the pattern, keeping the size of every error fixed.</p>
+        <figure id="groups">
+          <figcaption>01 &nbsp; / &nbsp; Where the squared error goes</figcaption>
+          <div class="settings">
+            <label>Error pattern
+              <select id="pattern">
+                <option value="mixed">One of each</option>
+                <option value="fixed">Both fixed</option>
+                <option value="moving">Both alternate</option>
+              </select>
+            </label>
+            <label>Weight per B reading &nbsp; <output id="mass" for="weight">3</output>
+              <input type="range" id="weight" min="0" max="8" step="1" value="3">
+            </label>
+          </div>
+          <div class="pair">
+            <div class="instrument">
+              <div><b>Instrument A</b><small>Weight 1 each</small></div>
+              <div class="stems"><span id="e0" class="positive">+2</span><span id="e1" class="positive">+2</span></div>
+            </div>
+            <div class="instrument" id="instrument-b">
+              <div><b>Instrument B</b><small id="b-mass">Weight 3 each</small></div>
+              <div class="stems"><span id="e2" class="positive">+2</span><span id="e3" class="negative">−2</span></div>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <strong id="common">RMSE 2.00 · MAE 2.00 · R² 0.995282</strong>
+            <div class="bar" aria-hidden="true"><i id="share"></i></div>
+            <div class="legend"><span>Fixed offsets <b id="bias">25.0%</b></span><span>Within instruments <b id="variation">75.0%</b></span></div>
+            <p id="diagnosis">A has a fixed offset. B is right on average.</p>
+            <small>In squared units, <code id="identity">1.000² + 1.732² ≈ 2.000²</code>.</small>
+          </div>
+          <noscript>Enable JavaScript to adjust both examples. The values shown here match the Rust examples.</noscript>
+        </figure>
+        <p>For each instrument, find its average signed error. Subtract that average from each of its errors. The remaining deviations add up to zero within the instrument when you use the same weights. Squaring and adding gives an exact split into the squared offsets and the squared deviations. Take the square root only at the end.</p>
+        <p>In the starting example, A contributes 1 × 2² twice. B contributes 3 × 2² twice. Eight of the 32 weighted squared units come from A’s offset. The other 24 are variation within B. Change B’s weight to one. Both contributions now have equal shares, and the RMSE is still two.</p>
+        <aside><strong>A diagnostic needs labels.</strong> We can estimate A’s offset on historical data. Using the errors on a held-out instrument to correct its predictions would give the model its answers. Test calibration on a separate group, using only what was available before prediction.</aside>
+        <p>The <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20">TabRivet example</a> adds a fifth row with a weight of zero. That instrument reads 9 and the prediction is 999. The row counts toward the audit, contributes no error and needs no average of its own.</p>
+      </section>
+      <section id="clock">
+        <h2>Could a future reading change the past?</h2>
+        <p>A file starts with two readings from A, 100 and 80. B and C are reserved for testing. B’s reading at time 4 arrives before its reading at time 2 in the file. Move the time 4 slider and watch the highlighted row.</p>
+        <figure id="history">
+          <figcaption>02 &nbsp; / &nbsp; File order versus each instrument’s own clock</figcaption>
+          <div class="settings">
+            <label>B at time 4 &nbsp; <output id="level" for="later">8</output>
+              <input type="range" id="later" min="0" max="100" step="1" value="8">
+            </label>
+            <label>Half-life &nbsp; <output id="half-label" for="half">1</output>
+              <input type="range" id="half" min="0.5" max="4" step="0.5" value="1">
+            </label>
+          </div>
+          <table>
+            <caption>Test readings in original file order</caption>
+            <thead><tr><th scope="col">Meter</th><th scope="col">Time</th><th scope="col">Input</th><th scope="col">File order</th><th scope="col">Own clock</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">B</th><td>4</td><td id="v333">8</td><td id="global333">49.000</td><td id="grouped333">6.000</td></tr>
+              <tr class="watch"><th scope="row">B</th><td>2</td><td id="v444">0</td><td id="global444">24.500</td><td id="grouped444">0.000</td></tr>
+              <tr><th scope="row">C</th><td>2</td><td id="v555">20</td><td id="global555">22.250</td><td id="grouped555">20.000</td></tr>
+              <tr><th scope="row">C</th><td>3</td><td id="v666">12</td><td id="global666">17.125</td><td id="grouped666">16.000</td></tr>
+            </tbody>
+          </table>
+          <p id="explain" aria-live="polite">At time 2 the file-order estimate for B is 24.500. Its time-ordered estimate stays at zero.</p>
+          <button id="restore" type="button">Reset readings</button>
+        </figure>
+        <p>The file-order average carries 90 from A into B, then mixes in 8 to get 49. It halves 49 again to get 24.5 for a reading that actually happened earlier. The training and test rows were correctly separated. The error entered in the next step.</p>
+        <p>Sort each instrument’s measurements by time, start a fresh average at its first reading and let the elapsed time determine how much history survives. With a half-life of one, a gap of two keeps one quarter of the old value. B’s new estimate is 0 × ¼ + 8 × ¾ = 6. Restore the original row order by key before scoring.</p>
+        <p>A useful test follows from that example. Remove every future reading and recompute. Every earlier feature should remain unchanged. Permuting whole instruments should leave each reading unchanged too.</p>
+      </section>
+      <section id="run">
+        <h2>Reproduce both examples</h2>
+        <p>Run this in the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">research checkout</a>. The two programs use invented measurements and pinned library revisions.</p>
+        <pre><code>python3 scripts/reproduce.py TR-20 SK-763</code></pre>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20">TabRivet #20</a> proposes separating the two sources of error. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/763">Scikit-learn in Rust #763</a> proposes a filter that respects group boundaries, time gaps and original row keys. Both examples describe proposed extensions.</p>
+      </section>
+    </main>
+    <footer><a href="offset.html">← Schedule Delay</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

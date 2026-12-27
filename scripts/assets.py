@@ -29,7 +29,7 @@ def summaries(rows):
         observed = row["boardAt"].replace("T", " ").replace("Z", " UTC")
         results = [("Public leader", row.get("publicLeader"))] + [
             (m["name"], m.get("publicScore"))
-            for m in row["models"] + row.get("blends", [])
+            for m in row["models"] + row.get("blends", []) + row.get("otherEntries", [])
         ]
         values = " · ".join(
             f"{html.escape(label)} <b>{score:.{precision}f}</b>"

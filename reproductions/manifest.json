@@ -244,6 +244,31 @@
         "2^52 batch=0.333333333 stats=0.333333333 merged=0.500000000 reversed=0.333333333"
       ],
       "sha256": "f71b6ffdbf1b133780c87399f1944abf9e7d569cb28d65724ba7c6d025afa9b5"
+    },
+    {
+      "id": "TR-20",
+      "example": "group_error",
+      "kind": "enhancement",
+      "summary": "Distinguish fixed group bias from within-group variation at equal RMSE",
+      "expected": [
+        "fixed RMSE=2.000 MAE=2.000 R2=0.995282 bias=2.000 variation=0.000",
+        "moving RMSE=2.000 MAE=2.000 R2=0.995282 bias=0.000 variation=2.000",
+        "mixed RMSE=2.000 MAE=2.000 R2=0.995282 bias=1.000 variation=1.732"
+      ],
+      "sha256": "cce09eb1ac3f97ab40266744c98b6310e43d04b6a06417c6432493997f2ca82f"
+    },
+    {
+      "id": "SK-763",
+      "example": "panel_filter",
+      "kind": "enhancement",
+      "summary": "Reset and reorder time-decayed features for unseen groups",
+      "expected": [
+        "id=333 t=4 global=49.000 grouped=6.000",
+        "id=444 t=2 global=24.500 grouped=0.000",
+        "id=555 t=2 global=22.250 grouped=20.000",
+        "id=666 t=3 global=17.125 grouped=16.000"
+      ],
+      "sha256": "d3d558562f7fba4c93066bfc30147d10949ed2df0ff1cac1fa549c7f9ce5cdf3"
     }
   ]
 }

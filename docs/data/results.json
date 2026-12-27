@@ -747,6 +747,7 @@
   },
   {
     "id": "delay-09",
+    "foldHeading": "Window",
     "competition": "schedule-delay",
     "title": "Schedule Delay",
     "date": "2026-12-27",
@@ -829,6 +830,55 @@
       {
         "label": "Restoring the baseline",
         "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19"
+      }
+    ]
+  },
+  {
+    "id": "thermal-10",
+    "competition": "sefixzaglotask",
+    "title": "GPU Hotspot",
+    "date": "2026-12-27",
+    "metric": "RMSE (°C)",
+    "direction": "lower",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T18:01Z",
+    "publicLeader": 0.80748,
+    "place": 9,
+    "teams": 16,
+    "precision": 5,
+    "split": "The public board covers about 30% of test devices. Scikit-learn in Rust produced both entries. We evaluated TabRivet locally. The implementation and validation details stay private.",
+    "learning": "Our best entry lowered RMSE by 0.03661 °C compared with our other entry. Eighth place scored 1.45391, a gap of 3.56060 °C. The board gives us a score to beat. It does not establish how the leaders got there.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "publicScore": null,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "publicScore": 5.01451,
+        "privateScore": null
+      }
+    ],
+    "publicScoresOnly": true,
+    "unsubmitted": [
+      "TabRivet"
+    ],
+    "references": [
+      {
+        "label": "Evaluation and split",
+        "url": "https://www.kaggle.com/competitions/sefixzaglotask/overview"
+      },
+      {
+        "label": "Competition rules",
+        "url": "https://www.kaggle.com/competitions/sefixzaglotask/rules"
+      }
+    ],
+    "otherEntries": [
+      {
+        "name": "Scikit-learn in Rust · earlier entry",
+        "publicScore": 5.05112,
+        "privateScore": null
       }
     ]
   }

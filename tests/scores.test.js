@@ -337,3 +337,54 @@ test('all four meter settings agree with the pinned Rust scorer', () => {
   assert.deepEqual(meterScore('reversed').estimate, [41, 31, 21, 11]);
   assert.throws(() => meterScore('invalid'));
 });
+
+test('a second individual submission is scored separately from combined entries', () => {
+  const { bestOnBoard } = require('../docs/assets/results.js');
+  const comparison = {
+    direction: 'lower', metric: 'RMSE', publicLeader: 1,
+    models: [{name: 'A', publicScore: null}, {name: 'B', publicScore: 3}],
+    otherEntries: [{name: 'B second run', publicScore: 1.25}],
+    blends: [{name: 'Mix', publicScore: 2}],
+  };
+  const best = bestOnBoard(comparison);
+  assert.equal(best.gap, 0.25);
+  assert.deepEqual(best.names, ['B second run']);
+  assert.equal(comparison.blends.length, 1);
+});
+
+test('group error contributions match the synthetic report even with zero-weight rows', () => {
+  const { errorParts } = require('../docs/assets/devices.js');
+  const registry = require('../reproductions/manifest.json');
+  for (const line of registry.examples.find(e => e.id === 'TR-20').expected) {
+    const mode = line.split(' ')[0], r = errorParts(mode);
+    assert.equal(mode + ' RMSE=' + r.rmse.toFixed(3) + ' MAE=' + r.mae.toFixed(3) +
+      ' R2=' + r.r2.toFixed(6) + ' bias=' + r.bias.toFixed(3) +
+      ' variation=' + r.variation.toFixed(3), line);
+    for (let weight = 0; weight <= 8; weight++) {
+      const item = errorParts(mode, weight);
+      assert.equal(item.rmse, 2);
+      assert.ok(Math.abs(Math.hypot(item.bias, item.variation) - item.rmse) < 1e-12);
+      assert.equal(item.share, mode === 'mixed' ? 1 / (1 + weight) : Number(mode === 'fixed'));
+    }
+  }
+  assert.throws(() => errorParts('unknown'));
+  assert.throws(() => errorParts('mixed', -1));
+});
+
+test('the time filter preserves original keys, elapsed time and independent histories', () => {
+  const { filterReadings } = require('../docs/assets/devices.js');
+  const registry = require('../reproductions/manifest.json');
+  const expected = registry.examples.find(e => e.id === 'SK-763').expected;
+  const lines = filterReadings().map(r => 'id=' + r.id + ' t=' + r.time +
+    ' global=' + r.global.toFixed(3) + ' grouped=' + r.grouped.toFixed(3));
+  assert.deepEqual(lines, expected);
+  for (const half of [0.5, 1, 1.5, 2, 3, 4]) {
+    const a = filterReadings(0, half), b = filterReadings(100, half);
+    assert.ok(b[1].global > a[1].global);
+    assert.equal(b[1].grouped, 0);
+    assert.deepEqual(a.slice(1).map(r => r.grouped), b.slice(1).map(r => r.grouped));
+    assert.ok(Math.abs(b[0].grouped - 100 * (1 - 2 ** (-2 / half))) < 1e-13);
+  }
+  assert.throws(() => filterReadings(0, 0));
+  assert.throws(() => filterReadings(NaN));
+});
