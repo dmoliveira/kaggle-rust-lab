@@ -295,3 +295,45 @@ test('one omitted group reverses AUC ordering while all single omissions preserv
   assert.throws(() => omittedRun(11));
   assert.throws(() => omittedRun(7, 'positive'));
 });
+
+const { interval, meterScore } = require('../docs/assets/offset.js');
+
+test('the five disjoint paired windows cover the two training intervals', () => {
+  const minutes = [];
+  let observations = 0;
+  for (let i = 0; i < 5; i++) {
+    const f = interval(i, 'histogram');
+    for (const [start, n] of [[f.morning, 50], [f.evening, 60]]) {
+      for (let j = 0; j < n; j++) minutes.push(start + j);
+    }
+    observations += f.n;
+    assert.ok(f.delay < f.clock);
+    assert.ok(interval(i, 'tabrivet').delay < interval(i, 'tabrivet').clock);
+    const ridge = interval(i, 'ridge');
+    assert.ok(Math.abs(ridge.delay - ridge.clock) < 0.001);
+  }
+  assert.equal(observations, 6000);
+  assert.equal(new Set(minutes).size, 550);
+  assert.ok(minutes.every(t => (t >= 360 && t < 610) || (t >= 960 && t < 1260)));
+  assert.equal(interval(0, 'histogram').label, '09:20–10:09 and 16:00–16:59');
+  assert.equal(interval(0, 'histogram').n, 1198);
+  assert.equal(interval(0, 'histogram').clock.toFixed(2), '235.77');
+  assert.equal(interval(0, 'histogram').delay.toFixed(2), '1.43');
+  assert.throws(() => interval(5, 'tabrivet'));
+  assert.throws(() => interval(1.5, 'ridge'));
+  assert.throws(() => interval(2, 'unknown'));
+});
+
+test('all four meter settings agree with the pinned Rust scorer', () => {
+  const registry = require('../reproductions/manifest.json');
+  const expected = registry.examples.find(x => x.id === 'TR-19').expected;
+  for (const line of expected) {
+    const [mode, rmse, , r2] = line.split(' ');
+    const m = meterScore(mode);
+    assert.equal('RMSE=' + m.rmse.toFixed(6), rmse);
+    assert.equal('R2=' + m.r2.toFixed(6), r2);
+  }
+  assert.deepEqual(meterScore('restored').estimate, [11, 21, 31, 41]);
+  assert.deepEqual(meterScore('reversed').estimate, [41, 31, 21, 11]);
+  assert.throws(() => meterScore('invalid'));
+});

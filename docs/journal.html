@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523" />
-    <script defer src="assets/results.js?v=66ff8e26f3be"></script>
+    <script defer src="assets/results.js?v=7c6252417425"></script>
   </head>
   <body>
     <header>
@@ -319,6 +319,13 @@
           <a href="calibration.html">Change four outcomes, then compare two inspectors after removing one run →</a>
         </p>
       </section>
+      <section id="offset-study">
+        <h2>What if the model already knows the time?</h2>
+        <p>When whole intervals were missing, learning a delay cut one model’s RMSE from
+          235.77 to 1.43 minutes. Ridge barely moved.
+          <a href="offset.html">Move the held intervals and explore Schedule Delay →</a>
+        </p>
+      </section>
       <section id="results">
         <h2>Lab results</h2>
         <p>
@@ -378,6 +385,11 @@
             <p>ROC AUC ↑ · Rank 7 of 15 · 2026-12-27 17:22 UTC</p>
             <p>Public leader <b>0.92838</b> · TabRivet <b>0.92548</b> · Scikit-learn in Rust <b>0.92565</b></p>
           </article>
+          <article id="delay-09" class="entry-card">
+            <h3>Schedule Delay</h3>
+            <p>RMSE (min) ↓ · Rank 1 of 9 · 2026-12-27 17:37 UTC</p>
+            <p>Public leader <b>1.29003</b> · TabRivet <b>1.29265</b> · Scikit-learn in Rust <b>1.29003</b></p>
+          </article>
           <!-- End score summaries -->
         </div>
         <p>
@@ -390,7 +402,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=2819ccd42239">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=d63d5416e5d7">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

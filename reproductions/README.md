@@ -131,3 +131,13 @@ python3 scripts/reproduce.py TR-18 SK-761
 [TR-18](novel_pairs.rs) creates a training file and a comparison file in a temporary directory using Rust's `tempfile` crate. Both category columns retain identical counts. A separate set of tuples shows that two of four observed combinations are new. The current row summary is correct for its documented per-column scope.
 
 [SK-761](encoding_scale.rs) uses finite continuous targets. At 2⁻⁵³⁷, both output matrices of the target encoder contain NaNs. At 2⁻⁵³⁸, all values are finite but map both categories to the same prior. This case arose during a separate library check. The Bank Churn entries used binary labels. [Run the candidate repair and compare both builds](sk-761/README.md).
+
+## Restore a known starting value and test a change of origin
+
+~~~sh
+python3 scripts/reproduce.py TR-19 SK-762
+~~~
+
+[TR-19](known_offset.rs) uses four synthetic meters to show why a known starting reading must travel with each row. Restoring the readings preserves both RMSE and MAE while R² changes. Reversing the readings produces four finite outputs with a much larger error. [Try the four settings](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#meter-demo).
+
+[SK-762](ridge_origin.rs) translates two adjacent inputs by powers of two. At 2⁵², both inputs remain distinct, while their mean falls between representable values. The single batch returns a slope of 1/3. Merging two singletons returns the exact reference to the displayed precision, 1/2.

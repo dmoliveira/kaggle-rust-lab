@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What if the model already knows the time? · Kaggle Rust Lab</title>
+    <meta name="description" content="Compare five validation windows in Schedule Delay. See what happened when Rust models learned a correction to a known timetable.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/offset.css?v=24da9704a3d2">
+    <script defer src="assets/offset.js?v=4e6b4e409451"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 09 &nbsp; / &nbsp; Regression &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>What if the model already knows the time?</h1>
+      <p class="standfirst">A histogram model missed a group of bus arrivals by 235.77 minutes RMSE. We kept the same inputs and asked it to predict the delay. The error fell to 1.43 minutes. Ridge barely moved.</p>
+      <div class="jump"><a href="#intervals">Move the holdout</a><a href="#board">See the standings</a><a href="#meter-demo">Try a meter reading</a></div>
+      <section id="intervals">
+        <h2>The missing middle of the day</h2>
+        <p>In <a href="https://www.kaggle.com/competitions/schedule-delay/overview">Schedule Delay</a>, the training trips run from 06:00 to 10:09 and from 16:00 to 20:59. The test timetable sits entirely inside that gap. A random split would let us practice on hours we had already seen.</p>
+        <p>We set aside the two intervals nearest the gap before choosing models. The 1,198 trips there give us the strongest local check. We used the other 4,802 for development. Each validation round withholds a full 50 minutes in the morning and 60 in the evening.</p>
+        <figure id="offset-demo">
+          <figcaption>01 &nbsp; / &nbsp; The same rows, two prediction targets</figcaption>
+          <div class="controls">
+            <label>Model
+              <select id="estimator">
+                <option value="histogram">Rust histogram boosting</option>
+                <option value="tabrivet">TabRivet</option>
+                <option value="ridge">Rust Ridge</option>
+              </select>
+            </label>
+            <label>Held intervals
+              <select id="window">
+                <option value="0">1 · Nearest the gap</option>
+                <option value="1">2 · Second pair</option>
+                <option value="2">3 · Middle pair</option>
+                <option value="3">4 · Fourth pair</option>
+                <option value="4">5 · Outermost pair</option>
+              </select>
+            </label>
+          </div>
+          <div class="timetable" aria-hidden="true"><span></span><span></span><span></span><i id="morning"></i><i id="evening"></i></div>
+          <div class="ticks" aria-hidden="true"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+          <div class="key"><b>■ Training pool</b><b>■ Held out</b><span>▧ Test hours</span><span>□ No observations</span></div>
+          <div aria-live="polite" aria-atomic="true">
+            <strong id="pair">09:20–10:09 and 16:00–16:59</strong>
+            <small id="n">1,198 trips · Reserved before model selection</small>
+            <div class="row"><span>Predict arrival · RMSE</span><b id="clock-score">235.775 min</b></div>
+            <div class="track" aria-hidden="true"><i id="clock-bar"></i></div>
+            <div class="row"><span>Predict delay · RMSE</span><b id="delay-score">1.430 min</b></div>
+            <div class="track" aria-hidden="true"><i id="delay-bar"></i></div>
+            <p><strong id="observed">Learning the delay lowered RMSE by 234.345 minutes.</strong> <span id="columns">Both runs use the six original inputs.</span></p>
+          </div>
+          <small>Lower is better. Both bars start at zero. The scale resets to the larger error of the selected pair.</small>
+          <noscript><p>Enable JavaScript to change the model or move the intervals.</p></noscript>
+        </figure>
+        <p>Suppose a bus is due at 13:00 and arrives at 13:06. Its arrival is 786 minutes after midnight. Its delay is six minutes. We subtract the scheduled time during training and add it back to every prediction before scoring. Early trips keep their negative delays.</p>
+        <p>A tree partitions the observed day into regions. Two moments separated by an empty interval can receive the same prediction on one side of a split. A linear model can learn a slope near one for the scheduled time and carry it across the gap. Subtracting the schedule fixes that slope at one before learning any remaining dependence on time.</p>
+        <aside>Switch from the first pair to the second. The histogram model’s direct error falls from 235.77 to 18.19 minutes. A single average would hide the cost of predicting at the edge of support. The midday test hours are even farther away, so the first pair is still an imperfect rehearsal.</aside>
+        <p>The comparisons above isolate the training target within each model. We held the input columns, hyperparameters, split and seed fixed within a pair. Ridge uses additional nonlinear features in both runs. We checked the errors in minutes with both Rust libraries and a separate arithmetic calculation.</p>
+      </section>
+      <section id="board">
+        <h2>A narrow lead in validation and a tie on display</h2>
+        <p>For the submissions we used nonlinear traffic and load features. We averaged eight TabRivet fits and trained a separate standardized Ridge model in Scikit-learn in Rust. On the reserved intervals they scored 1.34723 and 1.34247 minutes respectively. A blend with 10% TabRivet beat Ridge on one of five comparisons. We sent only the two independent entries.</p>
+        <p>On December 27 at 17:37 UTC, the <a href="https://www.kaggle.com/competitions/schedule-delay/leaderboard">public board</a> listed us first of nine with <strong>1.29003</strong>. Second place also displayed 1.29003. TabRivet scored <strong>1.29265</strong>. Only 1,200 trips count here. The remaining 2,800 determine the final order.</p>
+        <p><a href="journal.html#delay-09">Compare the official scores, five local windows and measured costs →</a></p>
+      </section>
+      <section id="meter-demo">
+        <h2>Keep the starting value with its row</h2>
+        <p>Four meters start at 10, 20, 30 and 40 units. Their actual increases are 0, 1, 2 and 3. Our toy model always predicts a one-unit increase. Change what gets scored.</p>
+        <figure id="meter-figure">
+          <figcaption>02 &nbsp; / &nbsp; Four synthetic meters</figcaption>
+          <label>Evaluation
+            <select id="meter">
+              <option value="change">Score the increases</option>
+              <option value="restored">Add the right starting reading</option>
+              <option value="forgotten">Forget the starting readings</option>
+              <option value="reversed">Reverse the starting readings</option>
+            </select>
+          </label>
+          <div class="readings" aria-live="polite">
+            <span>Observed<b id="measured">0 · 1 · 2 · 3</b></span>
+            <span>Predicted<b id="estimated">1 · 1 · 1 · 1</b></span>
+            <span>RMSE in units<b id="rmse">1.224745</b></span>
+            <span>R²<b id="r2">−0.200000</b></span>
+          </div>
+        </figure>
+        <p>Restoring the correct readings leaves the sum of squared errors at six. The variation around the observed mean rises from 5 to 605. Subtracting the ratio of those quantities from one gives R², which jumps from −0.2 to 0.990083. The model’s errors stayed exactly the same.</p>
+        <p>Reverse the starting values and the output still has the right length, with one finite estimate per meter. Joining by an immutable key and checking the restored output can catch a mistake that a file shape check misses.</p>
+      </section>
+      <section id="rerun">
+        <h2>Two checks for the libraries</h2>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19">TabRivet #19</a> proposes storing the offset field in the regression recipe. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/762">Scikit-learn in Rust #762</a> covers a separate precision issue. A very large shared origin changes the fitted Ridge slope from one half to one third in a two-row example. The competition used standardized features.</p>
+        <pre><code>python3 scripts/reproduce.py TR-19 SK-762</code></pre>
+        <p>Run both synthetic checks in the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab checkout</a>. Each runs on the pinned upstream revision.</p>
+      </section>
+    </main>
+    <footer><a href="calibration.html">← Calibration</a> · <a href="journal.html#results">Lab results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

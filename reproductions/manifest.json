@@ -219,6 +219,31 @@
         "k=-537 smooth=Some(0.0) train_nan=0 query_nan=0 train_wrong=0 query_wrong=0"
       ],
       "sha256": "aafcebc4b4c03c5ef2f83f3c91ec7696f82032ed981b75cf703693b89e16d37c"
+    },
+    {
+      "id": "TR-19",
+      "example": "known_offset",
+      "kind": "enhancement",
+      "summary": "Restore a known row offset before scoring regression estimates",
+      "expected": [
+        "change RMSE=1.224745 MAE=1.000000 R2=-0.200000",
+        "restored RMSE=1.224745 MAE=1.000000 R2=0.990083",
+        "forgotten RMSE=28.310775 MAE=25.500000 R2=-4.299174",
+        "reversed RMSE=23.484037 MAE=21.000000 R2=-2.646281"
+      ],
+      "sha256": "ba3d91f59f5eb028549c56042af4395e82b9b7f5718f81081b1afebff13cdb54"
+    },
+    {
+      "id": "SK-762",
+      "example": "ridge_origin",
+      "kind": "correctness",
+      "summary": "Compare dense and merged Ridge slopes after translating a feature",
+      "expected": [
+        "2^0 batch=0.500000000 stats=0.500000000 merged=0.500000000 reversed=0.500000000",
+        "2^51 batch=0.500000000 stats=0.500000000 merged=0.500000000 reversed=0.500000000",
+        "2^52 batch=0.333333333 stats=0.333333333 merged=0.500000000 reversed=0.333333333"
+      ],
+      "sha256": "f71b6ffdbf1b133780c87399f1944abf9e7d569cb28d65724ba7c6d025afa9b5"
     }
   ]
 }

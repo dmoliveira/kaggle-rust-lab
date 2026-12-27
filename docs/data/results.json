@@ -744,5 +744,92 @@
         "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/760"
       }
     ]
+  },
+  {
+    "id": "delay-09",
+    "competition": "schedule-delay",
+    "title": "Schedule Delay",
+    "date": "2026-12-27",
+    "metric": "RMSE (min)",
+    "direction": "lower",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T17:37Z",
+    "publicLeader": 1.29003,
+    "place": 1,
+    "teams": 9,
+    "precision": 5,
+    "split": "Five pairs of whole schedule intervals. We reserved the 1,198 trips in the pair nearest the gap before model selection. The other four pairs overlap development. We refit for test predictions. The public board scores 1,200 of 4,000 trips.",
+    "learning": "Kaggle listed us first. Second also displayed 1.29003. On the reserved pair, a histogram model improved from 235.77 to 1.43 minutes when we predicted the delay and added the schedule back. Ridge led the reserved comparison. The blend beat it on one of five folds, so we kept the two independent entries.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "Eight networks predicting the delay, then restoring the timetable",
+        "scores": [
+          1.3472276181,
+          1.31917931,
+          1.2887999578,
+          1.3063562452,
+          1.2615686796
+        ],
+        "mean": 1.3046263621,
+        "sd": 0.0321484327,
+        "publicScore": 1.29265,
+        "privateScore": null,
+        "seconds": 8.91601,
+        "peakMiB": 10.4375
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Standardized Ridge on nonlinear traffic and load features",
+        "scores": [
+          1.3424720837,
+          1.3151333398,
+          1.2821548312,
+          1.2973515207,
+          1.2604457706
+        ],
+        "mean": 1.2995115092,
+        "sd": 0.0313117562,
+        "publicScore": 1.29003,
+        "privateScore": null,
+        "seconds": 0.05811,
+        "peakMiB": 7.5781
+      }
+    ],
+    "foldLabels": [
+      "Nearest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Outermost"
+    ],
+    "blends": [
+      {
+        "name": "Combined entry",
+        "method": "10% TabRivet and 90% Scikit-learn in Rust",
+        "scores": [
+          1.3427290124,
+          1.3152990418,
+          1.282560151,
+          1.2977975113,
+          1.2603690965
+        ],
+        "mean": 1.2997509626,
+        "sd": 0.031381232,
+        "publicScore": null,
+        "privateScore": null,
+        "validationOnly": true
+      }
+    ],
+    "references": [
+      {
+        "label": "Schedule and evaluation",
+        "url": "https://www.kaggle.com/competitions/schedule-delay/overview"
+      },
+      {
+        "label": "Restoring the baseline",
+        "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19"
+      }
+    ]
   }
 ]

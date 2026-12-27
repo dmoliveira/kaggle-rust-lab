@@ -28,6 +28,7 @@ The table compares each Rust library with **first place on the same public leade
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.989](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.874 | 0.884 | 0.105 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92565 | — | 0.00273 |
+| [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -38,6 +39,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
+
+**[Schedule Delay listed us first of nine](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board)** at 17:37 UTC on December 27. Scikit-learn in Rust and the second team both displayed 1.29003 minutes RMSE. TabRivet scored 1.29265. The public board covers 30% of the trips. [Try all five time windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html).
 
 **SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
@@ -100,6 +103,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Removing one group reverses a comparison of two ROC AUCs. No single row does. | [Scikit-learn in Rust #760](https://github.com/dmoliveira/scikit-learn-in-rust/issues/760) |
 | Every category has the same frequency in both batches. Half the new rows contain pairs unseen during training. | [TabRivet #18](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/18) |
 | Rescaling a continuous target can turn eight cross-fitted encodings and eight query values into NaNs. | [Scikit-learn in Rust #761](https://github.com/dmoliveira/scikit-learn-in-rust/issues/761) |
+| Restoring each meter’s starting reading preserves RMSE while R² rises from −0.2 to 0.990083. | [TabRivet #19](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19) |
+| A large common offset changes a two-row Ridge slope from 1/2 to 1/3 in a single batch. | [Scikit-learn in Rust #762](https://github.com/dmoliveira/scikit-learn-in-rust/issues/762) |
 
 ## 🧪 Reproduce a comparison
 
