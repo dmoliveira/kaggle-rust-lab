@@ -252,12 +252,12 @@
           <li>
             Compare
             <a
-              href="https://github.com/dmoliveira/scikit-learn-in-rust/tree/1472e28f26cc3d497faf41ce3c9ac7bd3c32f08c"
+              href="https://github.com/dmoliveira/scikit-learn-in-rust/tree/19ceb1634f6d590695d2fc98608a6b8229e14ae7"
               >Scikit-learn in Rust</a
             >
             and
             <a
-              href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/369a5d0a964382f21549b67597c6e6445a49892e"
+              href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/7677442ac0fd55df2424152bd5b9e192569b882a"
               >TabRivet</a
             >
             on the same raw features, folds and scoring code. Test each change against the previous
@@ -275,6 +275,14 @@
           </li>
         </ol>
       </section>
+      <section id="checkpoint">
+        <h2>Choosing a checkpoint</h2>
+        <p>
+          In a seeded histogram model, log loss reached its minimum at stage 51. ROC AUC
+          peaked 26 stages later. Try the four-row demonstration and run both Rust examples
+          in <a href="ranking.html">Field note 02 · When lower loss costs a place →</a>
+        </p>
+      </section>
       <section id="results">
         <h2>Lab results</h2>
         <p>
@@ -282,8 +290,8 @@
           solution on the same board. Local validation measures the effect of each code change.
         </p>
         <p id="emptyResults">
-          Survey complete. No model runs or submissions are recorded yet. The first comparison will
-          cover Employee Attrition, subject to entry and data access.
+          The first paired experiment covers Employee Attrition. This register shows reviewed results.
+          Pending leaderboard values stay separate from local validation.
         </p>
         <div id="resultsList"></div>
         <p>

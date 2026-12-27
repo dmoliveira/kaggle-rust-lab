@@ -56,6 +56,15 @@ The planning estimate is **archive + 2 × extracted bytes**. Even the largest kn
 - [Participation holds](https://dmoliveira.github.io/kaggle-rust-lab/?access=Hold#explore) and [course checks](https://dmoliveira.github.io/kaggle-rust-lab/?access=Course+check#explore) are separate from disk limits.
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 
+## 🔬 From the lab
+
+**[When lower loss costs a place](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html)** · Move four synthetic predictions between checkpoints and watch one reversal change ROC AUC. Then reproduce the two Rust experiments.
+
+| Finding | How to reproduce |
+|---|---|
+| Log loss and AUC choose different checkpoints in a four-row example. | [TabRivet #11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11) |
+| On a seeded synthetic holdout, the best loss and AUC occur at different stages of histogram boosting. | [Scikit-learn in Rust #754](https://github.com/dmoliveira/scikit-learn-in-rust/issues/754) |
+
 ## 🧪 Reproduce a comparison
 
 1. Read the [experiment protocol and improvement queue](EXPERIMENTS.md). Review the host’s rules and data-use terms before entering.

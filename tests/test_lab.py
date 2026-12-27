@@ -207,6 +207,9 @@ class TestSurvey(unittest.TestCase):
         expected = {
             "index.html",
             "journal.html",
+            "ranking.html",
+            "assets/ranking.css",
+            "assets/ranking.js",
             "assets/hero.png",
             "assets/board.js",
             "assets/lab.css",

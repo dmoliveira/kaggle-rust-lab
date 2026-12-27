@@ -1,8 +1,17 @@
 # Experiment log 🧪
 
-## December 27, 2026 · Survey complete
+## December 27, 2026 · Checkpoint selection
 
-The [public targets](docs/data/targets.json) are reference marks. The [run register](docs/data/results.json) is empty. No competition scores have been claimed. The [first article](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) explains the selection.
+[Field note 02](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html) shows why a binary model selected by log loss may rank pairs differently. Both requests are enhancements. Each issue contains a self-contained Rust program, output, source links and acceptance tests.
+
+| Project | Evidence | Proposed change |
+|---|---|---|
+| [TabRivet 7677442](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/7677442ac0fd55df2424152bd5b9e192569b882a) | [#11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11) · On fixed synthetic probabilities, log loss selects the second checkpoint. ROC AUC selects the first. | Allow a binary AUC monitor while preserving loss as the default. |
+| [Scikit-learn in Rust 19ceb16](https://github.com/dmoliveira/scikit-learn-in-rust/tree/19ceb1634f6d590695d2fc98608a6b8229e14ae7) | [#754](https://github.com/dmoliveira/scikit-learn-in-rust/issues/754) · On a synthetic validation set of 301 rows, minimum loss occurs at stage 51. Maximum AUC occurs at 77. | Expose a reusable fitted prefix and an optional AUC monitor. |
+
+## December 27, 2026 · Initial survey
+
+The [public targets](docs/data/targets.json) are reference marks. The [run register](docs/data/results.json) records reviewed comparisons as they finish. The [first article](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) explains the selection.
 
 | Order | Event | Purpose | Next measurable decision |
 |---:|---|---|---|

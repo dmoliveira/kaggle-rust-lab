@@ -1,0 +1,146 @@
+#rank-demo,
+.fixture-table {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+}
+#rank-demo .readout {
+  background: var(--ink);
+  color: #fffcef;
+  border-radius: 9px;
+  display: grid;
+  padding: 18px 0;
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+  font-size: 15px;
+}
+#rank-demo .readout div + div {
+  border-left: 1px solid #59818d;
+}
+#rank-demo .readout strong {
+  display: block;
+  font: 600 clamp(24px, 5vw, 42px)/1.25 var(--mono);
+  letter-spacing: -0.06em;
+}
+#rank-demo .plot {
+  padding-block: 14px;
+  display: grid;
+  gap: 11px;
+}
+[data-point] {
+  display: grid;
+  grid-template-columns: 7em minmax(32px, 1fr) 4.2em;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+[data-point] div {
+  background: #e4ebe9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+[data-point] i {
+  display: block;
+  background: var(--rust);
+  height: 12px;
+}
+[data-point]:nth-child(n + 3) i {
+  background: var(--sea);
+}
+[data-point] b,
+#rank-demo output {
+  font: 600 14px/1.3 var(--mono);
+  text-align: right;
+}
+#rank-demo .pairs,
+#rank-demo .stops {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-size: 14px;
+}
+#rank-demo .stops {
+  grid-template-columns: repeat(3, 1fr);
+}
+#rank-demo [data-pair] {
+  padding: 8px;
+  border-radius: 6px;
+  background: #deefe8;
+  color: #005245;
+}
+#rank-demo [data-pair='tie'] {
+  background: #fff0bf;
+  color: #684300;
+}
+#rank-demo [data-pair='loss'] {
+  background: #ffe0cc;
+  color: #942b0d;
+}
+#rank-demo [data-pair] b {
+  display: block;
+}
+#rank-demo label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-size: 15px;
+}
+#rank-demo input {
+  width: 100%;
+  padding: 0;
+  cursor: ew-resize;
+  margin: 0 0 5px;
+}
+#rank-demo [data-reading] {
+  font-size: 16px;
+  padding-top: 12px;
+  min-height: 3.9em;
+  margin: 0;
+  color: var(--muted);
+}
+.fixture-table table {
+  width: 100%;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fixture-table :is(td, th) {
+  padding: 10px 6px;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+.fixture-table th:first-child {
+  text-align: left;
+}
+.fixture-table b {
+  color: var(--sea);
+}
+@media (max-width: 480px) {
+  .article #rank-demo, .article .fixture-table {
+    padding: 12px;
+  }
+  #rank-demo .pairs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  #rank-demo [data-pair] b {
+    display: inline;
+    margin-left: 5px;
+  }
+  #rank-demo .stops button {
+    padding-inline: 4px;
+  }
+  .fixture-table :is(td, th) {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  [data-point] {
+    gap: 4px;
+    font-size: 13px;
+  }
+  #rank-demo [data-reading] {
+    min-height: 5.5em;
+  }
+}

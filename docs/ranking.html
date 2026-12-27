@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When lower loss costs a place · Kaggle Rust Lab</title>
+    <meta name="description" content="A four-row experiment in log loss and ROC AUC, then a test on 80 stages of Rust histogram boosting.">
+    <link rel="stylesheet" href="assets/lab.css?v=50af6fcfc52b">
+    <link rel="stylesheet" href="assets/ranking.css?v=793d74289cf7">
+    <script defer src="assets/ranking.js?v=f702c6a8b33e"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 02 &nbsp; / &nbsp; Employee Attrition &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>When lower loss costs a place</h1>
+      <p class="standfirst">We gave two Rust libraries the same question. Which model should we keep when one is better at estimating probabilities and the other puts more pairs in the right order?</p>
+      <p>
+        <a href="https://www.kaggle.com/competitions/playground-series-s6e12/overview">Employee Attrition</a>
+        asks for a probability and ranks submissions by ROC AUC. A model earns credit when a
+        randomly chosen positive receives a higher score than a randomly chosen negative. A tie
+        earns half credit. Log loss also cares about the size of each error. Both measures matter
+        when choosing a checkpoint, but they can disagree.
+      </p>
+      <figure id="rank-demo">
+        <figcaption>01 &nbsp; / &nbsp; Move between two checkpoints · four synthetic rows</figcaption>
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <div>Log loss ↓ <strong data-loss>0.6070</strong></div>
+          <div>ROC AUC ↑ <strong data-auc>1.000</strong></div>
+        </div>
+        <div class="plot">
+          <div data-point><span>A · Negative</span><div><i style="width:45%"></i></div><b>0.4500</b></div>
+          <div data-point><span>B · Negative</span><div><i style="width:46%"></i></div><b>0.4600</b></div>
+          <div data-point><span>C · Positive</span><div><i style="width:54%"></i></div><b>0.5400</b></div>
+          <div data-point><span>D · Positive</span><div><i style="width:55%"></i></div><b>0.5500</b></div>
+        </div>
+        <div class="pairs">
+          <div data-pair="win">C vs A <b>Win</b></div>
+          <div data-pair="win">C vs B <b>Win</b></div>
+          <div data-pair="win">D vs A <b>Win</b></div>
+          <div data-pair="win">D vs B <b>Win</b></div>
+        </div>
+        <label for="travel">Progress toward checkpoint two <output data-position for="travel">0.0%</output></label>
+        <input type="range" id="travel" min="0" max="180" step="1" value="0">
+        <div class="stops">
+          <button data-step="0" type="button">First</button>
+          <button data-step="80" type="button">Exact tie</button>
+          <button data-step="180" type="button">Second</button>
+        </div>
+        <p data-reading>C ranks above B. Both positives beat both negatives.</p>
+        <noscript>Enable JavaScript to explore the intermediate scores. The two endpoints are described below.</noscript>
+      </figure>
+      <p>
+        At the first checkpoint the four probabilities are 0.45, 0.46, 0.54 and 0.55.
+        All four pairs are correct. At the second they are 0.01, 0.55, 0.45 and 0.99.
+        The confident calls on A and D bring average log loss down from 0.6070 to 0.4043.
+        B has overtaken C, costing one pair out of four. AUC falls from 1.00 to 0.75.
+        The slider interpolates the probabilities for illustration. Only the two endpoints
+        enter the Rust test.
+      </p>
+      <h2>Which weights does TabRivet save?</h2>
+      <p>
+        TabRivet already reports ROC AUC. Its binary checkpoint policy minimizes validation log
+        loss. Passing these two losses to the stopping preview picks epoch two. Passing
+        <code>1 − AUC</code> picks epoch one. This experiment exercises the scoring and preview
+        functions with fixed predictions. It does not train a neural network.
+      </p>
+      <p>
+        <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11">TabRivet #11 ↗</a>
+        proposes an option to choose the checkpoint by AUC while continuing to optimize
+        cross-entropy. An implementation needs to remember that choice when a run resumes.
+        An inner validation fold with only one class also needs a clear diagnostic.
+      </p>
+      <h2>What happens during a real fit?</h2>
+      <p>
+        We generated five numeric features on 900 training rows and 301 validation rows, fixed
+        the seed at 42 and fitted 80 stages of histogram boosting with Scikit-learn in Rust.
+        We disabled automatic stopping and evaluated every stage on the same held-out rows.
+      </p>
+      <figure class="fixture-table">
+        <figcaption>02 &nbsp; / &nbsp; One fitted model · synthetic validation set</figcaption>
+        <table>
+          <thead><tr><th scope="col">Selection</th><th scope="col">Stage</th><th scope="col">Loss ↓</th><th scope="col">AUC ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lowest loss</th><td>51</td><td><b>0.40075</b></td><td>0.86639</td></tr>
+            <tr><th scope="row">Highest AUC</th><td>77</td><td>0.40252</td><td><b>0.87047</b></td></tr>
+            <tr><th scope="row">Last stage</th><td>80</td><td>0.40568</td><td>0.86909</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        Choosing stage 77 over 51 gained 0.00408 validation AUC and cost 0.00177 log loss.
+        A fresh 77-stage fit on the same rows matched every probability from the original
+        model at stage 77. The result held with one and two Rayon threads.
+        <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/754">Scikit-learn in Rust #754 ↗</a>
+        asks for a way to score with the chosen trees without paying for that second fit.
+      </p>
+      <aside>
+        Both GitHub issues contain the full Rust source, revision, commands, observed output
+        and proposed tests. These fixtures explain a selection decision. Competition scores
+        appear separately in the <a href="journal.html#results">results register</a>.
+      </aside>
+      <h2>What would convince us?</h2>
+      <p>
+        The 301 examples helped choose a stage, so reporting their gain as an estimate of future
+        performance would be optimistic. For a competition comparison we would select using an
+        inner split and evaluate once on a separate outer fold. A stable gain across folds and
+        seeds would justify spending a submission. Keeping the original loss alongside AUC makes
+        any cost to probability quality visible.
+      </p>
+      <p>
+        Another useful control comes from a
+        <a href="https://www.kaggle.com/competitions/playground-series-s6e12/discussion/765737">participant’s own-model experiment</a>.
+        The author reports 0.83705 validation AUC and 0.83849 public AUC for a combination
+        of an encoded linear model with boosting and a neural network. We can test the value of
+        fold-specific encodings independently. The author’s scores and our synthetic tests
+        answer different questions. For the competitive gap, we use the
+        <a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard">leading public score</a>
+        until final standings are known.
+      </p>
+    </main>
+    <footer>
+      <a href="journal.html">← Competition survey</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

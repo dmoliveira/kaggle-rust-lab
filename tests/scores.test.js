@@ -33,3 +33,25 @@ test('each library uses its own submission and the matching board', () => {
     [1, null],
   );
 });
+
+const { checkpoint } = require('../docs/assets/ranking.js');
+test('the article reproduces the two Rust checkpoints and the exact tie', () => {
+  const first = checkpoint(0);
+  const tie = checkpoint(80);
+  const second = checkpoint(180);
+  assert.deepEqual(first.probabilities, [0.45, 0.46, 0.54, 0.55]);
+  assert.deepEqual(second.probabilities, [0.01, 0.55, 0.45, 0.99]);
+  assert.equal(first.loss.toFixed(9), '0.607011570');
+  assert.equal(second.loss.toFixed(9), '0.404279016');
+  assert.equal(first.auc, 1);
+  assert.deepEqual(tie.pairs, [1, 0.5, 1, 1]);
+  assert.equal(tie.auc, 0.875);
+  assert.equal(second.auc, 0.75);
+  for (let n = 0; n <= 180; n++) {
+    const r = checkpoint(n);
+    assert.equal(r.auc, n < 80 ? 1 : n === 80 ? 0.875 : 0.75);
+    assert.ok(Number.isFinite(r.loss));
+    assert.ok(r.probabilities.every((p) => p > 0 && p < 1));
+  }
+  for (const invalid of [NaN, -1, 181, 1.5]) assert.throws(() => checkpoint(invalid));
+});
