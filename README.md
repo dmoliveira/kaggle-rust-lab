@@ -14,6 +14,8 @@
 
 ## 🏁 The scores to beat
 
+We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
+
 These competitions are open. The best available comparison is the **first-place public score** recorded on December 27, 2026. When final standings are available, we’ll compare each library’s private score with the verified winner on the same board. The lab has no submissions yet.
 
 | Priority | Competition | Best public score ↗ | TabRivet | Scikit-learn in Rust | Final cutoff (UTC) | Working space |
@@ -21,7 +23,7 @@ These competitions are open. The best available comparison is the **first-place 
 | 1 | [Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) | [0.84711 AUC](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | Pending | Pending | Dec 31, 2026 · 23:59 | 323.22 MiB |
 | 2 | [SECOM Defects](https://www.kaggle.com/competitions/secom-defect-detection-challenge) | [0.81133 AUC](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | Pending | Pending | Mar 6, 2027 · 17:00 | 13.38 MiB |
 | 3 | [Strela](https://www.kaggle.com/competitions/strela-challenge/rules) | [0.21493 host score](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | Pending | Pending | Mar 31, 2027 · 23:59 | 528.97 MiB |
-| 4 | [Loan Repayment](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge) | [0.74343 AUC](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge/leaderboard) | Pending | Pending | Apr 22, 2027 · 04:00 | 28.52 GiB |
+| Watchlist | [Loan Repayment](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge) | [0.74343 AUC](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge/leaderboard) | Deferred | Deferred | Apr 22, 2027 · 04:00 | 28.52 GiB |
 
 A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. For each competition, we’ll link the strongest documented approach we can verify, distinguish its author’s claims from our own experiments and leave undisclosed methods unknown. [Public score snapshot](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap)
 
@@ -35,7 +37,7 @@ For SECOM, our first question is whether missing sensor readings themselves carr
 
 **Closest deadline.** [Dal Tabular Turing Test](https://www.kaggle.com/competitions/dal-tabular-turing) closes December 28 at 20:59:59 UTC. Its 38 tables and two-part evaluation make it a high-effort sprint. For a rehearsal without deadline pressure, [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) needs about 2 MiB of working space.
 
-**Tier progress.** None of the first four is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
+**Tier progress.** None of the four competitions above is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
 
 ## 🔭 What fits?
 
