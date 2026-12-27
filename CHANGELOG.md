@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.3.0 · 2026-12-27
+
+- Published [three scored Employee Attrition entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01). The strongest reached 0.83730 ROC AUC, 0.00981 behind first on the public board.
+- Added a [checkpoint experiment](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html), five-fold selection study, batch-size replay and two independently reproducible Rust enhancement requests.
+- Added separate library and combined results, expandable folds, measured resource use and tests that check the README against the scored register.
+
 ## v0.2.0 · 2026-12-27
 
 - Changed the [README](https://github.com/dmoliveira/kaggle-rust-lab#readme) to track both Rust libraries against first place in each competition.

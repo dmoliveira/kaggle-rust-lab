@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>When lower loss costs a place · Kaggle Rust Lab</title>
     <meta name="description" content="A four-row experiment in log loss and ROC AUC, then a test on 80 stages of Rust histogram boosting.">
-    <link rel="stylesheet" href="assets/lab.css?v=50af6fcfc52b">
+    <link rel="stylesheet" href="assets/lab.css?v=e6c47e5a8b71">
     <link rel="stylesheet" href="assets/ranking.css?v=793d74289cf7">
     <script defer src="assets/ranking.js?v=f702c6a8b33e"></script>
   </head>
@@ -108,23 +108,64 @@
         and proposed tests. These fixtures explain a selection decision. Competition scores
         appear separately in the <a href="journal.html#results">results register</a>.
       </aside>
-      <h2>What would convince us?</h2>
+      <h2>Did AUC selection actually help?</h2>
       <p>
-        The 301 examples helped choose a stage, so reporting their gain as an estimate of future
-        performance would be optimistic. For a competition comparison we would select using an
-        inner split and evaluate once on a separate outer fold. A stable gain across folds and
-        seeds would justify spending a submission. Keeping the original loss alongside AUC makes
-        any cost to probability quality visible.
+        The 301 synthetic examples helped choose a stage. To test the choice on new examples,
+        we took a separate 100,000-row sample from Employee Attrition and split it into five
+        stratified folds. For each fold we reserved one tenth of the remaining rows to choose
+        a checkpoint. We tried two rules on the same training history, then scored each
+        selection on the untouched outer fold.
+      </p>
+      <p>
+        <strong>The choice changed more often than it helped.</strong> TabRivet picked a
+        different epoch in two folds. AUC selection won one and lost one. Across all five
+        folds the average gain was 0.000011 AUC. In Scikit-learn in Rust the two rules
+        disagreed once, and the AUC-selected model lost that comparison. The average change
+        was −0.000008.
+      </p>
+      <p>
+        This small study gives us a reason to offer a choice of metric and little reason to
+        change the default. We used 12 epochs and 85 boosting stages with seed 42. We kept
+        the earliest checkpoint on a tie. The final Kaggle entries used different model
+        configurations and a larger training set.
       </p>
       <p>
         Another useful control comes from a
         <a href="https://www.kaggle.com/competitions/playground-series-s6e12/discussion/765737">participant’s own-model experiment</a>.
         The author reports 0.83705 validation AUC and 0.83849 public AUC for a combination
-        of an encoded linear model with boosting and a neural network. We can test the value of
-        fold-specific encodings independently. The author’s scores and our synthetic tests
-        answer different questions. For the competitive gap, we use the
+        of an encoded linear model with boosting and a neural network. In our pilot, a
+        cross-fitted representation raised the linear model’s mean AUC from 0.82953 to
+        0.83192 at the same regularization strength. It improved all five folds. The
+        author’s folds differ from ours. For the competitive gap, we use the
         <a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard">leading public score</a>
         until final standings are known.
+      </p>
+      <h2>The last two tenths of a thousandth</h2>
+      <p>
+        Across the full training set, TabRivet averaged 0.83387 AUC on the held-out folds.
+        Our stronger entry from Scikit-learn in Rust averaged 0.83565. Their prediction
+        errors had a correlation of 0.99486. Would adding a weaker model with such similar
+        errors help at all?
+      </p>
+      <p>
+        Giving TabRivet one quarter of the weight improved each of the five folds by
+        0.00019 to 0.00027 AUC. The average rose to 0.83587. On the public board the same
+        blend went from the stronger individual score of 0.83698 to <strong>0.83730</strong>.
+        The gain is small and the public board covers only about 20% of the test set.
+        <a href="journal.html#results">See both libraries and the combined entry →</a>
+      </p>
+      <aside>
+        We also tested whether the blend should change with predicted risk, inspired by a
+        <a href="https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649">participant’s 21-model study</a>.
+        Our own variable-weight rule lost on all five folds. We kept the fixed blend.
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/EXPERIMENTS.md#how-often-did-it-help">See the three pilot repeats ↗</a>
+      </aside>
+      <h2>Can we replay a saved model?</h2>
+      <p>
+        Ten saved pilot models gave identical probabilities for all 200,000 predictions after
+        a reload. We cut the prediction batch from 1,024 rows to 31 and the CPU thread count
+        from two to one. This checks the saved models in this experiment. Other hardware and
+        training seeds may give different results.
       </p>
     </main>
     <footer>

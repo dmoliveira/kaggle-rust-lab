@@ -16,16 +16,15 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-These competitions are open. The best available comparison is the **first-place public score** recorded on December 27, 2026. When final standings are available, we’ll compare each library’s private score with the verified winner on the same board. The lab has no submissions yet.
+The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for fold scores, resource use, rank and the time of observation. We’ll add the private gap to the verified winning solution after final scoring.
 
-| Priority | Competition | Best public score ↗ | TabRivet | Scikit-learn in Rust | Final cutoff (UTC) | Working space |
-|---|---|---:|---:|---:|---|---:|
-| 1 | [Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) | [0.84711 AUC](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | Pending | Pending | Dec 31, 2026 · 23:59 | 323.22 MiB |
-| 2 | [SECOM Defects](https://www.kaggle.com/competitions/secom-defect-detection-challenge) | [0.81133 AUC](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | Pending | Pending | Mar 6, 2027 · 17:00 | 13.38 MiB |
-| 3 | [Strela](https://www.kaggle.com/competitions/strela-challenge/rules) | [0.21493 host score](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | Pending | Pending | Mar 31, 2027 · 23:59 | 528.97 MiB |
-| Watchlist | [Loan Repayment](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge) | [0.74343 AUC](https://www.kaggle.com/competitions/large-scale-loan-repayment-modeling-challenge/leaderboard) | Deferred | Deferred | Apr 22, 2027 · 04:00 | 28.52 GiB |
+| Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
+|---|---|---:|---:|---:|---:|---:|
+| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84711](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.00981 |
 
-A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. For each competition, we’ll link the strongest documented approach we can verify, distinguish its author’s claims from our own experiments and leave undisclosed methods unknown. [Public score snapshot](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap)
+Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
+
+A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json)
 
 ## 🛠️ From winning ideas to better Rust libraries
 
@@ -37,7 +36,7 @@ For SECOM, our first question is whether missing sensor readings themselves carr
 
 **Closest deadline.** [Dal Tabular Turing Test](https://www.kaggle.com/competitions/dal-tabular-turing) closes December 28 at 20:59:59 UTC. Its 38 tables and two-part evaluation make it a high-effort sprint. For a rehearsal without deadline pressure, [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques) needs about 2 MiB of working space.
 
-**Tier progress.** None of the four competitions above is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
+**Tier progress.** None of the four initial target competitions is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
 
 ## 🔭 What fits?
 
@@ -57,6 +56,8 @@ The planning estimate is **archive + 2 × extracted bytes**. Even the largest kn
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 
 ## 🔬 From the lab
+
+The first blend improved all five Employee Attrition folds, even though the models’ errors correlated at 0.99486. It gained **0.00032 AUC** on Kaggle. [Read the experiment log](EXPERIMENTS.md).
 
 **[When lower loss costs a place](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html)** · Move four synthetic predictions between checkpoints and watch one reversal change ROC AUC. Then reproduce the two Rust experiments.
 

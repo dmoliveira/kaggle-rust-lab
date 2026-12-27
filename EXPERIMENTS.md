@@ -1,5 +1,35 @@
 # Experiment log 🧪
 
+## December 27, 2026 · Employee Attrition
+
+[Kaggle standings](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) at 13:59 UTC · 1,925 of 3,064 teams · [fold scores and resource use](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) · [analysis](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html)
+
+| Entry | Mean fold AUC | Pooled AUC | Kaggle public | Gap to 0.84711 |
+|---|---:|---:|---:|---:|
+| TabRivet | 0.83387 | 0.83358 | 0.83678 | 0.01033 |
+| Scikit-learn in Rust | 0.83565 | 0.83565 | 0.83698 | 0.01013 |
+| Combined | 0.83587 | 0.83585 | 0.83730 | 0.00981 |
+
+We used five stratified folds with seed 42. Both libraries and a separate tie-aware scorer agreed on ROC AUC. Per-fold AUC averages five rankings. Pooled AUC ranks all held-out predictions together, including pairs scored by different fits. The two quantities need not match. The comparison measures these specific pipelines. They received different preprocessing and tuning budgets.
+
+- The two libraries’ errors correlated at 0.99486. Before submitting, we required the blend to gain more than 0.0001 on average, win a majority of folds, increase pooled AUC and beat the other component on average. It won five of five and gained 0.00032 on the public board. Those same folds guided selection, so they are development evidence.
+- We kept the loss-based training default. Selecting by AUC gave mixed results on the pilot. The [checkpoint study](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html) describes the inner and outer splits. Reloading ten pilot models and changing prediction batches and threads reproduced all 200,000 probabilities exactly.
+- A [participant’s own models](https://www.kaggle.com/competitions/playground-series-s6e12/discussion/765737) reached a self-reported 0.83849 public AUC. Our combined entry trails that mark by 0.00119. A [larger ensemble](https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649) reports 0.837522 in its own cross-validation. Those folds differ from ours. A [higher public result](https://www.kaggle.com/competitions/playground-series-s6e12/discussion/772421) uses feedback from the public board. We selected combinations on our own training folds. First place is provisional and the winning method remains unknown.
+
+### How often did it help?
+
+Each pilot drew 100,000 rows and changed the training and split seeds together. Samples overlap, so the 15 fold results are useful stability checks and are statistically dependent.
+
+| Pilot seed | Extra categorical representation in TabRivet | Shallow correction in Scikit-learn in Rust | Adding TabRivet to the two-model Rust entry |
+|---|---:|---:|---:|
+| 42 | +0.00054 | +0.00045 | +0.00028 |
+| 73 | +0.00053 | +0.00039 | +0.00038 |
+| 101 | +0.00121 | +0.00054 | +0.00025 |
+
+Values are paired changes in mean fold AUC. The first change won 13 of 15 folds. Each of the other two won 15. On the original pilot, a piecewise numeric alternative averaged 0.82891 against 0.83002 with categorical inputs. We kept the latter.
+
+The 21-model study above inspired a separate test of changing the blend weight with the predicted risk. Our own simple rule lost 0.000043 AUC on the full five-fold comparison and did worse in every fold. Averaging log odds instead of probabilities lost 0.000003 on average. We kept the fixed probability blend and submitted neither alternative.
+
 ## December 27, 2026 · Checkpoint selection
 
 [Field note 02](https://dmoliveira.github.io/kaggle-rust-lab/ranking.html) shows why a binary model selected by log loss may rank pairs differently. Both requests are enhancements. Each issue contains a self-contained Rust program, output, source links and acceptance tests.
@@ -48,7 +78,7 @@ For each idea, record the source, the improvement hypothesis for each Rust libra
 
 ## Library feedback queue
 
-These are questions to test. No defect has been established.
+These questions guide the next experiments. The checkpoint proposals above are enhancements.
 
 | Tool | Test | Evidence for an improvement |
 |---|---|---|

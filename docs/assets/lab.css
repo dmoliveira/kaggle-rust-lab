@@ -778,3 +778,139 @@ footer {
   margin-top: 8px;
   font-weight: 650;
 }
+
+/* The public standings and the held-out experiment have separate rows. */
+.entry-card {
+  scroll-margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: clamp(14px, 3vw, 26px);
+  margin: 28px 0;
+  scroll-margin-top: 15px;
+}
+.entry-card .eyebrow {
+  margin: 0 0 8px;
+}
+.entry-card h3 {
+  margin: 0 0 20px;
+  font-size: clamp(25px, 4vw, 34px);
+}
+.entry-lead,
+.entry-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+}
+.entry-links,
+.entry-status,
+.entry-lead a,
+.entry-card .entry-date,
+.entry-card .entry-protocol {
+  color: var(--muted);
+  font-size: 14px;
+}
+.entry-lead {
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.entry-lead b {
+  font-variant-numeric: tabular-nums;
+}
+.entry-lead a {
+  color: var(--sea);
+}
+.entry-protocol {
+  padding: 10px 0 0;
+}
+.entry-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.entry-model {
+  border-radius: 8px;
+  background: #e5f1eb;
+  padding: 15px;
+}
+.entry-grid .entry-model:first-child {
+  background: #fff0e3;
+}
+.entry-model h4,
+.entry-model dl,
+.entry-model dd {
+  margin: 0;
+}
+.entry-model h4 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.entry-model p {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.entry-model dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  padding: 6px 0;
+  border-top: 1px solid #05263822;
+}
+.entry-model dd {
+  font: 600 14px/1.5 var(--mono);
+  letter-spacing: -0.025em;
+}
+.entry-model dl div:first-child {
+  font-weight: 700;
+}
+.entry-model dl div:first-child dd {
+  font-size: 17px;
+}
+.entry-card .entry-blend {
+  margin-top: 12px;
+  background: #eef1f1;
+}
+.entry-card summary {
+  color: var(--sea);
+  font-weight: 650;
+  font-size: 16px;
+}
+.entry-card table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0;
+}
+.entry-card :is(td, th) {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.entry-card :is(th, td):first-child {
+  text-align: left;
+}
+.entry-status {
+  display: block;
+}
+.entry-links,
+.entry-status {
+  margin-top: 15px;
+}
+@media (max-width: 680px) {
+  .entry-grid {
+    grid-template-columns: 1fr;
+  }
+  .entry-card th {
+    overflow-wrap: anywhere;
+    vertical-align: bottom;
+  }
+  .entry-card :is(td, th) {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+}

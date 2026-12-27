@@ -1,1 +1,89 @@
-[]
+[
+  {
+    "id": "attrition-01",
+    "competition": "playground-series-s6e12",
+    "title": "Employee Attrition",
+    "date": "2026-12-27",
+    "metric": "ROC AUC",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T13:59Z",
+    "publicLeader": 0.84711,
+    "place": 1925,
+    "teams": 3064,
+    "precision": 5,
+    "split": "Five stratified folds, seed 42. Each model saw the same held-out rows. TabRivet used an inner split for stopping. We show mean ± sample standard deviation. We used these folds to select models, so this is a development estimate.",
+    "learning": "The blend gained 0.00022 AUC over the stronger library on average, improving on all five folds. Its public gain was 0.00032. The public leaderboard uses about one fifth of the test set. The private ranking could change.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "method": "Neural network with numeric and categorical inputs",
+        "scores": [
+          0.8332845188,
+          0.8349285022,
+          0.834945103,
+          0.8341407821,
+          0.8320301349
+        ],
+        "mean": 0.8338658082,
+        "sd": 0.0012326192,
+        "publicScore": 0.83678,
+        "privateScore": null,
+        "seconds": 258.5567,
+        "peakMiB": 40.6719
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "method": "Two models combining linear and tree predictions",
+        "scores": [
+          0.8351401827,
+          0.8365123185,
+          0.8366694167,
+          0.8357277131,
+          0.8342128195
+        ],
+        "mean": 0.8356524901,
+        "sd": 0.0010141762,
+        "publicScore": 0.83698,
+        "privateScore": null,
+        "seconds": 450.66156,
+        "peakMiB": 1404.2812
+      }
+    ],
+    "blends": [
+      {
+        "name": "Combined entry",
+        "method": "25% TabRivet and 75% Scikit-learn in Rust",
+        "scores": [
+          0.835345276,
+          0.8367849993,
+          0.836858333,
+          0.835929221,
+          0.8344447957
+        ],
+        "mean": 0.835872525,
+        "sd": 0.0010153871,
+        "publicScore": 0.8373,
+        "privateScore": null
+      }
+    ],
+    "references": [
+      {
+        "label": "TR#11",
+        "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11"
+      },
+      {
+        "label": "SK#754",
+        "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/754"
+      },
+      {
+        "label": "Participant’s independent ensemble",
+        "url": "https://www.kaggle.com/competitions/playground-series-s6e12/discussion/765737"
+      },
+      {
+        "label": "21-model validation study",
+        "url": "https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649"
+      }
+    ]
+  }
+]

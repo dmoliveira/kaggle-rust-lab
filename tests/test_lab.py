@@ -2,9 +2,10 @@ import csv
 import io
 import json
 import math
+import statistics
 import unittest
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -160,17 +161,51 @@ class TestSurvey(unittest.TestCase):
 
     def test_readme_leaders(self):
         readme = (ROOT / "README.md").read_text()
-        for row in load("targets")["boards"]:
+        for row in load("results"):
             lines = [
                 line
                 for line in readme.splitlines()
-                if f"/{row['slug']}/leaderboard)" in line
+                if f"/{row['competition']}/leaderboard)" in line
             ]
             self.assertEqual(len(lines), 1)
-            self.assertIn(row["first"], lines[0])
+            line = lines[0]
+            self.assertIn("#" + row["id"] + ")", line)
+            self.assertIn(row["title"], line)
+            def display(value):
+                return "—" if value is None else f"{value:.{row['precision']}f}"
+            self.assertIn("[" + display(row["publicLeader"]) + "]", line)
+            cells = [item.strip() for item in line.split("|")[1:-1]]
+            self.assertEqual(len(cells), 7)
+            for col, model in enumerate(row["models"], 3):
+                self.assertEqual(cells[col], display(model["publicScore"]))
+            opt = max if row["direction"] == "higher" else min
+            def best(models):
+                values = [m["publicScore"] for m in models if m.get("publicScore") is not None]
+                return opt(values) if values else None
+            self.assertEqual(cells[5], display(best(row.get("blends", []))))
+            winner = best(row["models"] + row.get("blends", []))
+            if winner is not None:
+                self.assertEqual(opt(winner, row["publicLeader"]), row["publicLeader"])
+                self.assertEqual(cells[6], display(abs(winner - row["publicLeader"])))
+            else:
+                self.assertEqual(cells[6], "—")
 
     def test_run_records(self):
-        for r in load("results"):
+        records = load("results")
+        self.assertEqual(len({r["id"] for r in records}), len(records))
+        for r in records:
+            self.assertRegex(r["id"], r"^[a-z0-9][a-z0-9-]+$")
+            if r.get("boardAt"):
+                self.assertTrue(r["boardAt"].endswith("Z"))
+                dt = datetime.fromisoformat(r["boardAt"].replace("Z", "+00:00"))
+                self.assertEqual(dt.date().isoformat(), r["date"])
+            if r.get("place") is not None:
+                self.assertTrue(1 <= r["place"] <= r["teams"])
+                self.assertTrue(r.get("boardAt"))
+            for ref in r.get("references", []):
+                url = urlsplit(ref["url"])
+                self.assertTrue(url.scheme == "https" and url.hostname)
+                self.assertTrue(ref["label"].strip())
             self.assertIn(r["competition"], self.slugs)
             date.fromisoformat(r["date"])
             for key in ["split", "learning", "metric"]:
@@ -179,6 +214,24 @@ class TestSurvey(unittest.TestCase):
                 {m["name"] for m in r["models"]},
                 {"TabRivet", "Scikit-learn in Rust"},
             )
+            folds = [len(m.get("scores", [])) for m in r["models"]]
+            self.assertEqual(folds[0], folds[1])
+            for m in r["models"] + r.get("blends", []):
+                self.assertTrue(m["name"].strip())
+                if m in r.get("blends", []):
+                    self.assertNotIn(m["name"], {"TabRivet", "Scikit-learn in Rust"})
+                if m.get("scores"):
+                    self.assertEqual(len(m["scores"]), folds[0])
+                    self.assertGreaterEqual(len(m["scores"]), 2)
+                    self.assertAlmostEqual(m["mean"], statistics.mean(m["scores"]), places=7)
+                    self.assertAlmostEqual(m["sd"], statistics.stdev(m["scores"]), places=7)
+                if m.get("publicScore") is not None:
+                    self.assertTrue(math.isfinite(m["publicScore"]))
+                    self.assertIsNotNone(r.get("publicLeader"))
+                    self.assertTrue(r.get("boardAt"))
+                if m.get("privateScore") is not None:
+                    self.assertTrue(math.isfinite(m["privateScore"]))
+                    self.assertIsNotNone(r.get("privateWinner"))
             for m in r["models"]:
                 for k in ("mean", "sd", "seconds", "peakMiB"):
                     self.assertTrue(math.isfinite(m[k]))

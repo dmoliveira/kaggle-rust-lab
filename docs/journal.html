@@ -6,10 +6,10 @@
     <title>Where should two Rust libraries compete? · Kaggle Rust Lab</title>
     <meta
       name="description"
-      content="The first Kaggle Rust Lab survey. Four public leaderboard targets, an experiment design and an honest storage budget."
+      content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
-    <link rel="stylesheet" href="assets/lab.css?v=50af6fcfc52b" />
-    <script defer src="assets/results.js?v=32136f91da63"></script>
+    <link rel="stylesheet" href="assets/lab.css?v=e6c47e5a8b71" />
+    <script defer src="assets/results.js?v=d2670c325b04"></script>
   </head>
   <body>
     <header>
@@ -32,9 +32,9 @@
         ><a href="#experiment">Experiment</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
-        <h2>The best public scores so far</h2>
+        <h2>Where we started</h2>
         <p>
-          These are other teams’ public scores observed on December 27. Follow a competition name
+          These are other teams’ public scores observed at 11:59 UTC on December 27. Follow a competition name
           for the current board. Its public fraction is approximate. The private test split
           determines the final standings. We measure each library’s public gap to first place here.
           Once the winner is verified, we compare private scores separately. A score alone cannot
@@ -70,7 +70,7 @@
           <strong>Why first?</strong> The 34 MiB archive expands to about 145 MiB. Even with scratch
           space, this is a short path from a schema check to a reproducible classification
           experiment. The reward is swag. The interesting question is whether the two Rust models
-          make different errors.
+          make different errors. <a href="#results">Read the scored comparison ↓</a>
         </aside>
       </section>
       <section id="secom">
@@ -286,12 +286,18 @@
       <section id="results">
         <h2>Lab results</h2>
         <p>
-          Each result will show how many points TabRivet and Scikit-learn in Rust trail the best
-          solution on the same board. Local validation measures the effect of each code change.
+          Each card compares our entries with first place on the same public board. Team rank
+          belongs to our best entry at the time shown. Expand the folds to see whether a
+          difference held up across splits.
+        </p>
+        <p class="muted">
+          Rust wall time sums the training, prediction and timing runs for each entry across
+          folds, including any fitted Rust transforms. Peak RSS is the largest resident memory
+          reading for a single Rust process. Both exclude the Python coordinator. Shared CPU load
+          varied, so these figures describe individual runs and cannot establish a speed winner.
         </p>
         <p id="emptyResults">
-          The first paired experiment covers Employee Attrition. This register shows reviewed results.
-          Pending leaderboard values stay separate from local validation.
+          Loading reviewed results. The full register is also available in JSON below.
         </p>
         <div id="resultsList"></div>
         <p>
@@ -304,7 +310,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=37517e5f3dc6">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=d0508c1cb5c3">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

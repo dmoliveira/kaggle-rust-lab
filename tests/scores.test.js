@@ -55,3 +55,16 @@ test('the article reproduces the two Rust checkpoints and the exact tie', () => 
   }
   for (const invalid of [NaN, -1, 181, 1.5]) assert.throws(() => checkpoint(invalid));
 });
+
+test('public gaps respect precision, zero, missing values and board direction', () => {
+  const { publicGap, number } = require('../docs/assets/results.js');
+  const higher = { publicLeader: 0.9, precision: 5, direction: 'higher' };
+  const lower = { publicLeader: 11, precision: 3, direction: 'lower' };
+  assert.equal(publicGap(higher, { publicScore: 0.89 }), '0.01000');
+  assert.equal(publicGap(higher, { publicScore: 0.9 }), '0.00000');
+  assert.equal(publicGap(lower, { publicScore: 13.45 }), '2.450');
+  assert.equal(publicGap(lower, { publicScore: 10 }), 'Refresh board');
+  assert.equal(publicGap(higher, { publicScore: null, mean: 0.9 }), 'Pending');
+  assert.equal(number(0), '0.00000');
+  assert.equal(number(undefined), 'Pending');
+});
