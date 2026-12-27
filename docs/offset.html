@@ -7,7 +7,7 @@
     <meta name="description" content="Compare five validation windows in Schedule Delay. See what happened when Rust models learned a correction to a known timetable.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
     <link rel="stylesheet" href="assets/offset.css?v=24da9704a3d2">
-    <script defer src="assets/offset.js?v=4e6b4e409451"></script>
+    <script defer src="assets/offset.js?v=60340926a77e"></script>
   </head>
   <body>
     <header>
@@ -97,11 +97,48 @@
         <p>Restoring the correct readings leaves the sum of squared errors at six. The variation around the observed mean rises from 5 to 605. Subtracting the ratio of those quantities from one gives R², which jumps from −0.2 to 0.990083. The model’s errors stayed exactly the same.</p>
         <p>Reverse the starting values and the output still has the right length, with one finite estimate per meter. Joining by an immutable key and checking the restored output can catch a mistake that a file shape check misses.</p>
       </section>
+      <section id="ridge-precision">
+        <h2>Move two points without changing the distance</h2>
+        <p>Give a Ridge model the inputs <i>b</i> and <i>b</i> + 1 with targets 0 and 1. Shifting the input axis should leave the slope unchanged when the intercept is free. What happens near the precision limit of a 64-bit floating-point number?</p>
+        <figure id="ridge-demo">
+          <figcaption>03 &nbsp; / &nbsp; A half-unit rounding error</figcaption>
+          <div class="controls">
+            <label>Origin <i>b</i>
+              <select id="ridge-power">
+                <option value="0">1</option>
+                <option value="51">2⁵¹</option>
+                <option value="52" selected>2⁵²</option>
+                <option value="53">2⁵³</option>
+              </select>
+            </label>
+            <label>Penalty α
+              <select id="ridge-alpha">
+                <option value="0.125">0.125</option>
+                <option value="0.5" selected>0.5</option>
+                <option value="2">2</option>
+              </select>
+            </label>
+          </div>
+          <div aria-live="polite">
+            <div class="readings">
+              <span>Subtract rounded mean<b id="ridge-original">0 · 1</b></span>
+              <span>Keep the remainder<b id="ridge-candidate">−0.5 · 0.5</b></span>
+              <span>Original slope<b id="ridge-batch">0.333333</b></span>
+              <span>Corrected slope<b id="ridge-retained">0.500000</b></span>
+            </div>
+            <p id="ridge-detail">The inputs are still one unit apart. The absolute mean lost a half when rounded. Keeping that half restores the slope.</p>
+          </div>
+          <small>Try 2⁵¹, then 2⁵² and 2⁵³. This browser calculation illustrates the two centering methods.</small>
+        </figure>
+        <p>With an exactly centered pair, the sum of squared inputs and the sum of input–target products are both ½. The slope is ½ divided by (½ + α). At 2⁵² rounding the mean changes the sum of squares to 1. The cross product stays at ½.</p>
+        <p>Feeding the rows one by one hid the problem until a third point arrived. With targets 0, 1 and 2, consecutive inputs starting at 2⁵² and α = ½, merging the first two rows lost a fraction needed for the next update. The original slope was 0.681818. The <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions/sk-762">candidate change</a> retained the fraction and recovered 0.8, even after saving and restoring the state.</p>
+      </section>
       <section id="rerun">
         <h2>Two checks for the libraries</h2>
-        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19">TabRivet #19</a> proposes storing the offset field in the regression recipe. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/762">Scikit-learn in Rust #762</a> covers a separate precision issue. A very large shared origin changes the fitted Ridge slope from one half to one third in a two-row example. The competition used standardized features.</p>
-        <pre><code>python3 scripts/reproduce.py TR-19 SK-762</code></pre>
-        <p>Run both synthetic checks in the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab checkout</a>. Each runs on the pinned upstream revision.</p>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19">TabRivet #19</a> proposes storing the offset field in the regression recipe. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/762">Scikit-learn in Rust #762</a> covers a separate precision issue. Our candidate passed all 14 new checks, including 2,304 slope comparisons. The competition used standardized inputs and the original library.</p>
+        <pre><code>python3 scripts/reproduce.py TR-19 SK-762
+python3 scripts/check_ridge.py</code></pre>
+        <p>Run both synthetic checks in the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab checkout</a>. The second command compares the original code with a patched copy in separate temporary directories.</p>
       </section>
     </main>
     <footer><a href="calibration.html">← Calibration</a> · <a href="devices.html">Two instruments →</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>

@@ -1,0 +1,180 @@
+--- a/src/linear_model.rs
++++ b/src/linear_model.rs
+@@ -156,13 +156,34 @@ impl Ridge {
+
+ /// Merge independent shards in any fixed order. Stores O(p²) state for p features.
+ #[derive(Clone, Debug)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct RidgeStats {
+     count: usize,
+     mx: Vector,
+     my: f64,
+     gram: Matrix,
+     rhs: Vector,
++    tail: RidgeTail,
++}
++
++// Remainders from adding the deviation mean to its origin. In particular,
++// an exactly representable 0.5 may not survive addition to 2^52.
++#[derive(Clone, Debug)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++struct RidgeTail {
++    x: Vector,
++    y: f64,
++}
++
++// TwoSum. The returned pair represents the sum exactly unless it overflows.
++fn split_sum(a: f64, b: f64) -> (f64, f64) {
++    let high = a + b;
++    let part = high - a;
++    (high, (a - (high - part)) + (b - part))
++}
++
++fn advance_mean(high: &mut f64, low: &mut f64, update: f64) {
++    let (sum, residual) = split_sum(*high, update);
++    (*high, *low) = split_sum(sum, *low + residual);
+ }
+
+ impl RidgeStats {
+@@ -212,8 +233,15 @@ impl RidgeStats {
+                 .for_each(|sum, &v, &origin| *sum += v - origin);
+         }
+         mx /= x.nrows() as f64;
+-        mx += &base;
+-        let my = y[0] + y.iter().map(|v| v - y[0]).sum::<f64>() / y.len() as f64;
++        let mut x_low = Vector::zeros(x.ncols());
++        Zip::from(&mut mx)
++            .and(&mut x_low)
++            .and(base)
++            .for_each(|hi, lo, &origin| (*hi, *lo) = split_sum(origin, *hi));
++        let (my, y_low) = split_sum(
++            y[0],
++            y.iter().map(|v| v - y[0]).sum::<f64>() / y.len() as f64,
++        );
+         // Center before multiplying, even for inputs with large offsets.
+         // Reuse at most 128 KiB (or one wide row) for the centered design.
+         let p = x.ncols();
+@@ -229,10 +257,11 @@ impl RidgeStats {
+             Zip::from(&mut z)
+                 .and(features)
+                 .and_broadcast(&mx)
+-                .for_each(|out, &v, &mean| *out = v - mean);
++                .and_broadcast(&x_low)
++                .for_each(|out, &v, &mean, &lo| *out = (v - mean) - lo);
+             let b = rhs.as_slice_mut().unwrap();
+             for (row, &target) in z.as_slice().unwrap().chunks_exact(p).zip(targets) {
+-                let residual = target - my;
++                let residual = (target - my) - y_low;
+                 for (sum, &value) in b.iter_mut().zip(row) {
+                     *sum += value * residual;
+                 }
+@@ -245,6 +274,7 @@ impl RidgeStats {
+             rhs,
+             mx,
+             my,
++            tail: RidgeTail { x: x_low, y: y_low },
+         })
+     }
+
+@@ -258,16 +288,23 @@ impl RidgeStats {
+             .ok_or("sample count overflow")?;
+         let fraction = other.count as f64 / n as f64;
+         let weight = self.count as f64 * fraction;
+-        let dx = &other.mx - &self.mx;
+-        let dy = other.my - self.my;
++        let mut dx = &other.mx - &self.mx;
++        Zip::from(&mut dx)
++            .and(&other.tail.x)
++            .and(&self.tail.x)
++            .for_each(|d, &right, &left| *d += right - left);
++        let dy = (other.my - self.my) + (other.tail.y - self.tail.y);
+         self.gram += &other.gram;
+         for (i, mut row) in self.gram.rows_mut().into_iter().enumerate() {
+             row.scaled_add(weight * dx[i], &dx);
+         }
+         self.rhs += &other.rhs;
+         self.rhs.scaled_add(weight * dy, &dx);
+-        self.mx.scaled_add(fraction, &dx);
+-        self.my += fraction * dy;
++        Zip::from(&mut self.mx)
++            .and(&mut self.tail.x)
++            .and(&dx)
++            .for_each(|hi, lo, &change| advance_mean(hi, lo, fraction * change));
++        advance_mean(&mut self.my, &mut self.tail.y, fraction * dy);
+         self.count = n;
+         Ok(())
+     }
+@@ -292,7 +329,7 @@ impl RidgeStats {
+             .ok_or("ill-conditioned system; increase alpha")?
+             .solve(&b);
+         let coef = Vector::from_iter(w.iter().copied());
+-        let intercept = self.my - self.mx.dot(&coef);
++        let intercept = (self.my - self.mx.dot(&coef)) + (self.tail.y - self.tail.x.dot(&coef));
+         if !intercept.is_finite() || coef.iter().any(|v| !v.is_finite()) {
+             return Err("ridge solution overflow; rescale inputs");
+         }
+@@ -300,6 +337,27 @@ impl RidgeStats {
+     }
+ }
+
++// Preserve the original JSON fields when all corrections are zero. Always
++// emit the last slot for positional binary serializers in the new format.
++#[cfg(feature = "serde")]
++impl serde::Serialize for RidgeStats {
++    fn serialize<S: serde::Serializer>(&self, s: S) -> std::result::Result<S::Ok, S::Error> {
++        use serde::ser::SerializeStruct;
++        let include =
++            !s.is_human_readable() || self.tail.y != 0. || self.tail.x.iter().any(|&low| low != 0.);
++        let mut state = s.serialize_struct("RidgeStats", 5 + usize::from(include))?;
++        state.serialize_field("count", &self.count)?;
++        state.serialize_field("mx", &self.mx)?;
++        state.serialize_field("my", &self.my)?;
++        state.serialize_field("gram", &self.gram)?;
++        state.serialize_field("rhs", &self.rhs)?;
++        if include {
++            state.serialize_field("tail", &Some(&self.tail))?;
++        }
++        state.end()
++    }
++}
++
+ #[cfg(feature = "serde")]
+ impl<'de> serde::Deserialize<'de> for RidgeStats {
+     fn deserialize<D: serde::Deserializer<'de>>(
+@@ -313,6 +371,8 @@ impl<'de> serde::Deserialize<'de> for RidgeStats {
+             #[serde(deserialize_with = "crate::matrix_state::read")]
+             gram: Matrix,
+             rhs: Vector,
++            #[serde(default)]
++            tail: Option<RidgeTail>,
+         }
+         let State {
+             count,
+@@ -320,11 +380,19 @@ impl<'de> serde::Deserialize<'de> for RidgeStats {
+             my,
+             gram,
+             rhs,
++            tail,
+         } = State::deserialize(deserializer)?;
+         let p = mx.len();
++        let tail = tail.unwrap_or_else(|| RidgeTail {
++            x: Vector::zeros(p),
++            y: 0.,
++        });
+         if count == 0
+             || p == 0
+             || rhs.len() != p
++            || tail.x.len() != p
++            || my + tail.y != my
++            || mx.iter().zip(&tail.x).any(|(&hi, &lo)| hi + lo != hi)
+             || gram.dim() != (p, p)
+             || !my.is_finite()
+             || mx.iter().chain(&rhs).chain(&gram).any(|v| !v.is_finite())
+@@ -340,6 +408,7 @@ impl<'de> serde::Deserialize<'de> for RidgeStats {
+             my,
+             gram,
+             rhs,
++            tail,
+         })
+     }
+ }

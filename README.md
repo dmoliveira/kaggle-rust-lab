@@ -41,7 +41,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
 
-**[Schedule Delay listed us first of nine](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board)** at 17:37 UTC on December 27. Scikit-learn in Rust and the second team both displayed 1.29003 minutes RMSE. TabRivet scored 1.29265. The public board covers 30% of the trips. [Try all five time windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html).
+**[Schedule Delay listed us first of nine](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board)** at 17:37 UTC on December 27. Scikit-learn in Rust and the second team both displayed 1.29003 minutes RMSE. TabRivet scored 1.29265. The public board covers 30% of the trips. [Try all five time windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html) or [move the origin in a two-row Ridge example](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#ridge-precision).
 
 **[GPU Hotspot moved from ninth to third](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10)** on December 27. Our third entry scored 0.81693 °C RMSE, a gap of 0.00945 to first. There were 17 teams at 18:21 UTC. The public board covers about 30% of test devices.
 

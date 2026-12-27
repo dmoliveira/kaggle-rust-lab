@@ -296,7 +296,28 @@ test('one omitted group reverses AUC ordering while all single omissions preserv
   assert.throws(() => omittedRun(7, 'positive'));
 });
 
-const { interval, meterScore } = require('../docs/assets/offset.js');
+const { interval, meterScore, ridgeOrigin } = require('../docs/assets/offset.js');
+
+test('Ridge centering agrees with the three Rust examples and input rounding at 2^53', () => {
+  const registry = require('../reproductions/manifest.json');
+  const item = registry.examples.find(item => item.id === 'SK-762');
+  for (const [i, k] of [0, 51, 52].entries()) {
+    const result = ridgeOrigin(k, 0.5);
+    assert.equal(result.span, 1);
+    assert.ok(item.expected[i].includes('batch=' + result.batch.toFixed(9)));
+    assert.ok(item.expected[i].includes('merged=' + result.corrected.toFixed(9)));
+  }
+  for (const alpha of [0.125, 0.5, 2]) {
+    for (let k = 0; k <= 53; k++) {
+      const value = ridgeOrigin(k, alpha);
+      assert.equal(value.corrected, k === 53 ? 0 : 0.5 / (0.5 + alpha));
+      assert.equal(value.batch, k === 52 ? 0.5 / (1 + alpha) : value.corrected);
+    }
+  }
+  for (const bad of [[-1, 1], [54, 1], [1.5, 1], [1, 0], [1, NaN], [1, Infinity]]) {
+    assert.throws(() => ridgeOrigin(...bad));
+  }
+});
 
 test('the five disjoint paired windows cover the two training intervals', () => {
   const minutes = [];

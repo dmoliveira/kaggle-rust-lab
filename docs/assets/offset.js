@@ -54,7 +54,24 @@ function meterScore(mode) {
   return { truth, estimate, rmse: Math.sqrt(squared / truth.length), r2: 1 - squared / variation };
 }
 
-if (typeof module !== 'undefined') module.exports = { interval, meterScore };
+// Two rows, one feature, y = [0, 1]. Use the same binary64 operations as the
+// two centering paths. The full Rust experiment also covers streaming merges.
+function ridgeOrigin(k, alpha) {
+  if (!Number.isInteger(k) || k < 0 || k > 53 || !Number.isFinite(alpha) || alpha <= 0) {
+    throw new RangeError('Invalid feature origin or penalty');
+  }
+  const base = 2 ** k;
+  const last = base + 1;
+  const span = last - base;
+  const offset = span / 2;
+  const rounded = base + offset;
+  const centered = [base - rounded, last - rounded];
+  const retained = [-offset, span - offset];
+  const slope = ([x, y]) => (y - x) * 0.5 / (x * x + y * y + alpha);
+  return { span, centered, retained, batch: slope(centered), corrected: slope(retained) };
+}
+
+if (typeof module !== 'undefined') module.exports = { interval, meterScore, ridgeOrigin };
 if (typeof document !== 'undefined') {
   const el = id => document.getElementById(id);
   const show = (id, value) => { el(id).textContent = value; };
@@ -95,4 +112,19 @@ if (typeof document !== 'undefined') {
   };
   el('meter').addEventListener('change', paintMeter);
   paintMeter();
+  const paintRidge = () => {
+    const r = ridgeOrigin(Number(el('ridge-power').value), Number(el('ridge-alpha').value));
+    const pair = a => a.map(v => String(v).replace('-', '−')).join(' · ');
+    show('ridge-original', pair(r.centered));
+    show('ridge-candidate', pair(r.retained));
+    show('ridge-batch', r.batch.toFixed(6));
+    show('ridge-retained', r.corrected.toFixed(6));
+    show('ridge-detail', r.span === 0
+      ? 'The two inputs now round to the same number. Neither method can recover the missing difference.'
+      : r.batch !== r.corrected
+        ? 'The inputs are still one unit apart. The absolute mean lost a half when rounded. Keeping that half restores the slope.'
+        : 'The inputs and their midpoint are exactly representable. Both methods give the same slope.');
+  };
+  for (const id of ['ridge-power', 'ridge-alpha']) el(id).addEventListener('change', paintRidge);
+  paintRidge();
 }

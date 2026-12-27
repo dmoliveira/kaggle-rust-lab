@@ -142,6 +142,8 @@ python3 scripts/reproduce.py TR-19 SK-762
 
 [SK-762](ridge_origin.rs) translates two adjacent inputs by powers of two. At 2⁵², both inputs remain distinct, while their mean falls between representable values. The single batch returns a slope of 1/3. Merging two singletons returns the exact reference to the displayed precision, 1/2.
 
+The [Ridge correction study](sk-762/README.md) checks 2,304 combinations of row order, translation, regularization and batch boundaries. It includes a JSON round trip, the original test suites and [384 timing observations](sk-762/measurements.json). Run `python3 scripts/check_ridge.py` in the lab checkout. [Move the origin in the browser](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#ridge-precision).
+
 ## Diagnose repeated measurements and isolate their histories
 
 ~~~sh
