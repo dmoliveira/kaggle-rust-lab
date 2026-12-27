@@ -7,6 +7,11 @@ import json
 import re
 from pathlib import Path
 
+if __package__:
+    from . import blend_summary
+else:
+    import blend_summary
+
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PATTERN = re.compile(
     r"""(?P<quote>["'])(?P<path>(?:assets|data)/[a-z]+\.(?:css|js|json|png))(?:\?v=[a-f0-9]+)?(?P=quote)"""
@@ -49,6 +54,7 @@ def summaries(rows):
 
 
 def stamp(text):
+    text = blend_summary.replace(text, DOCS / "data/results.json")
     if START in text or END in text:
         if (
             text.count(START) != 1

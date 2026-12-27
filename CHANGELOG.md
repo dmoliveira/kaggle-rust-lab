@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.6.0 · 2026-12-27
+
+- [Can the runner-up improve the best entry?](https://dmoliveira.github.io/kaggle-rust-lab/blends.html) Three of four submitted combinations beat both individual entries. The losing blend had won 12 of 15 validation comparisons. Try a different rule across six studies, then download the [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv) and [26 public scores](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv).
+- The [Ridge candidate](https://github.com/dmoliveira/kaggle-rust-lab/tree/v0.6.0/reproductions/sk-762) recovered the expected slope for two adjacent inputs at 2⁵². It passed 14 additional tests including 2,304 comparisons, up from four on the original. The report includes 384 timings and describes the checkpoint compatibility limits. [Move the origin in the browser](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#ridge-precision).
+- The [TabRivet companion](https://github.com/dmoliveira/kaggle-rust-lab/tree/v0.6.0/reproductions/tr-20) separated instrument offsets from variation while preserving the ordinary weighted report. All nine tests passed with each worker count, including 40,960 small streams. [Change the weights and error pattern](https://dmoliveira.github.io/kaggle-rust-lab/devices.html#split).
+- Extract the [Rust kit](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/rust-reproductions.zip) and enter `kaggle-rust-lab`. With Python 3.10+, Git, Cargo and stable Rust, run `python3 scripts/reproduce.py --all`, `python3 scripts/check_ridge.py` and `python3 scripts/check_grouped.py`. These studies use synthetic inputs and temporary checkouts. The competition runs used the original libraries. Standings remain dated public snapshots.
+
 ## v0.5.0 · 2026-12-27
 
 - [Ten scored competitions](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) now have 26 public submissions and dated gaps to first. [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board) listed us first of nine, tied at the displayed 1.29003 minutes RMSE. [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) moved from ninth to third with 0.81693 °C RMSE. Both public boards cover about 30% of their test sets. Final standings remain open.

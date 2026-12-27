@@ -1,5 +1,17 @@
 # Experiment log 🧪
 
+## December 27, 2026 · When the blend helped
+
+[Try the selection rule](https://dmoliveira.github.io/kaggle-rust-lab/blends.html) · [Public score CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.5.0/public-scores.csv) · [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)
+
+Rebuild the two CSV files in the release checkout with `python3 scripts/public_scores.py > public-scores.csv` and `python3 scripts/blend_summary.py > paired-folds.csv`. A positive fold difference favours the combination for either metric direction. The fold labels follow the scorecards, including the seed and fold number when available.
+
+Eight competitions have an individual public score from each library. Scikit-learn in Rust led seven and TabRivet led HackIEEE. Four have a submitted combination of both tools. Relative to the stronger individual score the changes were +0.00032 AUC for Employee Attrition, −0.02117 AUC for SECOM, +0.00129 on Strela’s host metric and +0.00094 accuracy for Spaceship Titanic. These entries had different tuning budgets and the tasks were selected for this lab.
+
+A strict majority of validation wins would have kept four of six combinations with publishable fold results. Two improved on the stronger individual entry on Kaggle. One lost. The fourth was the House Prices blend that missed the reserved check and stayed local. Its public outcome is unknown. This retrospective exercise cannot validate a new threshold. Repeated folds share data, and the private standings remain open.
+
+The [Ridge study](reproductions/sk-762/README.md) adds 14 tests and 384 timing observations. The [grouped error companion](reproductions/tr-20/README.md) checks 40,960 small streams. Neither change was included in a scored submission.
+
 ## December 27, 2026 · GPU Hotspot
 
 [Leaderboard](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) at 18:21 UTC · 3 of 17 teams · [public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10)

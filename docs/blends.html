@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Can the runner-up improve the best entry? · Kaggle Rust Lab</title>
+    <meta name="description" content="Compare four submitted Rust blends with their strongest individual entries and try a fold selection rule across six validation studies.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/blends.css?v=6957f4e926a8">
+    <script defer src="assets/blends.js?v=1544c9777358"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a><a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Ten competitions &nbsp; / &nbsp; First results &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Can the runner-up improve the best entry?</h1>
+      <p class="standfirst">Scikit-learn in Rust led seven of the eight public comparisons with TabRivet. Combining their predictions beat both entries in three of the four competitions where we submitted a blend.</p>
+      <div class="jump"><a href="#submitted">Four public tests</a><a href="#rule">Try a selection rule</a><a href="#lessons">Library changes</a></div>
+      <section id="submitted">
+        <h2>One blend cost us 0.02117 AUC</h2>
+        <p>For SECOM Defects we gave TabRivet a quarter of the weight. The combination beat the stronger individual model on 12 of 15 validation folds. On Kaggle it fell behind the same model by 0.02117. The individual score kept us fourth of 23 teams.</p>
+        <figure id="public-mix">
+          <figcaption>01 &nbsp; / &nbsp; Public scores &nbsp; · &nbsp; Higher is better in these four events</figcaption>
+          <div class="board-head" aria-hidden="true"><span>Competition</span><span>Best solo</span><span>Blend</span><span>Change</span><span>First</span></div>
+          <!-- Blend scores -->
+          <div class="board-event">
+            <div><a href="journal.html#attrition-01">Employee Attrition</a><small>ROC AUC</small></div>
+            <span class="number" data-name="Best solo">0.83698</span>
+            <span class="number" data-name="Blend">0.83730</span>
+            <span class="number delta-plus" data-name="Change">+0.00032</span>
+            <span class="number" data-name="First">0.84711</span>
+          </div>
+          <div class="board-event">
+            <div><a href="journal.html#secom-02">SECOM Defects</a><small>ROC AUC</small></div>
+            <span class="number" data-name="Best solo">0.80136</span>
+            <span class="number" data-name="Blend">0.78019</span>
+            <span class="number delta-minus" data-name="Change">-0.02117</span>
+            <span class="number" data-name="First">0.81133</span>
+          </div>
+          <div class="board-event">
+            <div><a href="journal.html#strela-03">Strela Challenge</a><small>Host score</small></div>
+            <span class="number" data-name="Best solo">0.19573</span>
+            <span class="number" data-name="Blend">0.19702</span>
+            <span class="number delta-plus" data-name="Change">+0.00129</span>
+            <span class="number" data-name="First">0.21493</span>
+          </div>
+          <div class="board-event">
+            <div><a href="journal.html#space-05">Spaceship Titanic</a><small>Accuracy</small></div>
+            <span class="number" data-name="Best solo">0.80897</span>
+            <span class="number" data-name="Blend">0.80991</span>
+            <span class="number delta-plus" data-name="Change">+0.00094</span>
+            <span class="number" data-name="First">0.96539</span>
+          </div>
+          <script id="paired" type="application/json">[{"id":"attrition-01","title":"Employee Attrition","metric":"ROC AUC","labels":["1","2","3","4","5"],"deltas":[0.0002050933,0.0002726808,0.0001889163,0.0002015079,0.0002319762],"public":0.00032},{"id":"secom-02","title":"SECOM Defects","metric":"ROC AUC","labels":["42/1","42/2","42/3","42/4","42/5","73/1","73/2","73/3","73/4","73/5","101/1","101/2","101/3","101/4","101/5"],"deltas":[0.0467571644,0.0438020702,-0.0296542554,0.0109820752,0.0224734042,0.0164655605,0.0218085106,0.050779286,0.0056803838,-0.0439369658,0.0190608433,0.0059074912,0.0144230769,0.0162234042,-0.0213675214],"public":-0.02117},{"id":"house-04","title":"House Prices","metric":"RMSLE","labels":["42/5","42/1","42/2","42/3","42/4","73/5","73/1","73/2","73/3","73/4","101/5","101/1","101/2","101/3","101/4"],"deltas":[0.0018144995,0.001436439,-0.0005173605,-0.0007549119,0.001066298,0.0021981766,-0.00074014,0.000588896,-0.0017661124,0.0016808131,-0.0002482685,0.0019016744,0.0006720567,0.0034327732,-0.0027990056],"public":null},{"id":"space-05","title":"Spaceship Titanic","metric":"Accuracy","labels":["42/5","42/1","42/2","42/3","42/4","73/5","73/1","73/2","73/3","73/4","101/5","101/1","101/2","101/3","101/4"],"deltas":[0.0034522439,0.0005750432,0.0040253019,0.0040253019,-0.001726122,0.001726122,0.0,0.0005750431,-0.0011500862,-0.000575374,-0.002301496,0.0040253019,0.0005750432,-0.0005750432,-0.000575374],"public":0.00094},{"id":"bank-08","title":"Bank Churn","metric":"ROC AUC","labels":["8827/1","8827/2","8827/3","8827/4","8827/5","107/1","107/2","107/3","107/4","107/5","211/1","211/2","211/3","211/4","211/5"],"deltas":[0.0001030713,-1.09215e-05,6.6975e-05,6.48462e-05,-5.66552e-05,-3.27644e-05,6.89418e-05,5.11944e-05,-0.0002043424,-9.5563e-06,-0.0001194536,-6.08243e-05,6.3481e-05,-3.89077e-05,2.7304e-06],"public":null},{"id":"delay-09","title":"Schedule Delay","metric":"RMSE (min)","labels":["Nearest","Second","Middle","Fourth","Outermost"],"deltas":[-0.0002569287,-0.000165702,-0.0004053198,-0.0004459906,7.66741e-05],"public":null}]</script>
+          <!-- End blend scores -->
+          <p class="caption">“Best solo” is our stronger individual score. “First” is the public leader on the same board. Follow a title for the scores and observation time.</p>
+        </figure>
+        <p>Two entries can make different mistakes even when their scores are close. In <a href="splits.html">Spaceship Titanic</a> the blend changed 52 of 4,277 decisions relative to the stronger model. At five decimal places, 0.80897 and 0.80991 imply 3,460 and 3,464 correct answers. Even allowing for truncation, no other counts fit. Each changed binary decision either corrected a mistake or introduced one. The only counts that sum to 52 and differ by four are 28 corrections and 24 new mistakes.</p>
+        <p>In <a href="journal.html#attrition-01">Employee Attrition</a> all five folds improved. The public gain was just 0.00032 AUC. In <a href="journal.html#strela-03">Strela</a> the gain was 0.00129 on the host’s metric. These measures use different scales. Averaging their gains would have no useful interpretation.</p>
+      </section>
+      <section id="rule">
+        <h2>How many wins would convince you?</h2>
+        <p>For six competitions we can share paired validation scores. In each one, Scikit-learn in Rust had the stronger individual mean. We keep that reference fixed across the folds. A plus means the blend scored better on the same rows, including for errors where lower is better.</p>
+        <figure id="lab-rule">
+          <figcaption>02 &nbsp; / &nbsp; A retrospective selection experiment</figcaption>
+          <div id="rule-ui" hidden>
+            <label for="cut">Require the blend to win</label>
+            <select id="cut">
+              <option value="50">More than half of the folds</option>
+              <option value="60">At least 60% of the folds</option>
+              <option value="80">At least 80% of the folds</option>
+              <option value="100">Every fold</option>
+            </select>
+            <div class="key"><span>+ Win</span><span>− Loss</span><span>= Tie</span></div>
+            <div id="choices"></div>
+            <div class="summary" aria-live="polite" aria-atomic="true">
+              <strong id="qualified"></strong>
+              <p id="readout"></p>
+            </div>
+          </div>
+          <p id="fallback">The SECOM blend won 12 of 15 comparisons. In Spaceship Titanic the blend won eight and tied one. Employee Attrition’s blend won five of five. A requirement of 80% would have kept SECOM and excluded Spaceship Titanic. <a href="journal.html#results">Read all six sets of paired scores.</a></p>
+          <p class="caption">Open a row to inspect individual folds. Ties stay in the denominator. Repeated splits can share observations. The rule is an illustration, and the recorded submissions stay fixed.</p>
+        </figure>
+        <p>The stricter 80% rule would have kept the SECOM blend that lost on Kaggle and rejected the Spaceship Titanic blend that gained four correct answers. With only three published pairs of validation and public blend results, choosing the threshold that happens to look best here would reuse the evidence we want to test.</p>
+        <aside><strong>One reserved comparison changed a decision.</strong> In <a href="prices.html">House Prices</a> the blend won nine folds against Scikit-learn in Rust. On the reserved homes its error was 0.10941, above TabRivet’s 0.10814. We kept the blend local. Its Kaggle outcome is unknown.</aside>
+        <p>In <a href="calibration.html#bank">Bank Churn</a> the mean change was smaller than 0.00001 AUC and went against the blend. In <a href="offset.html">Schedule Delay</a> it won only one of five windows. Neither blend went to Kaggle. Strela has public scores only, so it appears in the first comparison and stays out of this experiment.</p>
+      </section>
+      <section id="lessons">
+        <h2>What we want from both libraries</h2>
+        <p><strong>Show which decisions changed.</strong> Accuracy moved by four correct answers in Spaceship Titanic. Those four answers were the net effect of 52 changes. We want paired counts of errors corrected and introduced, along with the threshold and how different folds were weighted. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/758">Try the threshold example.</a></p>
+        <p><strong>Keep related observations together.</strong> In SECOM, holding out whole days instead of individual timestamps cut the blend’s mean AUC from 0.78061 to 0.67186. That gap matters when a model has to run on a new day. <a href="groups.html">Compare three split strategies.</a></p>
+        <p><strong>Separate model errors from numerical errors.</strong> Two simple checks now have runnable research implementations. A <a href="offset.html#ridge-precision">Ridge correction</a> keeps a fractional mean through batch merges. A <a href="devices.html#split">TabRivet diagnostic</a> measures how much error stays with each instrument. We tested these changes on synthetic inputs after the competition runs.</p>
+        <h2>What the counts include</h2>
+        <p>All ten comparisons used both tools locally. Eight have separate public scores for both. TabRivet led on <a href="journal.html#hack-07">HackIEEE</a> by 0.00086 AUC. <a href="journal.html#dal-06">Dal</a> and <a href="journal.html#thermal-10">GPU Hotspot</a> have public entries from Scikit-learn in Rust only. We exclude ensembles built from a single library when counting joint entries.</p>
+        <p>We chose models and blends for each task using different representations and budgets. These counts describe our entries on one slate. They cannot establish which library will perform better on another task. Scores reflect the public boards recorded on December 27. The final private boards may change the ordering.</p>
+        <p><a href="journal.html#results">All ten scorecards →</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv">70 paired folds as CSV</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.6.0">26 public scores and Rust examples</a></p>
+      </section>
+    </main>
+    <footer><a href="journal.html">← All field notes</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/EXPERIMENTS.md">Experiment log ↗</a></footer>
+  </body>
+</html>

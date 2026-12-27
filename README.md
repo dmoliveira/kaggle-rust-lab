@@ -33,7 +33,7 @@ The table compares each Rust library with **first place on the same public leade
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. Each library column shows its best individual submission. The combined column covers blends and ensembles.
 
-A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json) · [All 26 public scores as CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.5.0/public-scores.csv)
+A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json) · [All 26 public scores as CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv) · [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)
 
 ## 🛠️ From winning ideas to better Rust libraries
 
@@ -71,6 +71,8 @@ The planning estimate is **archive + 2 × extracted bytes**. Even the largest kn
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 
 ## 🔬 From the lab
+
+**[Can the runner-up improve the best entry?](https://dmoliveira.github.io/kaggle-rust-lab/blends.html)** Scikit-learn in Rust led seven of the eight public head-to-head comparisons. Combining both libraries beat the stronger entry three times in four submissions. The losing blend had won 12 of 15 validation comparisons. Try changing the number of wins needed to keep a blend.
 
 The first blend improved all five Employee Attrition folds, even though the models’ errors correlated at 0.99486. It gained **0.00032 AUC** on Kaggle. [Read the experiment log](EXPERIMENTS.md).
 

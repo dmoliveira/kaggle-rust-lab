@@ -409,3 +409,70 @@ test('the time filter preserves original keys, elapsed time and independent hist
   assert.throws(() => filterReadings(0, 0));
   assert.throws(() => filterReadings(NaN));
 });
+
+const { evaluatePolicy } = require('../docs/assets/blends.js');
+const { readFileSync: readBlendPage } = require('node:fs');
+const pathBlend = require('node:path');
+const blendPage = readBlendPage(pathBlend.join(__dirname, '../docs/blends.html'), 'utf8');
+const foldData = JSON.parse(blendPage.split('id="paired" type="application/json">')[1].split('</script>')[0]);
+
+test('public comparison uses only pairs from different libraries', () => {
+  const rows = require('../docs/data/results.json').slice(0, 10);
+  const pairs = rows.filter(row => row.models.every(m => m.publicScore !== null));
+  assert.equal(pairs.length, 8);
+  const leading = pairs.map(row => {
+    const [a, b] = row.models;
+    assert.notEqual(a.publicScore, b.publicScore);
+    return ((row.direction === 'higher') === (a.publicScore > b.publicScore)) ? a.name : b.name;
+  });
+  assert.equal(leading.filter(name => name === 'Scikit-learn in Rust').length, 7);
+  assert.equal(leading.filter(name => name === 'TabRivet').length, 1);
+  const combined = pairs.filter(row => row.blends?.some(m => m.publicScore !== null));
+  assert.deepEqual(combined.map(row => row.id), ['attrition-01', 'secom-02', 'strela-03', 'space-05']);
+  const deltas = combined.map(row =>
+    (row.blends[0].publicScore - Math.max(...row.models.map(m => m.publicScore))).toFixed(5));
+  assert.deepEqual(deltas, ['0.00032', '-0.02117', '0.00129', '0.00094']);
+  for (const d of deltas) assert.ok(blendPage.includes('>' + (Number(d) > 0 ? '+' : '') + d + '</span>'));
+  const possible = score => Array.from({ length: 4278 }, (_, n) => n)
+    // A single unit of the displayed precision covers both rounding and truncation.
+    .filter(n => Math.abs(n / 4277 - score) < 1e-5);
+  const [stronger, joint] = [combined[3].models[1], combined[3].blends[0]]
+    .map(entry => possible(entry.publicScore));
+  assert.equal(stronger.length, 1);
+  assert.equal(joint.length, 1);
+  assert.deepEqual([stronger[0], joint[0]], [3460, 3464]);
+  assert.equal(joint[0] - stronger[0], 28 - 24);
+  assert.equal(28 + 24, 52);
+});
+
+test('blend wins keep ties in the denominator and missing outcomes out of losses', () => {
+  const reference = require('../docs/data/results.json');
+  const base = evaluatePolicy(foldData, 50);
+  assert.equal(base.decisions.length, 6);
+  assert.deepEqual(base.decisions.map(r => [r.wins,r.ties,r.n]),
+    [[5,0,5],[12,0,15],[9,0,15],[8,1,15],[7,0,15],[1,0,5]]);
+  for (const row of base.decisions) {
+    const source = reference.find(r => r.id === row.id);
+    assert.equal(!!source.publicScoresOnly, false);
+    const sign = source.direction === 'lower' ? -1 : 1;
+    const [a, b] = source.models;
+    assert.equal(b.name, 'Scikit-learn in Rust');
+    assert.ok(sign * (b.mean - a.mean) > 0);
+    assert.ok(Math.abs(row.mean - sign * (source.blends[0].mean - b.mean)) < 2e-9);
+    for (const [i, delta] of row.deltas.entries()) {
+      assert.ok(Math.abs(delta - sign * (source.blends[0].scores[i] - b.scores[i])) < 2e-12);
+    }
+  }
+  for (const [cut, total, gains, losses, unknown, missed] of [
+    [50,4,2,1,1,[]], [60,3,1,1,1,['Spaceship Titanic']],
+    [80,2,1,1,0,['Spaceship Titanic']], [100,1,1,0,0,['Spaceship Titanic']],
+  ]) {
+    const r = evaluatePolicy(foldData, cut);
+    assert.deepEqual([r.total,r.gains,r.losses,r.unknown,r.missed],[total,gains,losses,unknown,missed]);
+  }
+  assert.equal(evaluatePolicy([{deltas: [1,-1], public: 0}], 50).total, 0);
+  assert.equal(evaluatePolicy([{deltas: [1], public: 0}], 50).ties, 1);
+  assert.throws(() => evaluatePolicy(foldData, 55));
+  assert.throws(() => evaluatePolicy([{deltas: [NaN], public: 0}], 60));
+  assert.throws(() => evaluatePolicy([{deltas: [1], public: Infinity}], 60));
+});
