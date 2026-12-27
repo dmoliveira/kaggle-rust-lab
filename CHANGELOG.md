@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.5.0 · 2026-12-27
+
+- [Ten scored competitions](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) now have 26 public submissions and dated gaps to first. [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board) listed us first of nine, tied at the displayed 1.29003 minutes RMSE. [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) moved from ninth to third with 0.81693 °C RMSE. Both public boards cover about 30% of their test sets. Final standings remain open.
+- The [score CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.5.0/public-scores.csv) links every entry to the board and both library issues. Only the team’s best score carries its rank. Rebuild it with `python3 scripts/public_scores.py > public-scores.csv` in the [release checkout](https://github.com/dmoliveira/kaggle-rust-lab/tree/v0.5.0).
+- Explore [AUC weighting](https://dmoliveira.github.io/kaggle-rust-lab/auc.html), [calibration and group sensitivity](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html) and [errors by instrument](https://dmoliveira.github.io/kaggle-rust-lab/devices.html). The [experiment log](https://github.com/dmoliveira/kaggle-rust-lab/blob/v0.5.0/EXPERIMENTS.md) covers the full ten.
+- The [Rust kit](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.5.0/rust-reproductions.zip) contains 20 synthetic issue examples and two candidate numerical fixes. Extract the archive, enter `kaggle-rust-lab` and run `python3 scripts/reproduce.py --all` with Python 3.10+, Git, Cargo and stable Rust. This checks the observations at the reported revisions. Competition inputs, trained models and prediction files stay private.
+
 ## v0.4.0 · 2026-12-27
 
 - Recorded [14 public scores across five competitions](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results), with each library, the combined entry where submitted, and the gap to first. The best placing was fourth of 23 teams on SECOM at the time recorded.
