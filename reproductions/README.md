@@ -111,3 +111,13 @@ python3 scripts/reproduce.py TR-16 SK-759
 For [TR-16](per_class_ranking.rs), three of four classes have positives and negatives. The program checks each defined score against direct pair counting and prints two ways to average them.
 
 For [SK-759](group_auc.rs), a shift on one production line takes pooled AUC from 0.775 to 0.725. Both within-line averages stay fixed. [Move the scores](https://dmoliveira.github.io/kaggle-rust-lab/auc.html) to see which comparisons changed.
+
+## Calibration and sensitivity to related rows
+
+~~~sh
+python3 scripts/reproduce.py TR-17 SK-760
+~~~
+
+[TR-17](positive_calibration.rs) takes four delivery forecasts. Accuracy and confidence both equal 75%. The observed event rates exceed the probabilities of class 1 by 25 percentage points in both bins. The two error summaries answer different questions.
+
+[SK-760](paired_deletion.rs) omits one group of two rows at a time from two fixed score vectors. Removing group 21 changes the AUC difference from +0.156250 to −0.166667. The weighted score, filtered score and independent pair count agree. [Try both examples](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html).

@@ -261,3 +261,37 @@ test('an absent class has zero weight under both averaging schemes', () => {
   assert.equal(weighted.result.toFixed(6), '0.704167');
   assert.throws(() => perClass('zero'));
 });
+
+const {deliveryAudit, omittedRun} = require('../docs/assets/calibration.js');
+
+test('the winning confidence pools both directions of a forecast', () => {
+  const defaults = deliveryAudit([1, 0, 1, 1]);
+  assert.equal(defaults.confidence, 0);
+  assert.equal(defaults.positive, 0.25);
+  for (let bits = 0; bits < 16; bits++) {
+    const data = [0, 1, 2, 3].map(i => (bits >> i) & 1);
+    const r = deliveryAudit(data);
+    assert.ok(r.positive >= r.confidence);
+    assert.equal(r.correct, data.filter((v, i) => v === Number(i >= 2)).length);
+    const alternate = deliveryAudit(data.reverse().map(x => 1 - x));
+    assert.equal(r.confidence, alternate.confidence);
+    assert.equal(r.positive, alternate.positive);
+  }
+  assert.throws(() => deliveryAudit([1, 2, 1, 1]));
+  assert.throws(() => deliveryAudit([]));
+});
+
+test('one omitted group reverses AUC ordering while all single omissions preserve it or tie', () => {
+  assert.deepEqual(omittedRun(), {a: 6, b: 3.5, pairs: 16, delta: 0.15625});
+  for (const [run, delta] of [[7, 1/18], [9, 4/9], [16, 5/18], [21, -1/6]]) {
+    assert.equal(omittedRun(run).delta, delta);
+    for (const part of ['good', 'defective']) {
+      const record = omittedRun(run, part);
+      assert.equal(record.pairs, 12);
+      assert.ok(record.delta >= 0);
+      assert.equal(record.delta === 0, run === 21);
+    }
+  }
+  assert.throws(() => omittedRun(11));
+  assert.throws(() => omittedRun(7, 'positive'));
+});

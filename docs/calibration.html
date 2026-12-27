@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zero calibration error, 25 points off · Kaggle Rust Lab</title>
+    <meta name="description" content="Change four delivery outcomes, compare two calibration scores, then see how removing a single factory run can reverse an AUC comparison.">
+    <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
+    <link rel="stylesheet" href="assets/calibration.css?v=569b2d1e2e26">
+    <script defer src="assets/calibration.js?v=68feae411ac2"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Field note 08 &nbsp; / &nbsp; Model evaluation &nbsp; / &nbsp; 27 December 2026</p>
+      <h1>Zero calibration error, 25 points off</h1>
+      <p class="standfirst">A courier predicts three delivery outcomes correctly out of four. The model gives its preferred outcome a 75% chance every time. Why does a dispatcher using those probabilities still underestimate late deliveries?</p>
+      <div class="jump"><a href="#probability">Change a delivery</a><a href="#influence">Remove a production run</a><a href="#rerun">Run the Rust examples</a></div>
+      <section id="probability">
+        <h2>What does the percentage describe?</h2>
+        <p>For the first two parcels the model says “25% chance of arriving late.” For the last two it says “75% chance.” On-time is the most likely outcome for the first pair. Late is most likely for the second. Both decisions carry the same confidence.</p>
+        <figure id="cal-demo">
+          <figcaption>01 &nbsp; / &nbsp; Four synthetic deliveries</figcaption>
+          <fieldset id="deliveries">
+            <legend>Which parcels arrived late?</legend>
+            <label><input type="checkbox" checked> A <small>25% forecast</small></label>
+            <label><input type="checkbox"> B <small>25% forecast</small></label>
+            <label><input type="checkbox" checked> C <small>75% forecast</small></label>
+            <label><input type="checkbox" checked> D <small>75% forecast</small></label>
+          </fieldset>
+          <div class="legend"><span>┃ Forecast</span><span>● Observed</span><button type="button" id="reset">Reset</button></div>
+          <div class="readout" aria-live="polite">
+            <div class="pair"><span>A + B · 25%</span><b id="rate0">1/2 late · 50%</b></div>
+            <div class="axis" aria-hidden="true"><i style="left:25%"></i><em id="dot0" style="left:50%"></em></div>
+            <div class="pair"><span>C + D · 75%</span><b id="rate1">2/2 late · 100%</b></div>
+            <div class="axis" aria-hidden="true"><i style="left:75%"></i><em id="dot1" style="left:100%"></em></div>
+            <div class="pair"><strong>Late probability error</strong><strong id="event-error">25 pp</strong></div>
+            <hr>
+            <div class="pair"><span>All four · 75%</span><b id="correct">3/4 correct · 75%</b></div>
+            <div class="axis" aria-hidden="true"><i style="left:75%"></i><em id="dot2" style="left:75%"></em></div>
+            <div class="pair"><strong>Confidence error</strong><strong id="winner-error">0 pp</strong></div>
+            <p id="interpretation">Grouping by confidence hides 25 percentage points of error.</p>
+          </div>
+          <small>pp means percentage points. Every scale runs from 0% to 100%.</small>
+        </figure>
+        <p>Expected calibration error (ECE) puts similar forecasts in bins. In each bin, take the absolute difference between its average forecast and observed frequency. Weight that gap by the share of observations in the bin, then sum.</p>
+        <p>For <strong>confidence</strong>, all four forecasts share one bin. Accuracy is 75% and the gap is zero. For <strong>lateness</strong>, the two bins have observed rates of 50% and 100%. Both gaps are 25 points. With two parcels in each bin, the weighted average is also 25 points.</p>
+        <aside>Try unchecking D. The confidence error rises to 25 points. The two lateness errors now point in opposite directions, yet taking absolute values keeps their average at 25 points. Four observations illustrate a calculation. They give little evidence about next week’s deliveries.</aside>
+      </section>
+      <section id="influence">
+        <h2>Can one production run flip the order?</h2>
+        <p>Grouping matters when comparing models too. Two toy inspectors score eight parts. Each of four production runs has one defective part and one good part. For each inspector, award one point when a defective part outranks a good one and half a point for a tie. Divide by the number of pairs to get ROC AUC.</p>
+        <figure id="run-demo">
+          <figcaption>02 &nbsp; / &nbsp; Same predictions, fewer parts</figcaption>
+          <div class="run-inputs">
+            <label>Run to omit<select id="omit">
+              <option value="0">Keep all runs</option><option>7</option><option>9</option><option>16</option><option>21</option>
+            </select></label>
+            <label>Remove<select id="which" disabled>
+              <option value="both">Both parts</option><option value="good">Good part only</option><option value="defective">Defective part only</option>
+            </select></label>
+          </div>
+          <div aria-live="polite">
+            <div class="pair"><span>AUC for A</span><small id="credit-a">6 / 16 points</small><b id="rank-a">0.375000</b></div>
+            <div class="pair"><span>AUC for B</span><small id="credit-b">3.5 / 16 points</small><b id="rank-b">0.218750</b></div>
+            <div class="axis signed" aria-hidden="true"><i style="left:50%"></i><em id="marker" style="left:65.625%"></em></div>
+            <div class="pair axis-key"><span>−0.5</span><span>Tie</span><span>+0.5</span></div>
+            <div class="pair"><strong id="winner">A leads</strong><strong>A − B &nbsp; <span id="difference">+0.156250</span></strong></div>
+          </div>
+        </figure>
+        <p>Choose run 21. Removing either part alone brings the two inspectors to a tie. Removing both leaves nine pairs. A earns one point and B earns two and a half, so B leads by 1.5 ÷ 9, about 0.1667. None of the eight single removals puts B ahead.</p>
+        <p>Both original AUCs are low by design. This example isolates how one group affects the difference between two fixed sets of forecasts. Refitting the models without each group would answer another question.</p>
+      </section>
+      <section id="rerun">
+        <h2>Check the two calculations in Rust</h2>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/17">TabRivet #17</a> compares the library’s confidence report with a direct count of events. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/760">Scikit-learn in Rust #760</a> checks the group comparison three ways, using zero weights, removing rows and counting pairs by hand.</p>
+        <pre><code>python3 scripts/reproduce.py TR-17 SK-760</code></pre>
+        <p>Run this from the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">lab checkout</a>. Both examples use synthetic data and pinned library revisions. The proposed reporting features are open requests.</p>
+      </section>
+    </main>
+    <footer>
+      <a href="auc.html">← Same order, different AUC</a> · <a href="journal.html#results">Lab results</a> ·
+      <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a>
+    </footer>
+  </body>
+</html>

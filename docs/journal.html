@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523" />
-    <script defer src="assets/results.js?v=5e721aa2f59a"></script>
+    <script defer src="assets/results.js?v=570df7b32b3b"></script>
   </head>
   <body>
     <header>
@@ -312,6 +312,13 @@
           <a href="auc.html">Shift a production line and try two ways to average the scores →</a>
         </p>
       </section>
+      <section id="calibration-study">
+        <h2>Zero calibration error, 25 points off</h2>
+        <p>
+          A forecast can match the accuracy of the chosen class and still underestimate the chance of a late delivery.
+          <a href="calibration.html">Change four outcomes, then compare two inspectors after removing one run →</a>
+        </p>
+      </section>
       <section id="results">
         <h2>Lab results</h2>
         <p>
@@ -361,6 +368,11 @@
             <p>Mean AUC ↑ · Rank 133 of 271 · 2026-12-27 16:52 UTC</p>
             <p>Public leader <b>0.989</b> · Scikit-learn in Rust <b>0.874</b> · Rust ensemble B <b>0.882</b> · Rust ensemble C <b>0.884</b></p>
           </article>
+          <article id="hack-07" class="entry-card">
+            <h3>HackIEEE ML Challenge</h3>
+            <p>ROC AUC ↑ · Rank 33 of 37 · 2026-12-27 17:09 UTC</p>
+            <p>Public leader <b>1.00000</b> · TabRivet <b>0.91904</b> · Scikit-learn in Rust <b>0.91818</b></p>
+          </article>
           <!-- End score summaries -->
         </div>
         <p>
@@ -373,7 +385,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=940d9e9e4b18">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=16e7d31c8633">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

@@ -167,6 +167,32 @@
         "pooled_before=0.775000 pooled_after=0.725000"
       ],
       "sha256": "6bec070a76caff859c021f8c7ac07b7390b92dcf352ae5a9e5ed3ed7eedc69d0"
+    },
+    {
+      "id": "TR-17",
+      "example": "positive_calibration",
+      "kind": "enhancement",
+      "summary": "Distinguish class 1 calibration from winning confidence",
+      "expected": [
+        "count=2 mean_p1=0.25 event_rate=0.50",
+        "count=2 mean_p1=0.75 event_rate=1.00",
+        "winning_confidence_ece=0.00 positive_probability_ece=0.25"
+      ],
+      "sha256": "1fc05abcea5894b3b1fdc3ff51d6a89284c9ce20dfd24d3f7bb86b6cd147cc85"
+    },
+    {
+      "id": "SK-760",
+      "example": "paired_deletion",
+      "kind": "enhancement",
+      "summary": "Compare fixed ROC AUCs after removing each group",
+      "expected": [
+        "full=0.156250 minimum_after_one_row=0.000000",
+        "without_group=7 auc_a_minus_b=0.055556",
+        "without_group=9 auc_a_minus_b=0.444444",
+        "without_group=16 auc_a_minus_b=0.277778",
+        "without_group=21 auc_a_minus_b=-0.166667"
+      ],
+      "sha256": "03ca6d5f9a42c1f5357fbc2caa3bef3390a7ac141bc5bec74ee7a187984798f9"
     }
   ]
 }

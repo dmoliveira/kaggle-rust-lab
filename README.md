@@ -26,6 +26,7 @@ The table compares each Rust library with **first place on the same public leade
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | — | 0.11995 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.989](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.874 | 0.884 | 0.105 |
+| [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. A combined score belongs to the blend alone.
 
@@ -74,6 +75,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Same order, different AUC](https://dmoliveira.github.io/kaggle-rust-lab/auc.html)** · Move the scores on one production line to see which pairs change the pooled result. Then change how much each class contributes when a fourth class has no observations.
 
+**[Zero calibration error, 25 points off](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html)** · Change four delivery outcomes to separate event probabilities from confidence. Then remove a pair of related observations to see an AUC comparison reverse.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |
@@ -90,6 +93,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Changing the weight of unequal folds changes which cutoff gives the best accuracy. | [Scikit-learn in Rust #758](https://github.com/dmoliveira/scikit-learn-in-rust/issues/758) |
 | One class has no observations. Averaging the other three by class or support gives 0.693056 or 0.704167. | [TabRivet #16](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/16) |
 | The same within-line rankings give 0.472222 with equal line weights and 0.850000 with equal pair weights. | [Scikit-learn in Rust #759](https://github.com/dmoliveira/scikit-learn-in-rust/issues/759) |
+| Four forecasts have zero calibration error for the predicted class and 0.25 for the probability of class 1. | [TabRivet #17](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/17) |
+| Removing one group reverses a comparison of two ROC AUCs. No single row does. | [Scikit-learn in Rust #760](https://github.com/dmoliveira/scikit-learn-in-rust/issues/760) |
 
 ## 🧪 Reproduce a comparison
 

@@ -578,5 +578,44 @@
         "url": "https://www.kaggle.com/competitions/dal-tabular-turing/discussion/773090"
       }
     ]
+  },
+  {
+    "id": "hack-07",
+    "competition": "hack-ieee-ml-challenge",
+    "title": "HackIEEE ML Challenge",
+    "date": "2026-12-27",
+    "metric": "ROC AUC",
+    "direction": "higher",
+    "privateWinner": null,
+    "boardAt": "2026-12-27T17:09Z",
+    "publicLeader": 1.0,
+    "place": 33,
+    "teams": 37,
+    "precision": 5,
+    "split": "The host supplies labels for the public portion. Both submissions were fixed before the validation check. The other half determines the final ranking.",
+    "learning": "TabRivet led our two entries by 0.00086. The public leader scored 1.00000, second scored 0.92486 and tenth scored 0.92238. We were 0.00334 behind tenth. Public scores alone cannot establish which approach will work best on the hidden rows.",
+    "models": [
+      {
+        "name": "TabRivet",
+        "publicScore": 0.91904,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust",
+        "publicScore": 0.91818,
+        "privateScore": null
+      }
+    ],
+    "publicScoresOnly": true,
+    "references": [
+      {
+        "label": "Host evaluation",
+        "url": "https://www.kaggle.com/competitions/hack-ieee-ml-challenge/overview"
+      },
+      {
+        "label": "Rules and validation policy",
+        "url": "https://www.kaggle.com/competitions/hack-ieee-ml-challenge/rules"
+      }
+    ]
   }
 ]
