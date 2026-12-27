@@ -64,6 +64,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[How can a backwards forecast earn a perfect score?](https://dmoliveira.github.io/kaggle-rust-lab/scale.html)** · Change the units to reproduce a numerical failure. Then compare forecasts that miss by the same amount in opposite directions.
 
+**[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
+
 | Finding | How to reproduce |
 |---|---|
 | Log loss and AUC choose different checkpoints in a four-row example. | [TabRivet #11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11) |

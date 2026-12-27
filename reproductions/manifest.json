@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "projects": {
+    "TR": {
+      "repository": "dmoliveira/tabrivet-rust-tabular-deep-learning",
+      "revision": "7677442ac0fd55df2424152bd5b9e192569b882a"
+    },
+    "SK": {
+      "repository": "dmoliveira/scikit-learn-in-rust",
+      "revision": "19ceb1634f6d590695d2fc98608a6b8229e14ae7"
+    }
+  },
+  "examples": [
+    {
+      "id": "TR-11",
+      "example": "rank_selection",
+      "kind": "enhancement",
+      "summary": "Binary checkpoint selection by AUC",
+      "expected": [
+        "epoch=1 loss=0.607011570 auc=1.00",
+        "epoch=2 loss=0.404279016 auc=0.75",
+        "log_loss selects 2 | 1-AUC selects 1"
+      ],
+      "sha256": "31b57d97a42f32fe42353df4567aae901a89d21e63d99c56f7eb6f8ad53e310a"
+    },
+    {
+      "id": "SK-754",
+      "example": "hist_selection",
+      "kind": "enhancement",
+      "summary": "Validation scores at different boosting stages",
+      "expected": [
+        "last (80, 0.405682323, 0.869092791)",
+        "minimum loss (51, 0.400753240, 0.866390709)",
+        "maximum AUC (77, 0.402519017, 0.870472577)",
+        "same-row refit matches the chosen stage"
+      ],
+      "sha256": "5e510aaa6f3beb5d68c09ee20b859fb8e3d3a324d3d3be20d324198abf21e0c5"
+    },
+    {
+      "id": "TR-12",
+      "example": "group_coverage",
+      "kind": "enhancement",
+      "summary": "Class coverage in grouped validation folds",
+      "expected": [
+        "from_counts: n=[16, 16, 16, 16, 16] positives=[1, 0, 2, 1, 1] missing_auc=1",
+        "seeds with a positive-free test fold: 58/64",
+        "feasible: n=[16, 16, 16, 16, 16] positives=[1, 1, 1, 1, 1] missing_auc=0"
+      ],
+      "sha256": "dd3d5b900b6a471617fb96b5e74061810ecd4401ce2b679f93533ae21b61ddd7"
+    },
+    {
+      "id": "SK-755",
+      "example": "stratified_groups",
+      "kind": "enhancement",
+      "summary": "Row stratification and group integrity",
+      "expected": [
+        "group42 positives=[1, 1, 1, 1, 1] shared_groups=[0, 0, 0, 0, 0] missing_auc=0",
+        "group0 positives=[0, 2, 1, 1, 1] shared_groups=[0, 0, 0, 0, 0] missing_auc=1",
+        "seeds with a positive-free test fold: 58/64",
+        "stratified positives=[1, 1, 1, 1, 1] shared_groups=[12, 14, 13, 11, 11] missing_auc=0",
+        "feasible positives=[1, 1, 1, 1, 1] shared_groups=[0, 0, 0, 0, 0] missing_auc=0"
+      ],
+      "sha256": "e78213033b2234ef11ab5a82691f3af7aa4152e0da281cb9f0e9403703798377"
+    },
+    {
+      "id": "TR-13",
+      "example": "regression_alignment",
+      "kind": "enhancement",
+      "summary": "Opposite signed correlations with identical errors",
+      "expected": [
+        "scale=3  RMSE=1.333333  MAE=0.888889  R2=-3.000000  independent r=Some(1.0)",
+        "scale=-1  RMSE=1.333333  MAE=0.888889  R2=-3.000000  independent r=Some(-1.0)",
+        "scale=0  RMSE=0.666667  MAE=0.444444  R2=0.000000  independent r=None"
+      ],
+      "sha256": "5af2c2b01b60971704c6f9f576e5e367dbf3095cb206e9ae8ccf301ea9ff2711"
+    },
+    {
+      "id": "SK-756",
+      "example": "stream_scale",
+      "kind": "correctness",
+      "summary": "Underflow in streaming regression scores",
+      "expected": [
+        "2^0  reference/s=2  stream/s=2  R2=-3.000000  EV=-3.000000  raw_R2=-3.000000",
+        "2^-500  reference/s=2  stream/s=2  R2=-3.000000  EV=-3.000000  raw_R2=-3.000000",
+        "2^-540  reference/s=2  stream/s=0  R2=1.000000  EV=1.000000  raw_R2=NaN",
+        "2^-600  reference/s=2  stream/s=0  R2=1.000000  EV=1.000000  raw_R2=NaN"
+      ],
+      "sha256": "d2cdcc8e817d8e82b172e0a633b6cb7133becee9bf02d4c402c37e35dc957602"
+    }
+  ]
+}
