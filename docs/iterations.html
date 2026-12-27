@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What moved us up? · Kaggle Rust Lab</title>
+    <meta name="description" content="Follow every new public score in our ten Kaggle competitions. Explore where 15 paired Bank Churn validations agreed with the leaderboard.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/iterations.css?v=928bacef0d15">
+    <script defer src="assets/iterations.js?v=d838c4bc9f94"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a><a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article">
+      <p class="eyebrow">Competition diary &nbsp; / &nbsp; Round two</p>
+      <h1>What moved us up?</h1>
+      <p class="standfirst">Bank Churn took just 0.00003 more AUC to move us from seventh to sixth.
+        Was the change big enough to see in validation?</p>
+      <div class="jump"><a href="#bank">The narrow margin</a><a href="#folds">Explore 15 folds</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <section id="bank">
+        <h2>Three teams in 0.00012 AUC</h2>
+        <p>At 21:59 UTC on December 27, the team right behind us had 0.92567. Our new entry scored 0.92568. Fifth place was another 0.00011 ahead.
+          Scikit-learn in Rust reached sixth of 15 in <a href="journal.html#bank-08">Bank Churn</a>.</p>
+        <figure class="margin-chart">
+          <figcaption>01 &nbsp; / &nbsp; Bank Churn · public AUC · higher is better</figcaption>
+          <div class="rail-item"><span>Fifth</span><i style="--pct: 93.75%"></i><b>0.92579</b></div>
+          <div class="rail-item selected"><span>Sixth · us</span><i style="--pct: 25%"></i><b>0.92568</b></div>
+          <div class="rail-item"><span>Seventh</span><i style="--pct: 18.75%"></i><b>0.92567</b></div>
+          <div class="rail-item old"><span>Earlier best</span><i style="--pct: 6.25%"></i><b>0.92565</b></div>
+          <p class="fine">Zoomed to 0.92564–0.92580. The public leader at 0.92838 is outside the frame. Only about a fifth of the test rows count on this board.</p>
+        </figure>
+        <p>The first model underestimated or overestimated churn in some credit score ranges. We added smooth terms and shrank the effects of rare combinations. The two new variants helped most when averaged with the original predictions.</p>
+        <p>We picked the weights on six development splits. The mean improved by 0.00020. On the two folds excluded from that search the mean barely moved, gaining 0.000005. Earlier work had already used the same training records.</p>
+      </section>
+      <section id="folds">
+        <h2>Would the choice survive a different split?</h2>
+        <p>Each repeat assigns whole customer IDs to five folds. Both versions predict the same customers, with that fold left out of training. A better score in one fold can coincide with a loss in another.</p>
+        <figure id="paired-view">
+          <figcaption>02 &nbsp; / &nbsp; New AUC minus previous AUC · same customers</figcaption>
+          <div id="fold-controls" hidden>
+            <fieldset>
+              <legend>Leave one repeat out</legend>
+              <div class="choices">
+                <label><input type="radio" name="omit" value="0" checked> Keep all</label>
+                <label><input type="radio" name="omit" value="1"> Omit 1</label>
+                <label><input type="radio" name="omit" value="2"> Omit 2</label>
+                <label><input type="radio" name="omit" value="3"> Omit 3</label>
+              </div>
+            </fieldset>
+            <div id="comparison-bars"></div>
+            <p id="fold-readout" aria-live="polite"></p>
+            <details><summary>Show both scores for each fold</summary><div id="pair-list"></div></details>
+          </div>
+          <p class="fine" id="static-folds">The new model won 11 of 15 comparisons. Average AUC rose from 0.938281 to 0.938439. The biggest gain was 0.000513 and the biggest loss was 0.000596.</p>
+          <p class="fine">R marks a repeat and F marks a fold. Crossing out one repeat keeps the scale fixed. <a href="data/bank.json?v=497952673193">Download the 15 score pairs</a>.</p>
+        </figure>
+        <p>With a fresh assignment of entire IDs the average gain was 0.000229. The average gain on a random row split was 0.000117. Such a split can place one ID on both sides. We used IDs only to define the groups.</p>
+        <aside><strong>How certain is that gain?</strong> We averaged each customer record’s held-out probabilities across repeats, then computed AUC once over all records. The gain was 0.000196. Resampling whole IDs 2,000 times gave a 95% interval from −0.000016 to +0.000418. It includes zero. This check holds the predictions fixed and leaves out uncertainty from choosing and refitting the models.</aside>
+        <p>The repeats reuse the same customers. Treating all 15 scores as independent would overstate the evidence. Even after dropping any one repeat, the average improvement stayed positive. The public gain was roughly a fifth of the local mean gain.</p>
+      </section>
+      <section id="history">
+        <h2>Every new entry</h2>
+        <p>Each entry is measured against our best earlier score. A positive change always means better. The rank and gap belong to our best entry when we checked the board. A missed attempt leaves that best score in place.</p>
+        <div id="filters" hidden>
+          <label for="which">Competition</label>
+          <select id="which"><option value="all">All competitions</option></select>
+          <label><input id="gains" type="checkbox"> Improvements only</label>
+          <output id="shown" aria-live="polite"></output>
+        </div>
+        <div id="steps">
+          <!-- Iteration history -->
+          <article class="step gain" data-event="bank-08">
+            <div class="step-top">
+              <div><a href="journal.html#bank-08">Bank Churn</a> <small>ROC AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard">6 / 15 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Wave V2</span><time datetime="2026-12-27T21:59:59Z">2026-12-27 · 21:59 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.92565</dd></div>
+              <div><dt>Entry</dt><dd>0.92568</dd></div>
+              <div><dt>Change</dt><dd>+0.00003</dd></div>
+              <div><dt>First</dt><dd>0.92838</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00270</dd></div>
+            </dl>
+          </article>
+          <!-- End iteration history -->
+        </div>
+      </section>
+      <section id="reproduce">
+        <h2>Reproduce the comparison</h2>
+        <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=96de6fc19864">reviewed observations</a>.</p>
+        <pre><code>python3 scripts/public_scores.py &gt; scores.csv
+python3 scripts/iterations.py &gt; iterations.csv</code></pre>
+        <p>For a library test, take any one pair of models and keep the groups fixed. Check how often the sign changes across folds. Compute the pooled result separately. A single mean can hide both a poor split and a meaningful change in rank.</p>
+        <p><a href="blends.html">Read the first ten-event review</a> · <a href="journal.html#results">Compare all results with first place</a></p>
+      </section>
+    </main>
+    <footer><span>Kaggle Rust Lab</span><a href="./">Competition explorer ↑</a></footer>
+  </body>
+</html>

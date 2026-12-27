@@ -1,0 +1,59 @@
+.article figure {border: 1px solid var(--line); border-radius: 14px}
+.article p.fine, #paired-view details {font-size: 14px; color: var(--muted); margin: 15px 0 0}
+.rail-item {display: grid; grid-template-columns: 7.1em 1fr 5em; gap: 12px; align-items: center; font-size: 15px; padding: 9px 0}
+.rail-item i {height: 1px; background: var(--line); position: relative}
+.rail-item i::before {content: ''; position: absolute; width: 10px; height: 10px; background: currentColor; left: var(--pct); border-radius: 50%; transform: translate(-50%, -50%)}
+.rail-item b {text-align: right; font: 600 15px var(--mono)}
+.selected {color: var(--sea); font-weight: 700}
+.selected i::before {width: 15px; height: 15px; box-shadow: 0 0 0 5px #bce5d7}
+.old {color: var(--rust)}
+#fold-controls fieldset {border: 0; padding: 0; margin: 0 0 18px; min-width: 0}
+#fold-controls legend {font-size: 16px; font-weight: 650; padding: 0 0 8px}
+#fold-controls .choices {display: flex; flex-wrap: wrap; gap: 6px}
+#fold-controls label {cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 14px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px}
+#fold-controls label:has(input:checked) {background: #daeee7; color: var(--sea); border-color: var(--sea)}
+#fold-controls label:focus-within {outline: 2px solid var(--ink); outline-offset: 1px}
+#paired-view input, #filters input {width: 16px; height: 16px; accent-color: var(--sea); margin: 0; min-width: 0}
+#comparison-bars {display: grid; gap: 4px}
+.cg {display: grid; grid-template-columns: 8ch 1fr 10ch; align-items: center; gap: 12px; font: 600 13px/1.5 var(--mono); font-variant-numeric: tabular-nums}
+.cg b {text-align: right}
+.cg i {height: 13px; position: relative; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px))}
+.cg i::before {content: ''; height: 9px; border-radius: 2px; position: absolute; top: 2px; left: 50%; width: var(--width); background: currentColor}
+.cg.gain {color: var(--sea)}
+.cg.loss {color: var(--rust)}
+.cg.loss i::before {transform: translateX(-100%)}
+.cg.omitted {color: var(--muted); text-decoration: line-through}
+.cg.omitted i::before {opacity: .22}
+.cg:nth-child(5n + 1) {padding-top: 7px; border-top: 1px solid var(--line)}
+#paired-view #fold-readout {font-size: 16px; margin: 15px 0 0; background: #e3f0e9; padding: 12px 14px; border-radius: 7px}
+#paired-view summary {cursor: pointer; color: var(--sea)}
+#pair-list {margin-top: 12px}
+#pair-list p {display: flex; justify-content: space-between; margin: 0; padding: 4px; font: 13px var(--mono)}
+#pair-list p:nth-child(odd) {background: var(--bg)}
+#filters:not([hidden]) {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; padding: 14px 0; border-top: 1px solid var(--line)}
+#filters select {min-width: 0; max-width: 100%; width: auto; padding: 8px}
+#filters label {display: flex; align-items: center; gap: 6px; font-weight: 600}
+#filters output {margin-left: auto; color: var(--muted)}
+.step {border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 14px 18px; margin-bottom: 12px}
+.step-top,.step-meta {display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: baseline; justify-content: space-between}
+.step-top a {font-weight: 700}
+.step-top .standing {text-decoration: none; font: 700 15px var(--mono)}
+.step-top small {margin-left: 5px; font-size: 14px; color: var(--muted)}
+.article .step-meta {font-size: 14px; color: var(--muted); margin: 3px 0 13px}
+.step dl {margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(5,minmax(0,1fr)); border-top: 1px solid var(--line); padding: 11px 0 0}
+.step dt {font-size: 13px; color: var(--muted)}
+.step dd {font: 650 16px var(--mono); margin: 3px 0 0}
+.step.gain dl div:nth-child(3) dd {color: var(--sea)}
+.step.loss dl div:nth-child(3) dd {color: var(--rust)}
+@media(max-width: 665px) {
+  .step dl {grid-template-columns: repeat(3, minmax(0,1fr))}
+  .step dd {font-size: 14px}
+  .step-top small {display: block; margin: 0}
+  .rail-item {font-size: 13px; gap: 8px; grid-template-columns: 6em 1fr 4.6em}
+  .rail-item b {font-size: 13px}
+  .cg {font-size: 12px; gap: 6px}
+}
+@media(max-width: 390px) {
+  .step dl {grid-template-columns: repeat(2, minmax(0,1fr))}
+  #fold-controls .choices {display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
+}

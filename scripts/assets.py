@@ -8,9 +8,9 @@ import re
 from pathlib import Path
 
 if __package__:
-    from . import blend_summary
+    from . import blend_summary, iteration_summary
 else:
-    import blend_summary
+    import blend_summary, iteration_summary
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PATTERN = re.compile(
@@ -55,6 +55,7 @@ def summaries(rows):
 
 def stamp(text):
     text = blend_summary.replace(text, DOCS / "data/results.json")
+    text = iteration_summary.replace(text, DOCS / "data/results.json")
     if START in text or END in text:
         if (
             text.count(START) != 1

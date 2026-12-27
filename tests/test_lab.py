@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts import assets, catalog, scan, workspace
+from scripts import assets, catalog, iterations, scan, workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -186,13 +186,11 @@ class TestSurvey(unittest.TestCase):
             self.assertIn("[" + display(row["publicLeader"]) + "]", line)
             cells = [item.strip() for item in line.split("|")[1:-1]]
             self.assertEqual(len(cells), 7)
-            for col, model in enumerate(row["models"], 3):
-                self.assertEqual(cells[col], display(model["publicScore"]))
+            self.assertEqual(cells[3:6], [display(v) for v in iterations.best_by_column(row)])
             opt = max if row["direction"] == "higher" else min
             def best(models):
                 values = [m["publicScore"] for m in models if m.get("publicScore") is not None]
                 return opt(values) if values else None
-            self.assertEqual(cells[5], display(best(row.get("blends", []))))
             winner = best(row["models"] + row.get("blends", []) + row.get("otherEntries", []))
             if winner is not None:
                 self.assertEqual(opt(winner, row["publicLeader"]), row["publicLeader"])
@@ -312,6 +310,10 @@ class TestSurvey(unittest.TestCase):
         pages = {}
         expected = {
             "index.html",
+            "iterations.html",
+            "assets/iterations.css",
+            "assets/iterations.js",
+            "data/bank.json",
             "journal.html",
             "ranking.html",
             "groups.html",

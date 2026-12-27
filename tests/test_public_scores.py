@@ -15,7 +15,7 @@ class PublicExportTests(unittest.TestCase):
         lines = list(csv.DictReader(io.StringIO(out.getvalue())))
         events = json.loads(public_scores.RESULTS.read_text(encoding="utf-8"))
         self.assertEqual(set(public_scores.REPORTS), {row["id"] for row in events})
-        self.assertEqual(len(lines), 26)
+        self.assertEqual(len(lines), 26 + sum(len(e.get("iterations", [])) for e in events))
         self.assertEqual(len({r["tabrivet_issue"] for r in lines}), len(events))
         self.assertEqual(len({r["scikit_learn_rust_issue"] for r in lines}), len(events))
         for event in events:
@@ -32,9 +32,12 @@ class PublicExportTests(unittest.TestCase):
                 self.assertEqual(int(row["team_rank"]), event["place"])
                 self.assertEqual(Decimal(row["gap_to_leader"]), min(Decimal(r["gap_to_leader"]) for r in rows))
         gpu = [r for r in lines if r["competition"] == "GPU Hotspot"]
-        self.assertEqual({r["public_score"] for r in gpu}, {"0.81693", "5.05112", "5.01451"})
-        self.assertEqual([r["public_score"] for r in gpu if r["team_rank"]], ["0.81693"])
-        self.assertEqual([r["gap_to_leader"] for r in lines if r["team_rank"] == "1"], ["0.00000"])
+        self.assertTrue({"0.81693", "5.05112", "5.01451"} <= {r["public_score"] for r in gpu})
+        self.assertEqual({Decimal(r["public_score"]) for r in gpu if r["team_rank"]},
+                         {min(Decimal(r["public_score"]) for r in gpu)})
+        for row in lines:
+            if row["team_rank"] == "1":
+                self.assertEqual(Decimal(row["gap_to_leader"]), 0)
 
     def test_reject_unsafe_or_contradictory_records(self):
         row = json.loads(public_scores.RESULTS.read_text(encoding="utf-8"))[0]

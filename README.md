@@ -10,7 +10,7 @@
 
 **How close can TabRivet and Scikit-learn in Rust get to the best solution in each Kaggle competition?** We measure the gap for each library, study what the winning teams publish and test which ideas make our Rust libraries better.
 
-**[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
+**[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
 ## 🏁 The scores to beat
 
@@ -27,13 +27,13 @@ The table compares each Rust library with **first place on the same public leade
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.989](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.874 | 0.884 | 0.105 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
-| [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92565 | — | 0.00273 |
+| [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92568 | — | 0.00270 |
 | [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
 | [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 0.81693 | — | 0.00945 |
 
-Arrows mark the direction of improvement. A dash means there is no reviewed score to report. The gap is the distance from our strongest entry to first place at the precision shown by Kaggle. Each library column shows its best individual submission. The combined column covers blends and ensembles.
+Arrows mark the direction of improvement. A dash means there is no reviewed score to report. Each column shows the best submission in its category. We track changes to a single library’s model in its own column. The combined column covers cross-library blends and the original Dal ensembles. The gap uses our strongest entry and the public leader at the precision shown by Kaggle. [See each new score, including ties and misses](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#history).
 
-A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json) · [All 26 public scores as CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv) · [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)
+A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json) · [First 26 scores as CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv) · [Original 70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)
 
 ## 🛠️ From winning ideas to better Rust libraries
 
@@ -47,7 +47,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
-**[Bank Churn placed seventh of 15](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08)** on the public board. Scikit-learn in Rust scored 0.92565 and TabRivet 0.92548, a difference of 0.00017. [One two-row group](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html#bank) reversed the order on the reserved split when we omitted it from scoring.
+**[Bank Churn climbed from seventh to sixth of 15](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#bank)** at 21:59 UTC on December 27. Scikit-learn in Rust gained 0.00003 AUC, reaching 0.92568. The new model won [11 of 15 matched comparisons](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#folds). Seventh was 0.00001 behind us and fifth was 0.00011 ahead. The [original sensitivity check](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html#bank) shows why such margins are fragile.
 
 **Dal closes December 28 at 20:59:59 UTC.** Our [three Scikit-learn in Rust entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) scored 0.874, 0.882 and 0.884. The combined column shows the stronger of two ensembles built with that library. TabRivet stayed local. Only about 20% of the test rows determine the current public score.
 
@@ -125,6 +125,8 @@ The explorer uses static HTML, CSS and JavaScript. Python 3.10+ and Node.js suff
 
 ```sh
 python3 -m unittest discover -s tests
+python3 scripts/public_scores.py
+python3 scripts/iterations.py
 node --check docs/assets/board.js
 node --check docs/assets/results.js
 node --test tests/scores.test.js

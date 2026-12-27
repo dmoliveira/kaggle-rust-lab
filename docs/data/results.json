@@ -626,13 +626,13 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-27T17:22Z",
+    "boardAt": "2026-12-27T21:59:59Z",
     "publicLeader": 0.92838,
-    "place": 7,
+    "place": 6,
     "teams": 15,
     "precision": 5,
     "split": "Five folds grouped by customer ID, repeated with seeds 8827, 107 and 211. We reserved 8827/1 before model selection. Other folds overlap development. We excluded identifiers and names. The public leaderboard covers about 20% of the test set.",
-    "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. We finished this round 0.00014 behind fifth. The current leader’s method is unverified.",
+    "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. The initial submissions left us 0.00014 behind fifth. Wave V2 then gained 0.00003 on the public board, moving us up to sixth. The original validation scores above compare the first models. The current leader’s method is unverified.",
     "models": [
       {
         "name": "TabRivet",
@@ -742,6 +742,27 @@
       {
         "label": "Group sensitivity example",
         "url": "https://github.com/dmoliveira/scikit-learn-in-rust/issues/760"
+      },
+      {
+        "label": "Explore the 15 paired comparisons",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#folds"
+      }
+    ],
+    "otherEntries": [
+      {
+        "name": "Scikit-learn in Rust · Wave V2",
+        "publicScore": 0.92568,
+        "privateScore": null
+      }
+    ],
+    "iterations": [
+      {
+        "at": "2026-12-27T21:59:59Z",
+        "name": "Scikit-learn in Rust · Wave V2",
+        "rank": 6,
+        "teams": 15,
+        "leader": 0.92838,
+        "library": "Scikit-learn in Rust"
       }
     ]
   },

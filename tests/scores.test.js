@@ -476,3 +476,24 @@ test('blend wins keep ties in the denominator and missing outcomes out of losses
   assert.throws(() => evaluatePolicy([{deltas: [NaN], public: 0}], 60));
   assert.throws(() => evaluatePolicy([{deltas: [1], public: Infinity}], 60));
 });
+
+const { foldReview } = require('../docs/assets/iterations.js');
+const { pairs } = require('../docs/data/bank.json');
+
+test('repeated fold comparisons hold the plotting scale constant when leaving a repeat out', () => {
+  const all = foldReview(pairs);
+  assert.equal(all.count, 15);
+  assert.equal(all.wins, 11);
+  assert.equal(all.mean.toFixed(7), '0.0001587');
+  assert.equal(Math.min(...all.deltas).toFixed(6), '-0.000596');
+  const partial = [1, 2, 3].map((omit) => foldReview(pairs, omit));
+  for (const [i, review] of partial.entries()) {
+    assert.equal(review.count, 10);
+    assert.equal(review.scale, all.scale);
+    assert.equal(review.used.slice(i * 5, i * 5 + 5).filter(Boolean).length, 0);
+  }
+  assert.ok(Math.abs(partial.reduce((s, r) => s + r.mean, 0) / 3 - all.mean) < 1e-12);
+  assert.throws(() => foldReview(pairs.slice(1)));
+  assert.throws(() => foldReview(pairs, 4));
+  assert.throws(() => foldReview([...pairs.slice(1), [1.2, 0.1]]));
+});
