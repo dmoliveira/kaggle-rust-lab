@@ -152,4 +152,6 @@ python3 scripts/reproduce.py TR-20 SK-763
 
 [TR-20](group_error.rs) measures error within each instrument and between instruments. Three predictors score the same on the standard regression metrics. Only the first has zero variation within an instrument. The fixture includes unequal weights and a group with no positive weight.
 
+The [streaming prototype](tr-20/README.md) preserves the ordinary TabRivet report and adds the two error components without retaining individual rows. Run `python3 scripts/check_grouped.py` to compare with an offline reference on 40,960 small streams and stress-test the numerical behavior. These nine checks use the original library as a dependency.
+
 [SK-763](panel_filter.rs) holds out two instruments and filters readings with a half-life of one tick. A global filter can bring both an unrelated instrument and a future observation into the result. The reference updates each instrument in time order and returns results in input order. These are independent examples of requested features.

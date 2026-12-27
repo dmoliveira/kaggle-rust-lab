@@ -86,7 +86,7 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Zero calibration error, 25 points off](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html)** · Change four delivery outcomes to separate event probabilities from confidence. Then remove a pair of related observations to see an AUC comparison reverse.
 
-**[Two instruments, the same error](https://dmoliveira.github.io/kaggle-rust-lab/devices.html)** · Keep the RMSE fixed and change how much comes from calibration. Move one reading in time to catch a feature that sees the future.
+**[Two instruments, the same error](https://dmoliveira.github.io/kaggle-rust-lab/devices.html)** · Keep the RMSE fixed and change how much comes from calibration. Move one reading in time to catch a feature that sees the future. [Test the grouped error prototype](reproductions/tr-20/README.md) against 40,960 synthetic streams.
 
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 

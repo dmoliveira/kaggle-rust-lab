@@ -98,7 +98,10 @@
       <section id="run">
         <h2>Reproduce both examples</h2>
         <p>Run this in the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions">research checkout</a>. The two programs use invented measurements and pinned library revisions.</p>
-        <pre><code>python3 scripts/reproduce.py TR-20 SK-763</code></pre>
+        <pre><code>python3 scripts/reproduce.py TR-20 SK-763
+python3 scripts/check_grouped.py</code></pre>
+        <p>The second command checks our <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions/tr-20">streaming prototype</a> against a two-pass calculation on 40,960 synthetic streams. It keeps one summary per instrument, even if the next reading arrives several batches later. Both worker settings passed all nine tests.</p>
+        <p>Why keep a separate measure of variation? Suppose one instrument has errors 2⁵² and 2⁵² + 1. Their difference is still exactly one. Squaring them first and subtracting an almost identical quantity can erase the spread. The prototype keeps track of the difference as each reading arrives and recovers the within-instrument RMS of ½.</p>
         <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20">TabRivet #20</a> proposes separating the two sources of error. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/763">Scikit-learn in Rust #763</a> proposes a filter that respects group boundaries, time gaps and original row keys. Both examples describe proposed extensions.</p>
       </section>
     </main>
