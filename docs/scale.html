@@ -29,6 +29,7 @@
       <div class="jump">
         <a href="#tiny">Change the units</a>
         <a href="#weights">Change the weights</a>
+        <a href="#speed">Time a possible fix</a>
         <a href="#alignment">Flip the forecast</a>
         <a href="#repeat">Run the Rust examples</a>
       </div>
@@ -128,6 +129,50 @@
           returned zero. This time even the final mean square should have survived.
           Our <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/sk_756.rs">eleven tests</a>
           cover this case alongside unequal weights, merged summaries and restored checkpoints.
+        </p>
+      </section>
+      <section id="speed">
+        <h2>What does it cost to keep the small numbers?</h2>
+        <p>
+          A prototype stores a separate power of two when a sum of squares gets very
+          small. Think of keeping the “−798” in 2<sup>−798</sup> on a separate line
+          until after the division. This lets the scorer compare two tiny values
+          without first rounding them both to zero.
+        </p>
+        <p>
+          We built the original and the prototype separately. Both passed the same 85
+          existing tests, with three ignored. The new cases went from two of eleven
+          passing to <strong>eleven of eleven</strong>. A second synthetic experiment
+          used 150,000 rows of varying errors and a copy scaled by 2<sup>−600</sup>.
+          After converting back to the starting units, the prototype recovered the same
+          RMSE of 1.57159 on both copies. The original reported zero on the smaller one.
+        </p>
+        <figure class="scale-table" id="cost-table">
+          <figcaption>Median time per row in nanoseconds · lower is faster</figcaption>
+          <table aria-label="Median time to accumulate a batch and retrieve RMSE, in nanoseconds per row">
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Original</th><th scope="col">Patch</th><th scope="col">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr data-case="standard"><th scope="row">Variable error</th><td>3.89</td><td>3.96</td><td>1.02×</td></tr>
+              <tr data-case="perfect"><th scope="row">Exact fit</th><td>3.58</td><td>5.35</td><td>1.49×</td></tr>
+              <tr data-case="bias"><th scope="row">Fixed bias</th><td>3.79</td><td>5.34</td><td>1.41×</td></tr>
+              <tr data-case="tiny"><th scope="row">Tiny scale</th><td>3.83</td><td>58.28</td><td>15.21×</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>
+          Checking whether a zero is genuine takes an extra scan. That shows up in the
+          exact fit and fixed bias rows. At tiny scales we had to repeat the calculation
+          using the extra exponent. The result is accurate, but the cost makes this a
+          starting point for further testing. The 2% difference on ordinary inputs could be noise.
+        </p>
+        <p>
+          Each number summarizes 80 timed blocks on one shared Apple M5 Pro. Each block
+          ran the batch five times. We alternated the build order across four rounds.
+          The benchmark measures batch throughput. Timing individual streaming updates
+          is a separate experiment.
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/c3c79d9783655a08e221479087bdb30b97c43e7e/reproductions/sk-756">Inspect the patch and all 640 observations →</a>
         </p>
       </section>
       <section id="alignment">

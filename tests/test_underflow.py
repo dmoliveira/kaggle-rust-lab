@@ -72,3 +72,22 @@ class UnderflowChecks(unittest.TestCase):
                     check.read_probe(text.replace("1.5715892074", "0", 1), variant, i)
                 with self.assertRaises(ValueError):
                     check.read_probe(text + "\n" + text, variant, i)
+
+    def test_field_note_matches_median_costs(self):
+        report = json.loads((check.EXPERIMENT / "measurements.json").read_text())
+        article = (check.EXPERIMENT.parents[1] / "docs" / "scale.html").read_text()
+        rows = [line for line in article.splitlines() if '<tr data-case="' in line]
+        self.assertEqual(len(rows), len(check.CASES))
+        for case, row in zip(check.CASES, rows):
+            measured = {
+                item["variant"]: item["medianNs"]
+                for item in report["summary"]
+                if item["case"] == case
+            }
+            base = measured["original"]
+            updated = measured["candidate"]
+            self.assertIn(f'data-case="{case}"', row)
+            self.assertIn(
+                f"<td>{base:.2f}</td><td>{updated:.2f}</td><td>{updated/base:.2f}×</td>",
+                row,
+            )
