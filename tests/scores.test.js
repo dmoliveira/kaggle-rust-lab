@@ -125,7 +125,7 @@ test('the results index distinguishes winners, ties, blends and missing scores',
   assert.equal(bestOnBoard({ models: [{}] }), null);
 });
 
-const { scaleCheck, forecast } = require('../docs/assets/scale.js');
+const { scaleCheck, forecast, weightCheck } = require('../docs/assets/scale.js');
 test('the four measured scales separate a representable error from its rounded square', () => {
   for (const power of [0, -500, -540, -600]) {
     const r = scaleCheck(power);
@@ -159,4 +159,15 @@ test('weighted alignment reproduces every point of the simulated slider', () => 
   assert.equal(forecast(-1).correlation, -1);
   assert.equal(forecast(3).correlation, 1);
   for (const x of [Infinity, 4, NaN, '1']) assert.throws(() => forecast(x));
+});
+
+test('weight cancellation survives the exact binary64 rounding boundary', () => {
+  for (let e = -340; e <= 0; ++e) {
+    const c = weightCheck(e);
+    assert.equal(c.product, e >= -276 ? 2 ** (e - 798) : 0);
+    assert.equal(c.direct, e >= -276 ? 2 ** -798 : 0);
+    assert.equal(c.reduced, 2 ** -798);
+  }
+  assert.equal(weightCheck(-276).product, Number.MIN_VALUE);
+  for (const x of [NaN, -341, 1, -200.5, '5']) assert.throws(() => weightCheck(x));
 });

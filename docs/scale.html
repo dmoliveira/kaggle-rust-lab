@@ -6,8 +6,8 @@
     <title>How can a backwards forecast earn a perfect score? · Kaggle Rust Lab</title>
     <meta name="description" content="Two synthetic regression experiments on underflow, weighted error, R² and signed correlation. Includes interactive examples and tested Rust reproductions.">
     <link rel="stylesheet" href="assets/lab.css?v=9c12b495a523">
-    <link rel="stylesheet" href="assets/scale.css?v=f733f2e938ed">
-    <script defer src="assets/scale.js?v=2f6e67ea6af4"></script>
+    <link rel="stylesheet" href="assets/scale.css?v=0d1b18b0b8ef">
+    <script defer src="assets/scale.js?v=88cbc539fb47"></script>
   </head>
   <body>
     <header>
@@ -28,6 +28,7 @@
       </p>
       <div class="jump">
         <a href="#tiny">Change the units</a>
+        <a href="#weights">Change the weights</a>
         <a href="#alignment">Flip the forecast</a>
         <a href="#repeat">Run the Rust examples</a>
       </div>
@@ -90,6 +91,45 @@
           A streaming implementation must also rescale its running total when the maximum grows.
         </aside>
       </section>
+      <section id="weights">
+        <h2>Can a common weight change a mean?</h2>
+        <p>
+          Keep the four sign reversals and fix <em>s</em> at 2<sup>−400</sup>. Each
+          squared error is 2<sup>−798</sup>, a value that fits in a 64-bit float.
+          Give every observation the same positive weight. The weight cancels when
+          we divide the sum of weighted errors by the total weight.
+        </p>
+        <figure id="weights-demo">
+          <figcaption>02 &nbsp; / &nbsp; Find the rounding boundary</figcaption>
+          <label for="weight">Row weight = 2<sup><output id="weight-value" for="weight">−300</output></sup></label>
+          <input id="weight" type="range" min="-340" max="0" step="1" value="-300">
+          <div class="units" role="group" aria-label="Weight presets">
+            <button type="button" data-wexp="-300" aria-pressed="true">2⁻³⁰⁰</button>
+            <button type="button" data-wexp="-277" aria-pressed="false">2⁻²⁷⁷</button>
+            <button type="button" data-wexp="-276" aria-pressed="false">2⁻²⁷⁶</button>
+            <button type="button" data-wexp="0" aria-pressed="false">1</button>
+          </div>
+          <div class="math-sequence">
+            <div>Weighted term <b id="weighted-term">0</b></div>
+            <div>Direct MSE <b id="weighted-mse">0</b></div>
+            <div>Cancel first <b id="normalized-mse">2⁻⁷⁹⁸</b></div>
+          </div>
+          <p id="weight-note" role="status">Rounding has erased the weighted errors.</p>
+          <small>Browser arithmetic for equal weights. MSE means mean squared error. The weight cancels here because all four weights match.</small>
+        </figure>
+        <p>
+          Try 2<sup>−276</sup> and then halve it. The first product lands exactly
+          on the smallest positive representable number, 2<sup>−1074</sup>. The next
+          product is halfway between that value and zero. Rounding to the nearest even
+          value gives zero. Dividing by the total weight comes too late.
+        </p>
+        <p>
+          We also checked this in Rust at a weight of 2<sup>−300</sup>. The summary
+          returned zero. This time even the final mean square should have survived.
+          Our <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/sk_756.rs">eleven tests</a>
+          cover this case alongside unequal weights, merged summaries and restored checkpoints.
+        </p>
+      </section>
       <section id="alignment">
         <h2>When correct scores still leave a question</h2>
         <p>
@@ -98,7 +138,7 @@
           Both miss each nonzero point by two units.
         </p>
         <figure id="direction-demo">
-          <figcaption>02 &nbsp; / &nbsp; Same errors, opposite directions</figcaption>
+          <figcaption>03 &nbsp; / &nbsp; Same errors, opposite directions</figcaption>
           <label for="factor">Forecast = <output id="factor-value" for="factor">−1</output> × actual value</label>
           <input id="factor" type="range" min="-3" max="3" value="-1" step="0.1">
           <div class="units" role="group" aria-label="Forecast presets">

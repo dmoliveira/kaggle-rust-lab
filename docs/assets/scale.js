@@ -15,6 +15,13 @@ function scaleCheck(exponent) {
   const [rmseRatio, r2] = observedSummary.get(exponent);
   return { scale, error, square, root: Math.sqrt(square), rmseRatio, r2 };
 }
+function weightCheck(exponent) {
+  if (!Number.isInteger(exponent) || exponent > 0 || exponent < -340) throw new RangeError('Invalid row weight');
+  const weight = 2 ** exponent;
+  const error = 2 ** -399;
+  const product = weight * error * error;
+  return { product, direct: (4 * product) / (4 * weight), reduced: error * error };
+}
 function forecast(multiplier) {
   if (!Number.isFinite(multiplier) || Math.abs(multiplier) > 3) throw new RangeError('Invalid multiplier');
   const miss = Math.abs(multiplier - 1);
@@ -48,6 +55,21 @@ function scaleInit() {
       ? 'The squared error rounded to zero. The summary reported a perfect score for reversed predictions.'
       : 'Both checks agree with the exact calculation. Try a smaller unit.');
   }
+  function weights(exponent) {
+    const out = weightCheck(exponent);
+    byId('weight').value = String(exponent);
+    active('wexp', exponent);
+    show('weight-value', sign(exponent));
+    show('weighted-term', scientific(out.product));
+    show('weighted-mse', scientific(out.direct));
+    show('normalized-mse', scientific(out.reduced));
+    byId('weights-demo').classList.toggle('erased', out.product === 0);
+    show('weight-note', out.product === 0
+      ? 'Every weighted error rounded to zero. Cancelling the equal weights first preserves the mean.'
+      : exponent === -276
+        ? 'This is the smallest positive product. Halve the weight to find where the result changes.'
+        : 'Both methods agree. Try a smaller weight.');
+  }
   function change(multiplier) {
     const report = forecast(multiplier);
     byId('factor').value = String(multiplier);
@@ -70,8 +92,11 @@ function scaleInit() {
   for (const b of document.querySelectorAll('[data-power]')) b.onclick = () => units(Number(b.dataset.power));
   for (const b of document.querySelectorAll('[data-factor]')) b.onclick = () => change(Number(b.dataset.factor));
   byId('factor').oninput = (e) => change(Number(e.target.value));
+  for (const b of document.querySelectorAll('[data-wexp]')) b.onclick = () => weights(Number(b.dataset.wexp));
+  byId('weight').oninput = (e) => weights(Number(e.target.value));
+  weights(-300);
   units(-540);
   change(-1);
 }
 if (typeof document !== 'undefined') scaleInit();
-if (typeof module !== 'undefined') module.exports = { scaleCheck, forecast };
+if (typeof module !== 'undefined') module.exports = { scaleCheck, forecast, weightCheck };

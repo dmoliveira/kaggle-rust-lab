@@ -36,3 +36,23 @@ python3 scripts/reproduce.py --offline --all \
 ```
 
 For a single project, provide only the matching path and select its issue key. Omitting `--target-dir` keeps build artifacts in the disposable checkout directory. The lab's regular Python tests check the manifest, output handling and checkout isolation without downloading either Rust project.
+
+## Verify a correction for SK-756
+
+The [eleven acceptance tests](checks/sk_756.rs) specify the mathematically correct results. On the [reported revision](https://github.com/dmoliveira/scikit-learn-in-rust/commit/19ceb1634f6d590695d2fc98608a6b8229e14ae7) two controls pass and nine tests fail. The separate upstream regression and checkpoint suites pass all 20 of their tests. The failure exit code in the last command is expected until the library is fixed.
+
+```sh
+lab="$PWD"
+case_dir="$(mktemp -d)"
+git -C "$case_dir" init -q
+git -C "$case_dir" fetch --depth=1 https://github.com/dmoliveira/scikit-learn-in-rust.git 19ceb1634f6d590695d2fc98608a6b8229e14ae7
+git -C "$case_dir" checkout -q --detach FETCH_HEAD
+cp "$lab/reproductions/checks/sk_756.rs" "$case_dir/tests/"
+cd "$case_dir"
+cargo test --release --locked --features serde --test regression_metrics --test checkpoints
+cargo test --release --locked --features serde --test sk_756 -- --test-threads=1
+```
+
+For a candidate revision, repeat in a fresh directory using its commit in the fetch command. A correct implementation should preserve both controls and pass all nine additional tests. The cases cover merging summaries, unequal weights, a zero-weight outlier, two output scales, constant targets, tiny residuals, serialized state and the public R² wrapper.
+
+One case makes the distinction between an underflowing intermediate value and a representable result explicit. Use targets of ±2⁻⁴⁰⁰, reverse the predictions and assign equal weights of 2⁻³⁰⁰. Each weighted square is 2⁻¹⁰⁹⁸, below the smallest positive binary64 number. The weighted mean square is **2⁻⁷⁹⁸**, a normal binary64 result. Multiplying every sample weight by the same positive factor should leave this mean unchanged. [Try the scale experiment](https://dmoliveira.github.io/kaggle-rust-lab/scale.html).

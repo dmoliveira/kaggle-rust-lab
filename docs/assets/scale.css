@@ -42,21 +42,21 @@
 }
 .scale-table th:first-child { text-align: left; }
 .scale-table td:last-child { font-weight: bold; }
-.article #scale-note, .article #signal-note {
+.article #scale-note, .article #signal-note, .article #weight-note {
   margin: 14px 0 2px;
   padding: 10px 0 0;
   font-weight: 600;
 }
-#scale-demo small { display: block; color: var(--muted); margin-top: 8px; }
-#direction-demo label { display: block; margin: 15px 0 0; font-weight: 600; }
-#factor-value {
+#scale-demo small, #weights-demo small { display: block; color: var(--muted); margin-top: 8px; }
+#direction-demo label, #weights-demo label { display: block; margin: 15px 0 0; font-weight: 600; }
+#factor-value, #weight-value {
   display: inline-block;
   min-width: 4ch;
   color: var(--rust);
   text-align: center;
   font-family: var(--mono);
 }
-#factor { display: block; margin: 0 0 8px; width: 100%; padding: 0; }
+#factor, #weight { display: block; margin: 0 0 8px; width: 100%; padding: 0; }
 #direction-demo svg { display: block; width: 100%; margin: 12px auto; max-width: 530px; }
 .labels { font: 16px var(--mono); fill: var(--muted); }
 .guides, .zero, .signal, #forecast { fill: none; stroke-width: 1; stroke: var(--line); }
@@ -74,6 +74,9 @@
   margin: 0 0 16px;
 }
 .scale-key b { color: var(--rust); }
+#weights-demo.erased .math-sequence div:nth-child(-n+2) { background: #ffeadb; }
+#weights-demo.erased .math-sequence div:nth-child(-n+2) b { color: var(--rust); }
+#weights-demo #weighted-term, #weighted-mse, #normalized-mse { font-size: clamp(14px, 2vw, 18px); }
 @media (max-width: 630px) {
   .units, .math-sequence, .readings { gap: 5px; }
   .math-sequence { grid-template-columns: 1fr; }
