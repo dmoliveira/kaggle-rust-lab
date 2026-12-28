@@ -241,6 +241,15 @@ The correction subtracts half the mean loss of positive examples scored as negat
 
 The example checks the [non-negative empirical risk](https://arxiv.org/abs/1703.00593) using three ordinary TabRivet loss reports and finite differences on both sides of the clipping point. It implements the objective only. The paper also discusses an optimizer that can actively reverse a step. An exact match to the complete-label loss is specific to this constructed mixture.
 
+### What can a local reference tell us?
+
+Run `python3 scripts/verify_updates.py --example support_replay` from the repository root. The [example](updates/src/bin/support_replay.rs) uses two existing Rust APIs and two small, independent calculations. Everything is synthetic.
+
+* **Keep the questions fixed.** Scikit-learn in Rust splits three sites. Each held-out site has eight readings from six items. Taking one reference row per class leaves two copies of those same items among the questions. Select entire items instead. Each site then has six fixed query readings and two possible reference readings. Hiding either class, both or neither gives twelve evaluations with zero shared items. The tests check every row, including the reference rows withheld from the model.
+* **Distinguish absence from a zero vote.** TabRivet finds three nearest vectors. They vote twice for A, once for B and never for C. With network probabilities `[0.2, 0.3, 0.5]` and weight `0.6`, the ordinary blend gives `[0.48, 0.32, 0.20]`. If C was missing from the entire reference, an optional calculation can preserve C and divide only the other half of the mass. It gives `[0.28, 0.22, 0.50]`. Put one C outside the nearest three and the ordinary blend applies again. This policy needs an explicit statement of class availability. A small sample can omit a class by chance.
+
+The split uses `group_k_fold` and the search uses `ranking::neighbors`. The reference code implements the masking, the documented vote equation and the alternative formula. No library default changes. The numerical checks demonstrate behavior without claiming improved accuracy.
+
 ## Three proposals for repeat measurements and partial observations
 
 [Change one sensor reading](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html) or review the proposals for [masked binary targets](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24), [censored observations](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) and [grouped ridge](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766).
