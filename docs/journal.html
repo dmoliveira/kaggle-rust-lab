@@ -9,7 +9,7 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f" />
-    <script defer src="assets/results.js?v=f3c913c9d982"></script>
+    <script defer src="assets/results.js?v=20f47295a68d"></script>
   </head>
   <body>
     <header>
@@ -24,8 +24,7 @@
       <p class="eyebrow">Field note 01 &nbsp; / &nbsp; 27 December 2026</p>
       <h1>Where should two Rust libraries compete?</h1>
       <p class="standfirst">
-        One competition closes in four days. Another gives us months to learn why a handful of
-        failed chips are hard to detect. The second may teach us more.
+        Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
         <a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
@@ -356,6 +355,9 @@
         <p>SECOM gained 0.02927 AUC in two steps and climbed from fourth to first on the public board. Bank Churn took us from seventh to sixth with just 0.00003.
           <a href="iterations.html#secom">See how grouping by time changed the results →</a>
         </p>
+        <p>Dal gave us two tests of the same decision. We gained 0.001, then lost 0.013 on the next attempt.
+          <a href="iterations.html#dal">Why we left a submission unused →</a>
+        </p>
       </section>
       <section id="results">
         <h2>Lab results</h2>
@@ -403,8 +405,8 @@
           </article>
           <article id="dal-06" class="entry-card">
             <h3>Dal Tabular Turing Test</h3>
-            <p>Mean AUC ↑ · Rank 133 of 271 · 2026-12-27 16:52 UTC</p>
-            <p>Public leader <b>0.989</b> · Scikit-learn in Rust <b>0.874</b> · Rust ensemble B <b>0.882</b> · Rust ensemble C <b>0.884</b></p>
+            <p>Mean AUC ↑ · Rank 131 of 279 · 2026-12-28 02:11:27 UTC</p>
+            <p>Public leader <b>0.991</b> · Scikit-learn in Rust <b>0.874</b> · Rust ensemble B <b>0.882</b> · Rust ensemble C <b>0.884</b> · Scikit-learn in Rust · Scope D <b>0.885</b> · Scikit-learn in Rust · Focus F <b>0.872</b></p>
           </article>
           <article id="hack-07" class="entry-card">
             <h3>HackIEEE ML Challenge</h3>
@@ -438,7 +440,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=0e54fc04f734">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=6c42da53b45a">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

@@ -22,7 +22,7 @@
       <p class="eyebrow">Competition diary &nbsp; / &nbsp; Round two</p>
       <h1>What moved us up?</h1>
       <p class="standfirst">SECOM climbed from fourth to first on the public leaderboard. Bank Churn went from seventh to sixth. To understand why, we looked at which observations were available when each model made a prediction.</p>
-      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#thermal">From third to second</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#thermal">From third to second</a><a href="#dal">The two-table check</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
       <section id="secom">
         <h2>What if the training set already covers that day?</h2>
         <p>In <a href="journal.html#secom-02">SECOM</a>, the Extra Trees model from Scikit-learn in Rust scored 0.80136 AUC on Kaggle. Only 0.00250 separated us from third place. We tested two changes against that same model.</p>
@@ -103,6 +103,14 @@
         <p>The <a href="journal.html#thermal-10">GPU Hotspot</a> competition scores temperature estimates by RMSE. Lower is better. Our first two entries scored 5.05112 and 5.01451 °C. A third entry cut the error to 0.81693 °C and took us from ninth to third. That left just 0.00467 °C to second.</p>
         <p>On December 28, Pulse V3 closed 0.00229 °C of the gap. We still ranked third. Cycle V4 cut another 0.00346 °C and moved us ahead of the previous second-place score by 0.00108 °C.</p>
         <aside><strong>Second of 17 on the public board.</strong> At 00:12 UTC, Scikit-learn in Rust scored <strong>0.81118 °C</strong> and first place scored 0.80748 °C. Only about 30% of the test devices determine these positions. The other devices decide the final order.</aside>
+      </section>
+      <section id="dal">
+        <h2>What did two tables tell us?</h2>
+        <p><a href="journal.html#dal-06">Dal</a> asks two questions about a row. Is it synthetic? If so, which generator produced it? Each question accounts for half the score. One submission answers both across 38 tables.</p>
+        <p>After three entries, our best public score was 0.884. We fixed two more versions before submitting either of them. Scope D changed detection. On six held-out tables it won seven of nine comparisons and tied one. Even after dropping any one table, the average improvement stayed positive. On Kaggle, D reached <strong>0.885</strong> and moved us from 134th to 131st of 279 at 02:10 UTC on December 28.</p>
+        <p>Focus F kept D’s detector and changed how we ranked generators. Only two tables were available for our last attribution check. One accounted for most of the apparent gain. F scored <strong>0.872</strong> on Kaggle, 0.013 below D.</p>
+        <p>On review, we found a gap in the validation design. The model often had to rank sources for which it had no examples in that table. Repeating a split on the same two tables gave us more measurements of those tables. It gave us no more independent tables. We cannot tell from the public score alone which cases were responsible.</p>
+        <aside><strong>One submission left unused.</strong> A third candidate lost on four of five development folds. We kept it out. Only about a fifth of test rows determine the <a href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">public score</a>. We would learn little from fitting another change to that feedback.</aside>
       </section>
       <section id="pairs">
         <h2>Did the gain carry over to Kaggle?</h2>
@@ -378,13 +386,41 @@
               <div><dt>Gap to first</dt><dd>0.08024</dd></div>
             </dl>
           </article>
+          <article class="step gain" data-event="dal-06">
+            <div class="step-top">
+              <div><a href="journal.html#dal-06">Dal Tabular Turing Test</a> <small>Mean AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">131 / 279 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Scope D</span><time datetime="2026-12-28T02:10:08Z">2026-12-28 · 02:10 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.884</dd></div>
+              <div><dt>Entry</dt><dd>0.885</dd></div>
+              <div><dt>Change</dt><dd>+0.001</dd></div>
+              <div><dt>First</dt><dd>0.991</dd></div>
+              <div><dt>Gap to first</dt><dd>0.106</dd></div>
+            </dl>
+          </article>
+          <article class="step loss" data-event="dal-06">
+            <div class="step-top">
+              <div><a href="journal.html#dal-06">Dal Tabular Turing Test</a> <small>Mean AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">131 / 279 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Focus F</span><time datetime="2026-12-28T02:11:27Z">2026-12-28 · 02:11 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.885</dd></div>
+              <div><dt>Entry</dt><dd>0.872</dd></div>
+              <div><dt>Change</dt><dd>-0.013</dd></div>
+              <div><dt>First</dt><dd>0.991</dd></div>
+              <div><dt>Gap to first</dt><dd>0.106</dd></div>
+            </dl>
+          </article>
           <!-- End iteration history -->
         </div>
       </section>
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=0e54fc04f734">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=6c42da53b45a">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

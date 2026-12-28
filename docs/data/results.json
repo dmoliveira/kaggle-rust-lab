@@ -563,17 +563,17 @@
     "id": "dal-06",
     "competition": "dal-tabular-turing",
     "title": "Dal Tabular Turing Test",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "metric": "Mean AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-27T16:52Z",
-    "publicLeader": 0.989,
-    "place": 133,
-    "teams": 271,
+    "boardAt": "2026-12-28T02:11:27Z",
+    "publicLeader": 0.991,
+    "place": 131,
+    "teams": 279,
     "precision": 3,
     "split": "The public standings cover about 20% of the test data. Scikit-learn in Rust produced all three entries. We tested TabRivet locally. The training code and validation results stay private during the competition.",
-    "learning": "The strongest entry gained 0.010 over our first submission. It trailed tenth place by 0.100. The final standings depend on the remaining test data.",
+    "learning": "Our first three entries scored 0.874, 0.882 and 0.884. Scope D improved detection and reached 0.885. Focus F kept the detector and changed attribution. It scored 0.872 after looking promising on two validation tables. The public board covers about a fifth of the test rows.",
     "models": [
       {
         "name": "TabRivet",
@@ -610,6 +610,40 @@
       {
         "label": "Host clarification",
         "url": "https://www.kaggle.com/competitions/dal-tabular-turing/discussion/773090"
+      },
+      {
+        "label": "Why we stopped after the second attempt",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#dal"
+      }
+    ],
+    "otherEntries": [
+      {
+        "name": "Scikit-learn in Rust · Scope D",
+        "publicScore": 0.885,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust · Focus F",
+        "publicScore": 0.872,
+        "privateScore": null
+      }
+    ],
+    "iterations": [
+      {
+        "at": "2026-12-28T02:10:08Z",
+        "name": "Scikit-learn in Rust · Scope D",
+        "rank": 131,
+        "teams": 279,
+        "leader": 0.991,
+        "library": "Scikit-learn in Rust"
+      },
+      {
+        "at": "2026-12-28T02:11:27Z",
+        "name": "Scikit-learn in Rust · Focus F",
+        "rank": 131,
+        "teams": 279,
+        "leader": 0.991,
+        "library": "Scikit-learn in Rust"
       }
     ]
   },
