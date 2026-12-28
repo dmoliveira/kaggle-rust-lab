@@ -50,6 +50,17 @@ def cutoff(row):
     return min(row["entry"] or row["deadline"], row["deadline"])
 
 
+def objective(row):
+    if row["direction"] == "Judged":
+        return "Judged"
+    symbol = {"Maximise": "↑", "Minimise": "↓", "Unknown": "?"}[row["direction"]]
+    flag = {
+        "Check formula": " · verify formula",
+        "Check conflict": " · source conflict",
+    }.get(row["metricSource"], "")
+    return clean(row["metric"]) + " " + symbol + flag
+
+
 def render(data):
     rows = data["rows"]
     counts = Counter(group(r) for r in rows)
@@ -71,6 +82,8 @@ def render(data):
         "",
         "Each competition appears once. Storage exceptions come before participation flags. See the entry column for both. The shortlist follows research priority. Over-budget rows run largest first. Other sections follow the earliest known cutoff.",
         "",
+        "↑ means maximise and ↓ means minimise. A question mark means the direction is uncertain. Check flagged metrics on the host evaluation page before choosing a loss. Team counts can lag the leaderboard.",
+        "",
         "Working space is the archive plus twice the extracted bytes, with a 48 GiB cap. Stage means more than half the cap. A dash flags missing or placeholder information. Dates are UTC. Ongoing follows the Kaggle UI. A missing entry date is inconclusive. Check host rules before acting.",
         "",
     ]
@@ -90,8 +103,8 @@ def render(data):
         lines += [
             "## " + name,
             "",
-            "| Competition | Enter by | Final | Teams | Archive | Extracted | Working | Rust | Entry |",
-            "|---|---|---|---:|---:|---:|---:|---|---|",
+            "| Competition | Task | Metric | Enter by | Final | Teams | Archive | Extracted | Working | Rust | Entry |",
+            "|---|---|---|---|---|---:|---:|---:|---:|---|---|",
         ]
         for r in section:
             title = clean(r["title"])
@@ -109,6 +122,8 @@ def render(data):
                 + " | ".join(
                     [
                         f"[{title}]({url})",
+                        clean(r["kind"]),
+                        objective(r),
                         (r["entry"] or "—")[:10],
                         date,
                         str(r["teams"]),

@@ -1,10 +1,11 @@
 'use strict';
 const el = (id) => document.getElementById(id);
 const GiB = 1024 ** 3;
-const fields = ['query', 'fit', 'access', 'category', 'order', 'budget', 'tier', 'prize', 'open'];
+const fields = ['query', 'fit', 'access', 'category', 'order', 'budget', 'tier', 'prize', 'open', 'kind', 'goal', 'source', 'new'];
 const kinds = ['All', 'Within budget', 'Fits', 'Stage', 'Over budget', 'Unknown'];
 const pageSize = 20;
-let rows = [],
+let surveyDate,
+  rows = [],
   subset = [],
   page = 0,
   selected = 'All';
@@ -37,6 +38,12 @@ function storage(r) {
         ? 'Stage'
         : 'Fits';
 }
+const needsReview = (r) => ['Check formula', 'Check conflict'].includes(r.metricSource);
+const metric = (r) => {
+  if (r.direction === 'Judged') return 'Judged';
+  const arrow = { Maximise: '↑', Minimise: '↓' }[r.direction] || '?';
+  return r.metric + ' ' + arrow;
+};
 function record(r) {
   const s = storage(r),
     tier = r.tier ? ' · Tier qualifying' : '',
@@ -56,6 +63,7 @@ function record(r) {
     '<details class="record"><summary class="row">' +
     '<span><b class="title">' +
     (r.priority ? '<span class="rank">#' + r.priority + ' </span>' : '') +
+    (r.new ? '<span class="rank">NEW</span> ' : '') +
     escapeText(r.title) +
     '</b><small>' +
     escapeText(r.category) +
@@ -63,6 +71,11 @@ function record(r) {
     r.teams.toLocaleString('en-US') +
     (r.teams === 1 ? ' team · ' : ' teams · ') +
     escapeText(money(r)) +
+    '</small><small class="objective">' +
+    escapeText(r.kind) +
+    ' · ' +
+    escapeText(metric(r)) +
+    (needsReview(r) ? ' <b>Verify metric</b>' : '') +
     '</small></span>' +
     '<span data-hint="UTC CUTOFF">' +
     when +
@@ -87,9 +100,11 @@ function record(r) {
     r.access +
     '</span></span></summary>' +
     '<div class="detail"><p><strong>' +
-    escapeText(r.metric || 'Check evaluation') +
+    escapeText(r.direction === 'Judged' ? 'Judged submission' : r.direction + ' · ' + r.metric) +
     '</strong> · ' +
-    r.format +
+    escapeText(r.metricSource) +
+    ' · ' +
+    escapeText(r.format) +
     tier +
     ' · ' +
     limit +
@@ -157,13 +172,20 @@ function update() {
   const q = el('query').value.trim().toLowerCase(),
     c = el('category').value,
     a = el('access').value,
-    f = el('fit').value;
+    f = el('fit').value,
+    kind = el('kind').value,
+    source = el('source').value,
+    goal = el('goal').value;
   const now = Date.now();
   let filtered = rows.filter(
     (r) =>
-      (!q || [r.title, r.slug, r.metric, r.format, r.note].join(' ').toLowerCase().includes(q)) &&
+      (!q || [r.title, r.slug, r.kind, r.metric, r.format, r.note].join(' ').toLowerCase().includes(q)) &&
       (!c || (c === 'Main' ? r.category !== 'Community' : r.category === c)) &&
       (!f || r.fit === f) &&
+      (!kind || r.kind === kind) &&
+      (!goal || r.direction === goal) &&
+      (!source || (source === 'verify' ? needsReview(r) : r.metricSource === source)) &&
+      (!el('new').checked || r.new) &&
       (!a ||
         (a === 'candidates'
           ? ['Conditions', 'Review rules'].includes(r.access)
@@ -237,6 +259,7 @@ function exportCsv() {
   };
   const data = subset.map((r) => ({
     ...r,
+    asOf: surveyDate,
     storage: storage(r),
     budgetGiB: Number(el('budget').value),
     url: kg(r),
@@ -247,14 +270,19 @@ function exportCsv() {
   );
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
-  link.download = 'kaggle-rust-lab-2026-12-27.csv';
+  link.download = 'kaggle-rust-lab-' + compact(surveyDate) + '.csv';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 async function init() {
-  const res = await fetch('data/competitions.json?v=2998b493f9b4');
+  const res = await fetch('data/competitions.json?v=a94efaf72a9d');
   if (!res.ok) throw Error(String(res.status));
-  rows = (await res.json()).rows;
+  const data = await res.json();
+  rows = data.rows;
+  surveyDate = data.asOf;
+  for (const kind of [...new Set(rows.map((r) => r.kind))].sort()) {
+    el('kind').add(new Option(kind, kind));
+  }
   for (const kind of kinds) {
     const b = document.createElement('button');
     b.dataset.kind = kind;

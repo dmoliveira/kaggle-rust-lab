@@ -10,7 +10,7 @@
 
 **How close can TabRivet and Scikit-learn in Rust get to the best solution in each Kaggle competition?** We measure the gap for each library, study what the winning teams publish and test which ideas make our Rust libraries better.
 
-**[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
+**[Explore 507 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
 [A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) · Try holding out two groups at once. Then change which groups appear in a sample to see why two error measures can favour different forecasts. See [TabRivet #62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) and [Scikit-learn in Rust #814](https://github.com/dmoliveira/scikit-learn-in-rust/issues/814) for the proposed changes.
 
@@ -79,18 +79,19 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🔭 What fits?
 
-Kaggle listed **23 main and 483 community events** under Active and Open to Everyone. We matched those links with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle). The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
+On December 28 at 21:59 UTC, Kaggle listed **23 main and 484 community events** under Active and Open to Everyone. We matched 503 with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) and checked four newer listings on Kaggle. [Six events appeared](https://dmoliveira.github.io/kaggle-rust-lab/?new=1#explore) and five closed since the previous survey. The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
 
 | One competition at a time | Listings | Interpretation |
 |---|---:|---|
-| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 471 | At most 24 GiB |
+| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 468 | At most 24 GiB |
 | [Stage](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Stage&order=large#explore) | 3 | Over 24 and up to 48 GiB. Measure memory on one fold first. |
 | [Over budget](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Over+budget&order=large#explore) | 3 | AudioSet 95.74 GiB, ELIVA26 Ink 76.16 GiB, Decoding Phantom Sounds 48.27 GiB |
-| [Unverified size](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Unknown#explore) | 29 | Missing or placeholder file sizes |
+| [Unverified size](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Unknown#explore) | 33 | Missing or placeholder file sizes |
 
 The planning estimate is **archive + 2 × extracted bytes**. Even the largest known extracted set fits alone on the reference share. Full staging, extra datasets, model weights and peak RAM are separate considerations. The explorer lets you adjust the budget and export any selection as CSV.
 
-- [134 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 133 small fits and one larger staged run. Four more candidates have unverified sizes.
+- [133 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 132 small fits and one larger staged run. Five more candidates have unverified sizes.
+- [Check 33 scoring rules](https://dmoliveira.github.io/kaggle-rust-lab/?source=verify#explore) before fitting. In 18 cases the index and host description disagree. Another 15 need formula checks. Each catalog entry gives the task, metric and direction of improvement.
 - [Participation holds](https://dmoliveira.github.io/kaggle-rust-lab/?access=Hold#explore) and [course checks](https://dmoliveira.github.io/kaggle-rust-lab/?access=Course+check#explore) are separate from disk limits.
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 

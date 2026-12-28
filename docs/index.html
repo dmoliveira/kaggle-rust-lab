@@ -6,14 +6,15 @@
     <title>Kaggle Rust Lab · Competition explorer</title>
     <meta
       name="description"
-      content="Compare 506 public Kaggle listings by dataset size, entry deadline and suitability for TabRivet and Scikit-learn in Rust."
+      content="Compare 507 public Kaggle listings by dataset size, entry deadline and suitability for TabRivet and Scikit-learn in Rust."
     />
     <meta
       property="og:image"
       content="https://dmoliveira.github.io/kaggle-rust-lab/assets/hero.png"
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
-    <script defer src="assets/board.js?v=58dcce1a9b7a"></script>
+    <link rel="stylesheet" href="assets/directory.css?v=3ef87075ee8e" />
+    <script defer src="assets/board.js?v=031a1f3fef5b"></script>
   </head>
   <body>
     <header>
@@ -42,7 +43,7 @@
           compete? <a href="journal.html#results">See our ten results</a>
           or <a href="progress.html">compare the public and private scores →</a>
         </p>
-        <span class="eyebrow">Survey · 27 Dec 2026 UTC</span>
+        <span class="eyebrow">Survey · 28 Dec 2026, 21:59 UTC</span>
       </div>
       <!-- Public highlights -->
       <section class="picks" aria-label="Public results and field notes">
@@ -75,21 +76,21 @@
           <a href="journal.html#method">How we ranked the field →</a>
         </div>
         <p class="explain">
-          The directory snapshot covers 23 main and 483 community listings. A disk estimate covers
+          The directory snapshot covers 23 main and 484 community listings. A disk estimate covers
           one competition at a time. Confirm entry, permitted tools and publication rights with each
-          host.
+          host. <a href="?new=1#explore">Six additions since December 27</a> ·
           <a href="?fit=Direct&amp;access=candidates&amp;storage=Within+budget#explore"
-            >Show the 134 direct Rust candidates within 48 GiB →</a
+            >133 direct Rust candidates within 48 GiB →</a
           >
         </p>
         <div class="numbers" id="summary" aria-label="Filter by storage requirement"></div>
         <div class="tools">
           <label
-            >Find a competition<input id="query" type="search" placeholder="Title, metric or slug"
+            >Find a competition<input id="query" type="search" placeholder="Title, task or metric"
           /></label>
           <label
             >Rust fit<select id="fit">
-              <option value="">All tasks</option>
+              <option value="">All fits</option>
               <option>Direct</option>
               <option>Adapt</option>
               <option>Specialist</option>
@@ -129,6 +130,26 @@
             </select></label
           >
         </div>
+        <div class="tools scope">
+          <label>Task<select id="kind"><option value="">All tasks</option></select></label>
+          <label>Objective<select id="goal">
+            <option value="">All objectives</option>
+            <option>Maximise</option>
+            <option>Minimise</option>
+            <option>Judged</option>
+            <option>Unknown</option>
+          </select></label>
+          <label>Metric review<select id="source">
+            <option value="">All sources</option>
+            <option value="verify">Needs a check</option>
+            <option value="Check conflict">Conflicting sources</option>
+            <option value="Check formula">Formula to confirm</option>
+            <option>Host metric</option>
+            <option>Host review</option>
+            <option>Kaggle index</option>
+          </select></label>
+          <label class="latest"><input id="new" type="checkbox" /> New listings</label>
+        </div>
         <div class="line">
           <label class="budget"
             >Run budget <input type="range" id="budget" min="1" max="120" step="1" value="48" />
@@ -155,6 +176,16 @@
             <b>Review</b> means the modality is unclear. These judgments are provisional.
           </p>
           <p>
+            <b>New listings</b> shows the six additions to the December 27 survey. Five events closed,
+            including <a href="progress.html#ten">Dal</a>. Team counts here come from the directory
+            and can lag the leaderboard. The four newest listings have no verified archive size.
+          </p>
+          <p>
+            <b>Metric review</b> separates 18 conflicts between the index and host descriptions
+            from 15 formulas that need confirmation. For a conflict, the objective shown is our
+            reading of the host description. Check the evaluation page before choosing a loss.
+          </p>
+          <p>
             <b>Candidates only</b> hides course checks and holds. A <b>hold</b> can mean host
             restrictions, a superseded listing or a conflict with this research workflow.
             <b>Conditions</b> flags a known constraint. All entries need a fresh rules review. The
@@ -165,7 +196,7 @@
         <div class="split">
           <strong id="count" role="status">Loading the snapshot…</strong>
           <div>
-            <a href="data/competitions.json?v=2998b493f9b4" download>JSON</a> ·
+            <a href="data/competitions.json?v=a94efaf72a9d" download>JSON</a> ·
             <button id="save" class="link">Export filtered CSV ↓</button>
           </div>
         </div>

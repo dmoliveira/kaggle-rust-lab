@@ -41,14 +41,14 @@ class TestSurvey(unittest.TestCase):
 
     def test_directory(self):
         self.assertEqual(len(self.slugs), len(self.rows))
-        self.assertEqual(len(self.rows), 506)
+        self.assertEqual(len(self.rows), 507)
         self.assertEqual(scan.fingerprint(self.rows), self.data["directoryCheck"])
-        self.assertEqual(self.data["directoryCheck"], 2499014893)
-        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 483)
-        self.assertEqual(sum(r["format"] == "Hackathon" for r in self.rows), 28)
+        self.assertEqual(self.data["directoryCheck"], 3673249926)
+        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 484)
+        self.assertEqual(sum(r["format"] == "Hackathon" for r in self.rows), 29)
         self.assertEqual(sum(r["tier"] for r in self.rows), 5)
         self.assertEqual(
-            [r["priority"] for r in self.rows if "priority" in r], list(range(1, 24))
+            [r["priority"] for r in self.rows if "priority" in r], list(range(1, 23))
         )
         for row in self.rows:
             self.assertRegex(row["slug"], r"^[A-Za-z0-9_-]+$")
@@ -66,6 +66,36 @@ class TestSurvey(unittest.TestCase):
                 }.isdisjoint(k.lower() for k in row)
             )
 
+    def test_reviewed_delta(self):
+        new = {r["slug"] for r in self.rows if r.get("new")}
+        old = set(self.data["expired"])
+        self.assertEqual(new, set(self.data["added"]))
+        self.assertEqual((len(new), len(old)), (6, 5))
+        self.assertTrue(self.slugs.isdisjoint(old))
+        self.assertIn("dal-tabular-turing", old)
+        self.assertEqual(sum(r["archive"] is None and r["slug"] in new for r in self.rows), 4)
+        indexed = [r for r in self.rows if r["slug"] not in new or r["archive"] is not None]
+        self.assertEqual((len(indexed), scan.fingerprint(indexed)), (503, 521675507))
+        self.assertEqual(self.data["indexRows"], len(indexed))
+        self.assertEqual(self.data["indexCheck"], scan.fingerprint(indexed))
+        self.assertEqual(self.data["asOf"], "2026-12-28T21:59:51Z")
+
+    def test_objectives(self):
+        self.assertEqual(Counter(r["direction"] for r in self.rows),
+                         {"Maximise": 352, "Minimise": 123, "Judged": 30, "Unknown": 2})
+        flags = Counter(r["metricSource"] for r in self.rows)
+        self.assertEqual((flags["Check conflict"], flags["Check formula"]), (18, 15))
+        for row in self.rows:
+            self.assertTrue(row["kind"].strip() and row["metric"].strip())
+            if row["format"] == "Hackathon":
+                self.assertEqual(catalog.objective(row), "Judged")
+            if row["metricSource"].startswith("Check"):
+                self.assertRegex(catalog.objective(row), "verify formula|source conflict")
+        rows = {r["slug"]: r for r in self.rows}
+        self.assertEqual(catalog.objective(rows["2027-food-matching-challenge"]), "ROC AUC ↑")
+        self.assertEqual(catalog.objective(rows["house-prices-advanced-regression-techniques"]), "RMSLE ↓")
+        self.assertEqual(rows["grinch-brings-back-christmas"]["access"], "Hold")
+
     def test_reviewed_host_limits(self):
         by_slug = {r["slug"]: r for r in self.rows}
         for slug, max_team, daily in [
@@ -79,7 +109,7 @@ class TestSurvey(unittest.TestCase):
     def test_sizes(self):
         self.assertEqual(
             Counter(r["storage"] for r in self.rows),
-            {"Fits": 471, "Stage": 3, "Over budget": 3, "Unknown": 29},
+            {"Fits": 468, "Stage": 3, "Over budget": 3, "Unknown": 33},
         )
         self.assertEqual(self.data["budgetGiB"] * workspace.GIB, workspace.CAP)
         self.assertEqual(self.data["reserveGiB"] * workspace.GIB, workspace.RESERVE)
@@ -93,9 +123,9 @@ class TestSurvey(unittest.TestCase):
             and r["access"] not in ("Course check", "Hold")
             and r["fit"] == "Direct"
         ]
-        self.assertEqual(len(adequate), 134)
-        self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 201)
-        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 21)
+        self.assertEqual(len(adequate), 133)
+        self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 200)
+        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 26)
 
     def test_budget_edges(self):
         test = {"archive": 400, "extracted": 800}
@@ -214,7 +244,10 @@ class TestSurvey(unittest.TestCase):
                 url = urlsplit(ref["url"])
                 self.assertTrue(url.scheme == "https" and url.hostname)
                 self.assertTrue(ref["label"].strip())
-            self.assertIn(r["competition"], self.slugs)
+            self.assertIn(r["competition"], self.slugs | set(self.data["expired"]))
+            if r["competition"] not in self.slugs:
+                self.assertEqual(r["competition"], "dal-tabular-turing")
+                self.assertEqual(r["privatePlace"], 146)
             date.fromisoformat(r["date"])
             for key in ["split", "learning", "metric"]:
                 self.assertTrue(r[key].strip())
@@ -374,6 +407,7 @@ class TestSurvey(unittest.TestCase):
             "assets/ranking.js",
             "assets/hero.png",
             "assets/board.js",
+            "assets/directory.css",
             "assets/lab.css",
             "assets/results.js",
             "data/competitions.json",
