@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.9.0 · 2026-12-28
+
+- [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#thermal) moved from third to second of 17 on the public board. Scikit-learn in Rust reduced RMSE from 0.81693 to 0.81464 and then 0.81118 °C. The gap to first is 0.00370 °C.
+- [HackIEEE](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) moved from 34th to 28th of 39. Cross V2 used both Rust libraries and raised public ROC AUC from 0.91904 to 0.91976. Tenth scored 0.92238.
+- [Inspect all 27 bootstrap draws](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#resample) and find the one that reverses the result. [When a sensor goes quiet](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html) explains how to score incomplete observations. Both examples use invented data. The [replay guide](https://github.com/dmoliveira/kaggle-rust-lab/blob/v0.9.0/reproductions/README.md#recheck-the-merged-libraries) includes five Rust programs and links to the library work.
+- [Download the four CSVs](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.9.0) for 33 public scores, seven follow-up entries, 75 paired comparisons and 15 Bank Churn folds. The last file gives one study in more detail. All ranks are dated public observations.
+
 ## v0.8.0 · 2026-12-28
 
 - [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom) moved from fourth to third, then first of 24 on the public board. Scikit-learn in Rust reached 0.83063 ROC AUC at 23:51 UTC on December 27. The next two teams scored 0.81133. This board covers about half the test set.

@@ -364,13 +364,27 @@
               <div><dt>Gap to first</dt><dd>0.00370</dd></div>
             </dl>
           </article>
+          <article class="step gain" data-event="hack-07">
+            <div class="step-top">
+              <div><a href="journal.html#hack-07">HackIEEE ML Challenge</a> <small>ROC AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard">28 / 39 ↗</a>
+            </div>
+            <p class="step-meta"><span>Combined · Cross V2</span><time datetime="2026-12-28T01:06:42Z">2026-12-28 · 01:06 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.91904</dd></div>
+              <div><dt>Entry</dt><dd>0.91976</dd></div>
+              <div><dt>Change</dt><dd>+0.00072</dd></div>
+              <div><dt>First</dt><dd>1.00000</dd></div>
+              <div><dt>Gap to first</dt><dd>0.08024</dd></div>
+            </dl>
+          </article>
           <!-- End iteration history -->
         </div>
       </section>
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=c1aaae27cfde">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=0e54fc04f734">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

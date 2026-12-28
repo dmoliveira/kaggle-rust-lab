@@ -189,7 +189,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=c1aaae27cfde');
+  const response = await fetch('data/results.json?v=0e54fc04f734');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

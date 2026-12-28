@@ -617,17 +617,17 @@
     "id": "hack-07",
     "competition": "hack-ieee-ml-challenge",
     "title": "HackIEEE ML Challenge",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-27T17:09Z",
+    "boardAt": "2026-12-28T01:06:42Z",
     "publicLeader": 1.0,
-    "place": 33,
-    "teams": 37,
+    "place": 28,
+    "teams": 39,
     "precision": 5,
     "split": "The host supplies labels for the public portion. Both submissions were fixed before the validation check. The other half determines the final ranking.",
-    "learning": "TabRivet led our two entries by 0.00086. The public leader scored 1.00000, second scored 0.92486 and tenth scored 0.92238. We were 0.00334 behind tenth. Public scores alone cannot establish which approach will work best on the hidden rows.",
+    "learning": "Our first two entries scored 0.91904 with TabRivet and 0.91818 with Scikit-learn in Rust. Combining them in Cross V2 raised our public best by 0.00072, taking us from 34th to 28th of 39. Tenth scored 0.92238, leaving a gap of 0.00262. Second scored 0.92486 and first scored 1.00000. Only the public scores are reported here.",
     "models": [
       {
         "name": "TabRivet",
@@ -649,6 +649,27 @@
       {
         "label": "Rules and validation policy",
         "url": "https://www.kaggle.com/competitions/hack-ieee-ml-challenge/rules"
+      },
+      {
+        "label": "See the score changes",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#history"
+      }
+    ],
+    "otherEntries": [
+      {
+        "name": "Combined · Cross V2",
+        "publicScore": 0.91976,
+        "privateScore": null
+      }
+    ],
+    "iterations": [
+      {
+        "at": "2026-12-28T01:06:42Z",
+        "name": "Combined · Cross V2",
+        "rank": 28,
+        "teams": 39,
+        "leader": 1.0,
+        "library": "Combined"
       }
     ]
   },
