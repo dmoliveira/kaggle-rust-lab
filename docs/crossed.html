@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A new charger at a new depot · Kaggle Rust Lab</title>
+    <meta name="description" content="Try a two-way holdout and resample nine charging sessions. See why hiding a pair can leave both of its members in training.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/crossed.css?v=558c92beb0a8">
+    <script defer src="assets/crossed.js?v=a878e5f4862a"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article crossed">
+      <p class="eyebrow">Field note 20 &nbsp; / &nbsp; Two-way validation &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>A new charger at a new depot</h1>
+      <p class="standfirst">We promised a charging-time estimate for a depot we had never visited, using a charger we had never tested. Hiding that combination from training seemed like a fair test. Then we checked what the model could still see.</p>
+      <div class="jump"><a href="#split">Make a split</a><a href="#draw">Repeat a depot</a><a href="#results">Count the disagreements</a><a href="#rust">Run both libraries</a></div>
+      <section id="split">
+        <h2>What should the model get to see?</h2>
+        <p>Here are nine invented charging sessions. Three depots use three charger families. Depot B has all three. If we remove its session with charger Y, the model can still learn about depot B from X and Z. It can also learn about Y from the other two depots.</p>
+        <figure class="station">
+          <figcaption>Pick the depot and charger to hold out</figcaption>
+          <p class="hint">Each box shows the number of recorded sessions. Choose any box to exclude its entire row and column from training.</p>
+          <div class="yard" role="group" aria-label="Held-out depot and charger">
+            <span class="corner">Depot</span><b>X</b><b>Y</b><b>Z</b>
+            <b>A</b>
+            <button type="button" data-cell="AX" data-role="0" aria-label="Depot A, family X, 2 sessions" aria-pressed="false" disabled><span>2</span><small>Train</small></button>
+            <button type="button" data-cell="AY" data-role="2" aria-label="Depot A, family Y, 1 session" aria-pressed="false" disabled><span>1</span><small>Family only</small></button>
+            <button type="button" data-cell="AZ" data-role="0" aria-label="Depot A, family Z, 0 sessions" aria-pressed="false" disabled><span>0</span><small>No sessions</small></button>
+            <b>B</b>
+            <button type="button" data-cell="BX" data-role="1" aria-label="Depot B, family X, 1 session" aria-pressed="false" disabled><span>1</span><small>Depot only</small></button>
+            <button type="button" data-cell="BY" data-role="3" aria-label="Depot B, family Y, 1 session" aria-pressed="true" disabled><span>1</span><small>Both new</small></button>
+            <button type="button" data-cell="BZ" data-role="1" aria-label="Depot B, family Z, 1 session" aria-pressed="false" disabled><span>1</span><small>Depot only</small></button>
+            <b>C</b>
+            <button type="button" data-cell="CX" data-role="0" aria-label="Depot C, family X, 0 sessions" aria-pressed="false" disabled><span>0</span><small>No sessions</small></button>
+            <button type="button" data-cell="CY" data-role="2" aria-label="Depot C, family Y, 1 session" aria-pressed="false" disabled><span>1</span><small>Family only</small></button>
+            <button type="button" data-cell="CZ" data-role="0" aria-label="Depot C, family Z, 2 sessions" aria-pressed="false" disabled><span>2</span><small>Train</small></button>
+          </div>
+          <div class="totals" aria-label="Session counts">
+            <div><b id="n0">4</b>Train</div><div><b id="n1">2</b>New depot</div><div><b id="n2">2</b>New family</div><div><b id="n3">1</b>Both new</div>
+          </div>
+          <output id="split-answer" aria-live="polite">Keep four training sessions. Set aside four that share exactly one group with BY. That leaves one session to test both at once.</output>
+        </figure>
+        <p>Holding out B and Y together leaves only four sessions for training, two at A with X and two at C with Z. We can use the other four sessions to ask the narrower questions about one new group at a time. We cannot mix them into the test of both groups.</p>
+        <p>Try A and Z. This time we have no session at the intersection. Reporting zero error would reward a model for a prediction we never checked.</p>
+        <aside><strong>Why two keys?</strong> This question came up in our building simulations. A controller can face a new building, new weather, or both. In the last case, a split that hides only the combination will give us a different test. The small example here uses entirely invented readings.</aside>
+      </section>
+      <section id="draw">
+        <h2>Two forecasts, nine sessions</h2>
+        <p>Now put the split aside. Imagine that we already have two fixed forecasts for all nine sessions. Every charge took 30 minutes. The new forecast is always 32. The old one estimated 35 minutes for the two AX sessions, 34 at AY, 33 at BZ and 31 elsewhere.</p>
+        <p>Across all nine sessions the average absolute error, or MAE, falls from 2.444 minutes to 2.000. But two of the biggest improvements come from just one depot and one type of charger. How much does that pairing matter?</p>
+        <figure class="resample">
+          <figcaption>Resample depots and charger families separately</figcaption>
+          <p class="hint">Repeat either group to repeat all the readings that use it. If a depot appears twice and a family appears twice, their sessions appear four times each.</p>
+          <div class="requires-script" hidden>
+            <div class="presets" role="group" aria-label="Example draws">
+              <button type="button" data-draw="ABCXYZ">Original</button>
+              <button type="button" data-draw="AACYYZ">Repeat A and Y</button>
+              <button type="button" data-draw="AACYZZ">Metrics disagree</button>
+              <button type="button" data-draw="AAAZZZ">Empty draw</button>
+            </div>
+            <div class="pick">
+              <label>Depots <select id="row-draw"></select></label>
+              <label>Charger families <select id="col-draw"></select></label>
+            </div>
+          </div>
+          <div class="scene">
+            <div class="weights" role="group" aria-label="Sessions counted in this draw. A dash indicates a missing combination.">
+              <span></span><b>X</b><b>Y</b><b>Z</b>
+              <b>A</b><span id="weight-0" data-used="true">2</span><span id="weight-1" data-used="true">1</span><span id="weight-2" data-used="false">—</span>
+              <b>B</b><span id="weight-3" data-used="true">1</span><span id="weight-4" data-used="true">1</span><span id="weight-5" data-used="true">1</span>
+              <b>C</b><span id="weight-6" data-used="false">—</span><span id="weight-7" data-used="true">1</span><span id="weight-8" data-used="true">2</span>
+            </div>
+            <dl>
+              <div><dt>Sessions counted</dt><dd id="observed">9</dd></div>
+              <div><dt>MAE gain</dt><dd id="mae">+0.444</dd></div>
+              <div><dt>RMSE gain</dt><dd id="rmse">+0.981</dd></div>
+            </dl>
+          </div>
+          <p class="hint">Gains are in minutes. Positive means less error. A dash marks a missing pair or an undefined score.</p>
+          <output id="explain" aria-live="polite">Both errors fall. The original absolute errors add to 22 minutes. The new errors add to 18 minutes.</output>
+        </figure>
+        <p>Select <strong>Metrics disagree</strong>. The new forecast is a minute worse on five sessions. It is two minutes better on the two remaining sessions. That costs a minute in total. But the two four-minute errors used to contribute 32 squared minutes on their own. Shrinking them to two minutes brings that part of the total down to eight.</p>
+        <p>Dividing the totals by seven gives MAE of 1.857 versus 2.000 minutes. Root mean squared error, or RMSE, goes the other way, from 2.299 to 2.000. The choice depends on how much a long miss costs.</p>
+      </section>
+      <section id="results">
+        <h2>How often did the metrics disagree?</h2>
+        <p>We drew three depots with replacement and three charger families the same way. There are 27 ordered triples per side. We counted all 729 combinations, keeping each forecast paired with the same observation.</p>
+        <div class="joint">
+          <table id="outcomes">
+            <caption>New forecast relative to the old one · 727 draws with observations</caption>
+            <thead><tr><th scope="col">MAE ↓</th><th scope="col">RMSE worse</th><th scope="col">RMSE tied</th><th scope="col">RMSE better</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Worse</th><td>217</td><td>9</td><td class="disagree">63</td></tr>
+              <tr><th scope="row">Tied</th><td>0</td><td>0</td><td>15</td></tr>
+              <tr><th scope="row">Better</th><td>0</td><td>0</td><td class="both">423</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Both measures improved in 423 draws and worsened in 217. They pointed in opposite directions in 63. At least one tied in 24. Another <span id="empty-count">2</span> draws had no observations. We retained them as empty.</p>
+        <p>We adapted the resampling design from Art Owen’s <a href="https://arxiv.org/abs/0712.1111">The pigeonhole bootstrap</a>. This small example shows sensitivity to which groups are represented. With three depots and three families we cannot infer the odds of success at a new depot. We kept the forecasts fixed throughout.</p>
+      </section>
+      <section id="rust">
+        <h2>Where the Rust libraries help</h2>
+        <p><strong>TabRivet</strong> can already flag repeated group IDs across folds. Grouping by pair splits every depot and every charger family across folds. Linking both IDs puts all nine sessions into one connected component. That correctly prevents a two-fold partition. We used two separate fold plans and reserved the off-diagonal sessions to test one new group at a time.</p>
+        <p><strong>Scikit-learn in Rust</strong> can already compare regression errors when whole items repeat. Its item counts must add to the number of items. Here, only 216 of the 729 draws contain exactly seven observed pair copies. For the other 511 nonempty draws, our test rebuilt the list of sessions and checked the result against integer arithmetic.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/crossed.rs">Read the Rust check</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/crossed.py">Inspect the Python calculation</a></p>
+        <pre><code>python3 scripts/crossed.py splits
+python3 scripts/crossed.py draws &gt; draws.csv
+python3 scripts/verify_extensions.py --example crossed</code></pre>
+        <p class="muted">Python 3.11 or later uses only the standard library for the tables. The first Rust build needs Git, Cargo and access to the pinned sources and crates.</p>
+      </section>
+    </main>
+    <footer><a href="progress.html">Previous note · When a score rose and a rank fell</a> · <a href="journal.html">Field notes</a> · <a href="./">Explorer</a></footer>
+  </body>
+</html>

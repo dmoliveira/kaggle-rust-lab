@@ -12,6 +12,8 @@
 
 **[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
+[A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) · Try holding out two groups at once. Then change which groups appear in a sample to see why two error measures can favour different forecasts.
+
 ## 🏁 The scores to beat
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.

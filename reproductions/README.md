@@ -2,6 +2,22 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Two independent groups
+
+[Field note 20](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) uses nine invented sessions at three depots with three charger families. From the repository root, use Python 3.11 or later to print the data, four roles for each split, a count of outcomes and every ordered draw. Only the last command needs Rust, Git and access to the two pinned revisions and dependencies.
+
+```sh
+python3 scripts/crossed.py sessions
+python3 scripts/crossed.py splits
+python3 scripts/crossed.py summary
+python3 scripts/crossed.py draws
+python3 scripts/verify_extensions.py --example crossed
+```
+
+Holding out depot B and family Y puts 4 sessions in training, 2 in each single-group test and 1 in the joint test. Holding out A and Z leaves that last test empty. The forecast exercise uses fixed predictions. Of 729 draws, 2 have no data and 63 favour different forecasts on MAE and RMSE. Missing scores have blank numeric cells and an explicit `empty` outcome. The [Rust program](previews/crossed.rs) checks both libraries against these counts using only synthetic inputs.
+
+## Original issue collection
+
 From the root of the lab repository, list the issue keys and direct links with Python 3.10 or newer.
 
 ```sh

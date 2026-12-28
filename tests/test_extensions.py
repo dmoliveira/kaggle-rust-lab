@@ -144,8 +144,8 @@ class ExtensionTests(unittest.TestCase):
 
                 def inspect_build(cmd, *, cwd, **kwargs):
                     self.assertEqual(cmd[cmd.index("--bin") + 1], name)
-                    self.assertEqual("--" in cmd, name in {"vocabulary", "budgets"})
-                    if name in {"vocabulary", "budgets"}:
+                    self.assertEqual("--" in cmd, name in {"vocabulary", "budgets", "crossed"})
+                    if name in {"vocabulary", "budgets", "crossed"}:
                         self.assertEqual(Path(cmd[-1]), cwd.parent / "invented")
                         self.assertFalse(Path(cmd[-1]).exists())
                     self.assertEqual((cwd / f"src/bin/{name}.rs").read_bytes(),

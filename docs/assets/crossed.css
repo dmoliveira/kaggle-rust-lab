@@ -1,0 +1,146 @@
+.crossed [hidden] { display: none !important; }
+.crossed h1 { letter-spacing: -.052em; line-height: 1.04; }
+.crossed figure {
+  padding: clamp(14px, 3.8vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.crossed figcaption {
+  font: 650 clamp(20px, 3vw, 26px)/1.12 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -.025em;
+  margin-bottom: 10px;
+}
+.crossed .hint { color: var(--muted); font-size: 15px; }
+.yard, .weights {
+  display: grid;
+  grid-template-columns: 47px repeat(3, minmax(0,1fr));
+  align-items: stretch;
+  gap: 7px;
+  text-align: center;
+  font: 600 15px var(--mono);
+}
+.yard > b, .corner { align-self: center; }
+.corner { font-size: 12px; color: var(--muted); }
+.yard button {
+  display: grid;
+  padding: 12px 4px;
+  gap: 3px;
+  align-content: center;
+  background: #e2f2e8;
+  color: #07564e;
+  border: 1px solid transparent;
+  min-height: 84px;
+}
+.yard button:disabled { opacity: 1; cursor: default; }
+.yard button span { font: 500 27px/1 var(--mono); }
+.yard small { font: 550 14px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.yard [data-role="1"] { background: #e3ecf4; color: #264861; }
+.yard [data-role="2"] { background: #f8e6cc; color: #753500; }
+.yard [data-cell="AZ"], .yard [data-cell="CX"] {
+  color: #59696e;
+  border-color: #bdc7c4;
+  border-style: dashed;
+  background: var(--bg);
+}
+.yard button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #ffcb89;
+  border: 2px solid var(--ink);
+}
+.yard button:enabled:hover { box-shadow: inset 0 0 0 2px var(--sea); }
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.totals b { display: block; color: var(--ink); font: 600 23px/1.2 var(--mono); }
+.crossed output {
+  display: block;
+  margin-top: 12px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.crossed .resample {
+  color: var(--paper);
+  background: var(--ink);
+}
+.resample .hint { color: #c5dadd; }
+.presets, .pick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 14px;
+}
+.presets button {
+  color: #f5f4e9;
+  background: #143b4e;
+  border: 1px solid #517181;
+}
+.presets button:hover { border-color: #9ef3d9; }
+.presets button[aria-pressed="true"] { background: #ffbb7e; color: var(--ink); }
+.pick { margin: 17px 0 10px; gap: 14px; }
+.pick label { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; }
+.pick select { font: 550 15px var(--mono); min-width: 82px; }
+.crossed :focus-visible { outline: 3px solid #ff7c3e; outline-offset: 2px; }
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 24px 0;
+}
+.weights { grid-template-columns: 20px repeat(3,1fr); align-items: center; }
+.weights span[data-used] {
+  font-size: 20px;
+  color: #c1d0d2;
+  background: #16394d;
+  border-radius: 6px;
+  padding: 9px;
+}
+.weights span[data-used="true"] { color: #093640; background: #9fedd2; }
+.scene dl { margin: 0; }
+.scene dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 0;
+  border-bottom: 1px solid #365868;
+}
+.scene dt { font-size: 15px; }
+.scene dd { color: #ffcb95; margin: 0; font: 500 clamp(18px, 3vw, 25px) var(--mono); }
+.resample output { border-color: #456471; }
+.joint table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 24px 0;
+  color: var(--ink);
+}
+.joint caption { text-align: left; color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+.joint td, .joint th { border: 3px solid var(--bg); text-align: center; padding: 17px 6px; }
+.joint th { background: #e4ece8; font-size: 14px; }
+.joint td { background: var(--paper); font: 600 23px var(--mono); }
+.joint .disagree { color: #873111; background: #ffdfb9; }
+.joint .both { color: #005449; background: #c0f1de; }
+.crossed pre { white-space: pre-wrap; }
+@media (max-width: 660px) {
+  .scene { grid-template-columns: 1fr; gap: 12px; }
+  .yard { grid-template-columns: 22px repeat(3,minmax(0,1fr)); gap: 5px; }
+  .corner { visibility: hidden; }
+  .yard button { padding: 8px 2px; }
+  .yard button span { font-size: 21px; }
+  .yard small { font-size: 12px; }
+  .totals { gap: 6px; font-size: 12px; line-height: 1.25; }
+  .presets, .pick { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .presets button { font-size: 13px; padding: 6px; }
+  .pick label { align-self: end; display: grid; }
+  .joint th { font-size: 12px; line-height: 1.25; }
+  .joint td { font-size: 19px; }
+}

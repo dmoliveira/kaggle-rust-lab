@@ -44,7 +44,7 @@ RANKING = {
     "sk806": "e487a161e19f1ad7510a329afaddd45c4158ed5f",
     "tr51": "31a717331ee76dbdb3d812767bf351502189be83",
 }
-RANKING_EXAMPLES = ("follow_up", "fixed_precision")
+RANKING_EXAMPLES = ("follow_up", "fixed_precision", "crossed")
 RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws", "fixed_recall")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
@@ -147,7 +147,7 @@ def main(argv=None):
             cmd = ["cargo", "run", "--release", "--locked", "-j", "2", "--bin", name]
             if args.offline:
                 cmd.append("--offline")
-            if name in {"tabrivet", "crossfit", "vocabulary", "budgets"}:
+            if name in {"tabrivet", "crossfit", "vocabulary", "budgets", "crossed"}:
                 cmd.extend(["--", str(root / "invented")])
             subprocess.run(cmd, cwd=paths[name], check=True, env=env)
 
