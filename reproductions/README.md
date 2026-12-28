@@ -206,6 +206,20 @@ The assertion compares the selected model with the trajectory on your machine. T
 
 The [instrument checks](updates/src/bin/device_replay.rs) exercise the implementations from [TabRivet #20](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20) and [Scikit-learn in Rust #763](https://github.com/dmoliveira/scikit-learn-in-rust/issues/763). The default command checks all 54 error decompositions against the reference, including groups with zero total weight. It compares batch and time-ordered smoothing while varying a later reading. [Try the examples](https://dmoliveira.github.io/kaggle-rust-lab/devices.html#merged).
 
+### What changes when a group can appear twice?
+
+The [paired bootstrap check](updates/src/bin/resample_replay.rs) enumerates all 27 ordered samples of three groups, drawn with replacement. Each group contributes one positive and one negative. The paired AUC difference is +5/9 on all six rows. Removing any single group keeps it positive. In the bootstrap, the first score wins 23 times, ties three times and loses once. Sampling the first group three times gives −1/2.
+
+A second case has unequal group sizes and two scores tied at signed zero. Nine of the 27 draws have only one class, so their AUC is undefined. The check explicitly counts them. Every draw is checked against physical row duplication, a cached ordering for each score and the weighted AUC in Scikit-learn in Rust.
+
+Run `python3 scripts/verify_updates.py` for the library comparison. To run only the standalone tests with Rust and no dependencies, use a temporary build folder.
+
+```sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings --test reproductions/updates/src/bin/resample_replay.rs -o "$work/paired"
+"$work/paired"
+```
+
 ## Three proposals for repeat measurements and partial observations
 
 [Change one sensor reading](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html) or review the proposals for [masked binary targets](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24), [censored observations](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) and [grouped ridge](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766).

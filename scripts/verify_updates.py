@@ -18,7 +18,7 @@ PINS = {
     "TR": "381ca7832298a93414700a0492a06d7c23a561f9",
     "SK": "28ff92be63526f7f182c7535bd929f518be1cc14",
 }
-BINARIES = ("group_replay", "stop_replay", "module_replay", "device_replay")
+BINARIES = ("group_replay", "stop_replay", "module_replay", "device_replay", "resample_replay")
 
 
 def install(root, sources):
