@@ -285,12 +285,15 @@ Use the earlier reference calculations to check what the new public APIs actuall
 
 ```sh
 python3 scripts/verify_extensions.py
+python3 scripts/verify_extensions.py --merged
 python3 scripts/verify_extensions.py --example scikit
 python3 scripts/verify_extensions.py --example tabrivet
 python3 scripts/verify_extensions.py --example coverage
 ```
 
-The first command runs all three programs. Git, Python 3.10 or newer, and Rust with edition 2024 support are required. Provide `--offline --tr /path/to/tabrivet --sk /path/to/scikit-learn-in-rust` if both local repositories contain the required revisions and Cargo has cached the dependencies. The runner uses a new temporary checkout and removes the synthetic files after success or failure. A failed check returns a nonzero exit code.
+The first command runs all three programs at their original revisions. The second checks that all nine behaviors still hold together after the merges. It builds the same three programs in a single workspace with [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/commit/a013e3b6a8b7d5686d62f41fae5e97243508ec66) at `a013e3b6a8b7d5686d62f41fae5e97243508ec66` and [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust/commit/1afc513e85b79f4cda84ee9ea0e100cfc18e3d93) at `1afc513e85b79f4cda84ee9ea0e100cfc18e3d93`. Both runs passed on the same synthetic cases.
+
+Git, Python 3.10 or newer, and Rust with edition 2024 support are required. Provide `--offline --tr /path/to/tabrivet --sk /path/to/scikit-learn-in-rust` if both local repositories contain the required revisions and Cargo has cached the dependencies. The runner uses a new temporary checkout and removes the synthetic files after success or failure. A failed check returns a nonzero exit code.
 
 | Library and tested source | Pinned revision | Checks |
 |---|---|---|

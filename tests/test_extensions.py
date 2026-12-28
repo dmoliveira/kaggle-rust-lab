@@ -30,6 +30,29 @@ class ExtensionTests(unittest.TestCase):
                 self.assertEqual((package / "src" / "bin" / (name + ".rs")).read_bytes(),
                                  (runner.EXAMPLES / "previews" / (name + ".rs")).read_bytes())
 
+    def test_merged_sources_share_one_pair(self):
+        with TemporaryDirectory() as temp, patch.object(runner, "prepare") as fetch:
+            root = Path(temp)
+            packages = runner.assemble(root, list(runner.EXPERIMENTS), {"SK": None, "TR": None}, merged=True)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual(len(set(packages.values())), 1)
+            for key, sha in runner.MERGED.items():
+                self.assertRegex(sha, r"^[0-9a-f]{40}$")
+                self.assertIn(sha, (runner.EXAMPLES / "README.md").read_text())
+                fetch.assert_any_call(key[:2].upper(), {"revision": sha}, root / key, None)
+            for name, path in packages.items():
+                self.assertIn("../skMerged", (path / "Cargo.toml").read_text())
+                self.assertIn("../trMerged", (path / "Cargo.toml").read_text())
+                self.assertEqual((path / "src" / "bin" / (name + ".rs")).read_bytes(),
+                                 (runner.EXAMPLES / "previews" / (name + ".rs")).read_bytes())
+
+    def test_merged_single_cli_stays_pinned(self):
+        with patch.object(runner, "prepare") as fetch, patch.object(runner.subprocess, "run") as run:
+            runner.main(["--merged", "--example", "coverage"])
+            self.assertEqual({call.args[1]["revision"] for call in fetch.call_args_list}, set(runner.MERGED.values()))
+            run.assert_called_once()
+            self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
     def test_single_program_uses_only_its_pair(self):
         for name in runner.EXPERIMENTS:
             with patch.object(runner, "prepare") as fetch, patch.object(runner.subprocess, "run") as run:

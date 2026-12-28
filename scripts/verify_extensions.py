@@ -19,6 +19,10 @@ REVISIONS = {
     "tr27": "6c6de875c16e8cfdf56bb30039af7b55da38d921",
     "tr28": "6db1260d2b2f5e3aa31bb239bfdfb8d4d7624864",
 }
+MERGED = {
+    "trMerged": "a013e3b6a8b7d5686d62f41fae5e97243508ec66",
+    "skMerged": "1afc513e85b79f4cda84ee9ea0e100cfc18e3d93",
+}
 EXPERIMENTS = {
     "scikit": "tr27",
     "tabrivet": "tr27",
@@ -26,14 +30,17 @@ EXPERIMENTS = {
 }
 
 
-def assemble(root, programs, sources):
+def assemble(root, programs, sources, *, merged=False):
     """Materialize just the requested programs and the revisions their manifests require."""
     if not programs or set(programs) - set(EXPERIMENTS):
         raise ValueError("Select a named experiment")
-    variants = list(dict.fromkeys(EXPERIMENTS[entry] for entry in programs))
-    for key in ["sk773", *variants]:
+    revisions = MERGED if merged else REVISIONS
+    sk = "skMerged" if merged else "sk773"
+    mappings = dict.fromkeys(programs, "trMerged") if merged else EXPERIMENTS
+    variants = list(dict.fromkeys(mappings[entry] for entry in programs))
+    for key in [sk, *variants]:
         code = key[:2].upper()
-        prepare(code, {"revision": REVISIONS[key]}, root / key, sources[code])
+        prepare(code, {"revision": revisions[key]}, root / key, sources[code])
 
     template = EXAMPLES / "updates"
     manifest = (template / "Cargo.toml").read_text()
@@ -44,11 +51,11 @@ def assemble(root, programs, sources):
         app = root / ("lab-" + key)
         dest = app / "src" / "bin"
         dest.mkdir(parents=True)
-        contents = manifest.replace("../pinned/sk", "../sk773").replace("../pinned/tr", "../" + key)
+        contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
         shutil.copyfile(template / "Cargo.lock", app / "Cargo.lock")
         for name in programs:
-            if EXPERIMENTS[name] != key:
+            if mappings[name] != key:
                 continue
             source = EXAMPLES / "previews" / (name + ".rs")
             if not source.is_file() or source.resolve() != source:
@@ -64,13 +71,14 @@ def main(argv=None):
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
     p.add_argument("--example", choices=EXPERIMENTS, help="Restrict the checks to one binary")
+    p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")
     examples = [args.example] if args.example else list(EXPERIMENTS)
     with tempfile.TemporaryDirectory(prefix="rust-lab-extensions-") as tmp:
         root = Path(tmp).resolve()
-        paths = assemble(root, examples, {"TR": args.tr, "SK": args.sk})
+        paths = assemble(root, examples, {"TR": args.tr, "SK": args.sk}, merged=args.merged)
         env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"), RAYON_NUM_THREADS="2")
         for name in examples:
             cmd = ["cargo", "run", "--release", "--locked", "-j", "2", "--bin", name]
