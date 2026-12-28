@@ -4,7 +4,7 @@ import csv
 import json
 import sys
 from datetime import datetime
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "docs" / "data" / "results.json"
@@ -42,17 +42,40 @@ def history(event):
     if not set(names) <= set(records):
         raise ValueError("Missing entry")
     sign = {"higher": 1, "lower": -1}[event["direction"]]
-    precision = Decimal(1).scaleb(-event["precision"])
+    # A host can reveal more digits after closing. Preserve exactly what was
+    # visible when we decided to submit, including the precision of the leader.
+    current_unit = Decimal(1).scaleb(-event["precision"])
+    snapshot = event.get("iterationSnapshot")
+    precision = current_unit
+    observed = {}
+    if snapshot is not None:
+        if set(snapshot) != {"precision", "scores"} or not 0 < snapshot["precision"] < event["precision"]:
+            raise ValueError("Invalid snapshot precision")
+        precision = Decimal(1).scaleb(-snapshot["precision"])
+        observed = snapshot["scores"]
+        submitted = [m for m in event["models"] + event.get("blends", []) + list(records.values())
+                     if m.get("publicScore") is not None]
+        if len(observed) != len(submitted) or set(observed) != {m["name"] for m in submitted}:
+            raise ValueError("Incomplete iteration snapshot")
 
-    def number(n):
+    def number(n, unit=precision):
         x = Decimal(str(n))
-        if not x.is_finite() or x != x.quantize(precision):
+        if not x.is_finite() or x != x.quantize(unit):
             raise ValueError("Unexpected score precision")
-        return x.quantize(precision)
+        return x.quantize(unit)
+
+    def original(m):
+        score = number(m["publicScore"], current_unit)
+        if snapshot is None:
+            return score
+        then = number(observed[m["name"]])
+        if then != score.quantize(precision, rounding=ROUND_DOWN):
+            raise ValueError("Changed score at recorded precision")
+        return then
 
     previous = event["models"] + event.get("blends", [])
     previous += [r for name, r in records.items() if name not in names]
-    best = max((number(m["publicScore"]) for m in previous if m["publicScore"] is not None),
+    best = max((original(m) for m in previous if m["publicScore"] is not None),
                key=lambda q: sign * q)
     last = None
     for row in path:
@@ -64,7 +87,7 @@ def history(event):
         last = at
         if row["library"] not in LIBRARIES or not 1 <= row["rank"] <= row["teams"]:
             raise ValueError("Invalid public metadata")
-        score = number(records[row["name"]]["publicScore"])
+        score = original(records[row["name"]])
         first = number(row["leader"])
         gain = sign * (score - best)
         new_best = score if gain > 0 else best
@@ -80,7 +103,9 @@ def history(event):
         best = new_best
     if last and last > datetime.fromisoformat(event["boardAt"].replace("Z", "+00:00")):
         raise ValueError("Leaderboard snapshot predates the most recent iteration")
-    if best != max((number(v) for v in best_by_column(event) if v is not None), key=lambda x: sign * x):
+    column_best = max((number(v, current_unit) for v in best_by_column(event) if v is not None),
+                      key=lambda x: sign * x)
+    if best != column_best.quantize(precision, rounding=ROUND_DOWN):
         raise ValueError("The best score is missing from its column")
 
 

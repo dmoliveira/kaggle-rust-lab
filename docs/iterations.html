@@ -112,6 +112,7 @@
         <p>Focus F kept D’s detector and changed how we ranked generators. Only two tables were available for our last attribution check. One accounted for most of the apparent gain. F scored <strong>0.872</strong> on Kaggle, 0.013 below D.</p>
         <p>On review, we found a gap in the validation design. The model often had to rank sources for which it had no examples in that table. Repeating a split on the same two tables gave us more measurements of those tables. It gave us no more independent tables. We cannot tell from the public score alone which cases were responsible. <a href="support.html">Try the same six queries with different reference labels →</a></p>
         <aside><strong>One submission left unused.</strong> A third candidate lost on four of five development folds. We kept it out. Only about a fifth of test rows determine the <a href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">public score</a>. We would learn little from fitting another change to that feedback.</aside>
+        <p><strong>After closing.</strong> Kaggle released two more digits for the public scores. The original log below keeps the values available when we chose the entries. On the private board D led our five files with 0.88003. F trailed it by 0.01180. <a href="progress.html#pairing">Compare any two entries on both boards →</a></p>
       </section>
       <section id="houses">
         <h2>Would we have used the new price in 2010?</h2>
@@ -461,7 +462,7 @@
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=d933f100ec64">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=dcfad9710ec7">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

@@ -1,5 +1,22 @@
 # Experiment log 🧪
 
+## December 28, 2026 · When the private labels arrived
+
+[Compare the five Dal entries](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#pairing) · [Leaderboard](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard)
+
+Scope D gained 0.00095 over C on the public rows and 0.00135 on the private rows. Focus F lost 0.01293 and 0.01180 against D respectively. All five files kept their order. The final private rank of 146 among 294 teams belongs to D. First on that board scored 0.99132. We have no verified description of the first-place method yet.
+
+Kaggle showed three digits after the decimal point during the event. We preserved those values for the decision history. After closing, we matched the same files by name, submission time and all three original digits. We checked the team's private score separately against the private board. Only one file matched. The team count excludes a benchmark row. More precision and the change of evaluation set both need to be kept separate from gains caused by changing models.
+
+Use the following exports from the v0.16.0 checkout. The first covers ten public score histories. The second compares the five Dal files. The last two retain the public submission register and the ten decisions as originally observed.
+
+```bash
+python3 scripts/progress.py > progress.csv
+python3 scripts/progress.py dal > dal.csv
+python3 scripts/public_scores.py > public-scores.csv
+python3 scripts/iterations.py > iterations.csv
+```
+
 ## December 27, 2026 · When the blend helped
 
 [Try the selection rule](https://dmoliveira.github.io/kaggle-rust-lab/blends.html) · [Public score CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.5.0/public-scores.csv) · [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)

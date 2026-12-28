@@ -16,16 +16,18 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-The December 28 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. When a competition has a private board, we’ll add the gap to the verified winning solution after final scoring.
+The December 28 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We compare the private scores separately when Kaggle releases them.
+
+**[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
-| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84755](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01025 |
+| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84773](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01043 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
-| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
+| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21509](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01807 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
-| [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.992](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.885 | 0.884 | 0.107 |
+| [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.99251](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.88558 | 0.88463 | 0.10693 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [0.92486](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | 0.91976 | 0.00510 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92568 | — | 0.00270 |
 | [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
@@ -40,6 +42,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
+
+**[After the First Ball](https://www.kaggle.com/competitions/soccer-feature-design-hackathon/writeups/after-the-first-ball)** and **[One Pitch Later](https://www.kaggle.com/competitions/baseball-feature-design-hackathon/writeups/one-pitch-later)** are our two feature design entries. The first checks whether soccer statistics agree across providers. The second counts patterns across consecutive pitches. Both are with the judges.
 
 **[Does gauntlet speed carry over to NFL crossers?](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/does-gauntlet-speed-carry-over-to-nfl-crossers)** We submitted this [notebook](https://www.kaggle.com/code/dmoliveira/gauntlet-speed-and-rookie-nfl-crossing-routes) and analysis to the judged NFL Big Data Bowl Open Track. Across 20 rookies and 560 routes in the held-out 2025 class, adding drill speed helped nine receivers and raised mean absolute error from 0.391 to 0.392 yards per second. We kept the simpler projection.
 
@@ -67,7 +71,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[Bank Churn climbed from seventh to sixth of 15](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#bank)** at 21:59 UTC on December 27. Scikit-learn in Rust gained 0.00003 AUC, reaching 0.92568. The new model won [11 of 15 matched comparisons](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#folds). The [next trial](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#sensitivity) won 10 of 15 folds against it, yet lost 0.00040 AUC on Kaggle.
 
-**[Dal moved from 134th to 131st](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#dal)** of 279 teams at 02:11 UTC on December 28. Scope D raised our best score from 0.884 to 0.885. Focus F scored 0.872. Its promising local result depended heavily on one of two validation tables. Both entries used Scikit-learn in Rust. About 20% of the test rows determine the public score.
+**[Dal exposed a weak validation check](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#dal)**. Focus F looked promising on two tables, but most of its gain came from one. It trailed Scope D by 0.01293 on the public board and by 0.01180 on the private board. Both entries used Scikit-learn in Rust.
 
 **Tier progress.** None of the four initial target competitions is marked tier qualifying. [Novartis](https://www.kaggle.com/competitions/novartis-breastcancer) is the strongest table-oriented stretch goal among the [five tier-qualifying events](https://dmoliveira.github.io/kaggle-rust-lab/?tier=1#explore). Entry closes March 11, 2027. The metric and notebook workflow need separate validation.
 

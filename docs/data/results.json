@@ -7,10 +7,10 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:09:09Z",
-    "publicLeader": 0.84755,
-    "place": 1991,
-    "teams": 3151,
+    "boardAt": "2026-12-28T21:08:42Z",
+    "publicLeader": 0.84773,
+    "place": 2023,
+    "teams": 3190,
     "precision": 5,
     "split": "Five stratified folds, seed 42. Each model saw the same held-out rows. TabRivet used an inner split for stopping. We show mean ± sample standard deviation. We used these folds to select models, so this is a development estimate.",
     "learning": "The blend gained 0.00022 AUC over the stronger library on average, improving on all five folds. Its public gain was 0.00032. The public leaderboard uses about one fifth of the test set. The private ranking could change.",
@@ -85,7 +85,7 @@
         "url": "https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:35Z",
+    "teamsAt": "2026-12-28T21:08:43Z",
     "sameScore": 11
   },
   {
@@ -96,7 +96,7 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:40Z",
+    "boardAt": "2026-12-28T21:08:09Z",
     "publicLeader": 0.83063,
     "place": 1,
     "teams": 24,
@@ -251,7 +251,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:40Z",
+    "teamsAt": "2026-12-28T21:08:44Z",
     "sameScore": 1
   },
   {
@@ -262,10 +262,10 @@
     "metric": "Host score",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:09:00Z",
-    "publicLeader": 0.21493,
-    "place": 211,
-    "teams": 303,
+    "boardAt": "2026-12-28T21:08:33Z",
+    "publicLeader": 0.21509,
+    "place": 225,
+    "teams": 328,
     "precision": 5,
     "split": "Kaggle shows public scores. The host keeps the formula private. We keep code, competition files and local results private under the event rules.",
     "learning": "The combined entry gained 0.00129 over our stronger individual entry. It still trailed tenth by 0.01488. About 37% of test rows count toward this public board. The remaining rows can change the order.",
@@ -299,7 +299,7 @@
         "url": "https://www.kaggle.com/competitions/strela-challenge/discussion/771983"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:26Z",
+    "teamsAt": "2026-12-28T21:08:43Z",
     "sameScore": 1
   },
   {
@@ -310,10 +310,10 @@
     "metric": "RMSLE",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:59Z",
+    "boardAt": "2026-12-28T21:08:32Z",
     "publicLeader": 0.0,
-    "place": 474,
-    "teams": 4171,
+    "place": 470,
+    "teams": 4127,
     "precision": 5,
     "split": "Five folds per seed, with seeds 42, 73 and 101. The first row, 42/5, was reserved before model selection. The other folds overlap with development. Every validation home counts. We report root mean squared log error with log1p. Using log instead changed each mean by less than 0.000001.",
     "learning": "Our first blend lost to TabRivet on the reserved split. We submitted the two libraries separately. A later model combined those forecasts with two corrections. It won 14 of 15 matched folds and improved two of three later years. The combined entry scored 0.11892 on Kaggle, which uses the full test set here. Several teams display 0.00000. We are 0.01276 above the separately reported 0.10616 in Feiyang Chen’s write-up.",
@@ -454,7 +454,7 @@
         "library": "Combined"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:45Z",
+    "teamsAt": "2026-12-28T21:08:44Z",
     "sameScore": 2
   },
   {
@@ -465,10 +465,10 @@
     "metric": "Accuracy",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:49Z",
+    "boardAt": "2026-12-28T21:08:20Z",
     "publicLeader": 0.96539,
-    "place": 370,
-    "teams": 2318,
+    "place": 368,
+    "teams": 2297,
     "precision": 5,
     "split": "Five folds of whole travel parties, repeated with seeds 42, 73 and 101. We held 42/5 out of model selection. The other folds overlap with development. Every submission used the same probability cutoff of 0.5.",
     "learning": "The blend won on the reserved split and on 8 of 15 folds against Scikit-learn in Rust. On the full Kaggle test set, the two submissions differed on 52 decisions. Their scores imply a net gain of four correct predictions. The public leader’s method is unknown.",
@@ -587,8 +587,8 @@
         "url": "https://github.com/jclopezsDS/kaggle-spaceship-titanic"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:49Z",
-    "sameScore": 20
+    "teamsAt": "2026-12-28T21:08:45Z",
+    "sameScore": 19
   },
   {
     "id": "dal-06",
@@ -597,14 +597,14 @@
     "date": "2026-12-28",
     "metric": "Mean AUC",
     "direction": "higher",
-    "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:44Z",
-    "publicLeader": 0.992,
-    "place": 136,
-    "teams": 286,
-    "precision": 3,
-    "split": "The public standings cover about 20% of the test data. Scikit-learn in Rust produced all three entries. We tested TabRivet locally. The training code and validation results stay private during the competition.",
-    "learning": "Our first three entries scored 0.874, 0.882 and 0.884. Scope D improved detection and reached 0.885. Focus F kept the detector and changed attribution. It scored 0.872 after looking promising on two validation tables. The public board covers about a fifth of the test rows.",
+    "privateWinner": 0.99132,
+    "boardAt": "2026-12-28T21:08:14Z",
+    "publicLeader": 0.99251,
+    "place": 140,
+    "teams": 294,
+    "precision": 5,
+    "split": "One leaderboard covered all 38 tables. About a fifth of the test rows determined the public scores. We used Scikit-learn in Rust for all five entries and tested TabRivet locally. Kaggle released two more decimal places on closing.",
+    "learning": "Scope D led our five entries on both boards. Its 0.88003 private score put us 146th of 294, a gap of 0.11129 to first. Focus F gave up 0.01180 on the private board. A result driven by one of two validation tables proved unreliable.",
     "models": [
       {
         "name": "TabRivet",
@@ -613,8 +613,8 @@
       },
       {
         "name": "Scikit-learn in Rust",
-        "publicScore": 0.874,
-        "privateScore": null
+        "publicScore": 0.87424,
+        "privateScore": 0.86921
       }
     ],
     "publicScoresOnly": true,
@@ -624,16 +624,20 @@
     "blends": [
       {
         "name": "Rust ensemble B",
-        "publicScore": 0.882,
-        "privateScore": null
+        "publicScore": 0.88263,
+        "privateScore": 0.87701
       },
       {
         "name": "Rust ensemble C",
-        "publicScore": 0.884,
-        "privateScore": null
+        "publicScore": 0.88463,
+        "privateScore": 0.87868
       }
     ],
     "references": [
+      {
+        "label": "Compare all five files after closing",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal"
+      },
       {
         "label": "Evaluation and code requirements",
         "url": "https://www.kaggle.com/competitions/dal-tabular-turing/overview"
@@ -650,13 +654,13 @@
     "otherEntries": [
       {
         "name": "Scikit-learn in Rust · Scope D",
-        "publicScore": 0.885,
-        "privateScore": null
+        "publicScore": 0.88558,
+        "privateScore": 0.88003
       },
       {
         "name": "Scikit-learn in Rust · Focus F",
-        "publicScore": 0.872,
-        "privateScore": null
+        "publicScore": 0.87265,
+        "privateScore": 0.86823
       }
     ],
     "iterations": [
@@ -677,8 +681,22 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:26Z",
-    "sameScore": 3
+    "teamsAt": "2026-12-28T21:08:43Z",
+    "sameScore": 1,
+    "privatePlace": 146,
+    "privateTeams": 294,
+    "privateAt": "2026-12-28T21:07:16Z",
+    "privateEntry": "Scikit-learn in Rust · Scope D",
+    "iterationSnapshot": {
+      "precision": 3,
+      "scores": {
+        "Scikit-learn in Rust": 0.874,
+        "Rust ensemble B": 0.882,
+        "Rust ensemble C": 0.884,
+        "Scikit-learn in Rust · Scope D": 0.885,
+        "Scikit-learn in Rust · Focus F": 0.872
+      }
+    }
   },
   {
     "id": "hack-07",
@@ -688,7 +706,7 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:43Z",
+    "boardAt": "2026-12-28T21:08:13Z",
     "publicLeader": 0.92486,
     "place": 30,
     "teams": 41,
@@ -739,7 +757,7 @@
         "library": "Combined"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:54Z",
+    "teamsAt": "2026-12-28T21:08:45Z",
     "sameScore": 1
   },
   {
@@ -750,7 +768,7 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:41Z",
+    "boardAt": "2026-12-28T21:08:10Z",
     "publicLeader": 0.92838,
     "place": 6,
     "teams": 15,
@@ -902,7 +920,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-28T12:11:59Z",
+    "teamsAt": "2026-12-28T21:08:46Z",
     "sameScore": 1
   },
   {
@@ -914,7 +932,7 @@
     "metric": "RMSE (min)",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:42Z",
+    "boardAt": "2026-12-28T21:08:12Z",
     "publicLeader": 1.29003,
     "place": 1,
     "teams": 11,
@@ -992,7 +1010,7 @@
         "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19"
       }
     ],
-    "teamsAt": "2026-12-28T12:12:03Z",
+    "teamsAt": "2026-12-28T21:08:46Z",
     "sameScore": 2
   },
   {
@@ -1003,7 +1021,7 @@
     "metric": "RMSE (°C)",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-28T12:08:42Z",
+    "boardAt": "2026-12-28T21:08:11Z",
     "publicLeader": 0.80748,
     "place": 2,
     "teams": 18,
@@ -1080,7 +1098,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-28T12:12:08Z",
+    "teamsAt": "2026-12-28T21:08:47Z",
     "sameScore": 1
   }
 ]

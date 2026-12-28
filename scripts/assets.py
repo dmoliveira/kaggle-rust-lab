@@ -8,13 +8,14 @@ import re
 from pathlib import Path
 
 if __package__:
-    from . import blend_summary, housing, iteration_summary, paired
+    from . import blend_summary, housing, iteration_summary, paired, progress
     from .iterations import best_by_column
 else:
     import blend_summary
     import housing
     import iteration_summary
     import paired
+    import progress
     from iterations import best_by_column
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -48,12 +49,22 @@ def summaries(rows):
             for label, score in results
             if score is not None
         )
+        final = []
+        if row.get("privatePlace"):
+            selected, = [m for m in row["models"] + row.get("blends", []) + row.get("otherEntries", [])
+                         if m["name"] == row["privateEntry"]]
+            final.append(
+                f"            <p>Private rank {row['privatePlace']:,} of {row['privateTeams']:,} · "
+                f"{html.escape(selected['name'])} <b>{selected['privateScore']:.{precision}f}</b> · "
+                f"Private leader <b>{row['privateWinner']:.{precision}f}</b></p>"
+            )
         lines.extend(
             [
                 f'          <article id="{html.escape(row["id"])}" class="entry-card">',
                 f"            <h3>{html.escape(row['title'])}</h3>",
                 f"            <p>{html.escape(row['metric'])} {sign}{position} · {html.escape(observed)}</p>",
                 f"            <p>{values}</p>",
+                *final,
                 "          </article>",
             ]
         )
@@ -108,6 +119,7 @@ def stamp(text):
     text = blend_summary.replace(text, DOCS / "data/results.json")
     text = iteration_summary.replace(text, DOCS / "data/results.json")
     text = paired.replace(text, DOCS / "data")
+    text = progress.replace(text)
     text = housing.replace(text, DOCS / "data/housing.json")
     if START in text or END in text:
         if (

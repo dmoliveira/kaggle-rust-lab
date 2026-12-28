@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our score rose. We lost six places. · Kaggle Rust Lab</title>
+    <meta name="description" content="Compare five entries across Dal’s public and private leaderboards and track the score and rank changes for our first ten Kaggle competitions.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/progress.css?v=6ece993cb1bc">
+    <script defer src="assets/progress.js?v=e0ba68de307d"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="#ten">Ten results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article review">
+      <section class="column" id="dal">
+        <p class="eyebrow">Field note 19 &nbsp; / &nbsp; 28 December 2026</p>
+        <h1>Our score rose.<br>We lost six places.</h1>
+        <p class="standfirst">We were 134th on Dal when we checked on Sunday night. By Monday our best public score had improved by 0.00095. The field grew by 15 teams and we finished 140th on that board. Then Kaggle scored the remaining rows.</p>
+        <div class="jump"><a href="#pairing">Compare the five entries ↓</a><a href="#ten">See all ten competitions ↓</a></div>
+        <h2>Did the better model hold up?</h2>
+        <p>Yes. The same entry, Scope D, led our five files on both parts of the test. On the <a href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">private leaderboard</a>, it scored <strong>0.88003</strong> and placed <strong>146th of 294 teams</strong>. First scored 0.99132. Our gap to first was 0.11129.</p>
+        <p>All 38 tables contributed to one score. Half measured how well we separated real and synthetic rows. The other half measured how well we identified the generator. The public leaderboard covered about a fifth of the test rows.</p>
+        <figure id="pairing" aria-labelledby="chart-title">
+          <figcaption id="chart-title">The same files on two leaderboards</figcaption>
+          <div class="guide"><span>Mean AUC · higher is better</span><b class="pub">Public</b><b class="priv">Private</b></div>
+          <div class="pair scale" aria-hidden="true">
+            <b>Entry</b><div><span>0.865</span><span>0.890</span></div><span>Public</span><span>Private</span>
+          </div>
+        <!-- Dal pairs -->
+          <div class="pair" data-file="A" data-public="0.87424" data-private="0.86921">
+            <b>A <span>Opening</span></b>
+            <div class="track" aria-hidden="true" style="--p:36.960%;--q:16.840%;--left:16.840%;--right:63.040%"><i></i></div>
+            <span class="pub"><span>Public </span>0.87424</span>
+            <span class="priv"><span>Private </span>0.86921</span>
+          </div>
+          <div class="pair" data-file="B" data-public="0.88263" data-private="0.87701">
+            <b>B <span>Ensemble</span></b>
+            <div class="track" aria-hidden="true" style="--p:70.520%;--q:48.040%;--left:48.040%;--right:29.480%"><i></i></div>
+            <span class="pub"><span>Public </span>0.88263</span>
+            <span class="priv"><span>Private </span>0.87701</span>
+          </div>
+          <div class="pair" data-file="C" data-public="0.88463" data-private="0.87868">
+            <b>C <span>Ensemble</span></b>
+            <div class="track" aria-hidden="true" style="--p:78.520%;--q:54.720%;--left:54.720%;--right:21.480%"><i></i></div>
+            <span class="pub"><span>Public </span>0.88463</span>
+            <span class="priv"><span>Private </span>0.87868</span>
+          </div>
+          <div class="pair primary" data-file="D" data-public="0.88558" data-private="0.88003">
+            <b>D <span>Scope</span></b>
+            <div class="track" aria-hidden="true" style="--p:82.320%;--q:60.120%;--left:60.120%;--right:17.680%"><i></i></div>
+            <span class="pub"><span>Public </span>0.88558</span>
+            <span class="priv"><span>Private </span>0.88003</span>
+          </div>
+          <div class="pair" data-file="F" data-public="0.87265" data-private="0.86823">
+            <b>F <span>Focus</span></b>
+            <div class="track" aria-hidden="true" style="--p:30.600%;--q:12.920%;--left:12.920%;--right:69.400%"><i></i></div>
+            <span class="pub"><span>Public </span>0.87265</span>
+            <span class="priv"><span>Private </span>0.86823</span>
+          </div>
+        <!-- End Dal pairs -->
+          <div class="versus" hidden>
+            <label>Compare
+              <select id="candidate">
+                <option value="D">D · Scope</option><option value="F">F · Focus</option>
+                <option value="C">C · Ensemble</option><option value="B">B · Ensemble</option><option value="A">A · Opening</option>
+              </select>
+            </label>
+            <label>with
+              <select id="reference">
+                <option value="C">C · Ensemble</option><option value="A">A · Opening</option>
+                <option value="B">B · Ensemble</option><option value="D">D · Scope</option><option value="F">F · Focus</option>
+              </select>
+            </label>
+            <button id="swap" type="button">Swap</button>
+          </div>
+          <output id="difference" for="candidate reference" aria-live="polite">D versus C gained 0.00095 on public rows and 0.00135 on private rows.</output>
+        </figure>
+        <p>The biggest lesson came from F. The change looked promising on two validation tables, but most of the gain came from just one. Against D, F lost <strong>0.01293</strong> on the public board and <strong>0.01180</strong> on the private board. We had repeated a comparison many times without adding another independent table.</p>
+        <aside><strong>What we’ll do next.</strong> Leave out each table in turn. If removing one table reverses the result, keep the model in development. Test that rule with the <a href="support.html">small source attribution exercise</a> and read the <a href="iterations.html#dal">original decision log</a>.</aside>
+        <p class="muted">We used Scikit-learn in Rust for these submissions and tested TabRivet locally. The five files kept their order. That says little about the size of the gain on new tables. The leaderboard alone cannot tell us which techniques the top team used.</p>
+        <p class="muted">Kaggle displayed three decimals during the event and five after closing. We use five for all comparisons here. The original log preserves what we could see at the time. The extra digits do not count as a model improvement.</p>
+      </section>
+      <section id="ten">
+        <div class="column">
+          <h2>Ten competitions, three different questions</h2>
+          <p>Did we beat the first file? All ten did. Did we improve since the previous update? Five did. Did those five move up the public board? Four did.</p>
+          <p>A useful check is to look at the five unchanged scores. Spaceship Titanic moved up one place, Employee Attrition fell 69 and Strela fell 24. A change in rank by itself tells us little about a model.</p>
+        </div>
+        <div class="filters" hidden>
+          <div role="group" aria-label="Filter by score change">
+            <button type="button" data-show="all" aria-pressed="true">All ten</button>
+            <button type="button" data-show="higher" aria-pressed="false">Improved</button>
+            <button type="button" data-show="steady" aria-pressed="false">Same score</button>
+          </div>
+          <label>Order by <select id="sort"><option value="order">Original priority</option><option value="up">Most places gained</option><option value="down">Most places lost</option></select></label>
+          <span id="shown" role="status">10 shown</span>
+        </div>
+        <table id="changes">
+          <caption>Public standings · December 27–28, 2026 · UTC</caption>
+          <thead>
+            <tr><th scope="col">Competition</th><th scope="col">Opening</th><th scope="col">First check</th><th scope="col">Previous</th><th scope="col">Latest</th><th scope="col">Score gain</th><th scope="col">First place</th></tr>
+          </thead>
+          <tbody>
+        <!-- Score changes -->
+            <tr data-change="steady" data-shift="-69" data-order="0">
+              <th scope="row"><a href="journal.html#attrition-01">Employee Attrition</a><small>ROC AUC ↑</small></th>
+              <td data-label="Opening" class="">0.83678<small>first entry</small></td>
+              <td data-label="First check" class="">0.83730<small>#1,925 of 3,064</small></td>
+              <td data-label="Previous" class="">0.83730<small>#1,954 of 3,106</small></td>
+              <td data-label="Latest" class="today">0.83730<small>#2,023 of 3,190 · tie</small></td>
+              <td data-label="Score gain" class="drop">Same<small>69 down</small></td>
+              <td data-label="First place" class="">0.84773<small>gap 0.01043</small></td>
+            </tr>
+            <tr data-change="higher" data-shift="2" data-order="1">
+              <th scope="row"><a href="journal.html#secom-02">SECOM Defects</a><small>ROC AUC ↑</small></th>
+              <td data-label="Opening" class="">0.73536<small>first entry</small></td>
+              <td data-label="First check" class="">0.80136<small>#4 of 23</small></td>
+              <td data-label="Previous" class="">0.80884<small>#3 of 24</small></td>
+              <td data-label="Latest" class="today">0.83063<small>#1 of 24</small></td>
+              <td data-label="Score gain" class="rise">+0.02179<small>2 up</small></td>
+              <td data-label="First place" class="">0.83063<small>gap 0.00000</small></td>
+            </tr>
+            <tr data-change="steady" data-shift="-24" data-order="2">
+              <th scope="row"><a href="journal.html#strela-03">Strela Challenge</a><small>Host score ↑</small></th>
+              <td data-label="Opening" class="">0.19319<small>first entry</small></td>
+              <td data-label="First check" class="">0.19702<small>#193 of 286</small></td>
+              <td data-label="Previous" class="">0.19702<small>#201 of 292</small></td>
+              <td data-label="Latest" class="today">0.19702<small>#225 of 328</small></td>
+              <td data-label="Score gain" class="drop">Same<small>24 down</small></td>
+              <td data-label="First place" class="">0.21509<small>gap 0.01807</small></td>
+            </tr>
+            <tr data-change="higher" data-shift="133" data-order="3">
+              <th scope="row"><a href="journal.html#house-04">House Prices</a><small>RMSLE ↓</small></th>
+              <td data-label="Opening" class="">0.12464<small>first entry</small></td>
+              <td data-label="First check" class="">0.11995<small>#604 of 4,215</small></td>
+              <td data-label="Previous" class="">0.11995<small>#603 of 4,178</small></td>
+              <td data-label="Latest" class="today">0.11892<small>#470 of 4,127 · tie</small></td>
+              <td data-label="Score gain" class="rise">+0.00103<small>133 up</small></td>
+              <td data-label="First place" class="">0.00000<small>gap 0.11892</small></td>
+            </tr>
+            <tr data-change="steady" data-shift="1" data-order="4">
+              <th scope="row"><a href="journal.html#space-05">Spaceship Titanic</a><small>Accuracy ↑</small></th>
+              <td data-label="Opening" class="">0.80664<small>first entry</small></td>
+              <td data-label="First check" class="">0.80991<small>#368 of 2,322</small></td>
+              <td data-label="Previous" class="">0.80991<small>#369 of 2,320</small></td>
+              <td data-label="Latest" class="today">0.80991<small>#368 of 2,297 · tie</small></td>
+              <td data-label="Score gain" class="rise">Same<small>1 up</small></td>
+              <td data-label="First place" class="">0.96539<small>gap 0.15548</small></td>
+            </tr>
+            <tr data-change="higher" data-shift="-6" data-order="5">
+              <th scope="row"><a href="journal.html#dal-06">Dal Tabular Turing Test</a><small>Mean AUC ↑</small></th>
+              <td data-label="Opening" class="">0.87424<small>first entry</small></td>
+              <td data-label="First check" class="">0.88463<small>#133 of 271</small></td>
+              <td data-label="Previous" class="">0.88463<small>#134 of 279</small></td>
+              <td data-label="Latest" class="today">0.88558<small>#140 of 294</small></td>
+              <td data-label="Score gain" class="drop">+0.00095<small>6 down</small></td>
+              <td data-label="First place" class="">0.99251<small>gap 0.10693</small></td>
+            </tr>
+            <tr data-change="higher" data-shift="4" data-order="6">
+              <th scope="row"><a href="journal.html#hack-07">HackIEEE ML Challenge</a><small>ROC AUC ↑</small></th>
+              <td data-label="Opening" class="">0.91904<small>first entry</small></td>
+              <td data-label="First check" class="">0.91904<small>#33 of 37</small></td>
+              <td data-label="Previous" class="">0.91904<small>#34 of 39</small></td>
+              <td data-label="Latest" class="today">0.91976<small>#30 of 41</small></td>
+              <td data-label="Score gain" class="rise">+0.00072<small>4 up</small></td>
+              <td data-label="First place" class="">0.92486<small>gap 0.00510</small></td>
+            </tr>
+            <tr data-change="steady" data-shift="0" data-order="7">
+              <th scope="row"><a href="journal.html#bank-08">Bank Churn</a><small>ROC AUC ↑</small></th>
+              <td data-label="Opening" class="">0.92548<small>first entry</small></td>
+              <td data-label="First check" class="">0.92565<small>#7 of 15</small></td>
+              <td data-label="Previous" class="">0.92568<small>#6 of 15</small></td>
+              <td data-label="Latest" class="today">0.92568<small>#6 of 15</small></td>
+              <td data-label="Score gain" class="">Same<small>same rank</small></td>
+              <td data-label="First place" class="">0.92838<small>gap 0.00270</small></td>
+            </tr>
+            <tr data-change="steady" data-shift="0" data-order="8">
+              <th scope="row"><a href="journal.html#delay-09">Schedule Delay</a><small>RMSE (min) ↓</small></th>
+              <td data-label="Opening" class="">1.29265<small>first entry</small></td>
+              <td data-label="First check" class="">1.29003<small>#1 of 9</small></td>
+              <td data-label="Previous" class="">1.29003<small>#1 of 10</small></td>
+              <td data-label="Latest" class="today">1.29003<small>#1 of 11 · tie</small></td>
+              <td data-label="Score gain" class="">Same<small>same rank</small></td>
+              <td data-label="First place" class="">1.29003<small>gap 0.00000</small></td>
+            </tr>
+            <tr data-change="higher" data-shift="1" data-order="9">
+              <th scope="row"><a href="journal.html#thermal-10">GPU Hotspot</a><small>RMSE (°C) ↓</small></th>
+              <td data-label="Opening" class="">5.05112<small>first entry</small></td>
+              <td data-label="First check" class="">0.81693<small>#3 of 17</small></td>
+              <td data-label="Previous" class="">0.81693<small>#3 of 17</small></td>
+              <td data-label="Latest" class="today">0.81118<small>#2 of 18</small></td>
+              <td data-label="Score gain" class="rise">+0.00575<small>1 up</small></td>
+              <td data-label="First place" class="">0.80748<small>gap 0.00370</small></td>
+            </tr>
+        <!-- End score changes -->
+          </tbody>
+        </table>
+        <div class="column notes">
+          <p class="muted">Opening is the first submission. The first rank check followed the opening group of submissions. We show the best score at that check alongside its rank. Previous is December 27 around 23:48 UTC. Latest is December 28 around 21:08 UTC. Gains and changes in rank compare those last two checks. A down arrow means lower error is better. A tie means at least two entries share the displayed score.</p>
+          <p>SECOM led 24 teams, and Schedule Delay shared the best displayed score. On GPU Hotspot, the gap to first was 0.00370 °C. Those three standings remain provisional. <a href="journal.html#results">Compare each library with first place →</a></p>
+          <h3>Check the arithmetic</h3>
+          <p>Download the <a href="data/round.json?v=5721654a587b">dated observations</a> and <a href="data/results.json?v=dcfad9710ec7">scores by entry</a>, or use <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/v0.16.0/scripts/progress.py">the export script</a> from the repository. It checks each score against the entry register and keeps public and private ranks separate.</p>
+          <pre><code>python3 scripts/progress.py &gt; progress.csv
+python3 scripts/progress.py dal &gt; dal.csv</code></pre>
+        </div>
+      </section>
+    </main>
+    <footer><a href="journal.html">All field notes</a> · <a href="iterations.html">Submission decisions</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Source on GitHub ↗</a></footer>
+  </body>
+</html>

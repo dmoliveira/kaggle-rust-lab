@@ -37,7 +37,7 @@ function scoreGap(reference, score, direction) {
 function standings(run, model) {
   return [
     { label: 'Public leader', reference: run.publicLeader, score: model.publicScore },
-    { label: 'Final winner', reference: run.privateWinner, score: model.privateScore },
+    { label: 'Private leader', reference: run.privateWinner, score: model.privateScore },
   ].map((board) => ({ ...board, gap: scoreGap(board.reference, board.score, run.direction) }));
 }
 function number(value, digits = 5) {
@@ -74,10 +74,10 @@ function modelPanel(run, m, blend = false) {
   if (Number.isFinite(m.seconds)) field('Rust wall time', number(m.seconds, 1) + ' s');
   if (Number.isFinite(m.peakMiB)) field('Peak Rust RSS', number(m.peakMiB, 1) + ' MiB');
   const final = standings(run, m)[1];
-  if (Number.isFinite(final.reference)) {
-    field('Final winner', number(final.reference, run.precision));
+  if (Number.isFinite(final.reference) && Number.isFinite(final.score)) {
+    field('Private leader', number(final.reference, run.precision));
     field('Our private score', number(final.score, run.precision));
-    field('Final gap', final.gap < 0 ? 'Refresh board' : number(final.gap, run.precision));
+    field('Private gap', final.gap < 0 ? 'Refresh board' : number(final.gap, run.precision));
   }
   div.append(heading);
   if (m.method) div.append(description);
@@ -99,15 +99,22 @@ function resultCard(r) {
   if (r.boardAt) {
     const time = r.boardAt.replace('T', ' ').replace('Z', ' UTC');
     const position = Number.isInteger(r.place) && Number.isInteger(r.teams)
-      ? 'Team rank ' + r.place.toLocaleString('en-US') + ' of ' + r.teams.toLocaleString('en-US') + ' · '
+      ? 'Public rank ' + r.place.toLocaleString('en-US') + ' of ' + r.teams.toLocaleString('en-US') + ' · '
       : '';
     const counted = r.teamsAt ? ' · Team count at ' + r.teamsAt.replace('T', ' ').replace('Z', ' UTC') : '';
     const date = tag('p', position + time + counted);
     date.className = 'entry-date';
     box.append(date);
   }
+  if (Number.isInteger(r.privatePlace) && Number.isInteger(r.privateTeams)) {
+    const outcome = tag('p', 'Private rank ' + r.privatePlace.toLocaleString('en-US') + ' of ' +
+      r.privateTeams.toLocaleString('en-US') + ' · ' + r.privateEntry + ' · ' +
+      r.privateAt.replace('T', ' ').replace('Z', ' UTC'));
+    outcome.className = 'entry-date';
+    box.append(outcome);
+  }
   if (r.publicScoresOnly) {
-    const label = tag('span', 'Public scores only');
+    const label = tag('span', r.privateWinner == null ? 'Public scores only' : 'Public and private standings');
     label.className = 'public-only';
     box.append(label);
   }
@@ -190,7 +197,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=d933f100ec64');
+  const response = await fetch('data/results.json?v=dcfad9710ec7');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);

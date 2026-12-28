@@ -1,0 +1,242 @@
+{
+  "attrition-01": {
+    "opening": "0.83678",
+    "submitted": "2026-12-27T13:56:52Z",
+    "firstBoard": {
+      "at": "2026-12-27T13:59Z",
+      "best": "0.83730",
+      "rank": 1925,
+      "teams": 3064
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:46Z",
+      "best": "0.83730",
+      "rank": 1954,
+      "teams": 3106
+    },
+    "current": {
+      "at": "2026-12-28T21:08:42Z",
+      "best": "0.83730",
+      "rank": 2023,
+      "teams": 3190
+    },
+    "leader": "0.84773",
+    "tied": 11
+  },
+  "secom-02": {
+    "opening": "0.73536",
+    "submitted": "2026-12-27T14:17:50Z",
+    "firstBoard": {
+      "at": "2026-12-27T14:19Z",
+      "best": "0.80136",
+      "rank": 4,
+      "teams": 23
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:13Z",
+      "best": "0.80884",
+      "rank": 3,
+      "teams": 24
+    },
+    "current": {
+      "at": "2026-12-28T21:08:09Z",
+      "best": "0.83063",
+      "rank": 1,
+      "teams": 24
+    },
+    "leader": "0.83063",
+    "tied": 1
+  },
+  "strela-03": {
+    "opening": "0.19319",
+    "submitted": "2026-12-27T15:38:09Z",
+    "firstBoard": {
+      "at": "2026-12-27T15:39Z",
+      "best": "0.19702",
+      "rank": 193,
+      "teams": 286
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:38Z",
+      "best": "0.19702",
+      "rank": 201,
+      "teams": 292
+    },
+    "current": {
+      "at": "2026-12-28T21:08:33Z",
+      "best": "0.19702",
+      "rank": 225,
+      "teams": 328
+    },
+    "leader": "0.21509",
+    "tied": 1
+  },
+  "house-04": {
+    "opening": "0.12464",
+    "submitted": "2026-12-27T15:56:50Z",
+    "firstBoard": {
+      "at": "2026-12-27T15:57Z",
+      "best": "0.11995",
+      "rank": 604,
+      "teams": 4215
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:36Z",
+      "best": "0.11995",
+      "rank": 603,
+      "teams": 4178
+    },
+    "current": {
+      "at": "2026-12-28T21:08:32Z",
+      "best": "0.11892",
+      "rank": 470,
+      "teams": 4127
+    },
+    "leader": "0.00000",
+    "tied": 2
+  },
+  "space-05": {
+    "opening": "0.80664",
+    "submitted": "2026-12-27T16:18:59Z",
+    "firstBoard": {
+      "at": "2026-12-27T16:19Z",
+      "best": "0.80991",
+      "rank": 368,
+      "teams": 2322
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:26Z",
+      "best": "0.80991",
+      "rank": 369,
+      "teams": 2320
+    },
+    "current": {
+      "at": "2026-12-28T21:08:20Z",
+      "best": "0.80991",
+      "rank": 368,
+      "teams": 2297
+    },
+    "leader": "0.96539",
+    "tied": 19
+  },
+  "dal-06": {
+    "opening": "0.87424",
+    "submitted": "2026-12-27T16:51Z",
+    "firstBoard": {
+      "at": "2026-12-27T16:52Z",
+      "best": "0.88463",
+      "rank": 133,
+      "teams": 271
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:20Z",
+      "best": "0.88463",
+      "rank": 134,
+      "teams": 279
+    },
+    "current": {
+      "at": "2026-12-28T21:08:14Z",
+      "best": "0.88558",
+      "rank": 140,
+      "teams": 294
+    },
+    "leader": "0.99251",
+    "tied": 1
+  },
+  "hack-07": {
+    "opening": "0.91904",
+    "submitted": "2026-12-27T17:08Z",
+    "firstBoard": {
+      "at": "2026-12-27T17:09Z",
+      "best": "0.91904",
+      "rank": 33,
+      "teams": 37
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:17Z",
+      "best": "0.91904",
+      "rank": 34,
+      "teams": 39
+    },
+    "current": {
+      "at": "2026-12-28T21:08:13Z",
+      "best": "0.91976",
+      "rank": 30,
+      "teams": 41
+    },
+    "leader": "0.92486",
+    "tied": 1
+  },
+  "bank-08": {
+    "opening": "0.92548",
+    "submitted": "2026-12-27T17:21Z",
+    "firstBoard": {
+      "at": "2026-12-27T17:22Z",
+      "best": "0.92565",
+      "rank": 7,
+      "teams": 15
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:14Z",
+      "best": "0.92568",
+      "rank": 6,
+      "teams": 15
+    },
+    "current": {
+      "at": "2026-12-28T21:08:10Z",
+      "best": "0.92568",
+      "rank": 6,
+      "teams": 15
+    },
+    "leader": "0.92838",
+    "tied": 1
+  },
+  "delay-09": {
+    "opening": "1.29265",
+    "submitted": "2026-12-27T17:37Z",
+    "firstBoard": {
+      "at": "2026-12-27T17:37Z",
+      "best": "1.29003",
+      "rank": 1,
+      "teams": 9
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:16Z",
+      "best": "1.29003",
+      "rank": 1,
+      "teams": 10
+    },
+    "current": {
+      "at": "2026-12-28T21:08:12Z",
+      "best": "1.29003",
+      "rank": 1,
+      "teams": 11
+    },
+    "leader": "1.29003",
+    "tied": 2
+  },
+  "thermal-10": {
+    "opening": "5.05112",
+    "submitted": "2026-12-27T18:01Z",
+    "firstBoard": {
+      "at": "2026-12-27T18:21Z",
+      "best": "0.81693",
+      "rank": 3,
+      "teams": 17
+    },
+    "comparison": {
+      "at": "2026-12-27T23:48:15Z",
+      "best": "0.81693",
+      "rank": 3,
+      "teams": 17
+    },
+    "current": {
+      "at": "2026-12-28T21:08:11Z",
+      "best": "0.81118",
+      "rank": 2,
+      "teams": 18
+    },
+    "leader": "0.80748",
+    "tied": 1
+  }
+}

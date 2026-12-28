@@ -379,6 +379,10 @@ class TestSurvey(unittest.TestCase):
             "data/competitions.json",
             "data/targets.json",
             "data/results.json",
+            "data/round.json",
+            "assets/progress.js",
+            "assets/progress.css",
+            "progress.html",
         }
         actual = {
             p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*") if p.is_file()

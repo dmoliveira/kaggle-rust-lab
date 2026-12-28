@@ -1,5 +1,19 @@
 # Release notes
 
+## v0.16.0 · 2026-12-28
+
+- [Our score rose. We lost six places.](https://dmoliveira.github.io/kaggle-rust-lab/progress.html) Compare the five Dal entries and separate movement on the public board from a change of test data. Scope D finished 146th of 294. Its private score was 0.88003 with a gap of 0.11129 to first.
+- [Ten public histories](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten) show opening scores, the first observed ranks, the previous check and the December 28 standings. The export preserves the original decision precision and the new figures released at closing.
+- [Two feature design entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#sports) join the NFL study. The field notes also include results for Smart Buildings, MeDiTwin and two independent EEG competitions.
+
+## v0.15.0 · 2026-12-28
+
+- [Which pump fails first?](https://dmoliveira.github.io/kaggle-rust-lab/followup.html) shows how changing the weight assigned to each site can change which model wins. The [reproduction kit](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.15.0) includes all 84,375 draws and a matched check of the merged Rust metrics.
+
+## v0.14.0 · 2026-12-28
+
+- [Who gets the last delivery?](https://dmoliveira.github.io/kaggle-rust-lab/precision.html) compares a single queue with store-by-store rankings. The [release](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.14.0) records all 256 draws, including the one with no shortages.
+
 ## v0.13.0 · 2026-12-28
 
 - [Six more right, one class gone](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html) follows a classifier through eight epochs. A second experiment compares two fixed sets of predictions on 256 draws. Use [the Python exporter](scripts/balanced.py) to recover both tables offline.
