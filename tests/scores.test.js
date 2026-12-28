@@ -530,6 +530,47 @@ test('repeated fold comparisons hold the plotting scale constant when leaving a 
   assert.throws(() => foldReview([...pairs.slice(1), [1.2, 0.1]]));
 });
 
+
+const { classifyReadings, pooledRisk } = require('../docs/assets/source.js');
+
+test('source prediction keeps all 16 queries and excludes the right items', () => {
+  for (const mode of ['self', 'row', 'item']) {
+    const { matches, auc, shared, correct } = classifyReadings(mode);
+    assert.equal(matches.length, 16);
+    assert.equal(auc, mode === 'item' ? 0 : 1);
+    assert.equal(shared, mode === 'item' ? 0 : 16);
+    assert.equal(correct, mode === 'item' ? 0 : 16);
+    matches.forEach(({ query, train, nearest, sibling }, i) => {
+      assert.equal(i, query.i);
+      assert.equal(train.length, mode === 'self' ? 16 : 8);
+      assert.equal(train.some((r) => r.i === i), mode === 'self');
+      assert.equal(train.some((r) => r.item === query.item), mode !== 'item');
+      assert.equal(sibling, mode !== 'item');
+      const distance = Math.abs(query.position - nearest.position);
+      assert.equal(distance, Math.min(...train.map((r) => Math.abs(r.position - query.position))));
+      if (mode === 'row') assert.equal(nearest.i, i ^ 1);
+      if (mode === 'item') assert.equal(nearest.item, query.item ^ 1);
+    });
+  }
+  assert.throws(() => classifyReadings('other'), RangeError);
+});
+
+test('a single logical batch preserves the supervised oracle across all three partitions', () => {
+  const oracle = [-1, -3, -2, -4].reduce((s, z) => s + Math.log1p(Math.exp(z)), 0) / 4;
+  const settings = [['separate', 0.5680014875009387, 0], ['balanced', oracle, -1], ['swap', 0.5873903858384605, 1]];
+  for (const [mode, expected, negative] of settings) {
+    const { pooled, apart, excess, workers } = pooledRisk(mode);
+    assert.deepEqual(workers.flatMap((w) => w.mixed).sort((a, b) => a - b), [-3, -1, 2, 4]);
+    assert.deepEqual(workers.map((w) => w.certified), [2, 4]);
+    assert.equal(workers.findIndex((w) => w.correction < 0), negative);
+    assert.ok(Math.abs(pooled - oracle) < 1e-12);
+    assert.ok(Math.abs(apart - expected) < 1e-12);
+    assert.ok(Math.abs(excess - expected + oracle) < 1e-12 && excess >= 0);
+    assert.ok(workers.every((w) => Math.abs(w.correction) < 2));
+  }
+  assert.throws(() => pooledRisk('other'), RangeError);
+});
+
 const { benchTrend, observeSensors } = require('../docs/assets/outcomes.js');
 
 test('cumulative loss agrees with the Rust observation mask', () => {

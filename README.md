@@ -98,6 +98,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[How much can three groups tell us?](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#resample)** · Inspect all 27 ordered bootstrap draws. See the one draw that reverses a comparison even though removing any one group leaves the first model ahead. [Run the Rust example](reproductions/updates/src/bin/resample_replay.rs) or [review the paired bootstrap proposal](https://github.com/dmoliveira/scikit-learn-in-rust/issues/768).
 
+**[Did we recognize the item?](https://dmoliveira.github.io/kaggle-rust-lab/source.html)** · Switch from holding out readings to holding out entire items. Then send the same six scores to different workers. Try the proposals for [ranking from a reference sample](https://github.com/dmoliveira/scikit-learn-in-rust/issues/769) and [calculating loss with unlabeled examples](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/25).
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |

@@ -1,0 +1,97 @@
+.source figure { border: 1px solid var(--line); border-radius: 15px; }
+.source figcaption { color: var(--sea); letter-spacing: .035em; }
+.source fieldset { margin: 0 0 14px; padding: 0; min-width: 0; border: 0; }
+.source legend { margin: 0 0 7px; padding: 0; font-size: 16px; font-weight: 650; }
+.source .options, .source .key { display: flex; flex-wrap: wrap; gap: 8px; }
+.source .options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.source .options input { width: 18px; height: 18px; min-height: auto; padding: 0; margin: 0; accent-color: var(--sea); }
+.source .options label:has(:checked) { background: #e5f1e9; border-color: var(--sea); }
+.source :focus-visible, .source .options label:focus-within {
+  outline: 3px solid #b4451b;
+  outline-offset: 2px;
+}
+.source p.hint { font-size: 15px; color: var(--muted); }
+#readings { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.source .item { display: grid; gap: 6px; text-align: center; }
+.source .item strong { font-weight: 660; font-size: 14px; }
+.source .item button {
+  display: grid;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 2px;
+  font: 650 15px var(--mono);
+  background: #f4f5ed;
+  color: var(--ink);
+  cursor: pointer;
+}
+.source .item button small { margin-top: 3px; font: 13px/1.25 system-ui, sans-serif; }
+.source .item button:hover { border-color: var(--ink); }
+.source .item button[aria-pressed="true"], .source .key span:first-child::before {
+  background: var(--rust); border-color: var(--rust); color: white;
+}
+.source .item button.nearest, .source .key span:nth-child(2)::before { background: var(--sea); border-color: var(--sea); color: white; }
+.source .item button.nearest[aria-pressed="true"], .source .key span:last-child::before {
+  background: linear-gradient(115deg, var(--rust) 0 50%, var(--sea) 50%);
+}
+.source .key { gap: 5px 20px; margin: 14px 0; }
+.source .key span { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.source .key span::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 3px; }
+#match, #loss-note { font-size: 16px; }
+.source .readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.source .readout strong { display: block; margin-bottom: 5px; color: var(--ink); font: 700 clamp(18px, 2.7vw, 25px) var(--mono); }
+#source-auc, #pooled { color: var(--sea); }
+#excess { color: var(--rust); }
+#workers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 10px; }
+.worker { display: grid; gap: 4px; padding: 14px; background: #f2f4ee; border-radius: 10px; }
+.worker b { font-size: 16px; }
+.worker span, .worker output { font: 14px/1.45 var(--mono); }
+.worker .raw { color: var(--sea); font-weight: 700; }
+.worker.negative .raw { color: var(--rust); }
+.worker .track { display: none; background: #dae4de; margin: 11px 0 7px; height: 15px; position: relative; }
+.source-ready .worker .track { display: block; }
+.worker .track::after { position: absolute; content: ""; background: var(--ink); width: 1px; top: -5px; bottom: -5px; left: 50%; }
+.worker .track i { position: absolute; height: 100%; background: var(--sea); }
+.worker.negative .track i { background: var(--rust); }
+#loss-note { margin: 14px 0 0; }
+.source details { border-block: 1px solid var(--line); padding: 12px 0; }
+.source details + p { margin-top: 17px; }
+.source details summary { cursor: pointer; font-weight: 680; color: var(--sea); }
+.source details[open] summary { margin-bottom: 12px; }
+.source details ol { padding-left: 26px; }
+@media (max-width: 690px) {
+  .source figure { padding: 14px; }
+  #readings { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 8px; }
+  .source .readout { grid-template-columns: 1fr; gap: 10px; }
+  .source .readout div { display: flex; align-items: center; gap: 12px; }
+  .source .readout strong { flex: 0 0 6.1em; margin: 0; }
+  .source .item button { font-size: 14px; }
+}
+@media (max-width: 540px) {
+  #workers { grid-template-columns: 1fr; }
+  .source .options label { flex-basis: 100%; }
+  .source .item strong { font-size: 13px; }
+}
+@media (max-width: 375px) {
+  .source .item button { font-size: 12px; }
+  .source .readout strong { font-size: 16px; }
+}

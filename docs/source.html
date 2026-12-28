@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Did we recognize the item? · Kaggle Rust Lab</title>
+    <meta name="description" content="Split repeated measurements by item and pool two workers’ losses. Two interactive experiments with positive and unlabeled data in Rust.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/source.css?v=db4b3b108040">
+    <script defer src="assets/source.js?v=ab6f0de4d1ec"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article source">
+      <p class="eyebrow">Field note 12 &nbsp; / &nbsp; Model design &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>Did we recognize the item?</h1>
+      <p class="standfirst">A classifier scores a perfect 1.0 on held-out readings. Ask it about an item it has never seen and it gets every comparison wrong.</p>
+      <div class="jump"><a href="#items">Change the split</a><a href="#loss">Move the examples</a><a href="#run">Repeat in Rust</a></div>
+      <section id="items">
+        <h2>Two readings, one item</h2>
+        <p>Imagine an inspection desk with two trays. The reference tray contains items certified to work. The mixed tray comes straight from production. Some work and others don’t. We know the tray for every item.</p>
+        <p>A deliberately simple classifier guesses the <strong>tray</strong> of a reading by finding the closest reading in its training set. It has no item names. We gave each of eight items two readings, 0.01 apart. A and B come from opposite trays. So do C and D, E and F, and G and H.</p>
+        <div id="split-experiment" hidden>
+          <figure>
+            <figcaption>01 &nbsp; / &nbsp; Find the nearest training reading</figcaption>
+            <fieldset>
+              <legend>What do we hold out?</legend>
+              <div class="options">
+                <label><input name="split" type="radio" value="self">Nothing</label>
+                <label><input name="split" type="radio" value="row" checked>One reading per item</label>
+                <label><input name="split" type="radio" value="item">Whole items</label>
+              </div>
+            </fieldset>
+            <p class="hint">Pick a reading to see which training example supplies its prediction.</p>
+            <div id="readings" role="group" aria-label="Choose one of sixteen readings"></div>
+            <div class="key"><span>Query</span><span>Nearest training reading</span><span>Both</span></div>
+            <div aria-live="polite">
+              <p id="match"></p>
+              <div class="readout">
+                <div><strong id="source-auc"></strong>Source AUC</div>
+                <div><strong id="shared"></strong>With a sibling in training</div>
+                <div><strong id="correct"></strong>Tray predictions correct</div>
+              </div>
+            </div>
+          </figure>
+        </div>
+        <p>Start with A’s first reading, 0.00. Hold out the first reading of every item. A’s second reading, 0.01, still identifies the mixed tray. The model gets all 16 predictions right across the two folds.</p>
+        <p>Now hold out items A, C, E and G together. Both of A’s readings disappear from training. The closest remaining reading to 0.00 is B’s 0.20, from the reference tray. Repeat with B, D, F and H held out. <strong>The source AUC falls from 1 to 0.</strong> We arranged the pairs to make this reversal easy to check. A grouped split can produce any AUC on other data.</p>
+        <aside><strong>What did we measure?</strong> We can check the tray predictions because we know where every item came from. To use those scores to rank working items we need assumptions about how items enter each tray. A test score for the tray alone cannot establish the probability that an item works. <a href="https://cseweb.ucsd.edu/~elkan/posonly.pdf">Elkan and Noto</a> explain what changes under random labeling of positive examples.</aside>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/769">Scikit-learn in Rust #769</a> proposes a way to fit this classifier repeatedly while excluding whole items. It would report how many eligible models voted for each reading.</p>
+      </section>
+      <section id="loss">
+        <h2>Should each worker clip its own loss?</h2>
+        <p>Imagine a separate inspection run. We know that half of production works. Give a model two certified items and four unscreened ones. The model assigns a number called a <strong>logit</strong> to each. Larger values mean greater confidence that an item works.</p>
+        <p>If we treat every unscreened item as faulty, we penalize correct predictions about the working ones. We can estimate that extra penalty using the certified examples. Subtracting it gives a correction that sometimes falls below zero. The <a href="https://arxiv.org/abs/1703.00593">non-negative risk estimator</a> uses zero whenever that happens.</p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; One batch divided between two workers</figcaption>
+          <div id="shard-controls" hidden>
+            <fieldset>
+              <legend>Distribute the same four unscreened examples</legend>
+              <div class="options">
+                <label><input name="shard" type="radio" value="separate" checked>Low scores together</label>
+                <label><input name="shard" type="radio" value="balanced">Mix low and high</label>
+                <label><input name="shard" type="radio" value="swap">Swap high scores</label>
+              </div>
+            </fieldset>
+          </div>
+          <div id="workers" aria-live="polite">
+            <div class="worker">
+              <b>Worker 1</b><span>Certified +2</span><span class="unseen">Mixed −1, −3</span>
+              <div class="track"><i></i></div><output class="raw">Negative correction</output>
+            </div>
+            <div class="worker">
+              <b>Worker 2</b><span>Certified +4</span><span class="unseen">Mixed +2, +4</span>
+              <div class="track"><i></i></div><output class="raw">Positive correction</output>
+            </div>
+          </div>
+          <p class="hint">The raw correction can be positive or negative. Both workers have equal sample counts.</p>
+          <div class="readout" aria-live="polite">
+            <div><strong id="pooled">0.126732</strong>Pool, then clip</div>
+            <div><strong id="apart">0.568001</strong>Clip, then pool</div>
+            <div><strong id="excess">+0.441270</strong>Excess loss</div>
+          </div>
+          <p id="loss-note">Only the first worker has a negative correction. Replacing it with zero before pooling removes its ability to offset part of the second worker’s correction.</p>
+        </figure>
+        <p>Move +2 to the first worker and −3 to the second. Both raw corrections are positive. Now the two calculations agree. The pooled answer stays fixed in every arrangement because the logical batch always contains the same six examples.</p>
+        <details>
+          <summary>Check the arithmetic</summary>
+          <p>For a logit <var>z</var>, the loss for a working item is log(1 + exp(−z)). For a faulty item it is log(1 + exp(z)). Use natural logarithms and the following three means.</p>
+          <ol>
+            <li>Take half the mean working-item loss for the certified items.</li>
+            <li>Compute the mean faulty-item loss for the mixed tray. Subtract half the mean faulty-item loss for the certified ones.</li>
+            <li>Clamp the result of step 2 at zero from below. Add the result of step 1.</li>
+          </ol>
+          <p>We built the mixed tray so the two working items have exactly the same logits as the certified ones. The loss with all four true labels is 0.126731745, matching the pooled calculation here. That exact equality is specific to this example. With unequal shards, combine the sums and counts for each source before computing its mean.</p>
+        </details>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/25">TabRivet #25</a> proposes a loss and gradient calculation that clips once per logical batch. The Rust example checks derivatives on both sides of zero. It does not implement the separate optimizer update discussed in the paper.</p>
+      </section>
+      <section id="run">
+        <h2>Repeat both examples in Rust</h2>
+        <p>These are invented measurements. From a <a href="https://github.com/dmoliveira/kaggle-rust-lab">lab checkout</a> with Git, Python 3.10 or newer and Rust, run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/342cdafeb050d065feeff6c0544b2b1493c33898/reproductions/updates/src/bin/source_replay.rs">pinned example</a>.</p>
+        <pre><code>python3 scripts/verify_updates.py --example source_replay</code></pre>
+        <p>Scikit-learn in Rust supplies the neighbor classifier and ROC AUC. TabRivet supplies the individual loss reports. We calculated the proposed behavior separately and checked it against these existing building blocks.</p>
+      </section>
+    </main>
+    <footer><a href="outcomes.html">← When a sensor goes quiet</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>
