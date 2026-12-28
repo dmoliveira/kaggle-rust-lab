@@ -135,7 +135,7 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | Two sets of measurements have the same RMSE, MAE and R². Only one has a fixed bias for each instrument. | [TabRivet #20](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20) |
 | A valid panel split still allows a global moving average to carry a future reading into the past. | [Scikit-learn in Rust #763](https://github.com/dmoliveira/scikit-learn-in-rust/issues/763) |
 
-Two [standalone Rust checks](reproductions/README.md#check-two-proposed-modules-with-plain-rust) accompany the requests for [valid ordered probabilities](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/34) and [paired regression errors](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776). Both use invented measurements.
+Two [standalone Rust checks](reproductions/README.md#check-two-proposed-modules-with-plain-rust) accompany the requests for [valid ordered probabilities](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/34) and [paired regression errors](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776). Both use invented measurements. We [verified the merged implementations](reproductions/README.md#verify-the-merged-implementations) on 1,458 probability triples and 256 paired resamples. A [checkpoint example](https://dmoliveira.github.io/kaggle-rust-lab/selection.html#checkpoint) shows how the wrong validation metric can hide a large error.
 
 ## 🧪 Reproduce a comparison
 

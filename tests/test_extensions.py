@@ -99,6 +99,40 @@ class ExtensionTests(unittest.TestCase):
                 runner.assemble(Path("."), ["crossfit", "coverage"], {})
             fetch.assert_not_called()
 
+    def test_paired_pins_and_lock(self):
+        with TemporaryDirectory() as temp, patch.object(runner, "prepare") as fetch:
+            root = Path(temp)
+            app = runner.assemble(root, ["paired"], {"TR": None, "SK": None})["paired"]
+            self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(runner.PAIRED.values()))
+            for key, commit in runner.PAIRED.items():
+                self.assertIn(commit, (runner.EXAMPLES / "README.md").read_text())
+                self.assertIn("../" + key, (app / "Cargo.toml").read_text())
+            original = (runner.EXAMPLES / "updates" / "Cargo.lock").read_bytes()
+            altered = (app / "Cargo.lock").read_bytes()
+            self.assertEqual(altered.count(b' "num-bigint",'), original.count(b' "num-bigint",') + 1)
+            self.assertEqual(altered, runner.paired_lock(original))
+            self.assertEqual((app / "src/bin/paired.rs").read_bytes(),
+                             (runner.EXAMPLES / "previews/paired.rs").read_bytes())
+            for modified in (b"", altered, original + b"# changed\n"):
+                with self.assertRaises(ValueError):
+                    runner.paired_lock(modified)
+
+    def test_paired_is_standalone(self):
+        with patch.object(runner, "prepare") as fetch, patch.object(runner.subprocess, "run") as run:
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                runner.main(["--example", "paired", "--merged"])
+            with self.assertRaises(ValueError):
+                runner.assemble(Path("."), ["crossfit", "paired"], {})
+            fetch.assert_not_called()
+            runner.main(["--example", "paired", "--offline", "--tr", ".", "--sk", "."])
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(fetch.call_count, 2)
+            cmd = run.call_args.args[0]
+            self.assertEqual(cmd[cmd.index("--bin") + 1], "paired")
+            self.assertTrue({"--locked", "--offline"}.issubset(cmd))
+            self.assertNotIn("--", cmd)
+            self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
     def test_failed_build_cleans_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run", side_effect=RuntimeError) as run:
             with self.assertRaises(RuntimeError):

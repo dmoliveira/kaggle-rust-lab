@@ -23,7 +23,7 @@
       <p class="eyebrow">Field note 15 &nbsp; / &nbsp; Overfitting &nbsp; / &nbsp; 28 December 2026</p>
       <h1>How much can luck add to a score?</h1>
       <p class="standfirst">Give 25 models the same 40 binary questions. Each model guesses by flipping a fair coin. The best score averages <strong>65.4%</strong>. On fresh questions we still expect <strong>50%</strong>.</p>
-      <div class="jump"><a href="#trials-demo">Try more models</a><a href="#one">Remove an item</a><a href="#family">Compare three models</a><a href="#decision">Make a decision</a><a href="#math">Check the math</a></div>
+      <div class="jump"><a href="#trials-demo">Try more models</a><a href="#one">Remove an item</a><a href="#family">Compare three models</a><a href="#checkpoint">Select a checkpoint</a><a href="#decision">Make a decision</a><a href="#math">Check the math</a></div>
       <section id="trials-demo">
         <h2>What changes when we keep looking?</h2>
         <p>Give each model its own independent guesses and keep the highest accuracy on a shared sample. Try one model, then 100. Make every model repeat the first forecast to see why the number of distinct guesses matters.</p>
@@ -135,6 +135,22 @@
         <p>To see where the numbers come from, imagine tossing a fair coin for each item. On heads, keep all three gains or losses for that item. On tails, reverse them together. Eight coins give 256 patterns. A reaches +0.75 with no losses or just one. That gives one perfect pattern and eight ways to lose once. Try three copies of A to see why repeating a result gives no extra chances.</p>
         <aside><strong>When does the coin analogy work?</strong> This invented example assumes each item can reverse its whole set of signs with equal probability, independently of the other items. Shared training data can break that assumption. The percentages describe these made-up forecasts. They cannot tell us the probability of winning a competition.</aside>
         <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#judge-repeated-predictions-together">Check all 256 patterns in Rust</a>, including repeated rows, differently ordered files and an independent count of the same outcomes.</p>
+      </section>
+      <section id="checkpoint">
+        <h2>Which checkpoint would you keep?</h2>
+        <p>A gauge can read 0, 1, 3 or 7. A model estimates the chance of exceeding each of the first three levels. We need its mean reading. Because the gaps are 1, 2 and 4, the mean is <i>p</i>₀ + 2<i>p</i>₁ + 4<i>p</i>₃. A good estimate at the first threshold can hide a large error at the last one.</p>
+        <div class="matrix">
+          <table>
+            <caption>Two checkpoints on the same four invented validation readings</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Log loss at 0 ↓</th><th scope="col">Mean prediction RMSE ↓</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td class="joint"><b>0.01005</b></td><td>4.10725</td></tr>
+              <tr><th scope="row">B</th><td>0.10536</td><td class="joint"><b>0.35355</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>On a true reading of 7, A gives probabilities 0.99, 0.05 and 0.02. It is 99% confident the reading exceeds zero, yet its mean is only 1.17. B gives 0.90 at all three thresholds and predicts 6.30.</p>
+        <p><strong>Choose the metric before training.</strong> For this task we would save B by validating the final mean at every checkpoint. The validation rows helped us make that choice, so we still need an independent evaluation. <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#verify-the-merged-implementations">Reproduce both results in Rust</a>.</p>
       </section>
       <section id="decision">
         <h2>Before spending a submission</h2>

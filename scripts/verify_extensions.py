@@ -2,6 +2,7 @@
 """Check the Rust library additions on exact historical revisions using synthetic inputs."""
 
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
@@ -27,11 +28,29 @@ NESTING = {
     "tr33": "589dc15be8312909f39e3f751826f246d4492400",
     "sk775": "85c6de7da7fe2351bf449a6364030f04fe6334f9",
 }
+PAIRED = {
+    "tr36": "f3b935cced54ee7ef3310489aa2f2976b2930cec",
+    "sk779": "8162334f46245269e4bcce182212d7e5704d5306",
+}
 EXPERIMENTS = {
     "scikit": "tr27",
     "tabrivet": "tr27",
     "coverage": "tr28",
 }
+
+
+def paired_lock(original):
+    """Keep earlier builds pinned. The paired revision promotes one transitive dependency."""
+    table = b'name = "scikit-learn-in-rust"\n'
+    start = b' "ndarray 0.17.2",\n'
+    before, marker, rest = original.partition(table)
+    section, end, tail = rest.partition(b"\n[[package]]")
+    if not marker or not end or section.count(start) != 1:
+        raise ValueError("Missing dependency table for the paired example")
+    lock = before + marker + section.replace(start, start + b' "num-bigint",\n') + end + tail
+    if hashlib.sha256(lock).hexdigest() != "4d0ef7fe3cf3eedbe804d2fd48884d5ee3ba33912136266cdd236c074347809c":
+        raise ValueError("Unexpected paired lockfile. Recheck the exact dependencies with Cargo")
+    return lock
 
 
 def assemble(root, programs, sources, *, merged=False):
@@ -40,12 +59,14 @@ def assemble(root, programs, sources, *, merged=False):
         raise ValueError("Select a named experiment")
     if list(programs) == ["crossfit"] and not merged:
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
+    elif list(programs) == ["paired"] and not merged:
+        revisions, sk, mappings = PAIRED, "sk779", {"paired": "tr36"}
     elif set(programs) <= set(EXPERIMENTS):
         revisions = MERGED if merged else REVISIONS
         sk = "skMerged" if merged else "sk773"
         mappings = dict.fromkeys(programs, "trMerged") if merged else EXPERIMENTS
     else:
-        raise ValueError("Use a separate run for crossfit, which needs the newer fold APIs")
+        raise ValueError("Run crossfit and paired individually on their pinned revisions")
     variants = list(dict.fromkeys(mappings[entry] for entry in programs))
     for key in [sk, *variants]:
         code = key[:2].upper()
@@ -62,7 +83,8 @@ def assemble(root, programs, sources, *, merged=False):
         dest.mkdir(parents=True)
         contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
-        shutil.copyfile(template / "Cargo.lock", app / "Cargo.lock")
+        lock = (template / "Cargo.lock").read_bytes()
+        (app / "Cargo.lock").write_bytes(paired_lock(lock) if key == "tr36" else lock)
         for name in programs:
             if mappings[name] != key:
                 continue
@@ -79,11 +101,11 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit"], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", "paired"], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example == "crossfit":
-        p.error("crossfit requires its own revisions. Omit --merged for this example")
+    if args.merged and args.example in {"crossfit", "paired"}:
+        p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")
     examples = [args.example] if args.example else list(EXPERIMENTS)

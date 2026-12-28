@@ -350,6 +350,22 @@ done
 
 **[Scikit-learn in Rust #776](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776)** · The [paired regression example](checks/paired_regression.rs) uses ten readings from four items. One model lowers average absolute error by 0.35 and root mean squared error by 0.598665. Removing the smallest item reverses both signs. Across 256 ordered draws of four items with replacement, both errors improve together in 162. The example checks every draw by physically repeating the corresponding readings.
 
+### Verify the merged implementations
+
+Run `python3 scripts/verify_extensions.py --example paired` to check the [Rust implementations against independent calculations](previews/paired.rs). For an offline run add `--offline --tr /path/to/TabRivet --sk /path/to/scikit-learn-in-rust` with both commits and the crate cache present.
+
+| Library | Exact revision | What must agree |
+| --- | --- | --- |
+| [TabRivet #36](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/36) | `f3b935cced54ee7ef3310489aa2f2976b2930cec` | All 729 triples of probabilities in eighths under two weighting rules. Every output matches exhaustive pooling, including probability mass at each level. |
+| [Scikit-learn in Rust #779](https://github.com/dmoliveira/scikit-learn-in-rust/pull/779) | `8162334f46245269e4bcce182212d7e5704d5306` | All 256 draws above, both metrics at every empirical quantile, all four item deletions and identical sequences for the same seed. |
+
+The runner works in a fresh temporary folder. This revision of Scikit-learn in Rust uses the existing locked version of `num-bigint` directly. The runner checks the resulting lockfile against a digest generated with Cargo. The earlier programs keep their original dependencies.
+
+The same command checks two ways a validation design can go wrong.
+
+- **Which output selects the model?** A model predicts whether a gauge exceeds 0, 1 and 3. On the four possible readings, checkpoint A has lower log loss for the first question (0.01005 against 0.10536). Checkpoint B gives a much better mean reading (RMSE 0.35355 against 4.10725). The [worked example](https://dmoliveira.github.io/kaggle-rust-lab/selection.html#checkpoint) shows how a good first answer can conceal a poor final prediction.
+- **Which group has been seen before?** Fit `GroupedRidge` on four readings from two devices. The population prediction at 4 is 6.25. A training-only adjustment for each device gives 5.45 and 7.05. A new device keeps 6.25. The example calculates these adjustments separately and verifies all four normal equations. Use whole-device holdouts to measure transfer to new devices. Use later readings from known devices to test the adjustment.
+
 ## Judge repeated predictions together
 
 Run the [standalone Rust check](checks/repeated.rs) on the synthetic readings from [How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html#family).
