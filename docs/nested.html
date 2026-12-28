@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Could the model see the answer? · Kaggle Rust Lab</title>
+    <meta name="description" content="Test for leakage in stacked models. Change two held-out labels and trace their effect on four training features. Includes an executable Rust example.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/nested.css?v=8fc5c80fa552">
+    <script defer src="assets/nested.js?v=dafb52b4101a"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article nested">
+      <p class="eyebrow">Field note 14 &nbsp; / &nbsp; Model selection &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>Could the model see the answer?</h1>
+      <p class="standfirst">Change two answers we promised to keep hidden. If a training feature changes, we have found a leak. This can happen even when every prediction came from a model that never saw the row it predicted.</p>
+      <div class="jump"><a href="#twins">Repeated objects</a><a href="#outer">Trace a label</a><a href="#practice">Our checks</a><a href="#rust">Repeat in Rust</a></div>
+      <section id="twins">
+        <h2>How zero error can fool us</h2>
+        <p>A stack uses one model’s predictions as features for another model. For the second model’s training set we usually make <strong>out-of-fold predictions</strong>. We hold out some rows, fit on the rest and predict the held-out rows. We repeat until every row has a prediction.</p>
+        <p>Consider a sensor that reads four objects twice, in the same order. Our deliberately simple predictor copies the label when it finds an identical reading in training. Otherwise, it returns zero. It never sees object names.</p>
+        <figure id="repeat-demo">
+          <figcaption>01 &nbsp; / &nbsp; Two folds, eight readings</figcaption>
+          <div class="work" hidden>
+            <fieldset>
+              <legend>How should we split the readings?</legend>
+              <div class="options">
+                <label><input type="radio" name="split" value="rows" checked>By row</label>
+                <label><input type="radio" name="split" value="items">By object</label>
+              </div>
+            </fieldset>
+            <div class="folds" id="twins-folds"></div>
+            <div class="numbers" id="twins-numbers" aria-live="polite" aria-atomic="true"></div>
+            <p class="caption" id="twins-why"></p>
+          </div>
+          <noscript>Split by row and all eight predictions match. Keep each object together and every prediction is zero. RMSE rises from zero to one.</noscript>
+        </figure>
+        <p>With consecutive folds, the second model receives a perfect copy of its training labels. On a new object this predictor has no exact match to copy. Splitting by object reveals that weakness. The error shown above measures the features supplied to the second model, before we train it.</p>
+      </section>
+      <section id="outer">
+        <h2>What if every object stays together?</h2>
+        <p>Here is a second example. Each of six machines has two readings with the same label. A first model predicts the average label of all the machines it trains on. The second model uses those averages. We plan to train it on A–D and evaluate it on E and F.</p>
+        <p>One tempting shortcut is to calculate the out-of-fold averages once for all six machines. Each average excludes the machine it describes. Then we assign the rows to training and evaluation. Follow the average for A.</p>
+        <figure id="trace-demo">
+          <figcaption>02 &nbsp; / &nbsp; Follow a label into training</figcaption>
+          <div class="work" hidden>
+            <fieldset>
+              <legend>Inspect a training feature</legend>
+              <div class="options feature">
+                <label><input type="radio" name="machine" value="0" checked>A</label>
+                <label><input type="radio" name="machine" value="1">B</label>
+                <label><input type="radio" name="machine" value="2">C</label>
+                <label><input type="radio" name="machine" value="3">D</label>
+              </div>
+            </fieldset>
+            <label for="change" class="weight">Change both held-out labels by <output id="delta" for="change">+10</output></label>
+            <input type="range" id="change" min="-10" max="10" step="1" value="10">
+            <div class="machines" id="machines"></div>
+            <div class="sources"><span>Outer training · A–D</span><span>Held out · E–F</span></div>
+            <div class="paths" id="paths"></div>
+            <div class="matrix" id="matrix"></div>
+            <p id="impact" aria-live="polite" aria-atomic="true"></p>
+            <div class="actions">
+              <button type="button" id="unchanged">Show original labels</button>
+              <button type="button" id="repeat">Try +10</button>
+            </div>
+          </div>
+          <noscript>Before changing E and F, the shortcut uses (1 + 2 + 3 + 4 + 5) / 5 = 3 for A. After raising E and F by ten it gives 7. Restricting the fit to B, C and D gives 2 both times.</noscript>
+        </figure>
+        <p>Each shortcut average includes two labels we meant to keep hidden. Raising both by ten adds 20 to a sum over five machines. The four training features all move by 4. Each held-out machine influences four features, making eight connections across the evaluation boundary.</p>
+        <h3>Build the features again inside the split</h3>
+        <ol>
+          <li><strong>Reserve E and F first.</strong> Keep them out of fitting, preprocessing choices, checkpoint selection and calibration.</li>
+          <li><strong>Build the training features.</strong> Within A–D, hold out each machine in turn. For A, the other three labels average to 2. For D, they average to 1. Fit the second model on the four resulting features and their labels.</li>
+          <li><strong>Predict on E and F.</strong> Refit the first model on all four training machines. Its prediction is now 1.5 for each new machine. Use those two values as inputs to the second model. Only then look at E and F’s labels to score the predictions.</li>
+        </ol>
+        <aside>Setting the slider to zero makes the shortcut look harmless. Its inputs still include the two hidden labels. A perturbation can reveal a leak. An unchanged answer to one test cannot rule every leak out.</aside>
+      </section>
+      <section id="practice">
+        <h2>How we decide whether to submit</h2>
+        <p>Removing leaks solves only part of the problem. We can overfit a valid split by choosing among enough candidates, or overfit a public leaderboard by repeatedly changing a model in response to scores.</p>
+        <ul>
+          <li><strong>Match the question.</strong> Hold out entire subjects or devices when predicting for new ones. For forecasting, check the order of observations and whether their windows overlap.</li>
+          <li><strong>Choose on development data.</strong> Set the comparison, metric and acceptance rule before opening a reserve. Test the previous model and the candidate on the same examples.</li>
+          <li><strong>Check dependence.</strong> Drop the largest group and resample whole groups together for both models. This measures sensitivity to the examples. It misses uncertainty from training and model selection.</li>
+          <li><strong>Keep the failures.</strong> After inspecting a reserve, treat further decisions based on it as exploratory. Record misses alongside wins. A fresh submission is optional.</li>
+        </ul>
+        <p>See the difference in the <a href="iterations.html#bank">Bank Churn comparison</a>, where ten local wins preceded a public loss, and the <a href="iterations.html#dal">Dal review</a>, where one table did much of the work.</p>
+      </section>
+      <section id="rust">
+        <h2>Repeat both examples in Rust</h2>
+        <p>From a lab checkout with Git, Python 3.10 or newer and Rust, run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/69927cb68322d6f1eea86a6f677592ac21a373b3/reproductions/updates/src/bin/nested_replay.rs">synthetic checks</a>.</p>
+        <pre><code>python3 scripts/verify_updates.py --example nested_replay</code></pre>
+        <p>The first check captures the actual training matrix passed to a second regressor in Scikit-learn in Rust. The second uses TabRivet’s group planner and a mean we can verify by hand. Follow the proposals for <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/774">group-aware stacking</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/31">nested fold planning</a>.</p>
+      </section>
+    </main>
+    <footer><a href="support.html">← When a class gets no votes</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

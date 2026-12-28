@@ -1,0 +1,62 @@
+"""The synthetic revision checks must not edit library worktrees."""
+
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from scripts import verify_extensions as runner
+
+
+class ExtensionTests(unittest.TestCase):
+    def test_exact_packages(self):
+        with TemporaryDirectory() as temp, patch.object(runner, "prepare") as fetch:
+            root = Path(temp)
+            packages = runner.assemble(root, list(runner.EXPERIMENTS), {"SK": None, "TR": None})
+            self.assertEqual(fetch.call_count, 3)
+            for key, revision in runner.REVISIONS.items():
+                self.assertRegex(revision, r"^[0-9a-f]{40}$")
+                self.assertIn(revision, (runner.EXAMPLES / "README.md").read_text())
+                fetch.assert_any_call(key[:2].upper(), {"revision": revision}, root / key, None)
+            for name, package in packages.items():
+                manifest = (package / "Cargo.toml").read_text()
+                self.assertIn("../sk773", manifest)
+                self.assertIn("../" + runner.EXPERIMENTS[name], manifest)
+                self.assertNotIn("../pinned/", manifest)
+                self.assertEqual((package / "Cargo.lock").read_bytes(),
+                                 (runner.EXAMPLES / "updates" / "Cargo.lock").read_bytes())
+                self.assertEqual((package / "src" / "bin" / (name + ".rs")).read_bytes(),
+                                 (runner.EXAMPLES / "previews" / (name + ".rs")).read_bytes())
+
+    def test_single_program_uses_only_its_pair(self):
+        for name in runner.EXPERIMENTS:
+            with patch.object(runner, "prepare") as fetch, patch.object(runner.subprocess, "run") as run:
+                runner.main(["--offline", "--sk", ".", "--tr", ".", "--example", name])
+                self.assertEqual(fetch.call_count, 2)
+                run.assert_called_once()
+                args, opts = run.call_args
+                cmd = args[0]
+                self.assertEqual(cmd[cmd.index("--bin") + 1], name)
+                self.assertIn("--locked", cmd)
+                self.assertIn("--offline", cmd)
+                self.assertTrue(opts["check"])
+                self.assertEqual("--" in cmd, name == "tabrivet")
+                self.assertFalse(opts["cwd"].exists())
+                self.assertFalse(Path(opts["env"]["CARGO_TARGET_DIR"]).exists())
+
+    def test_invalid_request_never_reaches_git(self):
+        with patch.object(runner, "prepare") as fetch, redirect_stderr(StringIO()):
+            for argv in [["--offline"], ["--example", "../unknown"]]:
+                with self.assertRaises(SystemExit):
+                    runner.main(argv)
+            with self.assertRaises(ValueError):
+                runner.assemble(Path("."), ["unknown"], {})
+            fetch.assert_not_called()
+
+    def test_failed_build_cleans_directory(self):
+        with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run", side_effect=RuntimeError) as run:
+            with self.assertRaises(RuntimeError):
+                runner.main([])
+            self.assertFalse(run.call_args.kwargs["cwd"].exists())

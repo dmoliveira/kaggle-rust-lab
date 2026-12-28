@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Check nine library additions on exact historical revisions using synthetic inputs."""
+
+import argparse
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+if __package__:
+    from .reproduce import EXAMPLES, prepare
+else:
+    from reproduce import EXAMPLES, prepare
+
+# Keep these separate from the original reference calculations in verify_updates.
+REVISIONS = {
+    "sk773": "f9209328e3dd5621131b817815b1135cb3612fad",
+    "tr27": "6c6de875c16e8cfdf56bb30039af7b55da38d921",
+    "tr28": "6db1260d2b2f5e3aa31bb239bfdfb8d4d7624864",
+}
+EXPERIMENTS = {
+    "scikit": "tr27",
+    "tabrivet": "tr27",
+    "coverage": "tr28",
+}
+
+
+def assemble(root, programs, sources):
+    """Materialize just the requested programs and the revisions their manifests require."""
+    if not programs or set(programs) - set(EXPERIMENTS):
+        raise ValueError("Select a named experiment")
+    variants = list(dict.fromkeys(EXPERIMENTS[entry] for entry in programs))
+    for key in ["sk773", *variants]:
+        code = key[:2].upper()
+        prepare(code, {"revision": REVISIONS[key]}, root / key, sources[code])
+
+    template = EXAMPLES / "updates"
+    manifest = (template / "Cargo.toml").read_text()
+    if manifest.count("../pinned/tr") != 1 or manifest.count("../pinned/sk") != 1:
+        raise ValueError("Check the shared dependency manifest")
+    packages = {}
+    for key in variants:
+        app = root / ("lab-" + key)
+        dest = app / "src" / "bin"
+        dest.mkdir(parents=True)
+        contents = manifest.replace("../pinned/sk", "../sk773").replace("../pinned/tr", "../" + key)
+        (app / "Cargo.toml").write_text(contents)
+        shutil.copyfile(template / "Cargo.lock", app / "Cargo.lock")
+        for name in programs:
+            if EXPERIMENTS[name] != key:
+                continue
+            source = EXAMPLES / "previews" / (name + ".rs")
+            if not source.is_file() or source.resolve() != source:
+                raise ValueError(f"Unsafe or missing source file {source.name}")
+            shutil.copyfile(source, dest / source.name)
+            packages[name] = app
+    return packages
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
+    p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
+    p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
+    p.add_argument("--example", choices=EXPERIMENTS, help="Restrict the checks to one binary")
+    args = p.parse_args(argv)
+    if args.offline and (args.tr is None or args.sk is None):
+        p.error("--offline needs --tr and --sk")
+    examples = [args.example] if args.example else list(EXPERIMENTS)
+    with tempfile.TemporaryDirectory(prefix="rust-lab-extensions-") as tmp:
+        root = Path(tmp).resolve()
+        paths = assemble(root, examples, {"TR": args.tr, "SK": args.sk})
+        env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"), RAYON_NUM_THREADS="2")
+        for name in examples:
+            cmd = ["cargo", "run", "--release", "--locked", "-j", "2", "--bin", name]
+            if args.offline:
+                cmd.append("--offline")
+            if name == "tabrivet":
+                cmd.extend(["--", str(root / "invented")])
+            subprocess.run(cmd, cwd=paths[name], check=True, env=env)
+
+
+if __name__ == "__main__":
+    main()

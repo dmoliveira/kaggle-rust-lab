@@ -278,3 +278,36 @@ Run `python3 scripts/verify_updates.py --example nested_replay`. The [two checks
 2. **Check what trained the second model’s features.** Give six groups two rows each and label the groups 0 through 5. Use TabRivet’s `GroupFolds` to leave one group out at a time. The base model predicts a mean. For outer training we need features for groups 0 through 3. If we export once across all six groups, eight group-to-feature connections cross the outer boundary. Raising the last two labels by ten moves each of the first four predictions by four. Partitioning again inside the first four groups eliminates all eight connections. These predictions stay fixed as the last two labels change.
 
 For the outer evaluation, fit the base model on groups 0 through 3 and predict for 4 and 5. Each gets 1.5. Use these as test features for the second regressor. The example checks inputs to the second stage and stops before making any claim about its accuracy. A full evaluation would repeat the procedure with each outer group held back in turn.
+
+## Test the nine library additions
+
+Use the earlier reference calculations to check what the new public APIs actually return. Each run uses the fixed revisions below, the same Cargo lock as the original examples, and invented inputs. These checks cover numerical behavior and data separation. They do not estimate a change in a competition score.
+
+```sh
+python3 scripts/verify_extensions.py
+python3 scripts/verify_extensions.py --example scikit
+python3 scripts/verify_extensions.py --example tabrivet
+python3 scripts/verify_extensions.py --example coverage
+```
+
+The first command runs all three programs. Git, Python 3.10 or newer, and Rust with edition 2024 support are required. Provide `--offline --tr /path/to/tabrivet --sk /path/to/scikit-learn-in-rust` if both local repositories contain the required revisions and Cargo has cached the dependencies. The runner uses a new temporary checkout and removes the synthetic files after success or failure. A failed check returns a nonzero exit code.
+
+| Library and tested source | Pinned revision | Checks |
+|---|---|---|
+| [TabRivet #27](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/27) | `6c6de875c16e8cfdf56bb30039af7b55da38d921` | [Fold balance, masked labels and loss](previews/tabrivet.rs) |
+| [TabRivet #28](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/28) | `6db1260d2b2f5e3aa31bb239bfdfb8d4d7624864` | [Neighbor votes](previews/coverage.rs) |
+| [Scikit-learn in Rust #773](https://github.com/dmoliveira/scikit-learn-in-rust/pull/773) | `f9209328e3dd5621131b817815b1135cb3612fad` | [Ridge, survival, bootstrap, source ranking and label availability](previews/scikit.rs) |
+
+These are snapshots of the proposed implementations. The tested source trees for #27 and #773 also match their respective merge commits [4266ddf](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/commit/4266ddf9e15bb5269aa5f2b2b79b7e8941174851) and [1afc513](https://github.com/dmoliveira/scikit-learn-in-rust/commit/1afc513e85b79f4cda84ee9ea0e100cfc18e3d93). The #28 snapshot is tested separately.
+
+| Issue | Independent check | Observed result |
+|---|---|---|
+| [TR #23](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/23) | Split 500 two-row groups into five folds at each of 64 seeds. Compare row counts, group counts and both classes with the original defaults. | The default range was 4–23 positives. Class balancing gave 13 in each of 320 holdouts. |
+| [TR #24](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24) | Train three models, replacing masked targets with zeros, ones or text. Reload each model and score four new inputs. | All three prediction files matched byte for byte. The three outputs used 6, 5 and 4 known labels. |
+| [TR #25](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/25) | Split six logits between two workers in all 64 possible ways and pool before clipping. Compare gradients to centered differences. | All allocations gave loss 0.126731745. Twelve derivatives agreed within 1e−9. |
+| [TR #26](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/26) | Check all nonempty subsets of three classes, three network outputs and four mixing weights. | All 1,488 valid cases matched the independent rule. A vote for an absent class was rejected. |
+| [SK #766](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766) | Check the grouped normal equations with interleaved group sizes, three penalties and three shared variances. | Slope 1.30 and intercept 1.05 on the two-bench example. All 27 additional fits satisfied the equations. |
+| [SK #767](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) | Enumerate complete intervals for failures and right censoring before, at and after the boundaries. | All 22 boundary cases agreed. Six devices gave final survival 0.3125. |
+| [SK #768](https://github.com/dmoliveira/scikit-learn-in-rust/issues/768) | Compare grouped AUC differences to direct pair counting for all 62 two-class labelings of six rows and all 27 draws. | All 1,674 draws agreed, including undefined single-class draws. |
+| [SK #769](https://github.com/dmoliveira/scikit-learn-in-rust/issues/769) | Score one-neighbor predictions with each class ordering. Hold out readings, then whole items. | Source AUC fell from 1 to 0 with either ordering. |
+| [SK #770](https://github.com/dmoliveira/scikit-learn-in-rust/issues/770) | Rotate three sites, four reference masks per site. | The same six positions were scored in all twelve cases. |

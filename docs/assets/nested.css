@@ -1,0 +1,74 @@
+.nested figure { border: 1px solid var(--line); border-radius: 15px; }
+.nested figcaption { color: var(--sea); letter-spacing: .03em; }
+.nested fieldset { margin: 15px 0; padding: 0; min-width: 0; border: 0; }
+.nested legend, .nested .weight { margin: 0 0 7px; padding: 0; font-size: 16px; font-weight: 660; }
+.nested .options, .nested .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nested .options label, .nested button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.nested input { accent-color: var(--sea); }
+.nested .options input { width: 18px; height: 18px; min-height: auto; margin: 0; padding: 0; }
+.nested .options label:has(:checked) { background: #e5f1e9; border-color: var(--sea); }
+.nested :focus-visible, .nested label:focus-within { outline: 3px solid #b4451b; outline-offset: 2px; }
+.nested .folds { display: grid; gap: 9px; }
+.nested .fold { display: grid; grid-template-columns: 64px repeat(4,minmax(0,1fr)); gap: 9px; font-size: 15px; }
+.nested .fold > strong { align-self: center; }
+.nested .object {
+  display: grid;
+  text-align: center;
+  padding: 11px 3px;
+  border-radius: 7px;
+  background: #e5f1e9;
+  color: var(--ink);
+  font: 550 15px/1.6 var(--mono);
+}
+.nested .object strong { font-size: 19px; color: var(--sea); }
+.nested .object span:last-child { border-top: 1px solid #bbd3c7; font-weight: 760; margin: 3px 8px 0; }
+.nested .numbers, .nested .weight, .nested .sources { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; }
+.nested .numbers { margin: 15px 0 7px; font-size: 16px; font-weight: 620; }
+.nested p.caption, .nested #impact { font-size: 16px; margin: 12px 0; }
+.nested .weight output, .nested .numbers strong { font: 670 19px var(--mono); color: var(--sea); }
+.nested .weight { margin: 16px 0 0; }
+#change { width: 100%; height: 34px; margin: 0; padding: 0; display: block; cursor: pointer; }
+.nested .machines, .nested .sources { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 9px; }
+.nested .machines > div { display: grid; gap: 6px; padding: 12px 0; text-align: center; font: 600 15px var(--mono); border-radius: 8px; }
+.nested .machines b { font-size: 25px; }
+.nested .inside { color: var(--paper); background: var(--ink); }
+.nested .self { border: 1px dashed var(--sea); color: var(--sea); }
+.nested .reserved { background: #f9e4d4; color: #822b10; }
+.nested .sources { margin-top: 7px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 570; }
+.nested .sources span { grid-column: span 4; border-top: 1px solid var(--line); padding-top: 4px; }
+.nested .sources span + span { grid-column: span 2; color: var(--rust); }
+.nested .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 15px; }
+.nested .paths > div { display: grid; gap: 5px; padding: 13px 16px; border-radius: 9px; font-size: 16px; }
+.nested .paths strong { font: 680 19px/1.55 var(--mono); }
+.nested .clean { background: #e5f1e9; color: #074f44; }
+.nested .reuse { background: #f9e4d4; color: #822b10; }
+.nested table { margin-top: 15px; border-collapse: collapse; min-width: 0; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.nested caption { text-align: left; padding: 4px 0; font-weight: 690; }
+.nested th, .nested td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: normal; }
+.nested th:first-child { text-align: left; }
+.nested .chosen { background: #e5f1e9; font-weight: 650; }
+.nested button { background: var(--paper); color: var(--sea); border-color: var(--sea); font-family: inherit; min-height: 42px; }
+.nested button:hover { background: var(--sea); color: var(--paper); }
+@media (max-width: 620px) {
+  .nested .fold { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+  .nested .fold > strong { grid-column: 1 / -1; }
+  .nested .object { font-size: 12px; }
+  .nested .paths { grid-template-columns: 1fr; }
+  .nested .feature { gap: 5px; }
+  .nested .feature label { padding: 9px 8px; gap: 5px; }
+  .nested .object span:last-child { margin-inline: 0; }
+  .nested .machines, .nested .sources { gap: 4px; }
+  .nested .sources { font-size: 12px; }
+  .nested .machines b { font-size: 19px; }
+  .nested th, .nested td { padding: 5px 2px; font-size: 13px; }
+}

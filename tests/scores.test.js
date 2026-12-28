@@ -675,3 +675,39 @@ test('empty hits, single-class references and zero available mass retain the inp
   assert.throws(() => shopVote(p, [3], [], .5, true));
   assert.throws(() => shopVote([.9, .2, .1], y, [], .5, true));
 });
+
+const { twins, traceLabels } = require('../docs/assets/nested.js');
+
+test('repeat readings expose a perfect training feature under row splits only', () => {
+  const rows = twins('rows');
+  const items = twins('items');
+  assert.equal(rows.rmse, 0);
+  assert.equal(rows.matches, 8);
+  assert.equal(items.rmse, 1);
+  assert.equal(items.matches, 0);
+  assert.deepEqual(rows.predictions.map(r => r.prediction), [-1, 1, 1, -1, -1, 1, 1, -1]);
+  assert.deepEqual(items.predictions.map(r => r.prediction), Array(8).fill(0));
+  for (const p of items.predictions) {
+    assert.ok(items.predictions.filter(q => q.object === p.object).every(q => q.fold === p.fold));
+  }
+  assert.throws(() => twins('unknown'));
+});
+
+test('altering outer labels moves global second-stage inputs while inner features stay fixed', () => {
+  for (let shift = -10; shift <= 10; shift++) {
+    const d = traceLabels(shift);
+    assert.deepEqual(d.labels, [0, 1, 2, 3, 4 + shift, 5 + shift]);
+    assert.deepEqual(d.global.map(v => v.before), [3, 2.8, 2.6, 2.4]);
+    assert.deepEqual(d.nested.map(v => v.after), [2, 5 / 3, 4 / 3, 1]);
+    assert.deepEqual(d.links, [8, 0]);
+    assert.equal(d.testFeature, 1.5);
+    for (let j = 0; j < 4; j++) {
+      assert.ok(!d.global[j].include.includes(j));
+      assert.ok(!d.nested[j].include.includes(j));
+      assert.ok(!d.nested[j].include.some(g => g >= 4));
+      assert.equal(d.nested[j].delta, 0);
+      assert.ok(Math.abs(d.global[j].delta - 2 * shift / 5) < 1e-12);
+    }
+  }
+  for (const v of [11, -11, 3.1, NaN]) assert.throws(() => traceLabels(v));
+});
