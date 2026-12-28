@@ -204,7 +204,11 @@ The [checkpoint check](updates/src/bin/stop_replay.rs) follows up on [TabRivet #
 
 The assertion compares the selected model with the trajectory on your machine. The table is a reference from one run. Architecture and floating-point differences can change exact scores. [Read the separate SECOM results](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates).
 
+The [instrument checks](updates/src/bin/device_replay.rs) exercise the implementations from [TabRivet #20](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20) and [Scikit-learn in Rust #763](https://github.com/dmoliveira/scikit-learn-in-rust/issues/763). The default command checks all 54 error decompositions against the reference, including groups with zero total weight. It compares batch and time-ordered smoothing while varying a later reading. [Try the examples](https://dmoliveira.github.io/kaggle-rust-lab/devices.html#merged).
+
 ## Three proposals for repeat measurements and partial observations
+
+[Change one sensor reading](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html) or review the proposals for [masked binary targets](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24), [censored observations](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) and [grouped ridge](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766).
 
 Run the [six-sensor and two-bench examples](updates/src/bin/module_replay.rs) from the repository root with the same pinned dependencies as above.
 

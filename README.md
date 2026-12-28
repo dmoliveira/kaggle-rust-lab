@@ -92,6 +92,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Two instruments, the same error](https://dmoliveira.github.io/kaggle-rust-lab/devices.html)** · Keep the RMSE fixed and change how much comes from calibration. Move one reading in time to catch a feature that sees the future. [Test the grouped error prototype](reproductions/tr-20/README.md) against 40,960 synthetic streams.
 
+**[When a sensor goes quiet](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html)** · Change the last reading, count which outcomes can be scored and see how a shared error changes a fitted line. The [synthetic checks](reproductions/updates/src/bin/module_replay.rs) illustrate [masked binary targets](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24), [right-censored observations](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) and [grouped ridge](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766). [Two previous requests now pass on merged code](https://dmoliveira.github.io/kaggle-rust-lab/devices.html#merged).
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |

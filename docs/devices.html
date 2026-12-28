@@ -102,7 +102,13 @@
 python3 scripts/check_grouped.py</code></pre>
         <p>The second command checks our <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions/tr-20">streaming prototype</a> against a two-pass calculation on 40,960 synthetic streams. It keeps one summary per instrument, even if the next reading arrives several batches later. Both worker settings passed all nine tests.</p>
         <p>Why keep a separate measure of variation? Suppose one instrument has errors 2⁵² and 2⁵² + 1. Their difference is still exactly one. Squaring them first and subtracting an almost identical quantity can erase the spread. The prototype keeps track of the difference as each reading arrives and recovers the within-instrument RMS of ½.</p>
-        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20">TabRivet #20</a> proposes separating the two sources of error. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/763">Scikit-learn in Rust #763</a> proposes a filter that respects group boundaries, time gaps and original row keys. Both examples describe proposed extensions.</p>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20">TabRivet #20</a> asked for a way to separate the two sources of error. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/763">Scikit-learn in Rust #763</a> asked for a filter that respects group boundaries, time gaps and original row keys.</p>
+        <h3 id="merged">What changed on 28 December?</h3>
+        <p>Both libraries now support these operations. We ran the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/updates/src/bin/device_replay.rs">same examples on the merged code</a>.</p>
+        <pre><code>python3 scripts/verify_updates.py</code></pre>
+        <p>TabRivet’s <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/381ca7832298a93414700a0492a06d7c23a561f9/src/metrics/weighted/diagnostics.rs#L158">GroupedRegressionScores</a> matched all 54 combinations of three patterns, nine weights and two row orders. The within-instrument RMS also came back as ½ for the large-offset example.</p>
+        <p>In Scikit-learn in Rust, <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/28ff92be63526f7f182c7535bd929f518be1cc14/src/preprocessing/time_decay.rs#L88">group_time_decay</a> restored the original order. B’s earlier estimate stayed at zero when its later reading changed to 0, 8, 32 or 100. Batch processing agreed with the time-ordered stream in every case.</p>
+        <p>What if an instrument goes quiet? <a href="outcomes.html">See which answers we can still score →</a></p>
       </section>
     </main>
     <footer><a href="offset.html">← Schedule Delay</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>

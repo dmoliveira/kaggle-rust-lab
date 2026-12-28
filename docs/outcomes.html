@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When a sensor goes quiet · Kaggle Rust Lab</title>
+    <meta name="description" content="Explore how partial observations change binary labels, interval risk and a fitted line. Three small examples and reproducible Rust checks.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/outcomes.css?v=6b4a74beeaf3">
+    <script defer src="assets/outcomes.js?v=64f6547b79bf"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article outcomes">
+      <p class="eyebrow">Field note 11 &nbsp; / &nbsp; Model design &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>When a sensor goes quiet</h1>
+      <p class="standfirst">Sensor D worked through week 4. Then its signal disappeared. If a model predicts failure by week 5, can we tell whether it was right?</p>
+      <div class="jump"><a href="#watch">Change the last reading</a><a href="#interval">Follow the risk</a><a href="#benches">Fit a line</a><a href="#run">Run the checks</a></div>
+      <section id="watch">
+        <h2>Six sensors, three questions each</h2>
+        <p>All six start in working order. A, B and C break down during the study. The other three are still working the last time we see them. This is called <strong>right censoring</strong>. We know how long each one lasted at a minimum.</p>
+        <p>Move D’s last reading from week 4 to week 5. That extra week gives us one answer. Its fate by week 9 remains unknown.</p>
+        <noscript><p>At the starting week we know 15 of 18 outcomes. The explanations below give the complete starting results. Enable JavaScript to change the observations.</p></noscript>
+        <figure id="sensor-panel">
+          <figcaption>01 &nbsp; / &nbsp; Change one observation</figcaption>
+          <div class="sliding">
+            <label for="through">D last seen working</label>
+            <output id="current-week" for="through">Week 4</output>
+            <input type="range" min="1" max="9" step="1" value="4" id="through">
+          </div>
+          <fieldset>
+            <legend>What does a failure mean?</legend>
+            <div class="choice">
+              <label><input type="radio" name="mode" id="cumulative" checked> By a given week</label>
+              <label><input type="radio" name="mode" id="intervals"> During an interval</label>
+            </div>
+          </fieldset>
+          <table>
+            <caption id="readings-title">Failure by each week</caption>
+            <thead><tr><th scope="col">Sensor</th><th scope="col" id="col-0">By 2</th><th scope="col" id="col-1">By 5</th><th scope="col" id="col-2">By 9</th></tr></thead>
+            <tbody id="record-rows">
+              <tr><th scope="row">A · failed 2</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">B · failed 3</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">C · failed 9</th><td>No</td><td>No</td><td>Yes</td></tr>
+              <tr class="selected-sensor"><th scope="row">D · seen 4</th><td>No</td><td>?</td><td>?</td></tr>
+              <tr><th scope="row">E · seen 5</th><td>No</td><td>No</td><td>?</td></tr>
+              <tr><th scope="row">F · seen 9</th><td>No</td><td>No</td><td>No</td></tr>
+            </tbody>
+            <tfoot id="record-summary">
+              <tr><th scope="row">Usable</th><td>6</td><td>5</td><td>4</td></tr>
+              <tr><th scope="row">Failures</th><td>1</td><td>2</td><td>3</td></tr>
+              <tr><th scope="row">Fixed risk</th><td>20%</td><td>40%</td><td>60%</td></tr>
+            </tfoot>
+          </table>
+          <p class="note"><b>?</b> means we lost contact before the answer was known. <b>Out</b> means the sensor had already failed or left the study when the interval began.</p>
+          <dl class="readout" id="metrics-label">
+            <div><dt>Known labels</dt><dd id="known-count">15 of 18</dd></div>
+            <div><dt>Masked loss</dt><dd id="masked-loss">0.56927</dd></div>
+            <div><dt>Zero-filled loss</dt><dd id="filled-loss">0.60458</dd></div>
+          </dl>
+          <dl class="readout" id="metrics-risk" hidden>
+            <div><dt>Failed by 2</dt><dd id="rate-0">1 of 6</dd></div>
+            <div><dt>Failed in (2, 5]</dt><dd id="rate-1">1 of 4</dd></div>
+            <div><dt>Failed in (5, 9]</dt><dd id="rate-2">1 of 2</dd></div>
+          </dl>
+          <p class="effect" id="readings-note" aria-live="polite">D is known to be working at week 2. Its status at week 5 is unknown. We can score 15 outcomes.</p>
+          <button type="button" class="reset" id="reset-sensors">Reset to week 4</button>
+        </figure>
+        <h3>Why did the loss change?</h3>
+        <p>Keep every forecast at 20%, 40% and 60% for failure by the three checkpoints. At the starting setting, 15 of the 18 questions have answers. Averaging the negative log probability of the observed outcomes gives <strong>0.56927</strong>.</p>
+        <p>If we fill all three question marks with “No”, we score 18 answers and get <strong>0.60458</strong>. We have changed the evidence without changing any forecasts. The direction of the difference depends on the forecasts. Move the slider to see why the zero-filled loss stays constant as D supplies genuine “No” answers.</p>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24">TabRivet #24</a> proposes one output per question and an observation mask for the loss. The mask records where an answer is known. It never becomes an input feature. With a shared model, we could use all known answers while choosing a checkpoint against one primary question.</p>
+      </section>
+      <section id="interval">
+        <h2>Which sensors could still fail?</h2>
+        <p>Choose <a href="#sensor-panel">During an interval</a> above. The first sensor failed in week 2. That makes its answer “Yes” at every later cumulative checkpoint. When we instead count new failures during each interval, it leaves the group after its first failure.</p>
+        <p>With D at week 4, four sensors have a usable outcome between weeks 2 and 5. One fails. D’s observation ends too soon and E is still working exactly at week 5, so E counts. We include the right endpoint in <code>(2, 5]</code>.</p>
+        <p>The fractions surviving the three intervals are 5/6, 3/4 and 1/2. Multiply them to get <strong>5/16, or 31.25%</strong>, surviving through week 9 under this rule.</p>
+        <aside><strong>What did we leave out?</strong> D was observed for part of the second interval. Our simple rule discards that partial exposure. This can bias an estimate. The example checks how rows are constructed. It does not establish a generally valid survival estimate.</aside>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/767">Scikit-learn in Rust #767</a> asks for a way to build those interval records. Assign whole sensors to folds before expanding the rows so a model never learns from a second copy of a held-out sensor.</p>
+      </section>
+      <section id="benches">
+        <h2>Two readings share one calibration error</h2>
+        <p>Bench A records (0, 0) and (1, 1). Bench B records (2, 5) and (3, 6). Within each bench, the readings rise by one. Across benches they rise much faster. If each bench introduces its own offset, how much should that gap influence a fitted line?</p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; Four readings and one ridge penalty</figcaption>
+          <div class="sliding">
+            <label for="variance">Shared variance per bench</label>
+            <output id="variance-value" for="variance">1.0</output>
+            <input type="range" min="0" max="5" step="0.1" value="1" id="variance">
+          </div>
+          <svg viewBox="0 0 400 254" role="img" aria-labelledby="trend-title trend-desc">
+            <title id="trend-title">Slope 1.300 and intercept 1.050. Ordinary ridge has slope 1.833.</title>
+            <desc id="trend-desc">Bench A has points (0, 0) and (1, 1). Bench B has (2, 5) and (3, 6). Both fitted lines pass through the mean, (1.5, 3).</desc>
+            <path d="M47 28H361 M47 88H361 M47 148H361 M47 208H361" stroke="#ccd8d3" stroke-dasharray="3 3"/>
+            <path d="M47 16V208H370" stroke="#47636a" fill="none"/>
+            <g text-anchor="end"><text x="34" y="33">6</text><text x="34" y="93">4</text><text x="34" y="153">2</text><text x="34" y="212">0</text></g>
+            <g text-anchor="middle"><text x="47" y="229">0</text><text x="151" y="229">1</text><text x="255" y="229">2</text><text x="359" y="229">3</text><text x="203" y="250">Input</text></g>
+            <text transform="translate(14 113) rotate(-90)" text-anchor="middle">Reading</text>
+            <path d="M47 200.5L359 35.5" stroke="#ac3511" stroke-width="3" stroke-dasharray="6 4"/>
+            <line id="group-fit" x1="47" y1="176.5" x2="359" y2="59.5" stroke="#006860" stroke-width="3"/>
+            <g stroke="#062538" stroke-width="2.5" fill="#fffef8">
+              <circle cx="47" cy="208" r="5"/><circle cx="151" cy="178" r="5"/>
+              <rect x="250" y="53" width="10" height="10"/><rect x="354" y="23" width="10" height="10"/>
+            </g>
+            <text x="89" y="197">A</text><text x="299" y="43">B</text>
+          </svg>
+          <div class="key"><b>Solid · Shared error</b><b>Dashed · Ordinary ridge</b></div>
+          <dl class="readout" aria-live="polite">
+            <div><dt>Slope</dt><dd id="slope">1.300</dd></div>
+            <div><dt>Intercept</dt><dd id="intercept">1.050</dd></div>
+            <div><dt>Mean weight</dt><dd id="weight">33.33%</dd></div>
+          </dl>
+          <button type="button" class="reset" id="reset-bench">Reset variance to 1</button>
+        </figure>
+        <p>We set both the independent noise variance and the ridge penalty to one. At zero shared variance the two fits agree. At one, the slope falls from <strong>1.833 to 1.300</strong>. The line still passes through the average reading.</p>
+        <p>Each bench supplies two observations. For shared variance <em>v</em>, the contribution of each bench mean gets a relative weight of <code>1 / (1 + 2v)</code>. The difference between the two readings on a bench keeps its full weight. Ordinary sample weights cannot express that distinction in general.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/766">Scikit-learn in Rust #766</a> proposes a regression estimator for this error structure. The <a href="devices.html">previous experiment</a> shows how to measure variation within and between instruments once actual outcomes arrive.</p>
+      </section>
+      <section id="run">
+        <h2>Reproduce the starting values</h2>
+        <p>All inputs here are invented. Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/928b495c98c2624c535871243ec1971305199ca1/reproductions/updates/src/bin/module_replay.rs">Rust examples</a> from a <a href="https://github.com/dmoliveira/kaggle-rust-lab">lab checkout</a> with Python 3.10 or newer, Git and Rust.</p>
+        <pre><code>python3 scripts/verify_updates.py --modules-only</code></pre>
+        <p>The checks use the existing classification scorer and Ridge estimator alongside independent reference calculations. The three issue links describe proposed additions. The <a href="devices.html#run">two earlier proposals</a> have now been tested against the merged Rust code.</p>
+      </section>
+    </main>
+    <footer><a href="devices.html">← Two instruments, the same error</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

@@ -509,3 +509,55 @@ test('repeated fold comparisons hold the plotting scale constant when leaving a 
   assert.throws(() => foldReview(pairs, 4));
   assert.throws(() => foldReview([...pairs.slice(1), [1.2, 0.1]]));
 });
+
+const { benchTrend, observeSensors } = require('../docs/assets/outcomes.js');
+
+test('cumulative loss agrees with the Rust observation mask', () => {
+  const data = observeSensors();
+  assert.equal(data.countKnown, 15);
+  assert.deepEqual(data.known, [6, 5, 4]);
+  assert.deepEqual(data.positive, [1, 2, 3]);
+  assert.equal(data.masked.toFixed(9), '0.569265440');
+  assert.equal(data.filled.toFixed(9), '0.604577150');
+  assert.deepEqual(data.rows[0].by, [1, 1, 1]);
+  assert.deepEqual(data.rows[3].by, [0, null, null]);
+  assert.deepEqual(data.rows[4].by, [0, 0, null]);
+});
+
+test('intervals respect failure and censoring on opposite sides of a boundary', () => {
+  const { rows, intervals } = observeSensors();
+  assert.deepEqual(rows[0].interval, [1, 'out', 'out']);
+  assert.deepEqual(rows[1].interval, [0, 1, 'out']);
+  assert.deepEqual(rows[3].interval, [0, null, 'out']);
+  assert.deepEqual(rows[4].interval, [0, 0, 'out']);
+  assert.deepEqual(intervals.map(x => x.observed), [6, 4, 2]);
+  assert.deepEqual(intervals.map(x => x.failures), [1, 1, 1]);
+  assert.deepEqual(intervals.map(x => x.survival), [5 / 6, 5 / 8, 5 / 16]);
+  for (let t = 1; t <= 9; t++) {
+    const v = observeSensors(t);
+    assert.equal(v.countKnown, 14 + [2, 5, 9].filter(end => t >= end).length);
+    assert.equal(v.filled, observeSensors().filled);
+    assert.deepEqual(v.intervals.map(x => x.observed), [
+      5 + Number(t >= 2), 4 + Number(t >= 5), 2 + Number(t >= 9),
+    ]);
+    assert.ok(v.intervals[0].survival > v.intervals[1].survival);
+    assert.ok(v.intervals[1].survival > v.intervals[2].survival);
+  }
+  for (const invalid of [-1, 0, 10, 3.2, NaN]) assert.throws(() => observeSensors(invalid));
+});
+
+test('generalized ridge solves both normal equations for every slider position', () => {
+  const eq = (a, b) => assert.ok(Math.abs(a - b) < 1e-12);
+  eq(benchTrend(0).slope, 11 / 6);
+  eq(benchTrend().slope, 1.30);
+  eq(benchTrend().intercept, 1.05);
+  for (let i = 0; i <= 50; i++) {
+    const s = i / 10;
+    const { slope, intercept } = benchTrend(s);
+    const e = [0, 1, 5, 6].map((y, x) => y - intercept - x * slope);
+    const z = e.map((v, j) => ((1 + s) * v - s * e[j ^ 1]) / (1 + 2 * s));
+    eq(z.reduce((a, v) => a + v, 0), 0);
+    eq(z.reduce((a, v, x) => a + v * x, 0), slope);
+  }
+  for (const invalid of [-1, 6, NaN, Infinity]) assert.throws(() => benchTrend(invalid));
+});

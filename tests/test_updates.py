@@ -11,7 +11,7 @@ from scripts import verify_updates as runner
 
 
 class MergedLibraryTests(unittest.TestCase):
-    def test_preparation_copies_only_the_five_public_files(self):
+    def test_preparation_copies_only_the_expected_public_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             sources = {k: None for k in runner.PINS}
@@ -24,8 +24,10 @@ class MergedLibraryTests(unittest.TestCase):
                 self.assertIn(revision, docs)
                 checkout.assert_any_call(code, {"revision": revision}, root / "pinned" / code.lower(), None)
             paths = {p.relative_to(app).as_posix() for p in app.rglob("*") if p.is_file()}
-            wanted = {"Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs", "src/bin/stop_replay.rs",
-                      "src/bin/module_replay.rs"}
+            wanted = {
+                "Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs",
+                "src/bin/stop_replay.rs", "src/bin/module_replay.rs", "src/bin/device_replay.rs",
+            }
             self.assertEqual(paths, wanted)
             for path in paths:
                 self.assertEqual((app / path).read_bytes(), (runner.EXAMPLES / "updates" / path).read_bytes())
