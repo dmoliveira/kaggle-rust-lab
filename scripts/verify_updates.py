@@ -18,7 +18,7 @@ PINS = {
     "TR": "381ca7832298a93414700a0492a06d7c23a561f9",
     "SK": "28ff92be63526f7f182c7535bd929f518be1cc14",
 }
-BINARIES = ("group_replay", "stop_replay", "module_replay", "device_replay", "resample_replay")
+BINARIES = ("group_replay", "stop_replay", "module_replay", "device_replay", "resample_replay", "source_replay")
 
 
 def install(root, sources):
@@ -63,7 +63,10 @@ def main(argv=None):
     parser.add_argument("--tr", type=Path, help="Local TabRivet Git repository, optional")
     parser.add_argument("--sk", type=Path, help="Local Scikit-learn in Rust Git repository, optional")
     parser.add_argument("--offline", action="store_true", help="Use cached crates and local repositories")
-    parser.add_argument("--modules-only", action="store_true", help="Run only the numerical module examples")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--modules-only", dest="example", action="store_const", const="module_replay",
+                        help="Run only the numerical module examples")
+    choice.add_argument("--example", choices=BINARIES, help="Run a single Rust example")
     args = parser.parse_args(argv)
     if args.offline and (args.tr is None or args.sk is None):
         parser.error("--offline requires both --tr and --sk")
@@ -72,15 +75,15 @@ def main(argv=None):
         app = install(root, {"TR": args.tr, "SK": args.sk})
         env = dict(os.environ, RAYON_NUM_THREADS="2", CARGO_TARGET_DIR=str(root / "target"))
         build = ["cargo", "build", "--release", "--locked", "-j", "2"]
-        build.extend(["--bin", "module_replay"] if args.modules_only else ["--bins"])
+        build.extend(["--bin", args.example] if args.example else ["--bins"])
         if args.offline:
             build.append("--offline")
         subprocess.run(build, cwd=app, env=env, check=True)
-        for name in (("module_replay",) if args.modules_only else BINARIES):
+        for name in ((args.example,) if args.example else BINARIES):
             exe = root / "target" / "release" / (name + (".exe" if os.name == "nt" else ""))
             extra = [root / "synthetic"] if name == "stop_replay" else []
             subprocess.run([exe, *extra], cwd=app, env=env, check=True)
-        if args.modules_only:
+        if args.example and args.example != "group_replay":
             return
         groups = root / "target" / "release" / ("group_replay.exe" if os.name == "nt" else "group_replay")
         exported = subprocess.run(

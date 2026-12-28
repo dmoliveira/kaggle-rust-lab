@@ -222,6 +222,25 @@ rustc --edition 2024 -D warnings --test reproductions/updates/src/bin/resample_r
 "$work/paired"
 ```
 
+### A reference sample and a mixed population
+
+Run `python3 scripts/verify_updates.py --example source_replay` to check the [synthetic Rust example](updates/src/bin/source_replay.rs). The two experiments answer different questions.
+
+**Can we recognize where an item came from?** A certified sample and an unscreened pool supply four items each. The pool can contain positives. Each item has two readings 0.01 apart. Items come in pairs whose first readings differ by 0.2. The two members of a pair come from opposite sources. A one-neighbor classifier predicts source with AUC 1 on its training rows and 1 with one reading per item held out. Hold out whole items instead and the AUC is 0. Each query lost its near-duplicate. These deliberately paired positions make the reversal easy to check. Predicting the source can help rank a hidden class under sampling assumptions such as [random selection among positives](https://cseweb.ucsd.edu/~elkan/posonly.pdf). The score alone cannot tell us a calibrated probability of that class.
+
+**When should a worker clip a negative contribution to the loss?** Suppose we know the positive fraction in a population is ½. Use positive logits 2 and 4, and a mixed sample with logits −1, −3, 2 and 4. The mixed sample was constructed with the same two positive logits so we can check the answer against its complete labels.
+
+| Calculation | Logistic risk |
+|---|---:|
+| With the four complete labels | 0.126731745 |
+| Combine both workers’ loss sums and counts, then clip | 0.126731745 |
+| Clip each worker’s correction separately, then average | 0.568001488 |
+| Give equal mass to the two samples and treat all mixed rows as negative | 0.849635357 |
+
+The correction subtracts half the mean loss of positive examples scored as negatives from the mixed sample’s mean loss scored as negative. Take the larger of that correction and zero, then add half the positive sample’s mean loss scored as positive. Worker one sees 2 and the pair −1, −3. Worker two sees 4 and the pair 2, 4. Only the first worker has a negative correction. Clipping on each worker loses the cancellation in a single logical batch.
+
+The example checks the [non-negative empirical risk](https://arxiv.org/abs/1703.00593) using three ordinary TabRivet loss reports and finite differences on both sides of the clipping point. It implements the objective only. The paper also discusses an optimizer that can actively reverse a step. An exact match to the complete-label loss is specific to this constructed mixture.
+
 ## Three proposals for repeat measurements and partial observations
 
 [Change one sensor reading](https://dmoliveira.github.io/kaggle-rust-lab/outcomes.html) or review the proposals for [masked binary targets](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/24), [censored observations](https://github.com/dmoliveira/scikit-learn-in-rust/issues/767) and [grouped ridge](https://github.com/dmoliveira/scikit-learn-in-rust/issues/766).

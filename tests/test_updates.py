@@ -27,7 +27,7 @@ class MergedLibraryTests(unittest.TestCase):
             wanted = {
                 "Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs",
                 "src/bin/stop_replay.rs", "src/bin/module_replay.rs", "src/bin/device_replay.rs",
-                "src/bin/resample_replay.rs",
+                "src/bin/resample_replay.rs", "src/bin/source_replay.rs",
             }
             self.assertEqual(paths, wanted)
             for path in paths:
@@ -66,6 +66,28 @@ class MergedLibraryTests(unittest.TestCase):
         self.assertEqual(examples.args[0][0].stem, "module_replay")
         self.assertTrue(examples.kwargs["check"])
         self.assertFalse(examples.kwargs["cwd"].exists())
+
+    def test_select_an_example_keeps_the_same_checks(self):
+        for key in runner.BINARIES:
+            with self.subTest(key=key), patch.object(runner, "prepare"), patch.object(
+                runner.subprocess, "run"
+            ) as run, patch.object(runner, "compare_assignments") as article:
+                runner.main(["--example", key])
+                build, example, *other = run.call_args_list
+                self.assertEqual(build.args[0][-2:], ["--bin", key])
+                self.assertEqual(example.args[0][0].stem, key)
+                self.assertEqual(len(example.args[0]), 2 if key == "stop_replay" else 1)
+                self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
+                self.assertEqual(len(other), int(key == "group_replay"))
+                self.assertEqual(article.called, key == "group_replay")
+                self.assertFalse(example.kwargs["cwd"].exists())
+
+    def test_example_allowlist_precedes_checkout(self):
+        with patch.object(runner, "prepare") as checkout, contextlib.redirect_stderr(io.StringIO()):
+            for argv in [["--example", "../other"], ["--modules-only", "--example", "source_replay"]]:
+                with self.assertRaises(SystemExit):
+                    runner.main(argv)
+            checkout.assert_not_called()
 
     def test_failure_propagates_and_cleans_staging_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run") as run:
