@@ -68,3 +68,20 @@
   .selection #sensitivity th::before { content: "Item "; }
   .selection #sensitivity .status { grid-area: 1 / 2; text-align: right; }
 }
+
+.selection .sign-grid { display: grid; grid-template-columns: minmax(142px, 226px) minmax(0, 1fr); align-items: center; gap: clamp(16px, 5vw, 46px); margin-block: 24px; }
+.selection #signs { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.selection .sign-grid i { display: inline-block; aspect-ratio: 1; border-radius: 2px; }
+.selection .sign-key { display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+.selection .sign-key b { color: var(--ink); }
+.selection .sign-key span { display: flex; align-items: center; gap: 8px; }
+.selection .sign-key i { flex: 0 0 13px; }
+.selection .sign-grid .planned { background: var(--sea); border-radius: 50%; }
+.selection .extra { background: var(--rust); }
+.selection .quiet { background: #d9dfd9; }
+@media (max-width: 635px) {
+  .selection .sign-grid { grid-template-columns: 1fr; gap: 15px; }
+  .selection #signs-demo .stats span { display: flex; flex-direction: column; justify-content: space-between; }
+  .selection #signs { width: min(100%,225px); margin: 0 auto; }
+  .selection .sign-key { font-size: 14px; gap: 6px; }
+}

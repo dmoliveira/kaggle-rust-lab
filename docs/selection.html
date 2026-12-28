@@ -6,8 +6,8 @@
     <title>How much can luck add to a score? · Kaggle Rust Lab</title>
     <meta name="description" content="Try 25 coin-flip models on 40 cases. See why choosing the highest score can look like skill, then test a paired regression result one item at a time.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
-    <link rel="stylesheet" href="assets/selection.css?v=0fe7a33f02d2">
-    <script defer src="assets/selection.js?v=cddbdbf4c1e0"></script>
+    <link rel="stylesheet" href="assets/selection.css?v=08c6008bff64">
+    <script defer src="assets/selection.js?v=2b928f60caed"></script>
   </head>
   <body>
     <header>
@@ -23,7 +23,7 @@
       <p class="eyebrow">Field note 15 &nbsp; / &nbsp; Overfitting &nbsp; / &nbsp; 28 December 2026</p>
       <h1>How much can luck add to a score?</h1>
       <p class="standfirst">Give 25 models the same 40 binary questions. Each model guesses by flipping a fair coin. The best score averages <strong>65.4%</strong>. On fresh questions we still expect <strong>50%</strong>.</p>
-      <div class="jump"><a href="#trials-demo">Try more models</a><a href="#one">Remove an item</a><a href="#decision">Make a decision</a><a href="#math">Check the math</a></div>
+      <div class="jump"><a href="#trials-demo">Try more models</a><a href="#one">Remove an item</a><a href="#family">Compare three models</a><a href="#decision">Make a decision</a><a href="#math">Check the math</a></div>
       <section id="trials-demo">
         <h2>What changes when we keep looking?</h2>
         <p>Give each model its own independent guesses and keep the highest accuracy on a shared sample. Try one model, then 100. Make every model repeat the first forecast to see why the number of distinct guesses matters.</p>
@@ -99,6 +99,42 @@
           </table>
         </div>
         <p>MAE improves in 191 draws. RMSE improves in 190. Only <strong>162 of 256</strong> improve both. We keep the forecasts fixed throughout. This exercise measures sensitivity to four items and misses variation from model fitting and selection.</p>
+      </section>
+      <section id="family">
+        <h2>How many chances did we give ourselves?</h2>
+        <p>Three models predict 16 readings from eight items. We score each reading three times with different training splits. That gives 48 predictions per model, but we still have only eight items. Average each reading’s reduction in absolute error across repeats, then average the readings within each item.</p>
+        <p>Each model gains one unit on some items and loses one on the rest. A loses only on h. B loses on a and b. C loses on c, d and e. A wins seven times out of eight, for a mean gain of <strong>+0.75</strong>. Would that look as unusual if we had three chances to reach it?</p>
+        <figure id="signs-demo">
+          <figcaption>03 &nbsp; / &nbsp; One choice or the best of three?</figcaption>
+          <div id="sign-control" hidden>
+            <label for="candidate-set">Which results could we report?</label>
+            <select id="candidate-set">
+              <option value="preset">Only A, chosen in advance</option>
+              <option value="pair">Better of A and B</option>
+              <option value="trio" selected>Best of A, B and C</option>
+              <option value="clones">Three copies of A</option>
+            </select>
+            <div class="sign-grid">
+              <div id="signs" aria-hidden="true"></div>
+              <div class="sign-key">
+                <b>One mark per pattern</b>
+                <span><i class="planned"></i>A reaches +0.75</span>
+                <span><i class="extra"></i>An alternative reaches it without A</span>
+                <span><i class="quiet"></i>Every model falls short</span>
+              </div>
+            </div>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <div class="stats pair">
+              <span>Patterns reaching +0.75<b id="reached">27 / 256</b></span>
+              <span>Share of patterns<b id="rate">10.55%</b></span>
+            </div>
+            <p id="additional">A qualifies on nine patterns. The other models add 18 more.</p>
+          </div>
+        </figure>
+        <p>To see where the numbers come from, imagine tossing a fair coin for each item. On heads, keep all three gains or losses for that item. On tails, reverse them together. Eight coins give 256 patterns. A reaches +0.75 with no losses or just one. That gives one perfect pattern and eight ways to lose once. Try three copies of A to see why repeating a result gives no extra chances.</p>
+        <aside><strong>When does the coin analogy work?</strong> This invented example assumes each item can reverse its whole set of signs with equal probability, independently of the other items. Shared training data can break that assumption. The percentages describe these made-up forecasts. They cannot tell us the probability of winning a competition.</aside>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#judge-repeated-predictions-together">Check all 256 patterns in Rust</a>, including repeated rows, differently ordered files and an independent count of the same outcomes.</p>
       </section>
       <section id="decision">
         <h2>Before spending a submission</h2>

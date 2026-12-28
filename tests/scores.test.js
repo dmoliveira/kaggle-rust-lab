@@ -758,3 +758,31 @@ test('paired regression outcomes agree with the independent Rust enumeration', (
   assert.equal(compareErrors([97,97,97,97]).readings,16);
   for(const draw of [[],[1],[97,97,97,97,97],null])assert.throws(()=>compareErrors(draw), RangeError);
 });
+
+test('shared signs count joint alternatives and never add evidence for copies', () => {
+  const {signReference} = require('../docs/assets/selection.js');
+  const trio = signReference('trio');
+  assert.deepEqual(trio.means, [.75,.5,.25]);
+  assert.deepEqual(trio.original, [9,37,93]);
+  assert.deepEqual(trio.family, [27,99,193]);
+  assert.deepEqual(signReference('preset').hits, signReference('clones').hits);
+  for (const [mode,count] of [['preset',9], ['pair',18], ['trio',27], ['clones',9]]) {
+    const r = signReference(mode);
+    assert.equal(r.hits.length, 256);
+    assert.equal(r.hits.filter(x => x === 1).length, 9);
+    assert.equal(r.hits.filter(x => x === 2).length, count-9);
+    assert.equal(r.family[0], count);
+    assert.equal(r.hits[0], 1);
+  }
+  for (const invalid of ['wrong','__proto__','',null]) assert.throws(() => signReference(invalid), RangeError);
+});
+
+test('a candidate wins whenever its sign pattern is one bit away or closer', () => {
+  const {signReference} = require('../docs/assets/selection.js');
+  const trio = signReference('trio');
+  const distance = (a,b) => ((a^b).toString(2).match(/1/g)||[]).length;
+  for(let i = 0; i < 256; i++) {
+    const expected = distance(i,128) <= 1 ? 1 : Math.min(distance(i,3),distance(i,28)) <= 1 ? 2 : 0;
+    assert.equal(trio.hits[i], expected);
+  }
+});

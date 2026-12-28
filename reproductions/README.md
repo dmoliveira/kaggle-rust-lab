@@ -349,3 +349,27 @@ done
 **[TabRivet #34](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/34)** · The [ordinal decoder example](checks/ordinal.rs) uses four possible values of 0, 1, 3 and 7. If the predicted chances of exceeding the first three are 0.9, 0.2 and 0.8, subtracting consecutive forecasts gives a negative probability of −0.6 for the value 3. Pooling the last two forecasts with weights 2 and 4 makes both 0.6. The expected value stays 4.5. Equal weights give 3.9. The example checks 1,875 inputs against exhaustive pooling on three scales.
 
 **[Scikit-learn in Rust #776](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776)** · The [paired regression example](checks/paired_regression.rs) uses ten readings from four items. One model lowers average absolute error by 0.35 and root mean squared error by 0.598665. Removing the smallest item reverses both signs. Across 256 ordered draws of four items with replacement, both errors improve together in 162. The example checks every draw by physically repeating the corresponding readings.
+
+## Judge repeated predictions together
+
+Run the [standalone Rust check](checks/repeated.rs) on the synthetic readings from [How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html#family).
+
+```sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings --test reproductions/checks/repeated.rs -o "$work/repeated"
+"$work/repeated" --nocapture --test-threads=1
+```
+
+The four files represent a reference and three alternatives. Each file has three four-fold repeats of 16 readings. We match each prediction to its repeat, source row and planned fold. One item can have several readings. Each item must stay in one fold within a repeat. The four files have different orders. The check rejects duplicates, missing records, inconsistent targets and group assignments, misaligned folds and nonfinite errors.
+
+Subtract the candidate’s absolute error from the reference error. Average the differences over each reading’s three repeats and then over the readings in each item. All eight items get the same weight. Model C gains 0.25 per item. Taking the mean across the 16 readings would give 0.125.
+
+| Model | Items with a loss | Mean gain | Signs matching or beating this mean for this model | Signs where any of the three reaches it |
+|---|---|---:|---:|---:|
+| A | h | +0.75 | 9 | 27 |
+| B | a, b | +0.50 | 37 | 99 |
+| C | c, d, e | +0.25 | 93 | 193 |
+
+Every other item gains one unit. Each listed item loses one. Under an illustrative null, the eight item vectors can each reverse all three signs with independent, equal probability. Enumerate all 256 assignments including the original and count ties. For A, matching or beating +0.75 means at most one loss. That gives one all-positive assignment and eight possible single losses. The neighborhoods of A, B and C do not overlap at that threshold. Three identical copies of A give nine hits altogether.
+
+The reference requires joint sign symmetry within items and independence across items. It does not establish those assumptions for predictions that share training rows. These are fixed forecasts. Matching the exports does not verify the training procedure, account for unrecorded trials, or replace an independent confirmation set.

@@ -58,8 +58,32 @@ function countOutcomes() {
   return counts;
 }
 
+// Eight item-level reductions in absolute error. The same sign applies to every model on an item.
+function signReference(mode) {
+  const worse = ['h', 'ab', 'cde'];
+  const patterns = { preset: [0], pair: [0, 1], trio: [0, 1, 2], clones: [0, 0, 0] };
+  if (!Object.hasOwn(patterns, mode)) throw new RangeError('Unknown candidate set');
+  const columns = patterns[mode];
+  const vectors = columns.map(col => Array.from('abcdefgh', key => worse[col].includes(key) ? -1 : 1));
+  const total = (row, mask) => row.reduce((s, v, j) => s + (mask & (1 << j) ? -v : v), 0);
+  const scores = vectors.map(row => total(row, 0));
+  const target = Math.max(...scores);
+  const original = scores.map(() => 0), family = scores.map(() => 0);
+  const hits = [];
+  for (let mask = 0; mask < 256; mask++) {
+    const sums = vectors.map(row => total(row, mask));
+    const best = Math.max(...sums);
+    scores.forEach((v, j) => {
+      if (sums[j] >= v) original[j]++;
+      if (best >= v) family[j]++;
+    });
+    hits.push(best >= target ? sums[0] >= target ? 1 : 2 : 0);
+  }
+  return { means: scores.map(s => s / 8), original, family, hits };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { bestOf, compareErrors, countOutcomes };
+  module.exports = { bestOf, compareErrors, countOutcomes, signReference };
 }
 
 if (typeof document !== 'undefined') {
@@ -131,6 +155,26 @@ if (typeof document !== 'undefined') {
       row.querySelector('.status').textContent = off ? 'Left out' : 'Included';
     }
   }
+  function showFamily() {
+    const mode = get('candidate-set').value;
+    const data = signReference(mode);
+    const marks = data.hits.map(value => {
+      const dot = document.createElement('i');
+      dot.className = ['quiet', 'planned', 'extra'][value];
+      return dot;
+    });
+    get('signs').replaceChildren(...marks);
+    const count = data.family[0], more = count - data.original[0];
+    get('reached').textContent = count + ' / 256';
+    get('rate').textContent = (100 * count / 256).toFixed(2) + '%';
+    get('additional').textContent =
+      mode === 'preset' ? 'Only A can qualify. Nine sign patterns give A seven or eight wins.' :
+      mode === 'clones' ? 'Each copy succeeds on the same nine patterns. There are no additional hits.' :
+      'A qualifies on nine patterns. The other ' + (mode === 'trio' ? 'models add ' : 'model adds ') + more + ' more.';
+  }
+  get('candidate-set').addEventListener('change', showFamily);
+  showFamily();
+  get('sign-control').hidden = false;
   get('trials').addEventListener('input', update);
   get('cases').addEventListener('change', update);
   get('copies').addEventListener('change', update);
