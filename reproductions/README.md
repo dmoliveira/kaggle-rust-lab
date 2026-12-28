@@ -389,3 +389,18 @@ Subtract the candidate’s absolute error from the reference error. Average the 
 Every other item gains one unit. Each listed item loses one. Under an illustrative null, the eight item vectors can each reverse all three signs with independent, equal probability. Enumerate all 256 assignments including the original and count ties. For A, matching or beating +0.75 means at most one loss. That gives one all-positive assignment and eight possible single losses. The neighborhoods of A, B and C do not overlap at that threshold. Three identical copies of A give nine hits altogether.
 
 The reference requires joint sign symmetry within items and independence across items. It does not establish those assumptions for predictions that share training rows. These are fixed forecasts. Matching the exports does not verify the training procedure, account for unrecorded trials, or replace an independent confirmation set.
+
+### Two limits worth measuring before training
+
+Both examples use the two revisions above. They generate all inputs. The timing example includes construction and checks each answer before it reports the measurements.
+
+```sh
+python3 scripts/verify_extensions.py --example vocabulary
+python3 scripts/verify_extensions.py --example auc_draws
+```
+
+**How can a column of singletons exhaust the vocabulary?** The [TabRivet example](previews/vocabulary.rs) sets the minimum frequency to three. Two columns each contribute 2,048 distinct six-byte strings. Every value is rare. A single new value still fails because the exact counts share a limit of 4,096 levels before pooling. A separate case uses 2,048 values of 128 bytes each to reach the 256 KiB byte limit. One more byte triggers the same error. Explicitly hashing the second column succeeds in each case. Hash collisions change what the model can distinguish, so compare candidate encodings on training folds.
+
+**When is a second score ordering worth caching by group?** The [paired AUC example](previews/auc_draws.rs) compares the library with a small table of signed pair counts. For every positive in group *g*, count two points for each lower-scoring negative in group *h* and one for a tie. Subtract the second model’s count. A bootstrap draw multiplies that cell by the number of times *g* and *h* were drawn. This includes the diagonal, where the multiplier is the square of one count. Divide the sum by twice the number of positive-negative pairs in that draw. A missing class makes the statistic undefined.
+
+The program compares all 256 ordered draws of four unequal groups with literal row repetition, then swaps the models and compares identical predictions. All 768 outcomes match, including six undefined cases. A second check alternates the two implementations on the same larger inputs for seven runs. A single draw can favor a scan. Hundreds of draws on a small number of groups can repay the extra work. The table grows quadratically in the number of groups. This example deliberately caps that number at 32 and retains the library as the reference.

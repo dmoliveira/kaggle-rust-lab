@@ -133,6 +133,31 @@ class ExtensionTests(unittest.TestCase):
             self.assertNotIn("--", cmd)
             self.assertFalse(run.call_args.kwargs["cwd"].exists())
 
+    def test_counts_and_vocabularies(self):
+        for name in ("auc_draws", "vocabulary"):
+            with self.subTest(name=name), patch.object(runner, "prepare") as fetch, \
+                    patch.object(runner.subprocess, "run") as run:
+                with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                    runner.main(["--example", name, "--merged"])
+                fetch.assert_not_called()
+
+                def inspect_build(cmd, *, cwd, **kwargs):
+                    self.assertEqual(cmd[cmd.index("--bin") + 1], name)
+                    self.assertEqual("--" in cmd, name == "vocabulary")
+                    if name == "vocabulary":
+                        self.assertEqual(Path(cmd[-1]), cwd.parent / "invented")
+                        self.assertFalse(Path(cmd[-1]).exists())
+                    self.assertEqual((cwd / f"src/bin/{name}.rs").read_bytes(),
+                                     (runner.EXAMPLES / f"previews/{name}.rs").read_bytes())
+                    original = (runner.EXAMPLES / "updates/Cargo.lock").read_bytes()
+                    self.assertEqual((cwd / "Cargo.lock").read_bytes(), runner.paired_lock(original))
+
+                run.side_effect = inspect_build
+                runner.main(["--example", name, "--offline", "--tr", ".", "--sk", "."])
+                self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(runner.PAIRED.values()))
+                self.assertEqual(run.call_count, 1)
+                self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
     def test_failed_build_cleans_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run", side_effect=RuntimeError) as run:
             with self.assertRaises(RuntimeError):

@@ -32,6 +32,7 @@ PAIRED = {
     "tr36": "f3b935cced54ee7ef3310489aa2f2976b2930cec",
     "sk779": "8162334f46245269e4bcce182212d7e5704d5306",
 }
+PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
     "scikit": "tr27",
     "tabrivet": "tr27",
@@ -59,14 +60,14 @@ def assemble(root, programs, sources, *, merged=False):
         raise ValueError("Select a named experiment")
     if list(programs) == ["crossfit"] and not merged:
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
-    elif list(programs) == ["paired"] and not merged:
-        revisions, sk, mappings = PAIRED, "sk779", {"paired": "tr36"}
+    elif len(programs) == 1 and programs[0] in PAIRED_EXAMPLES and not merged:
+        revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
     elif set(programs) <= set(EXPERIMENTS):
         revisions = MERGED if merged else REVISIONS
         sk = "skMerged" if merged else "sk773"
         mappings = dict.fromkeys(programs, "trMerged") if merged else EXPERIMENTS
     else:
-        raise ValueError("Run crossfit and paired individually on their pinned revisions")
+        raise ValueError("Run each standalone example on its own pinned revisions")
     variants = list(dict.fromkeys(mappings[entry] for entry in programs))
     for key in [sk, *variants]:
         code = key[:2].upper()
@@ -101,10 +102,10 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", "paired"], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example in {"crossfit", "paired"}:
+    if args.merged and args.example in {"crossfit", *PAIRED_EXAMPLES}:
         p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")
@@ -117,7 +118,7 @@ def main(argv=None):
             cmd = ["cargo", "run", "--release", "--locked", "-j", "2", "--bin", name]
             if args.offline:
                 cmd.append("--offline")
-            if name in {"tabrivet", "crossfit"}:
+            if name in {"tabrivet", "crossfit", "vocabulary"}:
                 cmd.extend(["--", str(root / "invented")])
             subprocess.run(cmd, cwd=paths[name], check=True, env=env)
 
