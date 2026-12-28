@@ -269,3 +269,12 @@ All inputs are invented. The runner exercises existing Ridge and classification 
 | Which cumulative outcomes can be scored? | The same observations with fixed failure probabilities 0.2, 0.4 and 0.6 by each endpoint | 6, 5 and 4 labels are known. The log loss over 15 known cells is 0.569265440. Filling the three unknown cells with zero changes it to 0.604577150. |
 
 For the interval calculation, a sensor must be working at the start. A failure within the interval counts even if it happens before the endpoint. A sensor lost before the endpoint with no recorded failure drops out of that interval. This explicit convention discards partial exposure and can bias an estimate. It is a test of row membership, with no claim that it is the right estimator for every censoring mechanism.
+
+### Can a prediction reveal the answer indirectly?
+
+Run `python3 scripts/verify_updates.py --example nested_replay`. The [two checks](updates/src/bin/nested_replay.rs) use tiny invented arrays and the pinned Rust versions above.
+
+1. **Hold out whole objects.** Measure four objects twice, in the same order. Provide only their identical readings as features. A deliberately simple base model copies an exact match and returns zero otherwise. Capture the training features that Scikit-learn in Rust passes to the final regressor with `folds: 2`. Every object has a training twin, so the column matches the labels. Keep both readings of an object in the same fold with `group_k_fold` and the column becomes eight zeros. The column’s RMSE rises from 0 to 1. Both numbers describe held-out base predictions.
+2. **Check what trained the second model’s features.** Give six groups two rows each and label the groups 0 through 5. Use TabRivet’s `GroupFolds` to leave one group out at a time. The base model predicts a mean. For outer training we need features for groups 0 through 3. If we export once across all six groups, eight group-to-feature connections cross the outer boundary. Raising the last two labels by ten moves each of the first four predictions by four. Partitioning again inside the first four groups eliminates all eight connections. These predictions stay fixed as the last two labels change.
+
+For the outer evaluation, fit the base model on groups 0 through 3 and predict for 4 and 5. Each gets 1.5. Use these as test features for the second regressor. The example checks inputs to the second stage and stops before making any claim about its accuracy. A full evaluation would repeat the procedure with each outer group held back in turn.

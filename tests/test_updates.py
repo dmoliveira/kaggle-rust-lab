@@ -28,6 +28,7 @@ class MergedLibraryTests(unittest.TestCase):
                 "Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs",
                 "src/bin/stop_replay.rs", "src/bin/module_replay.rs", "src/bin/device_replay.rs",
                 "src/bin/resample_replay.rs", "src/bin/source_replay.rs", "src/bin/support_replay.rs",
+                "src/bin/nested_replay.rs",
             }
             self.assertEqual(paths, wanted)
             for path in paths:
