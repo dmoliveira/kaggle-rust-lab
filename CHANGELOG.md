@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.17.0 · 2026-12-28
+
+- [A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) lets you test two unfamiliar groups at once. Choose a depot and charger family to see what stays in training and when no test observation exists.
+- [Nine invented sessions](reproductions/README.md#two-independent-groups) produce 729 ordered draws. MAE and RMSE favour different forecasts in 63 draws. Two yield no observations. The offline article and four CSV files let readers reproduce the counts.
+- [TabRivet #62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) proposes a two-way holdout plan. [Scikit-learn in Rust #814](https://github.com/dmoliveira/scikit-learn-in-rust/issues/814) proposes paired error comparisons on sparse tables. The Rust example checks the existing behaviour on pinned revisions.
+
 ## v0.16.0 · 2026-12-28
 
 - [Our score rose. We lost six places.](https://dmoliveira.github.io/kaggle-rust-lab/progress.html) Compare the five Dal entries and separate movement on the public board from a change of test data. Scope D finished 146th of 294. Its private score was 0.88003 with a gap of 0.11129 to first.

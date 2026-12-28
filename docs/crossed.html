@@ -22,7 +22,7 @@
     <main class="article crossed">
       <p class="eyebrow">Field note 20 &nbsp; / &nbsp; Two-way validation &nbsp; / &nbsp; 28 December 2026</p>
       <h1>A new charger at a new depot</h1>
-      <p class="standfirst">We promised a charging-time estimate for a depot we had never visited, using a charger we had never tested. Hiding that combination from training seemed like a fair test. Then we checked what the model could still see.</p>
+      <p class="standfirst">Suppose we need a charging-time estimate for a depot we have never visited, using a charger we have never tested. Hiding that combination sounds like a fair test. What can the model still see?</p>
       <div class="jump"><a href="#split">Make a split</a><a href="#draw">Repeat a depot</a><a href="#results">Count the disagreements</a><a href="#rust">Run both libraries</a></div>
       <section id="split">
         <h2>What should the model get to see?</h2>
@@ -89,7 +89,7 @@
           <p class="hint">Gains are in minutes. Positive means less error. A dash marks a missing pair or an undefined score.</p>
           <output id="explain" aria-live="polite">Both errors fall. The original absolute errors add to 22 minutes. The new errors add to 18 minutes.</output>
         </figure>
-        <p>Select <strong>Metrics disagree</strong>. The new forecast is a minute worse on five sessions. It is two minutes better on the two remaining sessions. That costs a minute in total. But the two four-minute errors used to contribute 32 squared minutes on their own. Shrinking them to two minutes brings that part of the total down to eight.</p>
+        <p>In <strong>Metrics disagree</strong>, we draw depots A, A, C and families Y, Z, Z. The new forecast is a minute worse on five sessions. It is two minutes better on the two remaining sessions. That costs a minute in total. But the two four-minute errors used to contribute 32 squared minutes on their own. Shrinking them to two minutes brings that part of the total down to eight.</p>
         <p>Dividing the totals by seven gives MAE of 1.857 versus 2.000 minutes. Root mean squared error, or RMSE, goes the other way, from 2.299 to 2.000. The choice depends on how much a long miss costs.</p>
       </section>
       <section id="results">
@@ -98,7 +98,7 @@
         <div class="joint">
           <table id="outcomes">
             <caption>New forecast relative to the old one · 727 draws with observations</caption>
-            <thead><tr><th scope="col">MAE ↓</th><th scope="col">RMSE worse</th><th scope="col">RMSE tied</th><th scope="col">RMSE better</th></tr></thead>
+            <thead><tr><th scope="col">MAE</th><th scope="col">RMSE worse</th><th scope="col">RMSE tied</th><th scope="col">RMSE better</th></tr></thead>
             <tbody>
               <tr><th scope="row">Worse</th><td>217</td><td>9</td><td class="disagree">63</td></tr>
               <tr><th scope="row">Tied</th><td>0</td><td>0</td><td>15</td></tr>
@@ -111,9 +111,10 @@
       </section>
       <section id="rust">
         <h2>Where the Rust libraries help</h2>
-        <p><strong>TabRivet</strong> can already flag repeated group IDs across folds. Grouping by pair splits every depot and every charger family across folds. Linking both IDs puts all nine sessions into one connected component. That correctly prevents a two-fold partition. We used two separate fold plans and reserved the off-diagonal sessions to test one new group at a time.</p>
+        <p><strong>TabRivet</strong> can already flag repeated group IDs across folds. Grouping by pair splits every depot and every charger family across folds. Linking both IDs puts all nine sessions into one connected component. That correctly prevents a two-fold partition. We used two separate fold plans. Sessions that shared just one group with the test pair let us check that group separately.</p>
         <p><strong>Scikit-learn in Rust</strong> can already compare regression errors when whole items repeat. Its item counts must add to the number of items. Here, only 216 of the 729 draws contain exactly seven observed pair copies. For the other 511 nonempty draws, our test rebuilt the list of sessions and checked the result against integer arithmetic.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/crossed.rs">Read the Rust check</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/crossed.py">Inspect the Python calculation</a></p>
+        <p>We proposed two additions. <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62">TabRivet #62</a> would label each row by which groups are held out and flag groups with no training support. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/814">Scikit-learn in Rust #814</a> would reuse the loss totals for each pair without copying the underlying sessions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/6440ac1da2c6d1bf6bfdc00ac6eb28d09163df8f/reproductions/previews/crossed.rs">Read the Rust check</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/6440ac1da2c6d1bf6bfdc00ac6eb28d09163df8f/scripts/crossed.py">Inspect the Python calculation</a></p>
         <pre><code>python3 scripts/crossed.py splits
 python3 scripts/crossed.py draws &gt; draws.csv
 python3 scripts/verify_extensions.py --example crossed</code></pre>

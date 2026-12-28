@@ -12,7 +12,7 @@
 
 **[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-[A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) · Try holding out two groups at once. Then change which groups appear in a sample to see why two error measures can favour different forecasts.
+[A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) · Try holding out two groups at once. Then change which groups appear in a sample to see why two error measures can favour different forecasts. See [TabRivet #62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) and [Scikit-learn in Rust #814](https://github.com/dmoliveira/scikit-learn-in-rust/issues/814) for the proposed changes.
 
 ## 🏁 The scores to beat
 
