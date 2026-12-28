@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>What moved us up? · Kaggle Rust Lab</title>
-    <meta name="description" content="Follow every new public score in our ten Kaggle competitions. Explore where 15 paired Bank Churn validations agreed with the leaderboard.">
+    <meta name="description" content="Follow public scores from ten Kaggle competitions. Explore how the groups we held out affected our SECOM and Bank Churn results.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
-    <link rel="stylesheet" href="assets/iterations.css?v=928bacef0d15">
+    <link rel="stylesheet" href="assets/iterations.css?v=94bbca3afaef">
     <script defer src="assets/iterations.js?v=d838c4bc9f94"></script>
   </head>
   <body>
@@ -21,9 +21,33 @@
     <main class="article">
       <p class="eyebrow">Competition diary &nbsp; / &nbsp; Round two</p>
       <h1>What moved us up?</h1>
-      <p class="standfirst">Bank Churn took just 0.00003 more AUC to move us from seventh to sixth.
-        Was the change big enough to see in validation?</p>
-      <div class="jump"><a href="#bank">The narrow margin</a><a href="#folds">Explore 15 folds</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <p class="standfirst">SECOM climbed from fourth to first on the public leaderboard. Bank Churn went from seventh to sixth. To understand why, we looked at which observations were available when each model made a prediction.</p>
+      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <section id="secom">
+        <h2>What if the training set already covers that day?</h2>
+        <p>In <a href="journal.html#secom-02">SECOM</a>, the Extra Trees model from Scikit-learn in Rust scored 0.80136 AUC on Kaggle. Only 0.00250 separated us from third place. We tested two changes against that same model.</p>
+        <p>Our first idea was to give unusual sensor values more weight. It looked good in development. On the 15 original validation folds it won just four times and lost 0.00582 AUC on average. We held that version back.</p>
+        <p>Our second idea started with a question. When two items have many unusual measurements in common, does a defect in one tell us something about the other? Using similar records from any day hurt performance on unseen dates. We narrowed the comparison to measurements from the same day, with a different timestamp.</p>
+        <p>In each fold we used only the training side to identify uncommon readings and estimate risk. If no training record qualified, we kept the original probability. On the Kaggle test set we could adjust 294 of 314 predictions.</p>
+        <figure class="margin-chart">
+          <figcaption>SECOM · Mean change in ROC AUC over the original model</figcaption>
+          <div class="rail-item selected"><span>Same day</span><i style="--pct: 90.49%"></i><b>+0.04524</b></div>
+          <div class="rail-item"><span>1 hour apart</span><i style="--pct: 66.80%"></i><b>+0.03340</b></div>
+          <div class="rail-item"><span>Earlier only</span><i style="--pct: 46.54%"></i><b>+0.02327</b></div>
+          <div class="rail-item"><span>New day</span><i style="--pct: 0%"></i><b>0.00000</b></div>
+          <p class="fine">Scale from 0 to 0.05. The first three rows average the same 15 timestamp folds, each time changing which training records can inform the adjustment. The last row averages ten folds with entire days held out.</p>
+        </figure>
+        <p>Batch V2 won 13 of 15 matched comparisons. Mean AUC rose from 0.76865 to 0.81390. All five folds in a new timestamp split improved. On Kaggle it reached <strong>0.80884</strong>, moving us to third of 24. At 23:37 UTC on December 27, the two leaders both had 0.81133.</p>
+        <aside><strong>Where does it stop working?</strong> When we allowed only matches from the opposite half of each day, the gain disappeared, averaging −0.00020. On unseen days, the rule returned the original prediction every time. Even the earlier-only check fits the underlying trees on shuffled dates. It cannot establish how the model would perform in a factory forecasting tomorrow’s defects.</aside>
+        <p>Pooled AUC improved by 0.04494 on the held-out training rows. Resampling whole dates 2,000 times gave a 95% interval from +0.00554 to +0.08909. The <a href="#pairs">paired results</a> show the interval when resampling individual timestamps instead. Both hold the fitted predictions fixed.</p>
+        <p>After the <a href="groups.html#updates">two Rust library updates</a>, we reran all 124 fits for these two trials. Every one of the 135 saved prediction and validation files matched byte for byte. The merged group metric agreed with a direct AUC calculation after each of 84 days and 1,231 timestamps was removed in turn. The pooled gain remained positive in every case.</p>
+        <h3>How much does an hour matter?</h3>
+        <p>Near V3 gave more weight to readings taken close together and to unusual values shared by two items. It used the same Extra Trees predictions as Batch V2. We fixed the mix before comparing the models on the 15 timestamp folds.</p>
+        <p>Near V3 won all 15 comparisons. Mean AUC rose from 0.81390 to 0.82630. Even when we excluded matches less than an hour apart, the mean gain was 0.00901. Holding out whole days left the two methods tied in all ten comparisons. For a new day neither has any extra information.</p>
+        <p>Pooling the predictions gave a gain of 0.01225. The 95% interval ran from +0.00457 to +0.02080 when we resampled timestamps and from +0.00312 to +0.02213 when we resampled days. These intervals describe the predictions we saved. They cannot tell us how much we gained by trying several ideas.</p>
+        <p>We checked whether the result depended on which library built the folds. The improvement held on ten more splits made with TabRivet (+0.01402 on average) and ten made with Scikit-learn in Rust (+0.01497). The fitted estimator was the same in both checks.</p>
+        <aside><strong>First on the public leaderboard.</strong> Near V3 scored <strong>0.83063 AUC</strong> at 23:51 UTC on December 27. Among 24 teams, the next two both scored 0.81133. Our 0.01930 lead covers the public half of the test set. The private ranking is still open.</aside>
+      </section>
       <section id="bank">
         <h2>Three teams in 0.00012 AUC</h2>
         <p>At 21:59 UTC on December 27, the team right behind us had 0.92567. Our new entry scored 0.92568. Fifth place was another 0.00011 ahead.
@@ -65,6 +89,154 @@
         <aside><strong>How certain is that gain?</strong> We averaged each customer record’s held-out probabilities across repeats, then computed AUC once over all records. The gain was 0.000196. Resampling whole IDs 2,000 times gave a 95% interval from −0.000016 to +0.000418. It includes zero. This check holds the predictions fixed and leaves out uncertainty from choosing and refitting the models.</aside>
         <p>The repeats reuse the same customers. Treating all 15 scores as independent would overstate the evidence. Even after dropping any one repeat, the average improvement stayed positive. The public gain was roughly a fifth of the local mean gain.</p>
       </section>
+      <section id="sensitivity">
+        <h2>Can one customer explain the gain?</h2>
+        <p>We held the predictions fixed and removed one customer at a time. Across 6,323 omissions, Wave V2 always beat the earlier model. Its pooled AUC gain ranged from 0.000180 to 0.000213. An independent Rust calculation agreed with the <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/765">proposed library implementation</a> for every group.</p>
+        <p>Changing many customers at once gave a different picture. We drew 2,000 subsets without replacement, each with 843 customer IDs and about 2,000 rows. Wave V2 won 1,445 times, lost 550 times and tied five times. Each subset drew from the same training records. The counts describe sensitivity to the mix of customers. They cannot tell us the probability of a Kaggle win.</p>
+        <h3>When the next model missed</h3>
+        <p>Shape V3 let the effect of age vary with account activity and the number of products held. It won ten of 15 folds against Wave V2. Removing one customer at a time never erased the pooled gain. But on smaller samples of 843 customers, the new model lost 634 times in 2,000 draws and tied four times.</p>
+        <p>On Kaggle, Shape V3 scored 0.92528, down 0.00040 from Wave V2. Both versions looked promising locally. Neither improvement was large enough to rule out a reversal when many customers changed together. We kept sixth place on Wave V2.</p>
+        <p class="fine"><a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/d0b380a172d1fdaecf20478395614d1e5b28126a/reproductions#check-every-omitted-group-with-two-sorts">Run the synthetic example in Rust</a>. The reference checks tied scores and groups whose removal leaves only one class.</p>
+      </section>
+      <section id="pairs">
+        <h2>Did the gain carry over to Kaggle?</h2>
+        <p>Open a trial to compare ROC AUC on each split. A plus sign means the newer model ranked examples better. We calculate the local change on the same held-out groups for both models. The public change compares the submission with our best earlier score in that competition.</p>
+        <div class="trials">
+        <!-- Paired trials -->
+        <details class="trial">
+          <summary>
+            <span class="trial-name">Bank Churn · Wave V2</span>
+            <span>Folds won <b>11 / 15</b></span>
+            <span>Mean Δ <b>+0.000159</b></span>
+            <span>Kaggle Δ <b>+0.00003</b></span>
+          </summary>
+          <p>Pooling the held-out predictions gave a change of +0.000196. The 95% interval across 2,000 draws by customer ran from −0.000016 to +0.000418. <a href="journal.html#bank-08">See the Bank Churn results</a>.</p>
+          <table><thead><tr><th scope="col">Seed / fold</th><th scope="col">Earlier</th><th scope="col">Trial</th><th scope="col">Change</th></tr></thead><tbody>
+            <tr><th scope="row">8827/1</th><td>0.941881</td><td>0.941737</td><td>−0.000145</td></tr>
+            <tr><th scope="row">8827/2</th><td>0.939228</td><td>0.939292</td><td>+0.000063</td></tr>
+            <tr><th scope="row">8827/3</th><td>0.935960</td><td>0.935925</td><td>−0.000035</td></tr>
+            <tr><th scope="row">8827/4</th><td>0.939491</td><td>0.939646</td><td>+0.000155</td></tr>
+            <tr><th scope="row">8827/5</th><td>0.935248</td><td>0.935756</td><td>+0.000509</td></tr>
+            <tr><th scope="row">107/1</th><td>0.945662</td><td>0.945713</td><td>+0.000051</td></tr>
+            <tr><th scope="row">107/2</th><td>0.931526</td><td>0.931361</td><td>−0.000165</td></tr>
+            <tr><th scope="row">107/3</th><td>0.934881</td><td>0.935395</td><td>+0.000513</td></tr>
+            <tr><th scope="row">107/4</th><td>0.935827</td><td>0.936195</td><td>+0.000368</td></tr>
+            <tr><th scope="row">107/5</th><td>0.942505</td><td>0.942903</td><td>+0.000397</td></tr>
+            <tr><th scope="row">211/1</th><td>0.938778</td><td>0.939255</td><td>+0.000477</td></tr>
+            <tr><th scope="row">211/2</th><td>0.943051</td><td>0.943090</td><td>+0.000039</td></tr>
+            <tr><th scope="row">211/3</th><td>0.942675</td><td>0.942949</td><td>+0.000274</td></tr>
+            <tr><th scope="row">211/4</th><td>0.933410</td><td>0.933883</td><td>+0.000473</td></tr>
+            <tr><th scope="row">211/5</th><td>0.934087</td><td>0.933491</td><td>−0.000596</td></tr>
+          </tbody></table>
+        </details>
+        <details class="trial">
+          <summary>
+            <span class="trial-name">Bank Churn · Shape V3</span>
+            <span>Folds won <b>10 / 15</b></span>
+            <span>Mean Δ <b>+0.000136</b></span>
+            <span>Kaggle Δ <b>−0.00040</b></span>
+          </summary>
+          <p>Pooling the held-out predictions gave a change of +0.000124. The 95% interval across 2,000 draws by customer ran from −0.000076 to +0.000334. <a href="journal.html#bank-08">See the Bank Churn results</a>.</p>
+          <table><thead><tr><th scope="col">Seed / fold</th><th scope="col">Earlier</th><th scope="col">Trial</th><th scope="col">Change</th></tr></thead><tbody>
+            <tr><th scope="row">8827/1</th><td>0.941737</td><td>0.941624</td><td>−0.000113</td></tr>
+            <tr><th scope="row">8827/2</th><td>0.939292</td><td>0.939395</td><td>+0.000104</td></tr>
+            <tr><th scope="row">8827/3</th><td>0.935925</td><td>0.935912</td><td>−0.000012</td></tr>
+            <tr><th scope="row">8827/4</th><td>0.939646</td><td>0.939559</td><td>−0.000087</td></tr>
+            <tr><th scope="row">8827/5</th><td>0.935756</td><td>0.936282</td><td>+0.000526</td></tr>
+            <tr><th scope="row">107/1</th><td>0.945713</td><td>0.946132</td><td>+0.000418</td></tr>
+            <tr><th scope="row">107/2</th><td>0.931361</td><td>0.931497</td><td>+0.000136</td></tr>
+            <tr><th scope="row">107/3</th><td>0.935395</td><td>0.935755</td><td>+0.000360</td></tr>
+            <tr><th scope="row">107/4</th><td>0.936195</td><td>0.935937</td><td>−0.000258</td></tr>
+            <tr><th scope="row">107/5</th><td>0.942903</td><td>0.943242</td><td>+0.000339</td></tr>
+            <tr><th scope="row">211/1</th><td>0.939255</td><td>0.939677</td><td>+0.000421</td></tr>
+            <tr><th scope="row">211/2</th><td>0.943090</td><td>0.943173</td><td>+0.000083</td></tr>
+            <tr><th scope="row">211/3</th><td>0.942949</td><td>0.942888</td><td>−0.000061</td></tr>
+            <tr><th scope="row">211/4</th><td>0.933883</td><td>0.933932</td><td>+0.000049</td></tr>
+            <tr><th scope="row">211/5</th><td>0.933491</td><td>0.933627</td><td>+0.000136</td></tr>
+          </tbody></table>
+        </details>
+        <details class="trial">
+          <summary>
+            <span class="trial-name">SECOM Defects · Signal</span>
+            <span>Folds won <b>4 / 15</b></span>
+            <span>Mean Δ <b>−0.005820</b></span>
+            <span>Kaggle Δ <b>Held back</b></span>
+          </summary>
+          <p>Pooling the held-out predictions gave a change of −0.008336. The 95% interval across 2,000 draws by timestamp ran from −0.016534 to −0.000569. <a href="journal.html#secom-02">See the SECOM Defects results</a>.</p>
+          <table><thead><tr><th scope="col">Seed / fold</th><th scope="col">Earlier</th><th scope="col">Trial</th><th scope="col">Change</th></tr></thead><tbody>
+            <tr><th scope="row">42/1</th><td>0.797386</td><td>0.784816</td><td>−0.012569</td></tr>
+            <tr><th scope="row">42/2</th><td>0.752714</td><td>0.766978</td><td>+0.014264</td></tr>
+            <tr><th scope="row">42/3</th><td>0.713431</td><td>0.709973</td><td>−0.003457</td></tr>
+            <tr><th scope="row">42/4</th><td>0.843348</td><td>0.833123</td><td>−0.010225</td></tr>
+            <tr><th scope="row">42/5</th><td>0.757314</td><td>0.755851</td><td>−0.001463</td></tr>
+            <tr><th scope="row">73/1</th><td>0.713047</td><td>0.679487</td><td>−0.033560</td></tr>
+            <tr><th scope="row">73/2</th><td>0.749734</td><td>0.742553</td><td>−0.007181</td></tr>
+            <tr><th scope="row">73/3</th><td>0.795123</td><td>0.811463</td><td>+0.016340</td></tr>
+            <tr><th scope="row">73/4</th><td>0.681772</td><td>0.667130</td><td>−0.014643</td></tr>
+            <tr><th scope="row">73/5</th><td>0.858040</td><td>0.845887</td><td>−0.012153</td></tr>
+            <tr><th scope="row">101/1</th><td>0.740091</td><td>0.739081</td><td>−0.001010</td></tr>
+            <tr><th scope="row">101/2</th><td>0.770111</td><td>0.786828</td><td>+0.016717</td></tr>
+            <tr><th scope="row">101/3</th><td>0.816506</td><td>0.801816</td><td>−0.014690</td></tr>
+            <tr><th scope="row">101/4</th><td>0.738032</td><td>0.739495</td><td>+0.001463</td></tr>
+            <tr><th scope="row">101/5</th><td>0.803167</td><td>0.778029</td><td>−0.025138</td></tr>
+          </tbody></table>
+        </details>
+        <details class="trial">
+          <summary>
+            <span class="trial-name">SECOM Defects · Batch V2</span>
+            <span>Folds won <b>13 / 15</b></span>
+            <span>Mean Δ <b>+0.045244</b></span>
+            <span>Kaggle Δ <b>+0.00748</b></span>
+          </summary>
+          <p>Pooling the held-out predictions gave a change of +0.044939. The 95% interval across 2,000 draws by timestamp ran from +0.011341 to +0.079902. <a href="journal.html#secom-02">See the SECOM Defects results</a>.</p>
+          <table><thead><tr><th scope="col">Seed / fold</th><th scope="col">Earlier</th><th scope="col">Trial</th><th scope="col">Change</th></tr></thead><tbody>
+            <tr><th scope="row">42/1</th><td>0.797386</td><td>0.853193</td><td>+0.055807</td></tr>
+            <tr><th scope="row">42/2</th><td>0.752714</td><td>0.803585</td><td>+0.050871</td></tr>
+            <tr><th scope="row">42/3</th><td>0.713431</td><td>0.745213</td><td>+0.031782</td></tr>
+            <tr><th scope="row">42/4</th><td>0.843348</td><td>0.833249</td><td>−0.010098</td></tr>
+            <tr><th scope="row">42/5</th><td>0.757314</td><td>0.809840</td><td>+0.052527</td></tr>
+            <tr><th scope="row">73/1</th><td>0.713047</td><td>0.763700</td><td>+0.050654</td></tr>
+            <tr><th scope="row">73/2</th><td>0.749734</td><td>0.813830</td><td>+0.064096</td></tr>
+            <tr><th scope="row">73/3</th><td>0.795123</td><td>0.832579</td><td>+0.037456</td></tr>
+            <tr><th scope="row">73/4</th><td>0.681772</td><td>0.726584</td><td>+0.044812</td></tr>
+            <tr><th scope="row">73/5</th><td>0.858040</td><td>0.912660</td><td>+0.054621</td></tr>
+            <tr><th scope="row">101/1</th><td>0.740091</td><td>0.843474</td><td>+0.103383</td></tr>
+            <tr><th scope="row">101/2</th><td>0.770111</td><td>0.853193</td><td>+0.083082</td></tr>
+            <tr><th scope="row">101/3</th><td>0.816506</td><td>0.790064</td><td>−0.026442</td></tr>
+            <tr><th scope="row">101/4</th><td>0.738032</td><td>0.807048</td><td>+0.069016</td></tr>
+            <tr><th scope="row">101/5</th><td>0.803167</td><td>0.820261</td><td>+0.017094</td></tr>
+          </tbody></table>
+        </details>
+        <details class="trial">
+          <summary>
+            <span class="trial-name">SECOM Defects · Near V3</span>
+            <span>Folds won <b>15 / 15</b></span>
+            <span>Mean Δ <b>+0.012403</b></span>
+            <span>Kaggle Δ <b>+0.02179</b></span>
+          </summary>
+          <p>Pooling the held-out predictions gave a change of +0.012254. The 95% interval across 2,000 draws by timestamp ran from +0.004574 to +0.020795. <a href="journal.html#secom-02">See the SECOM Defects results</a>.</p>
+          <table><thead><tr><th scope="col">Seed / fold</th><th scope="col">Earlier</th><th scope="col">Trial</th><th scope="col">Change</th></tr></thead><tbody>
+            <tr><th scope="row">42/1</th><td>0.853193</td><td>0.867019</td><td>+0.013826</td></tr>
+            <tr><th scope="row">42/2</th><td>0.803585</td><td>0.817470</td><td>+0.013885</td></tr>
+            <tr><th scope="row">42/3</th><td>0.745213</td><td>0.747872</td><td>+0.002660</td></tr>
+            <tr><th scope="row">42/4</th><td>0.833249</td><td>0.852562</td><td>+0.019313</td></tr>
+            <tr><th scope="row">42/5</th><td>0.809840</td><td>0.826330</td><td>+0.016489</td></tr>
+            <tr><th scope="row">73/1</th><td>0.763700</td><td>0.784062</td><td>+0.020362</td></tr>
+            <tr><th scope="row">73/2</th><td>0.813830</td><td>0.818351</td><td>+0.004521</td></tr>
+            <tr><th scope="row">73/3</th><td>0.832579</td><td>0.834087</td><td>+0.001508</td></tr>
+            <tr><th scope="row">73/4</th><td>0.726584</td><td>0.745771</td><td>+0.019187</td></tr>
+            <tr><th scope="row">73/5</th><td>0.912660</td><td>0.918803</td><td>+0.006143</td></tr>
+            <tr><th scope="row">101/1</th><td>0.843474</td><td>0.847513</td><td>+0.004039</td></tr>
+            <tr><th scope="row">101/2</th><td>0.853193</td><td>0.865762</td><td>+0.012569</td></tr>
+            <tr><th scope="row">101/3</th><td>0.790064</td><td>0.803953</td><td>+0.013889</td></tr>
+            <tr><th scope="row">101/4</th><td>0.807048</td><td>0.822074</td><td>+0.015027</td></tr>
+            <tr><th scope="row">101/5</th><td>0.820261</td><td>0.842886</td><td>+0.022624</td></tr>
+          </tbody></table>
+        </details>
+        <!-- End paired trials -->
+        </div>
+        <p class="fine">The interval comes from resampling whole groups with replacement, keeping each pair of predictions together. A range that crosses zero includes both gains and losses. It leaves out the effects of choosing a model and refitting it. <a href="data/checks.json?v=c3e1140c7a5d">Download the paired results</a>.</p>
+      </section>
       <section id="history">
         <h2>Every new entry</h2>
         <p>Each entry is measured against our best earlier score. A positive change always means better. The rank and gap belong to our best entry when we checked the board. A missed attempt leaves that best score in place.</p>
@@ -90,15 +262,58 @@
               <div><dt>Gap to first</dt><dd>0.00270</dd></div>
             </dl>
           </article>
+          <article class="step loss" data-event="bank-08">
+            <div class="step-top">
+              <div><a href="journal.html#bank-08">Bank Churn</a> <small>ROC AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard">6 / 15 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Shape V3</span><time datetime="2026-12-27T23:24:10Z">2026-12-27 · 23:24 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.92568</dd></div>
+              <div><dt>Entry</dt><dd>0.92528</dd></div>
+              <div><dt>Change</dt><dd>-0.00040</dd></div>
+              <div><dt>First</dt><dd>0.92838</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00270</dd></div>
+            </dl>
+          </article>
+          <article class="step gain" data-event="secom-02">
+            <div class="step-top">
+              <div><a href="journal.html#secom-02">SECOM Defects</a> <small>ROC AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard">3 / 24 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Batch V2</span><time datetime="2026-12-27T23:37:51Z">2026-12-27 · 23:37 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.80136</dd></div>
+              <div><dt>Entry</dt><dd>0.80884</dd></div>
+              <div><dt>Change</dt><dd>+0.00748</dd></div>
+              <div><dt>First</dt><dd>0.81133</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00249</dd></div>
+            </dl>
+          </article>
+          <article class="step gain" data-event="secom-02">
+            <div class="step-top">
+              <div><a href="journal.html#secom-02">SECOM Defects</a> <small>ROC AUC ↑</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard">1 / 24 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Near V3</span><time datetime="2026-12-27T23:51:01Z">2026-12-27 · 23:51 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.80884</dd></div>
+              <div><dt>Entry</dt><dd>0.83063</dd></div>
+              <div><dt>Change</dt><dd>+0.02179</dd></div>
+              <div><dt>First</dt><dd>0.83063</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00000</dd></div>
+            </dl>
+          </article>
           <!-- End iteration history -->
         </div>
       </section>
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=96de6fc19864">reviewed observations</a>.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=ebe4fa914f62">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
-python3 scripts/iterations.py &gt; iterations.csv</code></pre>
+python3 scripts/iterations.py &gt; iterations.csv
+python3 scripts/paired.py &gt; paired.csv</code></pre>
         <p>For a library test, take any one pair of models and keep the groups fixed. Check how often the sign changes across folds. Compute the pooled result separately. A single mean can hide both a poor split and a meaningful change in rank.</p>
         <p><a href="blends.html">Read the first ten-event review</a> · <a href="journal.html#results">Compare all results with first place</a></p>
       </section>

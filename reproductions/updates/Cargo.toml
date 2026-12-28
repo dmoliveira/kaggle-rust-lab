@@ -1,0 +1,8 @@
+[package]
+name = "rust-lab-updates"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+tabrivet = { path = "../pinned/tr" }
+sklearn_rust = { package = "scikit-learn-in-rust", path = "../pinned/sk" }

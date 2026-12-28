@@ -314,6 +314,7 @@ class TestSurvey(unittest.TestCase):
             "assets/iterations.css",
             "assets/iterations.js",
             "data/bank.json",
+            "data/checks.json",
             "journal.html",
             "ranking.html",
             "groups.html",

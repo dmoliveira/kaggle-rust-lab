@@ -21,7 +21,7 @@ The table compares each Rust library with **first place on the same public leade
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
 | [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84711](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.00981 |
-| [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.81133](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.80136 | 0.78019 | 0.00997 |
+| [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | — | 0.11995 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
@@ -45,9 +45,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[GPU Hotspot moved from ninth to third](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10)** on December 27. Our third entry scored 0.81693 °C RMSE, a gap of 0.00945 to first. There were 17 teams at 18:21 UTC. The public board covers about 30% of test devices.
 
-**SECOM placed fourth of 23 teams** at 14:19 UTC on December 27. Extra Trees scored 0.80136 AUC, 0.00250 behind third. Adding missing-value flags helped the median-filled trees in development. The trees’ native support for missing values gave a similar result. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
+**[SECOM moved from fourth to first on the public board](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom)** among 24 teams at 23:51 UTC on December 27. Scikit-learn in Rust scored 0.80136, then 0.80884 with same-day context. Giving more weight to nearby measurements and rare readings lifted AUC to **0.83063**, ahead of second by 0.01930. This board covers about half of the test data. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
-**[Bank Churn climbed from seventh to sixth of 15](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#bank)** at 21:59 UTC on December 27. Scikit-learn in Rust gained 0.00003 AUC, reaching 0.92568. The new model won [11 of 15 matched comparisons](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#folds). Seventh was 0.00001 behind us and fifth was 0.00011 ahead. The [original sensitivity check](https://dmoliveira.github.io/kaggle-rust-lab/calibration.html#bank) shows why such margins are fragile.
+**[Both updated Rust libraries covered every class](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates)** in all 64 seeded splits of our synthetic test. Their earlier size-only methods missed a positive in at least one fold on 58 seeds. [Run the grouped split and checkpoint checks](reproductions/README.md#recheck-the-merged-libraries).
+
+**[Bank Churn climbed from seventh to sixth of 15](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#bank)** at 21:59 UTC on December 27. Scikit-learn in Rust gained 0.00003 AUC, reaching 0.92568. The new model won [11 of 15 matched comparisons](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#folds). The [next trial](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#sensitivity) won 10 of 15 folds against it, yet lost 0.00040 AUC on Kaggle.
 
 **Dal closes December 28 at 20:59:59 UTC.** Our [three Scikit-learn in Rust entries](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) scored 0.874, 0.882 and 0.884. The combined column shows the stronger of two ensembles built with that library. TabRivet stayed local. Only about 20% of the test rows determine the current public score.
 

@@ -67,6 +67,18 @@
   margin: 22px 0 0;
   font: 600 14px var(--mono);
 }
+#group-demo .class-aware {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  font: 600 15px/1.4 var(--sans, system-ui);
+}
+.class-aware input {
+  flex: 0 0 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sea);
+}
 #seed {
   width: 100%;
   display: block;

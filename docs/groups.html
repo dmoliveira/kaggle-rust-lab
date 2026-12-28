@@ -6,8 +6,8 @@
     <title>The blend won twelve folds. It lost on Kaggle. · Kaggle Rust Lab</title>
     <meta name="description" content="A fourth-place public score in SECOM, a split by day and an interactive example of the trouble with rare positives.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
-    <link rel="stylesheet" href="assets/groups.css?v=5f8a7a80f6a2">
-    <script defer src="assets/groups.js?v=81ca6c8cf9c7"></script>
+    <link rel="stylesheet" href="assets/groups.css?v=cea5c9a76e8e">
+    <script defer src="assets/groups.js?v=a5ae6ef606a6"></script>
   </head>
   <body>
     <header>
@@ -22,10 +22,10 @@
     <main class="article">
       <p class="eyebrow">Field note 03 &nbsp; / &nbsp; SECOM defects &nbsp; / &nbsp; 27 December 2026</p>
       <h1>The blend won twelve folds. It lost on Kaggle.</h1>
-      <p class="standfirst">We had a good reason to combine our models. We also had a good reason to submit them separately. Scikit-learn in Rust took fourth on the SECOM public board, ahead of the blend.</p>
+      <p class="standfirst">We had a good reason to combine our models. We also had a good reason to submit them separately. Scikit-learn in Rust took fourth on the initial SECOM public board, ahead of the blend.</p>
       <div class="jump">
         <a href="#three">Three entries</a><a href="#calendar">Holding out days</a>
-        <a href="#groups">Try a split</a><a href="#issues">Reproduce the findings</a>
+        <a href="#groups">Try a split</a><a href="#issues">Reproduce the findings</a><a href="#updates">Test the updates</a>
       </div>
       <section id="three">
         <h2>How much should we trust a fold?</h2>
@@ -105,6 +105,7 @@
             <button type="button" data-plan="sk" aria-pressed="false">Scikit-learn in Rust</button>
             <button type="button" data-plan="example" aria-pressed="false">Feasible split</button>
           </div>
+          <label class="class-aware"><input type="checkbox" id="aware"> Use the new class-aware splitter</label>
           <label for="seed">Seed <output for="seed" id="seed-label">42</output></label>
           <input type="range" id="seed" min="0" max="63" step="1" value="42">
           <div class="seed-links">
@@ -129,7 +130,7 @@
         </p>
       </section>
       <section id="issues">
-        <h2>Two changes worth making</h2>
+        <h2>What we asked the libraries to change</h2>
         <p>
           Report the number of examples of each class before the first fit. Then offer a
           split that considers both group boundaries and labels. With only four
@@ -141,8 +142,22 @@
           commands and expected counts.
           <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12">TabRivet #12</a> ·
           <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/755">Scikit-learn in Rust #755</a>.
-          The batch diagram uses only synthetic assignments from those Rust revisions.
+          Switch on the class-aware splitter in the diagram to see how the newer revisions assign the same synthetic batches.
         </p>
+      </section>
+      <section id="updates">
+        <h2>Now every fold has both classes</h2>
+        <p>We repeated the 64-seed experiment with the new group splitters in
+          <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/21">TabRivet</a> and
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/765">Scikit-learn in Rust</a>.
+          Both kept the synthetic batches intact. The number of seeds with an undefined AUC fell from 58 to zero in each library.
+          Removing the only positive in one of those five batches made the split impossible. Both libraries flagged it.
+        </p>
+        <p>Class coverage still leaves room for variation. In a second synthetic test we put 65 positives in 500 pairs of rows. The five folds each held 200 rows. Over 64 seeds, the smallest TabRivet fold by positive count had four positives and the largest had 23. Each Scikit-learn in Rust fold had 13.</p>
+        <p>SECOM tells a similar story. Across 320 validation folds grouped by timestamp, TabRivet assigned 7 to 26 defects per fold. Scikit-learn in Rust assigned 16 or 17. By calendar day the ranges were 7 to 28 and 16 to 17. The two libraries preserved the requested groups in every case.</p>
+        <aside><strong>Which metric should choose an epoch?</strong> On eight development folds grouped by timestamp, selecting a TabRivet checkpoint by validation AUC raised outer AUC from 0.71223 to 0.72190. On eight whole-day folds it fell from 0.65928 to 0.65026. The average log loss increased in both comparisons. Each pair used identical fit, validation and scoring inputs. The folds share training rows and a network architecture.</aside>
+        <p>Try the <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#recheck-the-merged-libraries">two synthetic examples</a>. They reproduce the class counts and check both checkpoint choices against a full 26-epoch training trace. The SECOM numbers here are separate aggregate observations.</p>
+        <p>Two more Scikit-learn in Rust entries <a href="iterations.html#secom">moved us to third, then first of 24 on the public board</a>. The best scored 0.83063 AUC at 23:51 UTC on December 27. Replaying the earlier pipeline on the merged library builds gave identical predictions. The improvement came from how we used measurements from the same day.</p>
       </section>
     </main>
     <footer>

@@ -93,6 +93,18 @@ test('each Rust splitter keeps batches intact and can still lose a class', () =>
   for (const bad of [-1, NaN, 64, 0.5]) assert.throws(() => counts('tr', bad));
 });
 
+test('both class-aware Rust methods cover five groups with positives for every seed', () => {
+  for (const plan of ['tr', 'sk']) {
+    for (let seed = 0; seed < 64; seed++) {
+      const folds = batchFolds(plan, seed, true);
+      assert.deepEqual(folds.map((x) => x.positive), [1, 1, 1, 1, 1]);
+      assert.ok(folds.every((x) => x.batches.length === 4));
+      assert.deepEqual(folds.flatMap((x) => x.batches).sort((a, b) => a - b),
+        Array.from({ length: 20 }, (_, i) => i));
+    }
+  }
+});
+
 test('the article displays the same ranks and AUC values as the run register', () => {
   const record = require('../docs/data/results.json').find((r) => r.id === 'secom-02');
   const entries = [...record.models, ...record.blends];

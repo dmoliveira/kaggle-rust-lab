@@ -1,6 +1,6 @@
 .article figure {border: 1px solid var(--line); border-radius: 14px}
 .article p.fine, #paired-view details {font-size: 14px; color: var(--muted); margin: 15px 0 0}
-.rail-item {display: grid; grid-template-columns: 7.1em 1fr 5em; gap: 12px; align-items: center; font-size: 15px; padding: 9px 0}
+.rail-item {display: grid; grid-template-columns: 7.1em minmax(0, 1fr) 5.65em; gap: 12px; align-items: center; font-size: 15px; padding: 9px 0}
 .rail-item i {height: 1px; background: var(--line); position: relative}
 .rail-item i::before {content: ''; position: absolute; width: 10px; height: 10px; background: currentColor; left: var(--pct); border-radius: 50%; transform: translate(-50%, -50%)}
 .rail-item b {text-align: right; font: 600 15px var(--mono)}
@@ -49,11 +49,34 @@
   .step dl {grid-template-columns: repeat(3, minmax(0,1fr))}
   .step dd {font-size: 14px}
   .step-top small {display: block; margin: 0}
-  .rail-item {font-size: 13px; gap: 8px; grid-template-columns: 6em 1fr 4.6em}
+  .rail-item {font-size: 13px; gap: 8px; grid-template-columns: 6em minmax(0, 1fr) 5.65em}
   .rail-item b {font-size: 13px}
   .cg {font-size: 12px; gap: 6px}
 }
 @media(max-width: 390px) {
   .step dl {grid-template-columns: repeat(2, minmax(0,1fr))}
   #fold-controls .choices {display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+
+.trials {border-block: 1px solid var(--line)}
+.trial + .trial {border-top: 1px solid var(--line)}
+.trial summary {display: grid; grid-template-columns: minmax(140px, 1.6fr) repeat(3, 1fr); padding: 16px 0; gap: 12px; cursor: pointer; list-style: none; align-items: center}
+.trial summary::-webkit-details-marker {display: none}
+.trial summary:hover, .trial[open] summary {background: #edf5ee}
+.trial summary span {color: var(--muted); font-size: 13px}
+.trial summary .trial-name {color: var(--sea); font-weight: 700; font-size: 16px; display: flex; gap: 9px}
+.trial-name::before {content: "+"; font-family: var(--mono); margin-left: 4px}
+.trial[open] .trial-name::before {content: "−"}
+.trial summary b {display: block; margin-top: 3px; font: 600 15px var(--mono); color: var(--ink)}
+.article .trial p {font-size: 15px; margin: 14px auto}
+.trial table {width: 100%; border-collapse: collapse; margin-bottom: 18px}
+.trial th, .trial td {font: 14px var(--mono); text-align: right; padding: 6px 5px 6px 0}
+.trial th:first-child {text-align: left}
+.trial thead th {font: 650 14px var(--sans, sans-serif); color: var(--muted); border-bottom: 1px solid var(--line)}
+.trial tbody tr:nth-child(odd) {background: var(--paper)}
+@media (max-width: 650px) {
+  .trial summary {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 4px}
+  .trial summary .trial-name {grid-column: 1 / -1}
+  .trial summary b {font-size: clamp(11px, 3.6vw, 15px)}
+  .trial th, .trial td, .trial thead th {font-size: clamp(10px, 2.95vw, 14px); padding: 6px 1px}
 }

@@ -180,3 +180,26 @@ python3 scripts/reproduce.py TR-20 SK-763
 The [streaming prototype](tr-20/README.md) preserves the ordinary TabRivet report and adds the two error components without retaining individual rows. Run `python3 scripts/check_grouped.py` to compare with an offline reference on 40,960 small streams and stress-test the numerical behavior. These nine checks use the original library as a dependency.
 
 [SK-763](panel_filter.rs) holds out two instruments and filters readings with a half-life of one tick. A global filter can bring both an unrelated instrument and a future observation into the result. The reference updates each instrument in time order and returns results in input order. These are independent examples of requested features.
+
+## Recheck the merged libraries
+
+From the repository root, run the following synthetic checks with Python 3.10 or newer and Rust. We tested Rust 1.100.1 on Apple silicon. The command fetches the exact [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/commit/381ca7832298a93414700a0492a06d7c23a561f9) and [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust/commit/28ff92be63526f7f182c7535bd929f518be1cc14) commits. Cargo builds against the [locked dependencies](updates/Cargo.lock) in a temporary directory. The script removes that directory when it finishes.
+
+```sh
+python3 scripts/verify_updates.py
+```
+
+With local Git repositories containing those commits and the Cargo packages in your cache, use `python3 scripts/verify_updates.py --offline --tr /path/to/tabrivet --sk /path/to/scikit-learn-in-rust`. The script fetches into new temporary checkouts and leaves the source repositories alone.
+
+The [grouped split check](updates/src/bin/group_replay.rs) exercises the requests in [TabRivet #12](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/12) and [Scikit-learn in Rust #755](https://github.com/dmoliveira/scikit-learn-in-rust/issues/755). For each seed from 0 to 63 it checks all training and validation counts, checks group integrity and reruns the same split. With exactly five positive-bearing groups both class-aware methods covered all five folds on all 64 seeds. The size-only methods missed a class on 58 seeds each. Both libraries reported a problem when only four groups carried positives. The runner also compares every one of the 128 class-aware assignments with the [interactive figure](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates).
+
+We then distributed 65 positives among 500 two-row groups. The example reports the minimum and maximum number of positives per 200-row validation fold. We observed 4–23 for TabRivet and 13–13 for Scikit-learn in Rust. Binary coverage ensures the scorer can run. A more even distribution can also help a comparison when few positives are available.
+
+The [checkpoint check](updates/src/bin/stop_replay.rs) follows up on [TabRivet #11](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/11). It generates independent training, validation and evaluation inputs. It resumes a training run for each of 26 epochs, saves the validation trajectory and calculates which checkpoint each policy should choose with six epochs of patience. Fresh end-to-end fits must select the same epochs and reproduce the validation metrics when reloaded. The independent test input is scored only after both choices are fixed.
+
+| Rule | Selected epoch | Validation log loss | Validation AUC | Evaluation log loss | Evaluation AUC |
+|---|---:|---:|---:|---:|---:|
+| Log loss | 25 | 0.178669 | 0.893029 | 0.179949 | 0.878853 |
+| ROC AUC | 26 | 0.178889 | 0.895433 | 0.178903 | 0.881494 |
+
+The assertion compares the selected model with the trajectory on your machine. The table is a reference from one run. Architecture and floating-point differences can change exact scores. [Read the separate SECOM results](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates).

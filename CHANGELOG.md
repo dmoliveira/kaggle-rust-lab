@@ -1,5 +1,16 @@
 # Release notes
 
+## v0.8.0 · 2026-12-28
+
+- [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom) moved from fourth to third, then first of 24 on the public board. Scikit-learn in Rust reached 0.83063 ROC AUC at 23:51 UTC on December 27. The next two teams scored 0.81133. This board covers about half the test set.
+- Compare all [75 paired results](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#pairs), including a trial we held back and a Bank Churn model that improved locally and lost on Kaggle. The [four CSVs](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.8.0) include 30 public scores and four follow-up entries.
+- [Recheck both library updates](reproductions/README.md#recheck-the-merged-libraries) with `python3 scripts/verify_updates.py`. The two class-aware splitters covered both classes across 64 seeds. The synthetic replay checks 128 assignments against the [interactive example](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates), plus the epochs selected by two TabRivet monitors.
+
+## v0.7.0 · 2026-12-27
+
+- [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#bank) moved from seventh to sixth of 15 at 21:59 UTC. Wave V2 raised public ROC AUC from 0.92565 to 0.92568. We won 11 of 15 local comparisons, though the interval for the pooled gain included zero.
+- [Download the first 27 scores, the iteration register and the 15 comparisons](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.7.0). The chart lets readers leave out any repeat to see how the estimated improvement changes.
+
 ## v0.6.0 · 2026-12-27
 
 - [Can the runner-up improve the best entry?](https://dmoliveira.github.io/kaggle-rust-lab/blends.html) Three of four submitted combinations beat both individual entries. The losing blend had won 12 of 15 validation comparisons. Try a different rule across six studies, then download the [70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv) and [26 public scores](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv).

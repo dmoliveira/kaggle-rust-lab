@@ -94,13 +94,13 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-27T14:19Z",
-    "publicLeader": 0.81133,
-    "place": 4,
-    "teams": 23,
+    "boardAt": "2026-12-27T23:51:01Z",
+    "publicLeader": 0.83063,
+    "place": 1,
+    "teams": 24,
     "precision": 5,
     "split": "Five folds repeated with seeds 42, 73 and 101. We kept equal timestamps together and balanced the positive counts. The 15 scores overlap. Their sample standard deviation describes variation across folds.",
-    "learning": "The blend beat Extra Trees in 12 of 15 folds. Kaggle reversed that order. The independent Scikit-learn in Rust entry ranked fourth at the time shown. When we held out entire days, the blend fell from 0.78061 to 0.67186 AUC.",
+    "learning": "The blend beat Extra Trees in 12 of 15 folds. Kaggle reversed that order. The original Scikit-learn in Rust entry ranked fourth. Batch V2 gained 0.00748 on Kaggle and moved us to third. Near V3 added 0.02179 and reached first of 24 on the public board. Both versions fall back to the original model on unseen days. When we held out entire days, the blend fell from 0.78061 to 0.67186 AUC.",
     "models": [
       {
         "name": "TabRivet",
@@ -196,6 +196,10 @@
       {
         "label": "Participant’s Extra Trees baseline",
         "url": "https://www.kaggle.com/competitions/secom-defect-detection-challenge/discussion/743323"
+      },
+      {
+        "label": "SECOM reached first on the public board",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom"
       }
     ],
     "foldLabels": [
@@ -214,6 +218,36 @@
       "101/3",
       "101/4",
       "101/5"
+    ],
+    "otherEntries": [
+      {
+        "name": "Scikit-learn in Rust · Batch V2",
+        "publicScore": 0.80884,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust · Near V3",
+        "publicScore": 0.83063,
+        "privateScore": null
+      }
+    ],
+    "iterations": [
+      {
+        "at": "2026-12-27T23:37:51Z",
+        "name": "Scikit-learn in Rust · Batch V2",
+        "rank": 3,
+        "teams": 24,
+        "leader": 0.81133,
+        "library": "Scikit-learn in Rust"
+      },
+      {
+        "at": "2026-12-27T23:51:01Z",
+        "name": "Scikit-learn in Rust · Near V3",
+        "rank": 1,
+        "teams": 24,
+        "leader": 0.83063,
+        "library": "Scikit-learn in Rust"
+      }
     ]
   },
   {
@@ -626,13 +660,13 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-27T21:59:59Z",
+    "boardAt": "2026-12-27T23:24:10Z",
     "publicLeader": 0.92838,
     "place": 6,
     "teams": 15,
     "precision": 5,
     "split": "Five folds grouped by customer ID, repeated with seeds 8827, 107 and 211. We reserved 8827/1 before model selection. Other folds overlap development. We excluded identifiers and names. The public leaderboard covers about 20% of the test set.",
-    "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. The initial submissions left us 0.00014 behind fifth. Wave V2 then gained 0.00003 on the public board, moving us up to sixth. The original validation scores above compare the first models. The current leader’s method is unverified.",
+    "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. The initial submissions left us 0.00014 behind fifth. Wave V2 then gained 0.00003 on the public board, moving us up to sixth. Shape V3 beat Wave V2 on ten local folds but lost 0.00040 on the public board. The original validation scores above compare the first models. The current leader’s method is unverified.",
     "models": [
       {
         "name": "TabRivet",
@@ -753,12 +787,25 @@
         "name": "Scikit-learn in Rust · Wave V2",
         "publicScore": 0.92568,
         "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust · Shape V3",
+        "publicScore": 0.92528,
+        "privateScore": null
       }
     ],
     "iterations": [
       {
         "at": "2026-12-27T21:59:59Z",
         "name": "Scikit-learn in Rust · Wave V2",
+        "rank": 6,
+        "teams": 15,
+        "leader": 0.92838,
+        "library": "Scikit-learn in Rust"
+      },
+      {
+        "at": "2026-12-27T23:24:10Z",
+        "name": "Scikit-learn in Rust · Shape V3",
         "rank": 6,
         "teams": 15,
         "leader": 0.92838,
