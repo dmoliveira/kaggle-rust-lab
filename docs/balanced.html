@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Six more right, one class gone · Kaggle Rust Lab</title>
+    <meta name="description" content="Choose a checkpoint, compare three class recalls and replay all 256 ways of drawing four groups with replacement. Two linked Rust experiments with invented data.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/balanced.css?v=f5b0c0a56e59">
+    <script defer src="assets/balanced.js?v=f0faf79f6f5d"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article balanced">
+      <p class="eyebrow">Field note 16 &nbsp; / &nbsp; Classification &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>Six more right, one class gone</h1>
+      <p class="standfirst">After another pass through the training data, the model got 102 out of 106 examples right. It had just lost all four correct predictions for the smallest class. Which version should we keep?</p>
+      <div class="jump"><a href="#train">Choose an epoch</a><a href="#resample">Draw four groups</a><a href="#practice">Apply the lesson</a><a href="#merged">Library updates</a><a href="#replay">Reproduce</a></div>
+      <section id="train">
+        <h2>Which class changed the decision?</h2>
+        <p>We trained a TabRivet classifier on 178 invented records. Each has one of four tokens and one of three labels. The validation set has 80 large-class examples, 22 middle-class examples and four small-class examples. Move the slider back to the first training pass, or epoch.</p>
+        <figure>
+          <figcaption>01 &nbsp; / &nbsp; Eight epochs on the same 106 validation records</figcaption>
+          <div id="check-controls" hidden>
+            <div class="slider-line">
+              <label for="epoch">Epoch <output id="step" for="epoch">8 of 8</output></label>
+              <input type="range" min="1" max="8" value="8" id="epoch">
+            </div>
+            <div class="options">
+              <button type="button" id="earlier">Best balanced accuracy</button>
+              <button type="button" id="later">Lowest log loss</button>
+            </div>
+          </div>
+          <div id="epoch-report" aria-live="polite" aria-atomic="true">
+            <div class="hits hit-labels"><span>Class</span><span>Correct</span><span>Share correct</span><span>Recall</span></div>
+            <div class="hits"><span>Large</span><b id="hit0">80 / 80</b><div class="rail"><i id="ink0"></i></div><b id="ratio0">100.0%</b></div>
+            <div class="hits"><span>Middle</span><b id="hit1">22 / 22</b><div class="rail"><i id="ink1"></i></div><b id="ratio1">100.0%</b></div>
+            <div class="hits"><span>Small</span><b id="hit2">0 / 4</b><div class="rail"><i id="ink2"></i></div><b id="ratio2">0.0%</b></div>
+            <div class="readings">
+              <span>Correct<b id="total">102 / 106</b></span>
+              <span>Accuracy ↑<b id="accuracy">96.2%</b></span>
+              <span>Balanced ↑<b id="balanced">66.7%</b></span>
+              <span>Log loss ↓<b id="logloss">0.139208</b></span>
+            </div>
+            <p class="verdict" id="detail">The middle class gains ten correct predictions. The smallest class loses all four. This checkpoint wins on log loss.</p>
+          </div>
+        </figure>
+        <p><strong>Accuracy</strong> gives each record one vote. The model went from 96 to 102 correct. <strong>Balanced accuracy</strong> gives each class one vote. Its three recalls went from 100%, 54.5% and 100% to 100%, 100% and 0%. The average fell from <strong>84.8% to 66.7%</strong>.</p>
+        <p><strong>Log loss</strong> measures the probabilities assigned to the correct answers. It fell every epoch, from 0.382761 to 0.139208. From epoch two onward, the number of correct answers stayed fixed. The probabilities kept changing.</p>
+        <aside>Our test deliberately creates a disagreement. At the pinned revision, the sparse classifier correctly returns the lowest-loss checkpoint. If the target is balanced accuracy, we would keep epoch one. We still need a separate test set to judge that choice.</aside>
+      </section>
+      <section id="resample">
+        <h2>How often does the choice survive a different mix of groups?</h2>
+        <p>Consider two fixed forecasts, A and B, on a separate set of 19 invented records. Four groups contain related observations. Model B gets four fewer records right but gains 11.11 percentage points in balanced accuracy. We can see how sensitive that advantage is to the groups we drew.</p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; Differences in percentage points, B minus A</figcaption>
+          <div id="draw-controls" hidden>
+            <div class="draw-panel">
+              <div class="lattice">
+                <div id="space" aria-hidden="true"></div>
+                <div class="legend">
+                  <span><i class="win"></i>194 B wins</span><span><i class="loss"></i>38 A wins</span>
+                  <span><i class="tie"></i>6 ties</span><span><i class="missing"></i>18 undefined</span>
+                </div>
+              </div>
+              <div class="pick-panel">
+                <p>Choose four groups with replacement. Repeat one group to give all of its records another vote.</p>
+                <div id="picks"></div>
+                <div class="slider-line">
+                  <label for="draw">Draw <output for="draw" id="position">28 / 256</output></label>
+                  <input id="draw" type="range" min="0" max="255" value="27">
+                </div>
+                <div class="options">
+                  <button id="restore" type="button">Original</button>
+                  <button id="loss" type="button">A wins</button>
+                  <button id="tie" type="button">Tie</button>
+                  <button id="missing" type="button">Missing class</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <table>
+              <caption>Correct predictions / records in each class</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Class 4</th><th scope="col">Class 17</th><th scope="col">Class 91</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td id="a0">10 / 12</td><td id="a1">2 / 4</td><td id="a2">1 / 3</td></tr>
+                <tr><th scope="row">B</th><td id="b0">3 / 12</td><td id="b1">3 / 4</td><td id="b2">3 / 3</td></tr>
+              </tbody>
+            </table>
+            <div class="readings gaps">
+              <span>Accuracy change<b id="accuracy-gap">−21.05 pts</b></span>
+              <span>Balanced change<b id="balanced-gap">+11.11 pts</b></span>
+            </div>
+            <p class="verdict" id="compare">19 records. Model B wins on balanced accuracy.</p>
+          </div>
+        </figure>
+        <p>There are four choices for each of four picks. We enumerated all 256 ordered draws. B wins 194, A wins 38 and six tie. In <strong>18 draws a class disappears</strong>. Sixteen contain only groups 7 and 23, leaving class 91 absent. Two more repeat group 91 or group 105 four times.</p>
+        <p>Scikit-learn in Rust’s scalar balanced accuracy averages the classes present in the true labels. Here we want to compare the <em>same three classes</em> every time. Mark the 18 incomplete comparisons undefined and show that count. Replacing their missing recalls with zero would penalize a model for examples it never saw.</p>
+        <p>These draws reuse predictions from four groups. They describe sensitivity to the observed groups. They give us no evidence about the distribution of new groups, or how training a new model would change the outcome.</p>
+      </section>
+      <section id="practice">
+        <h2>Apply the lesson before opening the leaderboard</h2>
+        <p>In <a href="https://www.kaggle.com/competitions/name-that-llm/overview/evaluation">Name That LLM</a>, each of 18 models matters equally and test prompts differ from training prompts. We keep answers to one prompt together. Within each split we learn the vocabulary on training rows, select a checkpoint inside training, then measure recall for each authoring model.</p>
+        <p>When comparing two classifiers, draw whole prompts and use identical draws for both. Recalculate the correct count and total for each class after every draw. Averaging scores calculated separately for each prompt can give a different answer because the prompts can have different class counts.</p>
+        <p>Both examples above use invented inputs. The <a href="selection.html">earlier selection experiment</a> shows why repeated attempts on the same validation records make the winning result look better than it is.</p>
+      </section>
+      <section id="merged">
+        <h2>Two earlier requests, checked after merge</h2>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/49">TabRivet can now report which vocabulary limit failed</a>. We pushed two columns past the count limit, the byte limit and then both together. Each report identified the feature and row without printing the offending category. Explicit hashing let all three fits pass the vocabulary check. The trade-off is that different keys can share a bucket.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/793">Scikit-learn in Rust can prepare a table for repeated AUC comparisons</a>. The old scan and the new table matched literal row replication on 768 draws, including six undefined outcomes. At 129 groups the preparation declined the request and the scan still ran.</p>
+        <figure>
+          <figcaption>03 &nbsp; / &nbsp; Elapsed milliseconds including setup ↓</figcaption>
+          <table class="speed">
+            <thead><tr><th scope="col">Rows</th><th scope="col">Groups</th><th scope="col">Draws</th><th scope="col">Scan</th><th scope="col">Table</th></tr></thead>
+            <tbody>
+              <tr><td>1,000</td><td>32</td><td>1</td><td><b>0.0634</b></td><td>0.0914</td></tr>
+              <tr><td>50,000</td><td>16</td><td>500</td><td>310.808</td><td><b>6.440</b></td></tr>
+              <tr><td>50,000</td><td>128</td><td>50</td><td>31.222</td><td><b>16.943</b></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Medians of eight pairs per case in a release build on Apple silicon. We alternated the order and checked matching answers. Other work was running. The 500-draw scans ranged from 196 to 535 ms, so treat these measurements as one machine’s experience.</p>
+        </figure>
+        <p>Our private development replay used 559,752 earlier Employee Attrition predictions per model. Both methods agreed on all 4,000 draws across 25 job roles. The AUC gain of 0.000192 still fell short of the 0.000350 minimum we chose before training. We kept the previous entry.</p>
+      </section>
+      <section id="replay">
+        <h2>Reproduce both experiments</h2>
+        <p>Run these commands from a <a href="https://github.com/dmoliveira/kaggle-rust-lab">lab checkout</a> with Python, Git and Rust. Each command prepares pinned dependencies in a temporary directory. All inputs are generated locally.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example balanced
+python3 scripts/verify_extensions.py --example budgets</code></pre>
+        <p>Inspect the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/balanced.rs">checkpoint and group checks</a> and the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/budgets.rs">vocabulary and AUC checks</a>. The checkpoint example trains eight prefixes with the same seed and checks that their histories match. The grouped comparison checks every draw against a direct copy of the selected rows.</p>
+      </section>
+    </main>
+    <footer><a href="selection.html">← How much can luck add?</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a></footer>
+  </body>
+</html>

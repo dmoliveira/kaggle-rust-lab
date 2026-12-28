@@ -404,3 +404,29 @@ python3 scripts/verify_extensions.py --example auc_draws
 **When is a second score ordering worth caching by group?** The [paired AUC example](previews/auc_draws.rs) compares the library with a small table of signed pair counts. For every positive in group *g*, count two points for each lower-scoring negative in group *h* and one for a tie. Subtract the second model’s count. A bootstrap draw multiplies that cell by the number of times *g* and *h* were drawn. This includes the diagonal, where the multiplier is the square of one count. Divide the sum by twice the number of positive-negative pairs in that draw. A missing class makes the statistic undefined.
 
 The program compares all 256 ordered draws of four unequal groups with literal row repetition, then swaps the models and compares identical predictions. All 768 outcomes match, including six undefined cases. A second check alternates the two implementations on the same larger inputs for seven runs. A single draw can favor a scan. Hundreds of draws on a small number of groups can repay the extra work. The table grows quadratically in the number of groups. This example deliberately caps that number at 32 and retains the library as the reference.
+
+### Recheck the merged APIs
+
+Run the [joint check](previews/budgets.rs) to see how the libraries handle the same cases after [TabRivet #49](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/49) and [Scikit-learn in Rust #793](https://github.com/dmoliveira/scikit-learn-in-rust/pull/793) landed.
+
+```sh
+python3 scripts/verify_extensions.py --example budgets
+```
+
+The runner checks out TabRivet `83467c786a2490e30fd6f35fe66de83fc1ca0352` and Scikit-learn in Rust `b7e77cb6bc7521194b57f31aff57b34146f6be3a`. Pass `--tr`, `--sk` and `--offline` as above to use local repositories. The earlier commands keep their original commits.
+
+* **Vocabulary.** A four-byte character pushes a pair of categorical columns over the distinct-level limit, the byte limit or both. Check the last accepted counts, the attempted counts, the failing feature and the row. The error must omit the raw value. Hashing one column explicitly permits all three inputs. Compare bucket occupancy with the number of keys to assess collisions. Evaluate prediction quality on held-out folds.
+* **Paired AUC.** Compare the sorted scan and `prepare_draws()` with independent row duplication for all 768 cases, then match three seeded reports of 4,000 draws each. At 129 groups preparation must fail and the original scan must still work. Three timing cases alternate execution order over eight pairs. Each timed path starts from raw scores and includes setup. The program checks answers and prints timings without asserting that one path always wins.
+
+### Choose a checkpoint and resample whole groups
+
+Run the [two multiclass checks](previews/balanced.rs) on the same pinned revisions as the [merged API checks](#recheck-the-merged-apis).
+
+```sh
+python3 scripts/verify_extensions.py --example balanced
+```
+
+1. Give TabRivet 178 training rows and 106 validation rows. Train for eight epochs, then rerun each prefix with the same seed. Every prefix has a lower validation loss than the previous one on this fixture. This lets us recover each epoch’s predictions from the saved best model. Scikit-learn in Rust checks ordinary accuracy and the mean of the three recalls. The first epoch gets all four rare cases right. The second misses all four and fixes ten more common cases. Log loss picks epoch eight while balanced accuracy peaks at epoch one.
+2. Start over with 19 invented observations in four groups. Compare B with A on the same draws. Class totals vary by group, so add up the correct counts and support for each class before dividing. The program checks a table of signed counts against literal row replication for all 256 ordered draws. B wins 194 times, ties six and loses 38. In 18 draws at least one class disappears. We report those as undefined because our question gives the same three classes equal weight every time.
+
+[Try both experiments in your browser](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html). The inputs illustrate two measurement choices. They give no estimate of how a model would perform on a competition.

@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stderr
 from io import StringIO
+import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -134,7 +135,7 @@ class ExtensionTests(unittest.TestCase):
             self.assertFalse(run.call_args.kwargs["cwd"].exists())
 
     def test_counts_and_vocabularies(self):
-        for name in ("auc_draws", "vocabulary"):
+        for name in ("auc_draws", "vocabulary", "budgets", "balanced"):
             with self.subTest(name=name), patch.object(runner, "prepare") as fetch, \
                     patch.object(runner.subprocess, "run") as run:
                 with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
@@ -143,20 +144,39 @@ class ExtensionTests(unittest.TestCase):
 
                 def inspect_build(cmd, *, cwd, **kwargs):
                     self.assertEqual(cmd[cmd.index("--bin") + 1], name)
-                    self.assertEqual("--" in cmd, name == "vocabulary")
-                    if name == "vocabulary":
+                    self.assertEqual("--" in cmd, name in {"vocabulary", "budgets"})
+                    if name in {"vocabulary", "budgets"}:
                         self.assertEqual(Path(cmd[-1]), cwd.parent / "invented")
                         self.assertFalse(Path(cmd[-1]).exists())
                     self.assertEqual((cwd / f"src/bin/{name}.rs").read_bytes(),
                                      (runner.EXAMPLES / f"previews/{name}.rs").read_bytes())
-                    original = (runner.EXAMPLES / "updates/Cargo.lock").read_bytes()
-                    self.assertEqual((cwd / "Cargo.lock").read_bytes(), runner.paired_lock(original))
+                    lock = (cwd / "Cargo.lock").read_bytes()
+                    if name in {"budgets", "balanced"}:
+                        self.assertEqual(hashlib.sha256(lock).hexdigest(),
+                                         "c3a346aab77e93b139899b0f6a3ed29d7d10b4917bdd3139587f681915807082")
+                        self.assertIn(b' "same-file",', lock)
+                        self.assertIn("../sk793", (cwd / "Cargo.toml").read_text())
+                        self.assertIn("../tr49", (cwd / "Cargo.toml").read_text())
+                    else:
+                        original = (runner.EXAMPLES / "updates/Cargo.lock").read_bytes()
+                        self.assertEqual(lock, runner.paired_lock(original))
 
                 run.side_effect = inspect_build
                 runner.main(["--example", name, "--offline", "--tr", ".", "--sk", "."])
-                self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(runner.PAIRED.values()))
+                revisions = runner.BUDGETS if name in {"budgets", "balanced"} else runner.PAIRED
+                self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(revisions.values()))
+                for pin in revisions.values():
+                    self.assertRegex(pin, r"^[0-9a-f]{40}$")
+                    self.assertIn(pin, (runner.EXAMPLES / "README.md").read_text())
                 self.assertEqual(run.call_count, 1)
                 self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
+    def test_different_generations_cannot_share_build(self):
+        with patch.object(runner, "prepare") as fetch:
+            for other in ("paired", "vocabulary", "auc_draws", "coverage"):
+                with self.subTest(other=other), self.assertRaises(ValueError):
+                    runner.assemble(Path("."), ["budgets", other], {})
+            fetch.assert_not_called()
 
     def test_failed_build_cleans_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run", side_effect=RuntimeError) as run:

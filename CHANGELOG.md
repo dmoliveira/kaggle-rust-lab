@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.12.0 · 2026-12-28
+
+- [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#houses) improved from 0.11995 to 0.11892 RMSLE. The new entry won 14 of 15 matched folds and two of three individual sale years. Select a year to see how the conclusion changes.
+- [Three candidates stayed local](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#decisions). The [release](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.12.0) preserves all 36 public scores and includes the 15 housing folds, the three time splits and a Rust check for repeated splits.
+- [Two synthetic examples](https://github.com/dmoliveira/kaggle-rust-lab/tree/v0.12.0/reproductions/previews) demonstrate the vocabulary limit and a faster way to recalculate paired AUC across repeated group draws.
+
 ## v0.11.0 · 2026-12-28
 
 - [How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html) Pick the best of 20 independent coin-flip models on 20 examples. Its expected score is 70.58% on those examples and 50% on fresh ones. Change either count to see the effect of selecting a winner. These figures describe the exercise only.

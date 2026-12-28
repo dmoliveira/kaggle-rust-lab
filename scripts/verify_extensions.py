@@ -32,6 +32,11 @@ PAIRED = {
     "tr36": "f3b935cced54ee7ef3310489aa2f2976b2930cec",
     "sk779": "8162334f46245269e4bcce182212d7e5704d5306",
 }
+BUDGETS = {
+    "tr49": "83467c786a2490e30fd6f35fe66de83fc1ca0352",
+    "sk793": "b7e77cb6bc7521194b57f31aff57b34146f6be3a",
+}
+BALANCED_EXAMPLES = ("budgets", "balanced")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
     "scikit": "tr27",
@@ -62,6 +67,8 @@ def assemble(root, programs, sources, *, merged=False):
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
     elif len(programs) == 1 and programs[0] in PAIRED_EXAMPLES and not merged:
         revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
+    elif len(programs) == 1 and programs[0] in BALANCED_EXAMPLES and not merged:
+        revisions, sk, mappings = BUDGETS, "sk793", {programs[0]: "tr49"}
     elif set(programs) <= set(EXPERIMENTS):
         revisions = MERGED if merged else REVISIONS
         sk = "skMerged" if merged else "sk773"
@@ -84,8 +91,13 @@ def assemble(root, programs, sources, *, merged=False):
         dest.mkdir(parents=True)
         contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
-        lock = (template / "Cargo.lock").read_bytes()
-        (app / "Cargo.lock").write_bytes(paired_lock(lock) if key == "tr36" else lock)
+        if key == "tr49":
+            lock = (EXAMPLES / "previews" / "budgets.lock").read_bytes()
+        else:
+            lock = (template / "Cargo.lock").read_bytes()
+            if key == "tr36":
+                lock = paired_lock(lock)
+        (app / "Cargo.lock").write_bytes(lock)
         for name in programs:
             if mappings[name] != key:
                 continue
@@ -102,10 +114,10 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *BALANCED_EXAMPLES, *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example in {"crossfit", *PAIRED_EXAMPLES}:
+    if args.merged and args.example in {"crossfit", *BALANCED_EXAMPLES, *PAIRED_EXAMPLES}:
         p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")
@@ -118,7 +130,7 @@ def main(argv=None):
             cmd = ["cargo", "run", "--release", "--locked", "-j", "2", "--bin", name]
             if args.offline:
                 cmd.append("--offline")
-            if name in {"tabrivet", "crossfit", "vocabulary"}:
+            if name in {"tabrivet", "crossfit", "vocabulary", "budgets"}:
                 cmd.extend(["--", str(root / "invented")])
             subprocess.run(cmd, cwd=paths[name], check=True, env=env)
 

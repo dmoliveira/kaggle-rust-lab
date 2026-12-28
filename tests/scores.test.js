@@ -786,3 +786,63 @@ test('a candidate wins whenever its sign pattern is one bit away or closer', () 
     assert.equal(trio.hits[i], expected);
   }
 });
+
+const balancedStudy = require('../docs/assets/balanced.js');
+
+test('sparse checkpoint replay distinguishes accuracy, log loss and mean recall', () => {
+  const {checkpoint} = balancedStudy;
+  const records = Array.from({length:8},(_,i)=>checkpoint(i+1));
+  assert.deepEqual(records[0].hits, [80,12,4]);
+  assert.deepEqual(records[7].hits, [80,22,0]);
+  assert.equal(records[0].accuracy, 96/106);
+  assert.equal(records[7].accuracy, 102/106);
+  assert.equal(records[7].balanced, 2/3);
+  assert.equal(records[0].balanced.toFixed(6),'0.848485');
+  assert.deepEqual(records.map(r=>r.loss),[0.382761,0.265483,0.215363,0.186998,0.169119,0.156219,0.146551,0.139208]);
+  for(let i=1;i<8;i++) {
+    assert.ok(records[i-1].loss>records[i].loss);
+    assert.ok(records[0].balanced>records[i].balanced);
+  }
+  for(const invalid of [0,9,1.5,NaN,'2']) assert.throws(()=>checkpoint(invalid),RangeError);
+});
+
+test('each grouped draw uses one denominator per fixed label and literal row copies', () => {
+  const {pairedDraw,decodeDraw} = balancedStudy;
+  // Literal data, independent of the grouped sufficient statistics in the page.
+  const groups = [
+    [[4,4,4],[4,4,4],[4,4,17],[4,4,17],[4,4,17],[4,4,17],[17,4,17]],
+    [[4,4,17],[4,4,17],[4,17,17],[17,17,17],[17,17,4]],
+    [[4,4,4],[4,4,17],[4,17,17],[91,4,91]],
+    [[17,4,17],[91,91,91],[91,4,91]],
+  ];
+  const original=pairedDraw(decodeDraw(27));
+  assert.equal(original.accuracy,-4/19);
+  assert.equal(original.balanced,1/9);
+  const counts={win:0,tie:0,loss:0,missing:0};
+  const seen=new Set();
+  for(let i=0;i<256;i++){
+    const sequence=decodeDraw(i);
+    seen.add(sequence.join(''));
+    const rows=sequence.flatMap(g=>groups[g]);
+    const result=pairedDraw(sequence);
+    const delta=([y,a,b])=>Number(y===b)-Number(y===a);
+    const sum=items=>items.reduce((s,r)=>s+delta(r),0);
+    assert.equal(result.n,rows.length);
+    assert.equal(result.accuracy,sum(rows)/rows.length);
+    const split=[4,17,91].map(c=>rows.filter(([y])=>c===y));
+    assert.deepEqual(result.totals,split.map(v=>v.length));
+    if(split.some(g=>!g.length)) {
+      assert.equal(result.balanced,null);
+      assert.equal(result.state,'missing');
+    } else {
+      const diff=split.reduce((s,g)=>s+sum(g)/g.length,0)/3;
+      assert.ok(Math.abs(result.balanced-diff)<1e-14);
+      assert.equal(result.state,Math.abs(diff)<1e-14?'tie':diff>0?'win':'loss');
+    }
+    counts[result.state]++;
+  }
+  assert.equal(seen.size,256);
+  assert.deepEqual(counts,{win:194,tie:6,loss:38,missing:18});
+  for(const v of [-1,256,1.5,NaN]) assert.throws(()=>decodeDraw(v),RangeError);
+  for(const v of [[],null,[0,1,2,4],[0,0,0,-1],[1,2,3.1,3]]) assert.throws(()=>pairedDraw(v),RangeError);
+});
