@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How much can luck add to a score? · Kaggle Rust Lab</title>
+    <meta name="description" content="Try 25 coin-flip models on 40 cases. See why choosing the highest score can look like skill, then test a paired regression result one item at a time.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/selection.css?v=0fe7a33f02d2">
+    <script defer src="assets/selection.js?v=cddbdbf4c1e0"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article selection">
+      <p class="eyebrow">Field note 15 &nbsp; / &nbsp; Overfitting &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>How much can luck add to a score?</h1>
+      <p class="standfirst">Give 25 models the same 40 binary questions. Each model guesses by flipping a fair coin. The best score averages <strong>65.4%</strong>. On fresh questions we still expect <strong>50%</strong>.</p>
+      <div class="jump"><a href="#trials-demo">Try more models</a><a href="#one">Remove an item</a><a href="#decision">Make a decision</a><a href="#math">Check the math</a></div>
+      <section id="trials-demo">
+        <h2>What changes when we keep looking?</h2>
+        <p>Give each model its own independent guesses and keep the highest accuracy on a shared sample. Try one model, then 100. Make every model repeat the first forecast to see why the number of distinct guesses matters.</p>
+        <figure id="curve">
+          <figcaption>01 &nbsp; / &nbsp; Best score on the same cases</figcaption>
+          <div id="try-control" hidden>
+            <div class="inputs">
+              <label for="trials">Attempts <output id="count" for="trials">25</output>
+                <input type="range" id="trials" min="1" max="100" value="25">
+              </label>
+              <label for="cases">Cases per attempt
+                <select id="cases"><option>20</option><option selected>40</option><option>100</option><option>200</option></select>
+              </label>
+            </div>
+            <div class="modes">
+              <label><input type="checkbox" id="copies"> Repeat identical guesses</label>
+              <button type="button" id="restore">Reset</button>
+            </div>
+            <div class="key"><span>Best on reused cases</span><span>Expected on new cases</span></div>
+            <svg id="chart" role="img" aria-label="Expected accuracy of the selected forecast over one to 100 attempts"></svg>
+            <p class="axis">Attempts</p>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <div class="stats">
+              <span>Expected best<b id="selected">65.4%</b></span>
+              <span>Expected fresh<b>50.0%</b></span>
+              <span>Apparent gain<b id="optimism">15.4 points</b></span>
+            </div>
+            <p>The chance of seeing at least 70% accuracy (<span id="nneeded">28 of 40</span> correct) is <strong id="probability">18.8%</strong>.</p>
+            <p id="chance-info">The score rises because you are reporting the best of 25 random attempts.</p>
+          </div>
+        </figure>
+        <p>With one guesser on 40 cases, the chance of reaching 70% is only 0.83%. With 100 independent guessers, it reaches 56.5%. Selecting a high score introduces bias even if nobody has access to individual answers.</p>
+        <aside><strong>What this can tell us.</strong> These numbers describe independent coin flips. Real models often share training data, features and mistakes. This calculation illustrates the direction of selection bias. It cannot estimate the bias of a real leaderboard.</aside>
+      </section>
+      <section id="one">
+        <h2>Would the result survive one missing item?</h2>
+        <p>Suppose we already chose a candidate. It lowers both mean absolute error (MAE) and root mean squared error (RMSE) on ten readings from four items. One item has only a single reading. Its old absolute error was six units, and the new one is two.</p>
+        <figure id="sensitivity">
+          <figcaption>02 &nbsp; / &nbsp; Paired comparison on fixed predictions</figcaption>
+          <div id="item-control" hidden>
+            <label>Hold out an item
+              <select id="excluded"><option value="0">Use all four</option><option value="2">Remove 2</option><option value="17">Remove 17</option><option value="42000">Remove 42000</option><option value="97">Remove 97</option></select>
+            </label>
+          </div>
+          <table>
+            <caption>Absolute errors for each reading, in the same order for both models</caption>
+            <thead><tr><th>Item</th><th>Incumbent</th><th>Candidate</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr data-item="2"><th>2</th><td>6</td><td>2</td><td class="status">Included</td></tr>
+              <tr data-item="17"><th>17</th><td>1, 1, 1</td><td>2, 2, 2</td><td class="status">Included</td></tr>
+              <tr data-item="42000"><th>42000</th><td>2, 3</td><td>1.5, 2</td><td class="status">Included</td></tr>
+              <tr data-item="97"><th>97</th><td>1, 1, 1, 1</td><td>0, 0, 0, 3</td><td class="status">Included</td></tr>
+            </tbody>
+          </table>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <div class="stats pair"><span>MAE reduction<b id="mae">+0.350</b></span><span>RMSE reduction<b id="rmse">+0.599</b></span></div>
+            <p id="verdict">On 10 readings, the candidate lowers both errors.</p>
+          </div>
+        </figure>
+        <p>Removing item 2 reverses both gains. That is a reason to see more independent items. Deleting a difficult observation from the final comparison just because it changes the answer would bias the result again.</p>
+        <h3>Make both scores travel together</h3>
+        <p>Now pick four items at random with replacement. If item 97 appears twice, include its four readings twice for both models. Score the full draw, then count how often the two errors improve together.</p>
+        <div class="matrix">
+          <table>
+            <caption>All 256 ordered draws of four items</caption>
+            <thead><tr><th scope="col">MAE ↓ &nbsp; RMSE →</th><th scope="col">Worse</th><th scope="col">Tie</th><th scope="col">Better</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Worse</th><td>33</td><td>0</td><td>28</td></tr>
+              <tr><th scope="row">Tie</th><td>4</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Better</th><td>29</td><td>0</td><td class="joint"><b>162</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>MAE improves in 191 draws. RMSE improves in 190. Only <strong>162 of 256</strong> improve both. We keep the forecasts fixed throughout. This exercise measures sensitivity to four items and misses variation from model fitting and selection.</p>
+      </section>
+      <section id="decision">
+        <h2>Before spending a submission</h2>
+        <ol>
+          <li><strong>Define what must generalize.</strong> Use new people, machines or time periods when those are the units the model will face. Keep their related records together.</li>
+          <li><strong>Select one candidate on development data.</strong> Write down the metric, minimum useful gain, split identities and failure rule. Preserve the alternatives that lost.</li>
+          <li><strong>Refit the entire pipeline.</strong> This includes encoders, early stopping and <a href="nested.html#native">features produced by another model</a>. Score the reference and challenger on the same untouched cases.</li>
+          <li><strong>Stop when the evidence fails.</strong> Reusing the same confirmation sample to choose the next candidate turns it into development data. If the public score disappoints, log the miss and investigate on new evidence.</li>
+        </ol>
+        <p>In our <a href="iterations.html#bank">Bank Churn study</a>, one follow-up won ten matched comparisons out of fifteen and still lost on the public board. Shared observations made those comparisons dependent. A count of wins alone could not settle the question.</p>
+      </section>
+      <section id="math">
+        <h2>Check the math</h2>
+        <p>For a single guesser on <i>n</i> cases, the number correct follows a binomial distribution with probability one half. Let <i>p</i> be its probability of at least <i>k</i> correct. With <i>m</i> independent guessers the chance that all fall short is (1 − <i>p</i>)<sup><i>m</i></sup>.</p>
+        <p>Subtract this from one for each threshold <i>k</i> from 1 through <i>n</i>. Add those probabilities and divide by <i>n</i> to get the expected maximum accuracy. For identical forecasts use <i>m</i> = 1. The results above use the exact distribution with floating-point arithmetic.</p>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/paired_regression.rs">Rust reference</a> compares grouped totals with a direct reconstruction of every draw. The <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/776">library request</a> includes the expected results and the commands to check them.</p>
+      </section>
+    </main>
+    <footer><a href="nested.html">← Could the model see the answer?</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

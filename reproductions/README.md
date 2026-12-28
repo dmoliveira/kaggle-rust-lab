@@ -314,3 +314,38 @@ These are snapshots of the proposed implementations. The tested source trees for
 | [SK #768](https://github.com/dmoliveira/scikit-learn-in-rust/issues/768) | Compare grouped AUC differences to direct pair counting for all 62 two-class labelings of six rows and all 27 draws. | All 1,674 draws agreed, including undefined single-class draws. |
 | [SK #769](https://github.com/dmoliveira/scikit-learn-in-rust/issues/769) | Score one-neighbor predictions with each class ordering. Hold out readings, then whole items. | Source AUC fell from 1 to 0 with either ordering. |
 | [SK #770](https://github.com/dmoliveira/scikit-learn-in-rust/issues/770) | Rotate three sites, four reference masks per site. | The same six positions were scored in all twelve cases. |
+
+## Change the hidden labels and rerun both libraries
+
+Run `python3 scripts/verify_extensions.py --example crossfit`. This [synthetic example](previews/crossfit.rs) uses [TabRivet #33](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/33) at `589dc15be8312909f39e3f751826f246d4492400` and [Scikit-learn in Rust #775](https://github.com/dmoliveira/scikit-learn-in-rust/pull/775) at `85c6de7da7fe2351bf449a6364030f04fe6334f9`. These two revisions supply the fold APIs. To work offline, add the local repository arguments described above.
+
+We interleave two to five readings from each of 19 objects. TabRivet plans four outer folds and three inner folds per outer training set. It fits on each inner training set and fits again on the whole outer training set. Four separate objects supply the fixed validation file. Scikit-learn in Rust receives the very same inner folds in reverse row order. A probe returns the training mean unless it recognizes an object, in which case it returns a sentinel. A Ridge regressor combines that feature with TabRivet’s predictions. This probe makes mistakes in group handling visible.
+
+For each fold, add 40 to every outer test label and run both stages again. We expect the following results.
+
+| Check | Observed result |
+|---|---|
+| Each source row gets an outer prediction exactly once | 65 of 65 |
+| Outer predictions that change after the intervention | 0 of 65 |
+| Training rows whose nested inputs change | 0 of 195 |
+| Training rows whose deliberately unsafe mean changes | 195 of 195 |
+| Group conflicts rejected before the first base fit | 32 of 32 |
+
+Each row occurs in three outer training sets. The 195 comparisons are repeated uses of 65 readings. The unsafe mean excludes an object’s own readings but includes the outer test objects. The serial and bounded classification and regression probes also agree. This checks the tested paths for label flow. It does not rule out a different leak in feature preparation or dependence on the public leaderboard.
+
+## Check two proposed modules with plain Rust
+
+Run these checks in a fresh directory from the repository root. They use no third-party crates or competition data.
+
+```sh
+work=$(mktemp -d)
+for example in ordinal paired_regression
+do
+  rustc --edition 2024 -D warnings --test "reproductions/checks/$example.rs" -o "$work/$example"
+  "$work/$example" --nocapture --test-threads=1
+done
+```
+
+**[TabRivet #34](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/34)** · The [ordinal decoder example](checks/ordinal.rs) uses four possible values of 0, 1, 3 and 7. If the predicted chances of exceeding the first three are 0.9, 0.2 and 0.8, subtracting consecutive forecasts gives a negative probability of −0.6 for the value 3. Pooling the last two forecasts with weights 2 and 4 makes both 0.6. The expected value stays 4.5. Equal weights give 3.9. The example checks 1,875 inputs against exhaustive pooling on three scales.
+
+**[Scikit-learn in Rust #776](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776)** · The [paired regression example](checks/paired_regression.rs) uses ten readings from four items. One model lowers average absolute error by 0.35 and root mean squared error by 0.598665. Removing the smallest item reverses both signs. Across 256 ordered draws of four items with replacement, both errors improve together in 162. The example checks every draw by physically repeating the corresponding readings.

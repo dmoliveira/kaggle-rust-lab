@@ -711,3 +711,50 @@ test('altering outer labels moves global second-stage inputs while inner feature
   }
   for (const v of [11, -11, 3.1, NaN]) assert.throws(() => traceLabels(v));
 });
+
+const {bestOf, compareErrors, countOutcomes} = require('../docs/assets/selection.js');
+
+test('best-of accuracy matches every combination of two three-question forecasts', () => {
+  const ones = n => n.toString(2).split('').filter(v => v === '1').length;
+  const max = [];
+  for (let a=0; a<8; ++a) for (let b=0; b<8; ++b) max.push(Math.max(ones(a), ones(b)));
+  const s=bestOf(3,2,60);
+  assert.equal(s.cutoff,2);
+  assert.ok(Math.abs(s.expected-max.reduce((a,b) => a+b, 0) / 192)<1e-14);
+  assert.ok(Math.abs(s.chance-max.filter(v => v>=2).length / 64)<1e-14);
+  assert.equal(s.fresh,0.5);
+});
+
+test('selection inflates the reused score while expected fresh accuracy stays fixed', () => {
+  for(const n of [20,40,100,200]) {
+    let a=bestOf(n,1);
+    assert.ok(Math.abs(a.expected-0.5)<1e-13);
+    for(let m=2; m<=100; m++) {
+      const b=bestOf(n,m);
+      assert.ok(b.expected>=a.expected && b.expected<0.8);
+      assert.ok(b.chance>=a.chance && b.chance<=1);
+      assert.equal(b.fresh,0.5);
+      a=b;
+    }
+  }
+  assert.equal((100*bestOf(40,25).expected).toFixed(1),'65.4');
+  assert.equal((100*bestOf(40,25).chance).toFixed(1),'18.8');
+  assert.equal((100*bestOf(40,100).chance).toFixed(1),'56.5');
+  assert.equal((100*bestOf(40,1).chance).toFixed(2),'0.83');
+  assert.ok(bestOf(200,1,100).chance>0);
+  for (const v of [[0,2],[10,0],[Infinity,1],[2,NaN],[3.2,2],[201,1],[2,101],[4,1,0]]) {
+    assert.throws(()=>bestOf(...v), RangeError);
+  }
+});
+
+test('paired regression outcomes agree with the independent Rust enumeration', () => {
+  assert.deepEqual(countOutcomes(),[[33,0,28],[4,0,0],[29,0,162]]);
+  const old=compareErrors([2,17,42000,97]), removed=compareErrors([17,42000,97]);
+  assert.equal(old.readings,10);
+  assert.equal(removed.readings,9);
+  assert.ok(Math.abs(old.mae-0.35)<1e-14 && Math.abs(old.rmse-0.5986649602734775)<1e-14);
+  assert.ok(Math.abs(removed.mae+1/18)<1e-14 && Math.abs(removed.rmse+0.24933909981856517)<1e-14);
+  assert.deepEqual(compareErrors([97,2,97]),compareErrors([2,97,97]));
+  assert.equal(compareErrors([97,97,97,97]).readings,16);
+  for(const draw of [[],[1],[97,97,97,97,97],null])assert.throws(()=>compareErrors(draw), RangeError);
+});

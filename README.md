@@ -49,6 +49,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[SECOM moved from fourth to first on the public board](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom)** among 24 teams at 23:51 UTC on December 27. Scikit-learn in Rust scored 0.80136, then 0.80884 with same-day context. Giving more weight to nearby measurements and rare readings lifted AUC to **0.83063**, ahead of second by 0.01930. This board covers about half of the test data. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 
+**[We changed all the held-out labels](https://dmoliveira.github.io/kaggle-rust-lab/nested.html#native)** in a synthetic test of both Rust libraries. All 65 predictions held steady. An unsafe feature changed on all 195 training occasions. [Rerun the test](reproductions/README.md#change-the-hidden-labels-and-rerun-both-libraries).
+
 **[Nine new library checks](reproductions/README.md#test-the-nine-library-additions)** cover balanced folds, masked outcomes and seven other additions. On synthetic data, TabRivet placed 13 positives in each of 320 holdouts. Scikit-learn in Rust matched direct pair counting on all 1,674 bootstrap draws. Run the pinned examples with `python3 scripts/verify_extensions.py`.
 
 **[Both updated Rust libraries covered every class](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates)** in all 64 seeded splits of our synthetic test. Their earlier size-only methods missed a positive in at least one fold on 58 seeds. [Run the grouped split and checkpoint checks](reproductions/README.md#recheck-the-merged-libraries). We could assign 13 positives per fold, yet the counts ranged from four to 23 across the 64 seeds. [See the balancing proposal for TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/23).
@@ -106,6 +108,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Could the model see the answer?](https://dmoliveira.github.io/kaggle-rust-lab/nested.html)** · Change two hidden labels. Watch the training features move. Then rebuild the features inside the split. Run [the Rust checks](reproductions/updates/src/bin/nested_replay.rs) behind [Scikit-learn in Rust #774](https://github.com/dmoliveira/scikit-learn-in-rust/issues/774) and [TabRivet #31](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/31).
 
+**[How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html)** · On 40 questions the best of 25 coin-flip models averages 65.4%. Try identical guesses, then check whether a regression win survives the loss of a single item.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |
@@ -130,6 +134,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 | A large common offset changes a two-row Ridge slope from 1/2 to 1/3 in a single batch. | [Scikit-learn in Rust #762](https://github.com/dmoliveira/scikit-learn-in-rust/issues/762) |
 | Two sets of measurements have the same RMSE, MAE and R². Only one has a fixed bias for each instrument. | [TabRivet #20](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/20) |
 | A valid panel split still allows a global moving average to carry a future reading into the past. | [Scikit-learn in Rust #763](https://github.com/dmoliveira/scikit-learn-in-rust/issues/763) |
+
+Two [standalone Rust checks](reproductions/README.md#check-two-proposed-modules-with-plain-rust) accompany the requests for [valid ordered probabilities](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/34) and [paired regression errors](https://github.com/dmoliveira/scikit-learn-in-rust/issues/776). Both use invented measurements.
 
 ## 🧪 Reproduce a comparison
 

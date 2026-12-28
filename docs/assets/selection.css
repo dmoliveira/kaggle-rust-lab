@@ -1,0 +1,70 @@
+.selection figure,
+.selection .matrix { border: 1px solid var(--line); border-radius: 15px; }
+.selection label { display: block; font-size: 15px; font-weight: 650; min-width: 0; }
+.selection .inputs { display: grid; gap: 22px; grid-template-columns: minmax(0, 1.9fr) minmax(155px, 1fr); }
+.selection #count { float: right; font: 700 17px var(--mono); color: var(--rust); }
+.selection input { accent-color: var(--sea); }
+.selection input[type=range] { display: block; width: 100%; margin: 6px 0 0; padding: 0; cursor: ew-resize; }
+.selection input[type=checkbox] { width: 18px; height: 18px; min-height: 0; margin: 0; }
+.selection select { display: block; margin: 6px 0 0; width: 100%; }
+.selection .modes, .selection .modes label, .selection .key {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; cursor: pointer;
+}
+.selection .modes { justify-content: space-between; margin: 13px 0 20px; cursor: initial; }
+.selection .modes label { padding-block: 7px; }
+.selection button { font-size: 14px; }
+.selection :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.selection .key { font-size: 14px; font-weight: 650; column-gap: 22px; cursor: initial; }
+.selection .key span::before {
+  content: ""; display: inline-block; width: 23px; margin: 0 7px 4px 0; border-top: 3px solid var(--rust);
+}
+.selection .key span + span::before { border-top: 3px dashed var(--sea); }
+.selection svg { width: 100%; height: 226px; display: block; margin-top: 11px; }
+.selection svg text { font: 12px var(--mono); fill: var(--muted); }
+.selection .gridline { stroke: var(--line); }
+.selection .fill-area { fill: #fae6cd; }
+.selection .best-line { stroke: var(--rust); stroke-width: 3; fill: none; }
+.selection .fresh-line { stroke: var(--sea); stroke-width: 3; stroke-dasharray: 7 4; }
+.selection .cursor-line { stroke: var(--ink); stroke-dasharray: 3 3; }
+.selection .marker { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.selection .axis { text-align: center; font-size: 13px; color: var(--muted); }
+.selection .readout { border-block-start: 1px solid var(--line); }
+.selection .readout p { margin: 8px 0 0; font-size: 16px; }
+.selection .stats { display: grid; grid-template-columns: 1fr 1fr 1.2fr; margin-block: 14px; gap: 12px; }
+.selection .stats span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.selection .stats b { display: block; color: var(--sea); font: 700 clamp(19px, 3vw, 25px)/1.5 var(--mono); }
+.selection #selected, .selection #optimism, .selection .stats .down { color: var(--rust); }
+.selection .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.selection #item-control label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.selection #item-control select { width: fit-content; margin: 0; }
+.selection table { width: 100%; border-collapse: collapse; margin-block: 0 20px; }
+.selection caption { color: var(--muted); padding: 17px 0 10px; font-size: 15px; text-align: left; }
+.selection th, .selection td { padding: 10px 6px; font-size: 15px; text-align: left; border-block-start: 1px solid var(--line); }
+.selection th[scope=row], .selection td { font-family: var(--mono); }
+.selection tbody th { color: var(--sea); font-size: 14px; }
+.selection td.status { font-family: inherit; color: var(--muted); }
+.selection .excluded { background: #fae6cd; }
+.selection .excluded td:not(.status) { text-decoration: line-through; }
+.selection .excluded .status { color: var(--rust); font-weight: 650; }
+.selection .matrix { background: var(--paper); padding-inline: 20px; margin-block: 15px; }
+.selection .matrix td, .selection .matrix thead th:not(:first-child) { text-align: center; }
+.selection .matrix :is(th,td):first-child { width: 39%; font-family: inherit; }
+.selection .joint { background: var(--sea); color: white; border-radius: 5px; }
+@media (max-width: 620px) {
+  .selection .inputs { grid-template-columns: 1fr; gap: 7px; }
+  .selection .stats:not(.pair) { grid-template-columns: 1fr 1fr; }
+  .selection .stats:not(.pair) span:last-child { grid-column: 1 / -1; }
+  .selection th, .selection td, .selection tbody th { font-size: 13px; padding: 8px 3px; }
+  .selection .matrix { padding-inline: 10px; }
+}
+@media (max-width: 430px) {
+  .selection #sensitivity [data-item] { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; padding: 9px 7px; border-top: 1px solid var(--line); }
+  .selection #sensitivity thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .selection #sensitivity tbody { display: block; }
+  .selection #sensitivity :is(th,td) { padding: 0; border: 0; }
+  .selection #sensitivity td:nth-child(2)::before { content: "Incumbent"; }
+  .selection #sensitivity td:nth-child(3)::before { content: "Candidate"; }
+  .selection #sensitivity td:not(.status)::before { display: block; color: var(--muted); font: 12px/1.7 system-ui; }
+  .selection #sensitivity th::before { content: "Item "; }
+  .selection #sensitivity .status { grid-area: 1 / 2; text-align: right; }
+}

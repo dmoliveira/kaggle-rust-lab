@@ -78,6 +78,27 @@ class ExtensionTests(unittest.TestCase):
                 runner.assemble(Path("."), ["unknown"], {})
             fetch.assert_not_called()
 
+    def test_crossfit_has_both_fold_apis_and_temporary_output(self):
+        with patch.object(runner, "prepare") as fetch, patch.object(runner.subprocess, "run") as run:
+            runner.main(["--example", "crossfit"])
+            self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(runner.NESTING.values()))
+            for commit in runner.NESTING.values():
+                self.assertRegex(commit, r"^[0-9a-f]{40}$")
+                self.assertIn(commit, (runner.EXAMPLES / "README.md").read_text())
+            cmd = run.call_args.args[0]
+            self.assertEqual(cmd[cmd.index("--bin") + 1], "crossfit")
+            self.assertEqual(cmd[-2], "--")
+            self.assertEqual(Path(cmd[-1]).parent, run.call_args.kwargs["cwd"].parent)
+            self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
+    def test_reject_mixed_nesting_pins_before_fetch(self):
+        with patch.object(runner, "prepare") as fetch, redirect_stderr(StringIO()):
+            with self.assertRaises(SystemExit):
+                runner.main(["--example", "crossfit", "--merged"])
+            with self.assertRaises(ValueError):
+                runner.assemble(Path("."), ["crossfit", "coverage"], {})
+            fetch.assert_not_called()
+
     def test_failed_build_cleans_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run", side_effect=RuntimeError) as run:
             with self.assertRaises(RuntimeError):

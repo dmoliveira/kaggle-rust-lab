@@ -23,7 +23,7 @@
       <p class="eyebrow">Field note 14 &nbsp; / &nbsp; Model selection &nbsp; / &nbsp; 28 December 2026</p>
       <h1>Could the model see the answer?</h1>
       <p class="standfirst">Change two answers we promised to keep hidden. If a training feature changes, we have found a leak. This can happen even when every prediction came from a model that never saw the row it predicted.</p>
-      <div class="jump"><a href="#twins">Repeated objects</a><a href="#outer">Trace a label</a><a href="#practice">Our checks</a><a href="#rust">Repeat in Rust</a></div>
+      <div class="jump"><a href="#twins">Repeated objects</a><a href="#outer">Trace a label</a><a href="#practice">Our checks</a><a href="#native">Test both libraries</a><a href="#rust">Repeat in Rust</a></div>
       <section id="twins">
         <h2>How zero error can fool us</h2>
         <p>A stack uses one model’s predictions as features for another model. For the second model’s training set we usually make <strong>out-of-fold predictions</strong>. We hold out some rows, fit on the rest and predict the held-out rows. We repeat until every row has a prediction.</p>
@@ -96,13 +96,23 @@
         </ul>
         <p>See the difference in the <a href="iterations.html#bank">Bank Churn comparison</a>, where ten local wins preceded a public loss, and the <a href="iterations.html#dal">Dal review</a>, where one table did much of the work.</p>
       </section>
+      <section id="native">
+        <h2>Can we change every hidden label?</h2>
+        <p>We gave 19 imaginary objects two to five readings each. With each object held out in turn as part of one of four folds, we added 40 to all the hidden answers in that fold. We then retrained the pipeline from the beginning.</p>
+        <p>TabRivet assigned the objects to folds and generated predictions within each training set. Scikit-learn in Rust used the same folds, with the row order reversed. A final Ridge model learned from both sets of predictions.</p>
+        <p><strong>All 65 held-out forecasts stayed the same.</strong> The second model also received the same inputs on all 195 training occasions. Each reading appeared in three outer training sets.</p>
+        <p>As a check, we computed a mean that excluded an object’s own readings but included the outer test objects. It changed on all 195 occasions. This is why we trace which labels contributed to a feature, even when that feature excludes its own row.</p>
+        <p>The test also introduced conflicting group assignments. Both the serial and parallel training paths rejected every one of the 32 conflicts before fitting a base model. Passing this test covers one way answers can leak. It gives no guarantee about generalization.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example crossfit</code></pre>
+        <p>Read the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#change-the-hidden-labels-and-rerun-both-libraries">reproduction steps and tested revisions</a>.</p>
+      </section>
       <section id="rust">
         <h2>Repeat both examples in Rust</h2>
         <p>From a lab checkout with Git, Python 3.10 or newer and Rust, run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/69927cb68322d6f1eea86a6f677592ac21a373b3/reproductions/updates/src/bin/nested_replay.rs">synthetic checks</a>.</p>
         <pre><code>python3 scripts/verify_updates.py --example nested_replay</code></pre>
-        <p>The first check captures the actual training matrix passed to a second regressor in Scikit-learn in Rust. The second uses TabRivet’s group planner and a mean we can verify by hand. Follow the proposals for <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/774">group-aware stacking</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/31">nested fold planning</a>.</p>
+        <p>The first check captures the actual training matrix passed to a second regressor in Scikit-learn in Rust. The second uses TabRivet’s group planner and a mean we can verify by hand. See the original requests for <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/774">group-aware stacking</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/31">nested fold planning</a>.</p>
       </section>
     </main>
-    <footer><a href="support.html">← When a class gets no votes</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+    <footer><a href="support.html">← When a class gets no votes</a> · <a href="journal.html#results">All results</a> · <a href="selection.html">How much can luck add? →</a></footer>
   </body>
 </html>
