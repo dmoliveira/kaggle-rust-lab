@@ -430,3 +430,19 @@ python3 scripts/verify_extensions.py --example balanced
 2. Start over with 19 invented observations in four groups. Compare B with A on the same draws. Class totals vary by group, so add up the correct counts and support for each class before dividing. The program checks a table of signed counts against literal row replication for all 256 ordered draws. B wins 194 times, ties six and loses 38. In 18 draws at least one class disappears. We report those as undefined because our question gives the same three classes equal weight every time.
 
 [Try both experiments in your browser](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html). The inputs illustrate two measurement choices. They give no estimate of how a model would perform on a competition.
+
+### Compare average precision across stores
+
+The [four-store exercise](https://dmoliveira.github.io/kaggle-rust-lab/precision.html) uses twelve invented requests. North, East and South have one shortage each. West has none. The score is non-interpolated average precision (AP) over the full ranking. Use the same pinned revisions and lockfile as the balanced accuracy exercise above.
+
+```sh
+python3 scripts/verify_extensions.py --example precision_draws
+python3 scripts/precision.py forecasts > forecasts.csv
+python3 scripts/precision.py draws > draws.csv
+```
+
+1. Sort each store separately. Over the three stores with shortages, mean AP is 1 for A and 5/6 for B. Now rank all 12 items. A gets 38/105 and B gets 29/36. Count tied scores together. The two East items at 80 give B one new shortage at precision 2/3.
+2. Draw four stores with replacement. Include each selected store’s three rows once per appearance. Use the same picks for both models. The [Rust example](previews/precision_draws.rs) checks a single sort per model against TabRivet on repeated rows and Scikit-learn in Rust on both repeated and weighted rows. The [Python export](../scripts/precision.py) uses exact fractions and labels each ordered draw.
+3. Expect 230 wins, six ties, 19 losses for B and one unsupported draw. On four copies of West the scalar Rust APIs report zero (Scikit-learn in Rust) and an absent value (TabRivet). Exclude that draw before counting wins. Positive-only inputs give AP of one. These figures describe fixed predictions on invented data.
+
+Use `--offline --sk /path/to/scikit-checkout --tr /path/to/tabrivet-checkout` with locally available commits and a populated Cargo cache. The two CSV exports need only Python’s standard library.

@@ -36,7 +36,7 @@ BUDGETS = {
     "tr49": "83467c786a2490e30fd6f35fe66de83fc1ca0352",
     "sk793": "b7e77cb6bc7521194b57f31aff57b34146f6be3a",
 }
-BALANCED_EXAMPLES = ("budgets", "balanced")
+RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
     "scikit": "tr27",
@@ -67,7 +67,7 @@ def assemble(root, programs, sources, *, merged=False):
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
     elif len(programs) == 1 and programs[0] in PAIRED_EXAMPLES and not merged:
         revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
-    elif len(programs) == 1 and programs[0] in BALANCED_EXAMPLES and not merged:
+    elif len(programs) == 1 and programs[0] in RECENT_EXAMPLES and not merged:
         revisions, sk, mappings = BUDGETS, "sk793", {programs[0]: "tr49"}
     elif set(programs) <= set(EXPERIMENTS):
         revisions = MERGED if merged else REVISIONS
@@ -114,10 +114,10 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *BALANCED_EXAMPLES, *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example in {"crossfit", *BALANCED_EXAMPLES, *PAIRED_EXAMPLES}:
+    if args.merged and args.example in {"crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES}:
         p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")

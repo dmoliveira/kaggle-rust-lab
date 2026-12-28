@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Who gets the last delivery? · Kaggle Rust Lab</title>
+    <meta name="description" content="Rank 12 invented stockout predictions. See why pooled average precision and store-level averages can pick different models. Check every draw with two Rust libraries.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/precision.css?v=b97b9d48f48d">
+    <script defer src="assets/precision.js?v=3544b3e13899"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article precision">
+      <p class="eyebrow">Field note 17 &nbsp; / &nbsp; Ranking &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>Who gets the last delivery?</h1>
+      <p class="standfirst">A warehouse can send three items to four stores. Model A finds the most urgent item in every store that needs one. Its top three picks across the network catch just one of the three shortages. How did that happen?</p>
+      <div class="jump"><a href="#queue">Compare queues</a><a href="#ties">Resolve a tie</a><a href="#repeat">Repeat stores</a><a href="#replay">Run the checks</a></div>
+      <section id="queue">
+        <h2>One truck changes the question</h2>
+        <p>Each store submitted three requests. North, East and South each have one impending stockout. West has none. The scores below are invented. Higher scores put an item closer to the front of the queue.</p>
+        <figure>
+          <figcaption>01 &nbsp; / &nbsp; Two rankings of the same 12 items</figcaption>
+          <div class="toolbar" id="views" hidden>
+            <button id="pooled" type="button" aria-pressed="true">One shared queue</button>
+            <button id="separate" type="button" aria-pressed="false">By store</button>
+          </div>
+          <div class="key"><span><i class="flag">◆</i> Shortage</span><span><i>○</i> In stock</span><span>Letters identify stores</span></div>
+          <div id="queues" aria-live="polite" aria-atomic="true">
+            <p>Model A ranks the three shortages 2nd, 7th and 10th. Model B puts all three in its first four positions.</p>
+          </div>
+          <div class="footnote" id="reading">Averaging over the three stores with shortages gives A 1.0000 and B 0.8333. Pooling all requests gives A 0.3619 and B 0.8056.</div>
+        </figure>
+        <p>West’s highest score from A is 95. South’s shortage gets a 30. Sorting separately keeps those two items apart. Sorting across stores puts every West request ahead of the South shortage. An excellent ranking inside a store tells us little about the relative sizes of scores across stores.</p>
+        <aside><strong>Decide how the list will be used.</strong> If stores each get their own delivery budget, check results inside each store. If they share a truck, score one combined ranking. For a fixed capacity of three, also report how many shortages the top three would catch.</aside>
+      </section>
+      <section id="ties">
+        <h2>A tied score counts once</h2>
+        <p>At each distinct score, include every item at or above it. Precision is the fraction of those items that are shortages. Average precision (AP) gives that precision one vote per <em>new</em> shortage at the threshold. Divide the sum by the number of shortages.</p>
+        <div class="sumgrid">
+          <div><strong>Model A</strong><span>1/2 &nbsp; + &nbsp; 2/7 &nbsp; + &nbsp; 3/10</span><b>÷ 3 &nbsp; = &nbsp; 0.3619</b></div>
+          <div><strong>Model B</strong><span>1/1 &nbsp; + &nbsp; 2/3 &nbsp; + &nbsp; 3/4</span><b>÷ 3 &nbsp; = &nbsp; 0.8056</b></div>
+        </div>
+        <p>Two East items share B’s score of 80. Only one is urgent. At that threshold B has selected three items, two of them urgent. Their precision is <strong>2/3</strong>. Giving the urgent one first place within the tie would give B credit for a distinction it never made.</p>
+        <details>
+          <summary>Try it. Could we remove West because it has no shortages?</summary>
+          <p>West contributes no recall steps, but its requests still occupy three places in A’s queue. Removing West increases A’s pooled AP to (1 + 2/4 + 3/7) ÷ 3, or 0.6429. Keep those requests in a shared ranking.</p>
+        </details>
+      </section>
+      <section id="repeat">
+        <h2>What if we saw a different mix of stores?</h2>
+        <p>Draw four stores with replacement. Take all three requests for each pick, including repeats. Both models see the same requests. Each draw produces two fresh rankings.</p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; All 256 equally likely ordered draws</figcaption>
+          <div class="stack" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="key outcomes"><span>B wins <b>230</b></span><span>Ties <b>6</b></span><span>A wins <b>19</b></span><span>No positives <b>1</b></span></div>
+          <div id="chooser" hidden>
+            <div id="choices"></div>
+            <div class="toolbar">
+              <button id="reset" type="button">One of each</button>
+              <button id="east" type="button">Only East</button>
+              <button id="west" type="button">Only West</button>
+            </div>
+            <div id="report" aria-live="polite" aria-atomic="true">
+              <div class="outputs"><span>AP for A<b id="ap-a"></b></span><span>AP for B<b id="ap-b"></b></span><span>B minus A<b id="change"></b></span></div>
+              <p id="outcome"></p>
+            </div>
+          </div>
+          <noscript>Four copies of East give A 1.0000 and B 0.5000. Four copies of West leave both models without a single shortage to find.</noscript>
+        </figure>
+        <p>Only West repeated four times leaves us with no positive cases. We count that draw separately. B wins 230 of 255 supported draws (90.2%). That measures sensitivity to the store mix with these fixed scores. It does not estimate the probability of winning a competition.</p>
+      </section>
+      <section id="replay">
+        <h2>How we checked both Rust libraries</h2>
+        <p>Scikit-learn in Rust can weight each item by the number of times its store appears. For TabRivet’s classification report we repeat each row that many times. An independent calculation sorts each model’s scores once and updates the counts at tied thresholds for each draw.</p>
+        <p>All three methods agree on the supported draws. With no positives, Scikit-learn in Rust returns zero and TabRivet reports no value. The example checks both conventions before excluding that draw. All-positive draws have a defined AP of one.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example precision_draws
+python3 scripts/precision.py forecasts &gt; forecasts.csv
+python3 scripts/precision.py draws &gt; draws.csv</code></pre>
+        <p>Read the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/precision_draws.rs">Rust example</a> or check the arithmetic with <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/precision.py">exact fractions in Python</a>. The browser calculates each selection directly from the 12 invented items.</p>
+      </section>
+    </main>
+    <footer><a href="balanced.html">← Six more right, one class gone</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a></footer>
+  </body>
+</html>
