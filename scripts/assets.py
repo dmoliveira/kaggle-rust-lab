@@ -8,9 +8,10 @@ import re
 from pathlib import Path
 
 if __package__:
-    from . import blend_summary, iteration_summary, paired
+    from . import blend_summary, housing, iteration_summary, paired
 else:
     import blend_summary
+    import housing
     import iteration_summary
     import paired
 
@@ -59,6 +60,7 @@ def stamp(text):
     text = blend_summary.replace(text, DOCS / "data/results.json")
     text = iteration_summary.replace(text, DOCS / "data/results.json")
     text = paired.replace(text, DOCS / "data")
+    text = housing.replace(text, DOCS / "data/housing.json")
     if START in text or END in text:
         if (
             text.count(START) != 1

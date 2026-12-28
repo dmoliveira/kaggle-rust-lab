@@ -6,8 +6,9 @@
     <title>What moved us up? · Kaggle Rust Lab</title>
     <meta name="description" content="Follow public scores from ten Kaggle competitions. Explore how the groups we held out affected our SECOM and Bank Churn results.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
-    <link rel="stylesheet" href="assets/iterations.css?v=30c465dbbf96">
+    <link rel="stylesheet" href="assets/iterations.css?v=ff37acf4ec13">
     <script defer src="assets/iterations.js?v=8b255514d2eb"></script>
+    <script defer src="assets/housing.js?v=4333596e9bfc"></script>
   </head>
   <body>
     <header>
@@ -22,7 +23,7 @@
       <p class="eyebrow">Competition diary &nbsp; / &nbsp; Round two</p>
       <h1>What moved us up?</h1>
       <p class="standfirst">SECOM climbed from fourth to first on the public leaderboard. Bank Churn went from seventh to sixth. To understand why, we looked at which observations were available when each model made a prediction.</p>
-      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#thermal">From third to second</a><a href="#dal">The two-table check</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#thermal">From third to second</a><a href="#dal">The two-table check</a><a href="#houses">Price by year</a><a href="#decisions">Three decisions</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
       <section id="secom">
         <h2>What if the training set already covers that day?</h2>
         <p>In <a href="journal.html#secom-02">SECOM</a>, the Extra Trees model from Scikit-learn in Rust scored 0.80136 AUC on Kaggle. Only 0.00250 separated us from third place. We tested two changes against that same model.</p>
@@ -111,6 +112,32 @@
         <p>Focus F kept D’s detector and changed how we ranked generators. Only two tables were available for our last attribution check. One accounted for most of the apparent gain. F scored <strong>0.872</strong> on Kaggle, 0.013 below D.</p>
         <p>On review, we found a gap in the validation design. The model often had to rank sources for which it had no examples in that table. Repeating a split on the same two tables gave us more measurements of those tables. It gave us no more independent tables. We cannot tell from the public score alone which cases were responsible. <a href="support.html">Try the same six queries with different reference labels →</a></p>
         <aside><strong>One submission left unused.</strong> A third candidate lost on four of five development folds. We kept it out. Only about a fifth of test rows determine the <a href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">public score</a>. We would learn little from fitting another change to that feedback.</aside>
+      </section>
+      <section id="houses">
+        <h2>Would we have used the new price in 2010?</h2>
+        <p>The first <a href="prices.html">House Prices blend</a> lost on the split we had reserved. We left it out. Our next attempt asked whether two homes with similar features could still have different prices because of where they stood.</p>
+        <p>We kept 55% of the earlier Scikit-learn in Rust forecast and 10% of the TabRivet forecast on the log scale. A grouped ridge model supplied 25%. It estimated a neighborhood effect while limiting the influence of large errors. For the last 10%, TabRivet estimated the chance of exceeding each of seven price adjustments learned from training homes. We fixed the weights before comparing the results.</p>
+        <p>The new forecast reduced error in <strong>14 of 15 folds</strong>. All three repetitions improved. We averaged the three held-out log estimates for each of 1,460 homes and scored each home once. RMSLE fell from 0.116011 to 0.114841. Resampling whole neighborhoods 4,000 times gave a 95% range for the reduction of 0.000252 to 0.002220. This measures variation in those saved estimates. We had used these training labels in earlier experiments.</p>
+        <h3>What happens when the sale year changes?</h3>
+        <p>We trained on earlier sales for each year below. A positive number means less error. Select just 2010, then add the two earlier years. The total weights every sale equally by combining squared log errors before taking the square root.</p>
+        <!-- Housing comparison -->
+        <fieldset id="sale-years">
+          <legend>Which years count?</legend>
+          <label><input type="checkbox" checked value="2008" data-homes="304" data-before="0.1266274387" data-after="0.1233971466"><b>2008</b><span>304 sales</span><span>0.126627 → 0.123397</span><b>+0.003230</b></label>
+          <label><input type="checkbox" checked value="2009" data-homes="338" data-before="0.1262126778" data-after="0.1247449937"><b>2009</b><span>338 sales</span><span>0.126213 → 0.124745</span><b>+0.001468</b></label>
+          <label><input type="checkbox" checked value="2010" data-homes="175" data-before="0.1034934609" data-after="0.1045617897"><b>2010</b><span>175 sales</span><span>0.103493 → 0.104562</span><b>−0.001068</b></label>
+        </fieldset>
+        <p class="sale-result"><output id="sale-result" aria-live="polite">All 817 sales · 0.121864 → 0.120190 RMSLE</output></p>
+        <!-- End housing comparison -->
+        <p>Two years improved. The 175 sales in 2010 went the other way. The model met the rule we had set in advance, with lower pooled error, lower mean absolute log error and improvements in two of three years. A later market can still reverse that decision.</p>
+        <aside><strong>One new entry.</strong> We reproduced all 1,459 test forecasts and submitted once. Our Kaggle score fell from 0.11995 to <strong>0.11892</strong>, placing us 473rd of 4,171 at 04:21 UTC on December 28. The <a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard">rolling board</a> shows multiple zeros. The gap to <a href="https://chen-feiyang.github.io/posts/hpart/">Feiyang Chen’s documented 0.10616</a> is 0.01276. The scores alone cannot tell us which part of the four-way prediction helped.</aside>
+        <p class="fine">Run <code>python3 scripts/housing.py</code> for all 18 comparisons. The <a href="data/housing.json?v=ab339973cee0">aggregate record</a> contains fold errors, sale counts and the interval. Averages across the three repetitions do not recover the error of their consensus.</p>
+      </section>
+      <section id="decisions">
+        <h2>Why three entries stayed local</h2>
+        <p><strong>Spaceship Titanic.</strong> The candidate won eight of 15 folds and lost all three complete repetitions. Giving each passenger one vote, it fixed 61 mistakes and made 79 new ones. Correct decisions fell from 7,122 to 7,104. Only 260 of 4,000 resamples of whole travel parties favored the new prediction.</p>
+        <p><strong>Employee Attrition.</strong> A change improved ROC AUC from 0.836107 to 0.836299 on 559,752 development rows. The gain of 0.000192 fell short of the 0.000350 set before testing. We left the reserved fifth out of this comparison.</p>
+        <p><strong>Strela.</strong> Five proposals failed the development checks. We kept our previous public best of 0.19702 and left the confirmation data unused.</p>
       </section>
       <section id="pairs">
         <h2>Did the gain carry over to Kaggle?</h2>
@@ -414,13 +441,27 @@
               <div><dt>Gap to first</dt><dd>0.106</dd></div>
             </dl>
           </article>
+          <article class="step gain" data-event="house-04">
+            <div class="step-top">
+              <div><a href="journal.html#house-04">House Prices</a> <small>RMSLE ↓</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard">473 / 4,171 ↗</a>
+            </div>
+            <p class="step-meta"><span>Combined · Group and ordinal V2</span><time datetime="2026-12-28T04:21:14Z">2026-12-28 · 04:21 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.11995</dd></div>
+              <div><dt>Entry</dt><dd>0.11892</dd></div>
+              <div><dt>Change</dt><dd>+0.00103</dd></div>
+              <div><dt>First</dt><dd>0.00000</dd></div>
+              <div><dt>Gap to first</dt><dd>0.11892</dd></div>
+            </dl>
+          </article>
           <!-- End iteration history -->
         </div>
       </section>
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=6c42da53b45a">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=c2b0bc60ba9a">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

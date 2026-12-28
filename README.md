@@ -23,7 +23,7 @@ The table compares each Rust library with **first place on the same public leade
 | [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84711](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.00981 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
-| [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | — | 0.11995 |
+| [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.991](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.885 | 0.884 | 0.106 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | 0.91976 | 0.08024 |
@@ -40,6 +40,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
+
+**[House Prices improved in 14 of 15 folds](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#houses)** and in two of the next three sale years. One new entry reached **0.11892 RMSLE**, 473rd of 4,171 at 04:21 UTC on December 28. [Select 2010](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#sale-years) to see where the gain reversed. [Three more experiments](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#decisions) stayed local.
 
 **[Schedule Delay listed us first of nine](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board)** at 17:37 UTC on December 27. Scikit-learn in Rust and the second team both displayed 1.29003 minutes RMSE. TabRivet scored 1.29265. The public board covers 30% of the trips. [Try all five time windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html) or [move the origin in a two-row Ridge example](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#ridge-precision).
 
@@ -88,7 +90,7 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[How can a backwards forecast earn a perfect score?](https://dmoliveira.github.io/kaggle-rust-lab/scale.html)** · Change the units to reproduce a numerical failure. Then compare forecasts that miss by the same amount in opposite directions.
 
-**[When is 30.62 closer than 54?](https://dmoliveira.github.io/kaggle-rust-lab/prices.html)** · Our best House Prices score was 0.11995, a gap of 0.01379 to [Feiyang Chen’s self-reported 0.10616](https://chen-feiyang.github.io/posts/hpart/). Several teams tie at 0.00000 on the rolling leaderboard. The write-up gives us a separate reference with a documented method.
+**[When is 30.62 closer than 54?](https://dmoliveira.github.io/kaggle-rust-lab/prices.html)** · The [latest combined forecast](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#houses) reduced our House Prices score from 0.11995 to 0.11892. That leaves a gap of 0.01276 to [Feiyang Chen’s self-reported 0.10616](https://chen-feiyang.github.io/posts/hpart/). Several teams tie at 0.00000 on the rolling leaderboard. The write-up gives us a separate reference with a documented method.
 
 **[Who gets a vote in validation?](https://dmoliveira.github.io/kaggle-rust-lab/splits.html)** · Keeping travel parties together changed the order of the top two entries on one five-fold repeat. The Spaceship Titanic blend changed 52 test decisions for a net gain of four correct predictions.
 
@@ -148,6 +150,7 @@ The explorer uses static HTML, CSS and JavaScript. Python 3.10+ and Node.js suff
 ```sh
 python3 -m unittest discover -s tests
 python3 scripts/public_scores.py
+python3 scripts/housing.py
 python3 scripts/iterations.py
 node --check docs/assets/board.js
 node --check docs/assets/results.js

@@ -1,0 +1,143 @@
+{
+  "folds": [
+    {
+      "seed": 42,
+      "fold": 1,
+      "homes": 292,
+      "prior": 0.1058726412,
+      "combined": 0.1036035653
+    },
+    {
+      "seed": 42,
+      "fold": 2,
+      "homes": 292,
+      "prior": 0.1414540305,
+      "combined": 0.1384055194
+    },
+    {
+      "seed": 42,
+      "fold": 3,
+      "homes": 292,
+      "prior": 0.1137206504,
+      "combined": 0.1106782927
+    },
+    {
+      "seed": 42,
+      "fold": 4,
+      "homes": 292,
+      "prior": 0.108219515,
+      "combined": 0.1077708255
+    },
+    {
+      "seed": 42,
+      "fold": 5,
+      "homes": 292,
+      "prior": 0.1112281336,
+      "combined": 0.1107701568
+    },
+    {
+      "seed": 73,
+      "fold": 1,
+      "homes": 292,
+      "prior": 0.1310424757,
+      "combined": 0.1293425414
+    },
+    {
+      "seed": 73,
+      "fold": 2,
+      "homes": 292,
+      "prior": 0.1074172877,
+      "combined": 0.1050782001
+    },
+    {
+      "seed": 73,
+      "fold": 3,
+      "homes": 292,
+      "prior": 0.1303659366,
+      "combined": 0.1290650188
+    },
+    {
+      "seed": 73,
+      "fold": 4,
+      "homes": 292,
+      "prior": 0.1132667142,
+      "combined": 0.1121481999
+    },
+    {
+      "seed": 73,
+      "fold": 5,
+      "homes": 292,
+      "prior": 0.1030922519,
+      "combined": 0.1018250857
+    },
+    {
+      "seed": 101,
+      "fold": 1,
+      "homes": 292,
+      "prior": 0.1152764742,
+      "combined": 0.1139213131
+    },
+    {
+      "seed": 101,
+      "fold": 2,
+      "homes": 292,
+      "prior": 0.1148505309,
+      "combined": 0.1145281436
+    },
+    {
+      "seed": 101,
+      "fold": 3,
+      "homes": 292,
+      "prior": 0.0950790696,
+      "combined": 0.0927204904
+    },
+    {
+      "seed": 101,
+      "fold": 4,
+      "homes": 292,
+      "prior": 0.152676119,
+      "combined": 0.1514884225
+    },
+    {
+      "seed": 101,
+      "fold": 5,
+      "homes": 292,
+      "prior": 0.0928216346,
+      "combined": 0.0932219177
+    }
+  ],
+  "consensus": {
+    "homes": 1460,
+    "prior": 0.1160106426,
+    "combined": 0.1148413405
+  },
+  "interval": [
+    0.0002522841,
+    0.0022202674
+  ],
+  "years": [
+    {
+      "year": 2008,
+      "homes": 304,
+      "prior": 0.1266274387,
+      "combined": 0.1233971466
+    },
+    {
+      "year": 2009,
+      "homes": 338,
+      "prior": 0.1262126778,
+      "combined": 0.1247449937
+    },
+    {
+      "year": 2010,
+      "homes": 175,
+      "prior": 0.1034934609,
+      "combined": 0.1045617897
+    }
+  ],
+  "future": {
+    "homes": 817,
+    "prior": 0.1218639193,
+    "combined": 0.1201895305
+  }
+}
