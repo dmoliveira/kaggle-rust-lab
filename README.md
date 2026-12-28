@@ -100,6 +100,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[Did we recognize the item?](https://dmoliveira.github.io/kaggle-rust-lab/source.html)** · Switch from holding out readings to holding out entire items. Then send the same six scores to different workers. Try the proposals for [ranking from a reference sample](https://github.com/dmoliveira/scikit-learn-in-rust/issues/769) and [calculating loss with unlabeled examples](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/25).
 
+**[When a class gets no votes](https://dmoliveira.github.io/kaggle-rust-lab/support.html)** · Change a catalog entry outside the three closest neighbors. Then hide labels while keeping the same six queries. Run the [Rust example](reproductions/updates/src/bin/support_replay.rs) behind [TabRivet #26](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/26) and [Scikit-learn in Rust #770](https://github.com/dmoliveira/scikit-learn-in-rust/issues/770).
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |

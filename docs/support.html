@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When a class gets no votes · Kaggle Rust Lab</title>
+    <meta name="description" content="Keep the same six queries, hide examples, and see how a neighbor vote treats a class missing from the reference set. Try two small Rust experiments.">
+    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/support.css?v=0bcd1dcd1c12">
+    <script defer src="assets/support.js?v=afddd93411ad"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article support">
+      <p class="eyebrow">Field note 13 &nbsp; / &nbsp; Validation &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>When a class gets no votes</h1>
+      <p class="standfirst">A model gives class C a 50% chance. Three neighbors vote for A, A and B. Should we cut C to 20% if the catalog contains no examples of C?</p>
+      <div class="jump"><a href="#vote">Try the vote</a><a href="#split">Design a fair test</a><a href="#replay">Repeat in Rust</a></div>
+      <section id="vote">
+        <h2>Change the fourth neighbor</h2>
+        <p>Imagine a repair shop sorting parts into three classes. A model trained across shops assigns 20% to A, 30% to B and 50% to C. Each shop also has a small local catalog. We give the three closest parts in that catalog 60% of the vote.</p>
+        <figure id="voter">
+          <figcaption>01 &nbsp; / &nbsp; Same three votes, different catalog</figcaption>
+          <div class="interaction" hidden>
+            <fieldset>
+              <legend>What is the fourth closest part?</legend>
+              <div class="choice">
+                <label><input type="radio" name="fourth" value="B" checked>B · Catalog lacks C</label>
+                <label><input type="radio" name="fourth" value="C">C · Catalog includes C</label>
+              </div>
+            </fieldset>
+            <div class="catalog" aria-hidden="true">
+              <div>A<small>Closest</small></div><div>A<small>2nd</small></div><div>B<small>3rd</small></div>
+              <div class="out"><span id="far">B</span><small>No vote</small></div>
+            </div>
+            <label class="weight" for="strength">Weight on local votes <output id="share" for="strength">60%</output></label>
+            <input id="strength" type="range" min="0" max="100" value="60" step="5">
+            <div class="two" id="probabilities"></div>
+            <p id="story" aria-live="polite" aria-atomic="true"></p>
+            <button id="reset" type="button">Restore example</button>
+          </div>
+          <noscript>With A, A, B, B in the catalog, the ordinary vote gives A 48%, B 32% and C 20%. Preserving C gives 28%, 22% and 50%. Changing the fourth part to C makes both policies agree.</noscript>
+        </figure>
+        <p><strong>Ordinary vote.</strong> C got none of the three votes. Its new probability is 40% of the original 50%, or 20%. A gets 40% of 20% plus 60% of two thirds. That gives A 48% and puts it first.</p>
+        <p><strong>Preserve missing classes.</strong> When the catalog contains only A and B, leave C at 50%. Split the remaining 50% between A and B. Now A gets 40% of 20% plus 60% of two thirds of 50%, or 28%. C stays first.</p>
+        <aside>The second policy checks the full catalog for C. Changing the fourth part to C gives C a chance to be picked. It still gets zero votes. The two calculations then agree.</aside>
+        <p>Protecting C makes sense when the local sample happens to omit C. If this shop never handles C, its absence may itself be useful evidence. We need to test these cases separately.</p>
+      </section>
+      <section id="split">
+        <h2>Keep the test parts fixed</h2>
+        <p>In a second experiment, we have three shops with eight readings each. Hold one entire shop out for evaluation and use the other 16 readings to train. In the held-out shop, two readings can serve as labeled references. Hide either, both, or neither. Always score the same six queries.</p>
+        <figure id="bench">
+          <figcaption>02 &nbsp; / &nbsp; Eight readings at one shop</figcaption>
+          <div class="interaction" hidden>
+            <fieldset>
+              <legend>Which local labels can the model see?</legend>
+              <div class="choice">
+                <label><input type="checkbox" id="keep-a" checked>Reference A</label>
+                <label><input type="checkbox" id="keep-b" checked>Reference B</label>
+              </div>
+            </fieldset>
+            <div class="readings" id="readings"></div>
+            <div class="tally" aria-live="polite" aria-atomic="true" id="tally"></div>
+          </div>
+          <noscript>Use readings 3 and 7 as possible references. Score readings 1, 2, 4, 5, 6 and 8 in all four cases. No part is shared between references and queries.</noscript>
+        </figure>
+        <p>Look at readings 1 and 2. They come from the same part. So do 5 and 6. If we used readings 1 and 5 as references and tested on 2 and 6, two parts would appear on both sides. Instead, set aside readings 3 and 7. Even when hidden, they stay out of the score.</p>
+        <p>Rotating through all three shops gives us twelve measurements. We still have only three shops. Compare the two policies within each shop at the same label availability. Report how the result changes when each shop is left out.</p>
+        <p>That distinction mattered in our <a href="iterations.html#dal">Dal review</a>. One of two validation tables drove much of a promising local gain. The entry lost 0.013 on the public board. These invented examples show how to test a possible explanation. They cannot establish why that score fell.</p>
+      </section>
+      <section id="replay">
+        <h2>Repeat both examples in Rust</h2>
+        <p>Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/11dccf4a9b1b06e1f3d95b2e084726daea264d50/reproductions/updates/src/bin/support_replay.rs">pinned example</a> from a lab checkout with Git, Python 3.10 or newer and Rust.</p>
+        <pre><code>python3 scripts/verify_updates.py --example support_replay</code></pre>
+        <p>TabRivet finds the three neighbors. Scikit-learn in Rust splits by shop. The example implements the voting and masking rules separately. Follow the proposals for <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/26">class availability in TabRivet</a> and <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/770">fixed queries in Scikit-learn in Rust</a>.</p>
+      </section>
+    </main>
+    <footer><a href="source.html">← Did we recognize the item?</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">Research repository ↗</a></footer>
+  </body>
+</html>

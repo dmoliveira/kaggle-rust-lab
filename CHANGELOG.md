@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.10.0 · 2026-12-28
+
+- [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#dal) moved from 134th to 131st of 279 teams on the public board. Scope D raised our best score to 0.885. Focus F scored 0.872. The review explains why two promising validation tables left us uncertain and why we held a third entry back.
+- [Did we recognize the item?](https://dmoliveira.github.io/kaggle-rust-lab/source.html) asks what happens when an item has multiple readings. [When a class gets no votes](https://dmoliveira.github.io/kaggle-rust-lab/support.html) changes a reference label outside the three closest neighbors. Both articles include interactive examples and [pinned Rust checks](https://github.com/dmoliveira/kaggle-rust-lab/blob/v0.10.0/reproductions/README.md#recheck-the-merged-libraries) on invented data.
+- [Download the four CSVs](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.10.0) for 35 public scores, nine follow-up entries, 75 paired comparisons and a closer look at the 15 Bank Churn folds. The two follow-ups for Dal update the public score history. The paired examples cover earlier experiments. All ranks refer to the observation times shown.
+
 ## v0.9.0 · 2026-12-28
 
 - [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#thermal) moved from third to second of 17 on the public board. Scikit-learn in Rust reduced RMSE from 0.81693 to 0.81464 and then 0.81118 °C. The gap to first is 0.00370 °C.

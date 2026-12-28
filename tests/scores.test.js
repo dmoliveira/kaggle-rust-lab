@@ -622,3 +622,56 @@ test('generalized ridge solves both normal equations for every slider position',
   }
   for (const invalid of [-1, 6, NaN, Infinity]) assert.throws(() => benchTrend(invalid));
 });
+
+const { shopVote, shopExample, shopSplit } = require('../docs/assets/support.js');
+
+test('all four label masks preserve the same queries and keep repeated items apart', () => {
+  for (let mask = 0; mask < 4; mask++) {
+    const rows = shopSplit(mask);
+    const queries = rows.filter(r => r.role === 'Query');
+    const taken = new Set(queries.map(r => r.item));
+    assert.deepEqual(queries.map(r => r.i), [0, 1, 3, 4, 5, 7]);
+    assert.deepEqual(queries.map(r => r.kind), [0, 0, 0, 1, 1, 1]);
+    assert.equal(taken.size, 4);
+    assert.deepEqual(rows.filter(r => r.role === 'Visible').map(r => r.i),
+      [2, 6].filter((_, j) => mask & (1 << j)));
+    assert.ok(rows.filter(r => r.role !== 'Query').every(r => !taken.has(r.item)));
+  }
+  for (const invalid of [-1, 4, 1.5, NaN]) assert.throws(() => shopSplit(invalid));
+});
+
+test('the fourth catalog entry changes availability while all three votes stay fixed', () => {
+  const rounded = v => v.map(x => +x.toFixed(10));
+  const [a, b] = shopExample('B', .6);
+  assert.deepEqual(rounded(a), [.48, .32, .20]);
+  assert.deepEqual(rounded(b), [.28, .22, .50]);
+  for (let j = 0; j <= 100; j++) {
+    const [plain, kept] = shopExample('B', j / 100);
+    const [c, d] = shopExample('C', j / 100);
+    assert.deepEqual(c, plain);
+    assert.deepEqual(c, d);
+    assert.equal(kept[2], .5);
+    for (const row of [plain, kept]) {
+      assert.ok(row.every(x => x >= 0 && x <= 1));
+      assert.ok(Math.abs(row.reduce((s, v) => s + v) - 1) < 1e-12);
+    }
+  }
+});
+
+test('empty hits, single-class references and zero available mass retain the input', () => {
+  const p = [.2, .3, .5];
+  const y = [0, 0, 1, 1];
+  const top = [0, 1, 2];
+  assert.deepEqual(shopVote(p, y, [], .6, true), p);
+  assert.deepEqual(shopVote(p, y, top, 0, true), p);
+  assert.deepEqual(shopVote(p, [0, 0, 0, 0], top, .6, true), p);
+  assert.deepEqual(shopVote([0, 0, 1], y, top, .6, true), [0, 0, 1]);
+  assert.deepEqual(shopVote(p, [0, 1, 0, 1], [2, 0, 1], .6, true), shopExample('B', .6)[1]);
+  assert.deepEqual(shopVote(p, y, top, 1, true), [1 / 3, 1 / 6, .5]);
+  for (const v of [-.1, 1.1, NaN]) assert.throws(() => shopExample('B', v));
+  assert.throws(() => shopExample('D', .5));
+  assert.throws(() => shopVote(p, y, [0, 0], .5, true));
+  assert.throws(() => shopVote(p, y, [4], .5, true));
+  assert.throws(() => shopVote(p, [3], [], .5, true));
+  assert.throws(() => shopVote([.9, .2, .1], y, [], .5, true));
+});

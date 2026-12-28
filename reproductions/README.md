@@ -243,7 +243,7 @@ The example checks the [non-negative empirical risk](https://arxiv.org/abs/1703.
 
 ### What can a local reference tell us?
 
-Run `python3 scripts/verify_updates.py --example support_replay` from the repository root. The [example](updates/src/bin/support_replay.rs) uses two existing Rust APIs and two small, independent calculations. Everything is synthetic.
+Try [the interactive example](https://dmoliveira.github.io/kaggle-rust-lab/support.html). Run `python3 scripts/verify_updates.py --example support_replay` from the repository root. The [example](updates/src/bin/support_replay.rs) uses two existing Rust APIs and two small, independent calculations. Everything is synthetic.
 
 * **Keep the questions fixed.** Scikit-learn in Rust splits three sites. Each held-out site has eight readings from six items. Taking one reference row per class leaves two copies of those same items among the questions. Select entire items instead. Each site then has six fixed query readings and two possible reference readings. Hiding either class, both or neither gives twelve evaluations with zero shared items. The tests check every row, including the reference rows withheld from the model.
 * **Distinguish absence from a zero vote.** TabRivet finds three nearest vectors. They vote twice for A, once for B and never for C. With network probabilities `[0.2, 0.3, 0.5]` and weight `0.6`, the ordinary blend gives `[0.48, 0.32, 0.20]`. If C was missing from the entire reference, an optional calculation can preserve C and divide only the other half of the mass. It gives `[0.28, 0.22, 0.50]`. Put one C outside the nearest three and the ordinary blend applies again. This policy needs an explicit statement of class availability. A small sample can omit a class by chance.
