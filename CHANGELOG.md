@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.11.0 · 2026-12-28
+
+- [How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html) Pick the best of 20 independent coin-flip models on 20 examples. Its expected score is 70.58% on those examples and 50% on fresh ones. Change either count to see the effect of selecting a winner. These figures describe the exercise only.
+- [Could the model see the answer?](https://dmoliveira.github.io/kaggle-rust-lab/nested.html#native) We changed the hidden labels in a synthetic example using both Rust libraries. All 65 held-out forecasts stayed the same. A feature that used those labels changed all 195 times we checked it. [Repeat the experiment](https://github.com/dmoliveira/kaggle-rust-lab/blob/v0.11.0/reproductions/README.md#change-the-hidden-labels-and-rerun-both-libraries).
+- [Download both exercises](https://github.com/dmoliveira/kaggle-rust-lab/releases/tag/v0.11.0) to run them offline. The bundle includes 400 settings you can check with Python and two standalone Rust examples. The four competition exports retain the observations from v0.10.0.
+
 ## v0.10.0 · 2026-12-28
 
 - [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#dal) moved from 134th to 131st of 279 teams on the public board. Scope D raised our best score to 0.885. Focus F scored 0.872. The review explains why two promising validation tables left us uncertain and why we held a third entry back.

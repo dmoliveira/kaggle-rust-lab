@@ -114,6 +114,8 @@
         <h2>Check the math</h2>
         <p>For a single guesser on <i>n</i> cases, the number correct follows a binomial distribution with probability one half. Let <i>p</i> be its probability of at least <i>k</i> correct. With <i>m</i> independent guessers the chance that all fall short is (1 − <i>p</i>)<sup><i>m</i></sup>.</p>
         <p>Subtract this from one for each threshold <i>k</i> from 1 through <i>n</i>. Add those probabilities and divide by <i>n</i> to get the expected maximum accuracy. For identical forecasts use <i>m</i> = 1. The results above use the exact distribution with floating-point arithmetic.</p>
+        <p>We also counted outcomes independently with <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/selection.py">Python integers</a>. The two calculations agreed to within 0.000000000000001 across all 400 combinations of sample size and independent attempts. To inspect the probabilities, run this from a lab checkout.</p>
+        <pre><code>python3 scripts/selection.py &gt; selection.csv</code></pre>
         <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/paired_regression.rs">Rust reference</a> compares grouped totals with a direct reconstruction of every draw. The <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/776">library request</a> includes the expected results and the commands to check them.</p>
       </section>
     </main>
