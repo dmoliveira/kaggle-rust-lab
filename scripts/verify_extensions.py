@@ -40,6 +40,11 @@ RECALL = {
     "tr49": BUDGETS["tr49"],
     "sk800": "5ee942610a0194beb6f8c787bd9d138dc6e55f16",
 }
+RANKING = {
+    "sk806": "e487a161e19f1ad7510a329afaddd45c4158ed5f",
+    "tr51": "31a717331ee76dbdb3d812767bf351502189be83",
+}
+RANKING_EXAMPLES = ("follow_up", "fixed_precision")
 RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws", "fixed_recall")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
@@ -71,6 +76,8 @@ def assemble(root, programs, sources, *, merged=False):
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
     elif len(programs) == 1 and programs[0] in PAIRED_EXAMPLES and not merged:
         revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
+    elif len(programs) == 1 and programs[0] in RANKING_EXAMPLES and not merged:
+        revisions, sk, mappings = RANKING, "sk806", {programs[0]: "tr51"}
     elif list(programs) == ["fixed_recall"] and not merged:
         revisions, sk, mappings = RECALL, "sk800", {"fixed_recall": "tr49"}
     elif len(programs) == 1 and programs[0] in RECENT_EXAMPLES and not merged:
@@ -97,7 +104,7 @@ def assemble(root, programs, sources, *, merged=False):
         dest.mkdir(parents=True)
         contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
-        if key == "tr49":
+        if key in {"tr49", "tr51"}:
             lock = (EXAMPLES / "previews" / "budgets.lock").read_bytes()
         else:
             lock = (template / "Cargo.lock").read_bytes()
@@ -107,10 +114,14 @@ def assemble(root, programs, sources, *, merged=False):
         for name in programs:
             if mappings[name] != key:
                 continue
-            source = EXAMPLES / "previews" / (name + ".rs")
-            if not source.is_file() or source.resolve() != source:
-                raise ValueError(f"Unsafe or missing source file {source.name}")
-            shutil.copyfile(source, dest / source.name)
+            sources_for_bin = [name]
+            if name == "fixed_precision":
+                sources_for_bin.append("precision_draws")
+            for stem in sources_for_bin:
+                source = EXAMPLES / "previews" / (stem + ".rs")
+                if not source.is_file() or source.resolve() != source:
+                    raise ValueError(f"Unsafe or missing source file {source.name}")
+                shutil.copyfile(source, dest / source.name)
             packages[name] = app
     return packages
 
@@ -120,10 +131,10 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example in {"crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES}:
+    if args.merged and args.example in {"crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES}:
         p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")

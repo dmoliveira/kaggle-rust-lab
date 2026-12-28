@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Who gets the last delivery? · Kaggle Rust Lab</title>
     <meta name="description" content="Rank 12 invented stockout predictions. See why pooled average precision and store-level averages can pick different models. Check every draw with two Rust libraries.">
-    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
     <link rel="stylesheet" href="assets/precision.css?v=b97b9d48f48d">
     <script defer src="assets/precision.js?v=3544b3e13899"></script>
   </head>
@@ -82,13 +82,15 @@
         <h2>How we checked both Rust libraries</h2>
         <p>Scikit-learn in Rust can weight each item by the number of times its store appears. For TabRivet’s classification report we repeat each row that many times. An independent calculation sorts each model’s scores once and updates the counts at tied thresholds for each draw.</p>
         <p>All three methods agree on the supported draws. With no positives, Scikit-learn in Rust returns zero and TabRivet reports no value. The example checks both conventions before excluding that draw. All-positive draws have a defined AP of one.</p>
+        <p>After <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/806">the paired calculation landed in Scikit-learn in Rust</a>, we ran the new API against the same 256 draws. It agreed on all 255 defined differences, flagged the all-West draw and reversed every difference when we swapped models. We also checked five quantiles.</p>
         <pre><code>python3 scripts/verify_extensions.py --example precision_draws
+python3 scripts/verify_extensions.py --example fixed_precision
 python3 scripts/precision.py forecasts &gt; forecasts.csv
 python3 scripts/precision.py draws &gt; draws.csv</code></pre>
         <p>Read the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/precision_draws.rs">Rust example</a> or check the arithmetic with <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/precision.py">exact fractions in Python</a>. The browser calculates each selection directly from the 12 invented items.</p>
         <p>We used these examples to request <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/802">paired average precision across groups</a> in Scikit-learn in Rust and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/56">weighted average precision without copying rows</a> in TabRivet. Both reports include the tied scores and the expected counts.</p>
       </section>
     </main>
-    <footer><a href="balanced.html">← Six more right, one class gone</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a></footer>
+    <footer><a href="balanced.html">← Six more right, one class gone</a> · <a href="followup.html">Which pump fails first? →</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a></footer>
   </body>
 </html>

@@ -16,17 +16,17 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. When a competition has a private board, we’ll add the gap to the verified winning solution after final scoring.
+The December 28 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. When a competition has a private board, we’ll add the gap to the verified winning solution after final scoring.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
-| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84711](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.00981 |
+| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84755](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01025 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21493](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01791 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
-| [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.991](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.885 | 0.884 | 0.106 |
-| [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | 0.91976 | 0.08024 |
+| [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.992](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.885 | 0.884 | 0.107 |
+| [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [0.92486](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | 0.91976 | 0.00510 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92568 | — | 0.00270 |
 | [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
 | [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 0.81118 | — | 0.00370 |
@@ -42,6 +42,8 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 3. **Improve the library.** Turn a reproducible gap into a synthetic test, issue and patch. Link the change and the measured outcome in a field note. Record what failed, too.
 
 **[Does gauntlet speed carry over to NFL crossers?](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/does-gauntlet-speed-carry-over-to-nfl-crossers)** We submitted this [notebook](https://www.kaggle.com/code/dmoliveira/gauntlet-speed-and-rookie-nfl-crossing-routes) and analysis to the judged NFL Big Data Bowl Open Track. Across 20 rookies and 560 routes in the held-out 2025 class, adding drill speed helped nine receivers and raised mean absolute error from 0.391 to 0.392 yards per second. We kept the simpler projection.
+
+**[Which pump fails first?](https://dmoliveira.github.io/kaggle-rust-lab/followup.html)** asks how to compare alarms when some machines still work at the last check. Change the weight of each site and the winning model changes. [Reproduce all 84,375 draws](reproductions/README.md#compare-failures-with-incomplete-follow-up) on eight invented pumps.
 
 **[Who gets the last delivery?](https://dmoliveira.github.io/kaggle-rust-lab/precision.html)** shows how the model with the best mean score across stores can lose on a shared ranking. [Reproduce all 256 draws](reproductions/README.md#compare-average-precision-across-stores) with both libraries using 12 invented forecasts.
 

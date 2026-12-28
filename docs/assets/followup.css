@@ -1,0 +1,61 @@
+.follow [hidden] {display:none!important}
+.follow .legend,.follow .tools-row,.follow .shares {display:flex;gap:8px 15px;align-items:center;flex-wrap:wrap}
+.follow .legend,.follow .small,.follow .shares {font-size:15px;color:var(--muted)}
+.follow .legend b {font-size:20px;line-height:1;vertical-align:middle}
+.follow .legend span:first-child b,.follow .failed .line {color:var(--rust)}
+.follow .legend span:last-child b,.follow .stopped .line {color:var(--sea)}
+.follow #recordings {margin:10px 0 18px}
+.follow .record {display:grid;grid-template-columns:42px 1fr 40px 40px;align-items:center;gap:10px;min-height:38px;font:600 15px var(--mono);text-align:center;border-inline-start:4px solid transparent}
+.follow .record:nth-child(even) {background:#f4f5ee}
+.follow .record.south {border-top:2px solid var(--line);margin-top:6px}
+.follow .record.selected {background:#dceedf;border-inline-start-color:var(--sea)}
+.follow .axis {color:var(--muted);font-size:14px}
+.follow .ticks {display:grid;grid-template-columns:repeat(4,1fr)}
+.follow i {font-style:normal}
+.follow .line {display:block;position:relative;height:34px;background:linear-gradient(to right,transparent calc(50% - .5px),#ccd8d3 calc(50% - .5px) calc(50% + .5px),transparent 0) 0 0/25% 100%}
+.follow .d1 {--end:12.5%}
+.follow .d2 {--end:37.5%}
+.follow .d3 {--end:62.5%}
+.follow .d4 {--end:87.5%}
+.follow .line::before {content:"";position:absolute;top:15px;left:0;width:var(--end);height:4px;background:currentColor;border-radius:3px}
+.follow .line i {display:block;position:absolute;top:50%;left:var(--end);transform:translate(-50%,-50%);font:700 23px/21px var(--mono);width:21px;height:21px;background:var(--paper);border-radius:50%}
+.follow .tools-row {margin:12px 0}
+.follow .tools-row button,.follow select {font-size:16px;min-height:44px}
+.follow button:focus-visible,.follow select:focus-visible {outline:3px solid var(--sea);outline-offset:3px}
+.follow label {font-size:15px;color:var(--muted);font-weight:650}
+.follow #comparison {margin-left:8px}
+.follow .answer {padding:14px 16px;background:#e3f0e9;margin:8px 0 0;line-height:1.48;font-size:16px}
+.follow .answer p {margin:5px 0 0}
+.follow .shares {justify-content:space-between;font-weight:600;margin:17px 0 5px}
+.follow .sharebar {height:20px;background:var(--ink);border-radius:4px;overflow:hidden}
+.follow .sharebar i {display:block;background:var(--sea);width:77.7778%;height:100%;border-right:3px solid var(--paper)}
+.follow .cards {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.follow .cards div {display:grid;padding:13px 16px;background:#f4f5ee;gap:5px;font-size:16px}
+.follow .cards b {font:700 clamp(24px,4vw,33px) var(--mono);color:var(--sea)}
+.follow .cards code {font-size:14px}
+.follow .choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0}
+.follow .choices select {display:block;width:100%;margin-top:5px}
+.follow .small {margin:23px 0 8px;font-weight:600}
+.follow .dist {font-size:16px}
+.follow .dist div {display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);align-items:center;padding:9px 0}
+.follow .dist div:first-child {font-weight:650;color:var(--muted)}
+.follow .dist div :nth-child(n+2) {text-align:right}
+.follow .dist b {font:600 16px var(--mono)}
+@media (max-width:600px) {
+  .follow figure {padding:16px 12px}
+  .follow .record {grid-template-columns:32px 1fr 25px 25px;gap:6px}
+  .follow .tools-row {gap:8px}
+  .follow .tools-row button {flex:1 auto;padding:8px 9px;font-size:15px}
+  .follow .choices {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .follow #comparison {display:block;margin:5px 0;width:100%}
+  .follow .cards {gap:6px}
+  .follow .cards div {padding:10px 8px}
+  .follow .cards code {font-size:13px}
+  .follow .dist,.follow .dist b,.follow .shares {font-size:14px}
+}
+@media (max-width:360px) {
+  .follow .cards {grid-template-columns:1fr}
+  .follow .choices select {padding:5px 3px}
+  .follow .record {gap:2px}
+  .follow .dist,.follow .dist b {font-size:13px}
+}

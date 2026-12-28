@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>What moved us up? · Kaggle Rust Lab</title>
     <meta name="description" content="Follow public scores from ten Kaggle competitions. Explore how the groups we held out affected our SECOM and Bank Churn results.">
-    <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
     <link rel="stylesheet" href="assets/iterations.css?v=ff37acf4ec13">
     <script defer src="assets/iterations.js?v=8b255514d2eb"></script>
     <script defer src="assets/housing.js?v=4333596e9bfc"></script>
@@ -461,7 +461,7 @@
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=c2b0bc60ba9a">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=d933f100ec64">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

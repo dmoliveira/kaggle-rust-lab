@@ -135,7 +135,7 @@ class ExtensionTests(unittest.TestCase):
             self.assertFalse(run.call_args.kwargs["cwd"].exists())
 
     def test_counts_and_vocabularies(self):
-        for name in ("auc_draws", "vocabulary", "budgets", "balanced", "precision_draws", "fixed_recall"):
+        for name in ("auc_draws", "vocabulary", "budgets", "balanced", "precision_draws", "fixed_recall", *runner.RANKING_EXAMPLES):
             with self.subTest(name=name), patch.object(runner, "prepare") as fetch, \
                     patch.object(runner.subprocess, "run") as run:
                 with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
@@ -151,7 +151,17 @@ class ExtensionTests(unittest.TestCase):
                     self.assertEqual((cwd / f"src/bin/{name}.rs").read_bytes(),
                                      (runner.EXAMPLES / f"previews/{name}.rs").read_bytes())
                     lock = (cwd / "Cargo.lock").read_bytes()
-                    if name in runner.RECENT_EXAMPLES:
+                    if name in runner.RANKING_EXAMPLES:
+                        self.assertEqual(lock, (runner.EXAMPLES / "previews/budgets.lock").read_bytes())
+                        self.assertIn("../sk806", (cwd / "Cargo.toml").read_text())
+                        self.assertIn("../tr51", (cwd / "Cargo.toml").read_text())
+                        module = cwd / "src/bin/precision_draws.rs"
+                        if name == "fixed_precision":
+                            self.assertEqual(module.read_bytes(),
+                                             (runner.EXAMPLES / "previews/precision_draws.rs").read_bytes())
+                        else:
+                            self.assertFalse(module.exists())
+                    elif name in runner.RECENT_EXAMPLES:
                         self.assertEqual(hashlib.sha256(lock).hexdigest(),
                                          "c3a346aab77e93b139899b0f6a3ed29d7d10b4917bdd3139587f681915807082")
                         self.assertIn(b' "same-file",', lock)
@@ -167,6 +177,8 @@ class ExtensionTests(unittest.TestCase):
                 revisions = runner.BUDGETS if name in runner.RECENT_EXAMPLES else runner.PAIRED
                 if name == "fixed_recall":
                     revisions = runner.RECALL
+                if name in runner.RANKING_EXAMPLES:
+                    revisions = runner.RANKING
                 self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(revisions.values()))
                 for pin in revisions.values():
                     self.assertRegex(pin, r"^[0-9a-f]{40}$")

@@ -458,3 +458,29 @@ python3 scripts/precision.py draws > draws.csv
 The example is part of the proposals for [Scikit-learn in Rust #802](https://github.com/dmoliveira/scikit-learn-in-rust/issues/802) and [TabRivet #56](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/56).
 
 Use `--offline --sk /path/to/scikit-checkout --tr /path/to/tabrivet-checkout` with locally available commits and a populated Cargo cache. The two CSV exports need only Python’s standard library.
+
+Run `python3 scripts/verify_extensions.py --example fixed_precision` to repeat the matched comparison after [Scikit-learn in Rust #806](https://github.com/dmoliveira/scikit-learn-in-rust/pull/806). The new `PairedAveragePrecisionBootstrap` agrees with the independent calculation in both directions on all 255 usable draws and returns no difference on four copies of West. We check the endpoints and the 2.5th, 50th and 97.5th percentiles against sorted differences. The pins are the same as the next example.
+
+### Compare failures with incomplete follow-up
+
+The [two-site exercise](https://dmoliveira.github.io/kaggle-rust-lab/followup.html) uses eight invented pump records. Both `follow_up` and `fixed_precision` use Scikit-learn in Rust `e487a161e19f1ad7510a329afaddd45c4158ed5f` and TabRivet `31a717331ee76dbdb3d812767bf351502189be83`. From the repository root, run the examples separately. Each Rust command checks out the named revisions in a temporary directory. The CSV scripts use the Python standard library.
+
+```sh
+python3 scripts/verify_extensions.py --example follow_up
+python3 scripts/follow_up.py pumps > pumps.csv
+python3 scripts/follow_up.py pairs > pairs.csv
+python3 scripts/follow_up.py draws > draws.csv
+python3 -m unittest discover -s tests -p test_follow_up.py
+node --test tests/followup.test.js
+```
+
+1. Compare pumps at the same site. A failure precedes another pump’s last working inspection on the same day. Exclude simultaneous failures. A larger risk score predicts an earlier failure. A tied score receives half credit. Of 13 possible pairs, nine have a known order. Blank fields mark the other four.
+2. North contributes seven pairs with 5½ points for A and three for B. South contributes two with zero for A and two for B. Equal pairs gives A 11/18 and B 5/9. Equal sites gives A 11/28 and B 5/7.
+3. Draw five pumps with replacement from North and three from South. Keep both scores and follow-up with each pump. For each ordered draw the CSV gives twice the number of points and the pair count per site. Use those integers to reproduce both results without rounding. A missing site makes the strict equal-site average undefined. For equal pairs, only a zero total pair count makes the result undefined.
+
+| Weighting | B wins | Ties | A wins | Undefined | Total |
+|---|---:|---:|---:|---:|---:|
+| Equal sites | 46,980 | 7,560 | 0 | 29,835 | 84,375 |
+| Equal pairs | 28,800 | 8,640 | 46,080 | 855 | 84,375 |
+
+[Scikit-learn in Rust #805](https://github.com/dmoliveira/scikit-learn-in-rust/pull/805) supplies the grouped concordance calculation. Check the site coverage with `require_complete()` before reading the strict average. The Rust example also reconstructs event comparisons from risk sets and passes each failure and its eligible opponents to TabRivet’s `ranknet_pairs`. We compare the exact list of pairs for both risk scores, including repeated rows. The sampler covers these small queries completely. It can omit pairs in larger queries. [TabRivet #57](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57) describes the library opportunity.

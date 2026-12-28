@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Which pump fails first? · Kaggle Rust Lab</title>
+    <meta name="description" content="Work through nine comparable pairs and 84,375 possible samples. See how two maintenance teams can prefer different risk scores on the same eight pumps.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/followup.css?v=e1e94fc96ef6">
+    <script defer src="assets/followup.js?v=669c2ca475dd"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article follow">
+      <p class="eyebrow">Field note 18 &nbsp; / &nbsp; Risk rankings &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>Which pump fails first?</h1>
+      <p class="standfirst">A maintenance crew can inspect one pump at a time. Which alarm should it trust? Model A gets more comparisons right. Give the two sites equal say and Model B wins. The difference comes down to seven pairs in the north and two in the south.</p>
+      <div class="jump"><a href="#pair">Check a pair</a><a href="#weight">Change the weights</a><a href="#sample">Redraw the pumps</a><a href="#replay">Run both libraries</a></div>
+      <section id="pair">
+        <h2>When do we know the order?</h2>
+        <p>Eight invented pumps start on the same morning. Each model assigns a risk score before the first inspection. A higher number means the model expects an earlier failure. A crew works at one site, so it only needs to compare pumps at that site.</p>
+        <figure>
+          <figcaption>01 &nbsp; / &nbsp; Four days of checks · N for North, S for South</figcaption>
+          <div class="legend"><span><b>×</b> Failed</span><span><b>○</b> Working at last check</span></div>
+          <div role="table" aria-label="Pump follow-up by day and risk scores for models A and B" id="recordings">
+            <div role="row" class="record axis">
+              <span role="columnheader">ID</span>
+              <span role="columnheader" class="ticks"><span class="sr">Last day</span><i>1</i><i>2</i><i>3</i><i>4</i></span>
+              <span role="columnheader">A</span><span role="columnheader">B</span>
+            </div>
+              <div role="row" data-pump="N1 1 1 5 2" class="record d1 failed">
+                <strong role="rowheader">N1</strong><span role="cell" class="line"><span class="sr">Day 1. Failed</span><i aria-hidden="true">×</i></span>
+                <b role="cell">5</b><b role="cell">2</b>
+              </div>
+              <div role="row" data-pump="N2 1 0 5 1" class="record d1 stopped">
+                <strong role="rowheader">N2</strong><span role="cell" class="line"><span class="sr">Day 1. Still working at last check</span><i aria-hidden="true">○</i></span>
+                <b role="cell">5</b><b role="cell">1</b>
+              </div>
+              <div role="row" data-pump="N3 1 1 4 2" class="record d1 failed">
+                <strong role="rowheader">N3</strong><span role="cell" class="line"><span class="sr">Day 1. Failed</span><i aria-hidden="true">×</i></span>
+                <b role="cell">4</b><b role="cell">2</b>
+              </div>
+              <div role="row" data-pump="N4 3 1 3 4" class="record d3 failed">
+                <strong role="rowheader">N4</strong><span role="cell" class="line"><span class="sr">Day 3. Failed</span><i aria-hidden="true">×</i></span>
+                <b role="cell">3</b><b role="cell">4</b>
+              </div>
+              <div role="row" data-pump="N5 4 0 1 3" class="record d4 stopped">
+                <strong role="rowheader">N5</strong><span role="cell" class="line"><span class="sr">Day 4. Still working at last check</span><i aria-hidden="true">○</i></span>
+                <b role="cell">1</b><b role="cell">3</b>
+              </div>
+              <div role="row" data-pump="S1 2 1 1 4" class="record d2 failed south">
+                <strong role="rowheader">S1</strong><span role="cell" class="line"><span class="sr">Day 2. Failed</span><i aria-hidden="true">×</i></span>
+                <b role="cell">1</b><b role="cell">4</b>
+              </div>
+              <div role="row" data-pump="S2 3 0 3 3" class="record d3 stopped">
+                <strong role="rowheader">S2</strong><span role="cell" class="line"><span class="sr">Day 3. Still working at last check</span><i aria-hidden="true">○</i></span>
+                <b role="cell">3</b><b role="cell">3</b>
+              </div>
+              <div role="row" data-pump="S3 4 1 2 1" class="record d4 failed">
+                <strong role="rowheader">S3</strong><span role="cell" class="line"><span class="sr">Day 4. Failed</span><i aria-hidden="true">×</i></span>
+                <b role="cell">2</b><b role="cell">1</b>
+              </div>
+          </div>
+          <div id="inspect" hidden>
+            <label for="comparison">Pick two pumps</label>
+            <select id="comparison"></select>
+            <div class="tools-row">
+              <button id="same" type="button">Tied risks</button><button id="together" type="button">Tied failures</button><button id="unknown" type="button">Lost contact</button>
+            </div>
+          </div>
+          <div class="answer" aria-live="polite" aria-atomic="true">
+            <strong id="verdict">N1 failed before N2’s last check</strong>
+            <p id="reason">We record failures before the end-of-day check. N2 was still working then. A assigns both pumps 5, earning half a point. B assigns N1 the higher risk and earns one point.</p>
+          </div>
+        </figure>
+        <p>When the last report says a pump still works, we know it survived that check. We have no record of what happened next. This is <strong>right censoring</strong>. N2’s signal ends on day one. It might have failed on day two or run for another year. Either way, we cannot rank it against N4, which failed on day three.</p>
+        <p>We also leave N1 and N3 unordered. Both failed on day one and the log gives no finer times. Of 13 possible pairs inside the two sites, <strong>nine have a known order</strong>. Both models face the same nine.</p>
+        <aside><strong>Check the clock before picking a convention.</strong> Here, failures are recorded before working pumps sign off each day. If the two events carried only a date and that order was unknown, the same-day comparisons would need a different rule.</aside>
+      </section>
+      <section id="weight">
+        <h2>How much say should North have?</h2>
+        <p>Concordance is the fraction of comparable pairs a model orders correctly. A tied prediction earns half a point. North gives A five wins, a tie and one loss, or 5½ points out of seven. In South, B gets both pairs right and A misses both.</p>
+        <figure>
+          <figcaption>02 &nbsp; / &nbsp; Each site keeps its own ranking</figcaption>
+          <div class="tools-row" id="weighting" hidden>
+            <button id="pairs" type="button" aria-pressed="true">Equal pairs</button>
+            <button id="sites" type="button" aria-pressed="false">Equal sites</button>
+          </div>
+          <div class="shares"><span id="north-share">North 77.8%</span><span id="south-share">South 22.2%</span></div>
+          <div class="sharebar" aria-hidden="true"><i id="stripe"></i></div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="cards">
+              <div><span>Model A</span><b id="score-a">0.6111</b><code id="math-a">(5½ + 0) ÷ 9</code></div>
+              <div><span>Model B</span><b id="score-b">0.5556</b><code id="math-b">(3 + 2) ÷ 9</code></div>
+            </div>
+            <p class="answer" id="decision">A leads by 0.0556. Seven of the nine known orders come from North, where A does better.</p>
+          </div>
+        </figure>
+        <p>Give each crew half the weight and A scores (5½/7 + 0/2) ÷ 2 = <strong>0.3929</strong>. B scores (3/7 + 2/2) ÷ 2 = <strong>0.7143</strong>. Both calculations use only comparisons <em>within</em> a site.</p>
+        <p>Equal pairs answers a question about a randomly chosen comparison. Equal sites first chooses a crew with equal probability, then a comparison for that crew. Choose the question before looking at the scores. Neither measure tells us the actual cost of sending a technician to the wrong pump.</p>
+      </section>
+      <section id="sample">
+        <h2>What if a site has no usable pairs?</h2>
+        <p>Keep the two sites fixed. Draw five pumps from North and three from South, with replacement. Carry each pump’s follow-up and both predictions together. A repeated pump can count twice against another pump. Copies of the same pump give us no order against one another.</p>
+        <figure>
+          <figcaption>03 &nbsp; / &nbsp; A paired draw within each site</figcaption>
+          <div id="draw-controls" hidden>
+            <div id="north-choices" class="choices"></div>
+            <div id="south-choices" class="choices"></div>
+            <div class="tools-row">
+              <button id="original" type="button">One of each</button>
+              <button id="only" type="button">Five copies of N2</button>
+              <button id="none" type="button">No failures</button>
+            </div>
+            <div class="answer" aria-live="polite" aria-atomic="true">
+              <strong id="counts"></strong>
+              <p id="weighted"></p><p id="balanced"></p>
+            </div>
+          </div>
+          <noscript>Five copies of N2 and one of each southern pump leave two pairs. Equal pairs gives A zero and B one. The two-site average is undefined.</noscript>
+          <p class="small">All 5⁵ × 3³ = 84,375 ordered draws</p>
+          <div class="dist" role="table" aria-label="Exact number of ordered resamples with each outcome">
+            <div role="row"><span role="columnheader">Outcome</span><span role="columnheader">Equal pairs</span><span role="columnheader">Equal sites</span></div>
+            <div role="row"><span role="rowheader">A wins</span><b role="cell">46,080</b><b role="cell">0</b></div>
+            <div role="row"><span role="rowheader">Tie</span><b role="cell">8,640</b><b role="cell">7,560</b></div>
+            <div role="row"><span role="rowheader">B wins</span><b role="cell">28,800</b><b role="cell">46,980</b></div>
+            <div role="row"><span role="rowheader">Undefined</span><b role="cell">855</b><b role="cell">29,835</b></div>
+          </div>
+        </figure>
+        <p>Draw N2 five times and North has no observed failure. Equal pairs can still use South’s two pairs. An average that promises equal weight to both crews has to stop. Quietly dropping North would change the question.</p>
+        <p>South’s two comparisons share S1. Lose that one pump and South loses both comparisons. This helps explain why the two-site score is undefined in <strong>35.4%</strong> of draws. It also explains why we resample pumps instead of treating the pairs as independent.</p>
+        <aside>These counts show how sensitive two fixed rankings are to the eight pumps we observed. We never refit either model. They cannot tell us how often B would win at a new site.</aside>
+      </section>
+      <section id="replay">
+        <h2>How the Rust checks work</h2>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/805">Scikit-learn in Rust</a> counts concordant, discordant and tied risks within each site. Its report can average the sites that have usable pairs. We call <code>require_complete()</code> before accepting the equal-site result. We also rebuild the comparisons one day at a time from its risk sets.</p>
+        <p>For <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57">TabRivet</a>, we create a small ranking query for each failure. Its opponents are the pumps still working at that point. We verify every returned pair against the expected list before counting credit. The example is small enough to fit within the training sampler’s limit. Larger samples need an exhaustive metric.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example follow_up
+python3 scripts/follow_up.py pumps &gt; pumps.csv
+python3 scripts/follow_up.py pairs &gt; pairs.csv
+python3 scripts/follow_up.py draws &gt; draws.csv</code></pre>
+        <p>Inspect the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/follow_up.rs">Rust comparisons</a>, the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/scripts/follow_up.py">integer arithmetic</a> or the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#compare-failures-with-incomplete-follow-up">pinned reproduction guide</a>.</p>
+      </section>
+    </main>
+    <footer><a href="precision.html">← Who gets the last delivery?</a> · <a href="journal.html#results">All results</a> · <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a></footer>
+  </body>
+</html>

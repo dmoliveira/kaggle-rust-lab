@@ -101,7 +101,8 @@ function resultCard(r) {
     const position = Number.isInteger(r.place) && Number.isInteger(r.teams)
       ? 'Team rank ' + r.place.toLocaleString('en-US') + ' of ' + r.teams.toLocaleString('en-US') + ' · '
       : '';
-    const date = tag('p', position + time);
+    const counted = r.teamsAt ? ' · Team count at ' + r.teamsAt.replace('T', ' ').replace('Z', ' UTC') : '';
+    const date = tag('p', position + time + counted);
     date.className = 'entry-date';
     box.append(date);
   }
@@ -189,7 +190,7 @@ function resultLink(r) {
   return link;
 }
 async function renderResults() {
-  const response = await fetch('data/results.json?v=c2b0bc60ba9a');
+  const response = await fetch('data/results.json?v=d933f100ec64');
   if (!response.ok) throw new Error('Could not load results');
   const runs = await response.json();
   const cards = runs.map(resultCard);
