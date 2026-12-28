@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay synthetic grouped validation and checkpoint checks on the merged revisions."""
+"""Recheck splitters, checkpoint selection and numerical examples on two pinned revisions."""
 
 import argparse
 import json
@@ -18,7 +18,7 @@ PINS = {
     "TR": "381ca7832298a93414700a0492a06d7c23a561f9",
     "SK": "28ff92be63526f7f182c7535bd929f518be1cc14",
 }
-BINARIES = ("group_replay", "stop_replay")
+BINARIES = ("group_replay", "stop_replay", "module_replay")
 
 
 def install(root, sources):
@@ -63,6 +63,7 @@ def main(argv=None):
     parser.add_argument("--tr", type=Path, help="Local TabRivet Git repository, optional")
     parser.add_argument("--sk", type=Path, help="Local Scikit-learn in Rust Git repository, optional")
     parser.add_argument("--offline", action="store_true", help="Use cached crates and local repositories")
+    parser.add_argument("--modules-only", action="store_true", help="Run only the numerical module examples")
     args = parser.parse_args(argv)
     if args.offline and (args.tr is None or args.sk is None):
         parser.error("--offline requires both --tr and --sk")
@@ -70,14 +71,17 @@ def main(argv=None):
         root = Path(temp)
         app = install(root, {"TR": args.tr, "SK": args.sk})
         env = dict(os.environ, RAYON_NUM_THREADS="2", CARGO_TARGET_DIR=str(root / "target"))
-        build = ["cargo", "build", "--release", "--locked", "--bins", "-j", "2"]
+        build = ["cargo", "build", "--release", "--locked", "-j", "2"]
+        build.extend(["--bin", "module_replay"] if args.modules_only else ["--bins"])
         if args.offline:
             build.append("--offline")
         subprocess.run(build, cwd=app, env=env, check=True)
-        for name in BINARIES:
+        for name in (("module_replay",) if args.modules_only else BINARIES):
             exe = root / "target" / "release" / (name + (".exe" if os.name == "nt" else ""))
             extra = [root / "synthetic"] if name == "stop_replay" else []
             subprocess.run([exe, *extra], cwd=app, env=env, check=True)
+        if args.modules_only:
+            return
         groups = root / "target" / "release" / ("group_replay.exe" if os.name == "nt" else "group_replay")
         exported = subprocess.run(
             [groups, "--assignments"], cwd=app, env=env, check=True, stdout=subprocess.PIPE, text=True

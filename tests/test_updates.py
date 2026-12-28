@@ -11,7 +11,7 @@ from scripts import verify_updates as runner
 
 
 class MergedLibraryTests(unittest.TestCase):
-    def test_preparation_copies_only_the_four_public_files(self):
+    def test_preparation_copies_only_the_five_public_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             sources = {k: None for k in runner.PINS}
@@ -24,7 +24,8 @@ class MergedLibraryTests(unittest.TestCase):
                 self.assertIn(revision, docs)
                 checkout.assert_any_call(code, {"revision": revision}, root / "pinned" / code.lower(), None)
             paths = {p.relative_to(app).as_posix() for p in app.rglob("*") if p.is_file()}
-            wanted = {"Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs", "src/bin/stop_replay.rs"}
+            wanted = {"Cargo.toml", "Cargo.lock", "src/bin/group_replay.rs", "src/bin/stop_replay.rs",
+                      "src/bin/module_replay.rs"}
             self.assertEqual(paths, wanted)
             for path in paths:
                 self.assertEqual((app / path).read_bytes(), (runner.EXAMPLES / "updates" / path).read_bytes())
@@ -49,6 +50,19 @@ class MergedLibraryTests(unittest.TestCase):
                 runner.main(["--tr", ".", "--offline"])
             self.assertEqual(error.exception.code, 2)
             checkout.assert_not_called()
+
+    def test_numerical_examples_can_run_alone(self):
+        with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run") as run:
+            runner.main(["--modules-only", "--tr", ".", "--sk", ".", "--offline"])
+        build, examples = run.call_args_list
+        self.assertIn("--locked", build.args[0])
+        self.assertIn("--offline", build.args[0])
+        target = build.args[0].index("--bin")
+        self.assertEqual(build.args[0][target + 1], "module_replay")
+        self.assertNotIn("--bins", build.args[0])
+        self.assertEqual(examples.args[0][0].stem, "module_replay")
+        self.assertTrue(examples.kwargs["check"])
+        self.assertFalse(examples.kwargs["cwd"].exists())
 
     def test_failure_propagates_and_cleans_staging_directory(self):
         with patch.object(runner, "prepare"), patch.object(runner.subprocess, "run") as run:

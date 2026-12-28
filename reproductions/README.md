@@ -203,3 +203,21 @@ The [checkpoint check](updates/src/bin/stop_replay.rs) follows up on [TabRivet #
 | ROC AUC | 26 | 0.178889 | 0.895433 | 0.178903 | 0.881494 |
 
 The assertion compares the selected model with the trajectory on your machine. The table is a reference from one run. Architecture and floating-point differences can change exact scores. [Read the separate SECOM results](https://dmoliveira.github.io/kaggle-rust-lab/groups.html#updates).
+
+## Three proposals for repeat measurements and partial observations
+
+Run the [six-sensor and two-bench examples](updates/src/bin/module_replay.rs) from the repository root with the same pinned dependencies as above.
+
+```sh
+python3 scripts/verify_updates.py --modules-only
+```
+
+All inputs are invented. The runner exercises existing Ridge and classification scoring APIs and checks reference calculations for three proposed modules. It does not assume the libraries already implement them.
+
+| Question | Input | Expected result |
+|---|---|---|
+| What changes when repeated measurements share an error? | Two benches with inputs (0, 1) and (2, 3), readings (0, 1) and (5, 6), penalty 1 | Ordinary ridge gives slope 11/6. With unit noise variance and unit shared variance per bench, generalized ridge gives slope 1.30 and intercept 1.05. |
+| Which sensors contribute to each interval? | Failures in weeks 2, 3 and 9. Three other sensors last observed working in weeks 4, 5 and 9. | The three intervals ending at weeks 2, 5 and 9 contain 6, 4 and 2 usable observations, with one failure each. Multiplying the conditional survival fractions gives 5/6, 5/8 and 5/16. |
+| Which cumulative outcomes can be scored? | The same observations with fixed failure probabilities 0.2, 0.4 and 0.6 by each endpoint | 6, 5 and 4 labels are known. The log loss over 15 known cells is 0.569265440. Filling the three unknown cells with zero changes it to 0.604577150. |
+
+For the interval calculation, a sensor must be working at the start. A failure within the interval counts even if it happens before the endpoint. A sensor lost before the endpoint with no recorded failure drops out of that interval. This explicit convention discards partial exposure and can bias an estimate. It is a test of row membership, with no claim that it is the right estimator for every censoring mechanism.
