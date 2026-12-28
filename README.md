@@ -116,6 +116,8 @@ The first blend improved all five Employee Attrition folds, even though the mode
 
 **[How much can luck add to a score?](https://dmoliveira.github.io/kaggle-rust-lab/selection.html)** · On 40 questions the best of 25 coin-flip models averages 65.4%. Try identical guesses, then check whether a regression win survives the loss of a single item.
 
+**[Choose the checkpoint](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html#train)** and compare a model that classifies more records correctly with one that recovers more of the rare class. Follow [TabRivet #54](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/54) for checkpoint selection and [Scikit-learn in Rust #797](https://github.com/dmoliveira/scikit-learn-in-rust/issues/797) for the uncertainty of a paired comparison.
+
 **[Run the issue examples](reproductions/README.md)** with `python3 scripts/reproduce.py --all`. Each example uses synthetic inputs and checks the output against the original report on the exact Rust revision. Use `--list` to find an individual example.
 
 | Finding | How to reproduce |

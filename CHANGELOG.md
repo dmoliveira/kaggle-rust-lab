@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.13.0 · 2026-12-28
+
+- [Six more right, one class gone](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html) follows a classifier through eight epochs. A second experiment compares two fixed sets of predictions on 256 draws. Use [the Python exporter](scripts/balanced.py) to recover both tables offline.
+- [Run the Rust examples](reproductions/README.md#recheck-the-merged-apis) on the merged libraries. They check the vocabulary error report, the paired AUC table and both multiclass examples. The next requests concern [checkpoint selection](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/54) and [paired balanced accuracy](https://github.com/dmoliveira/scikit-learn-in-rust/issues/797).
+- [Our first judged entry](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/does-gauntlet-speed-carry-over-to-nfl-crossers) tests whether a Combine drill adds information to the standard measurements for 20 rookie receivers. The [notebook](https://www.kaggle.com/code/dmoliveira/gauntlet-speed-and-rookie-nfl-crossing-routes) includes a projection calculator and a check on how quickly game film becomes useful.
+
 ## v0.12.0 · 2026-12-28
 
 - [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#houses) improved from 0.11995 to 0.11892 RMSLE. The new entry won 14 of 15 matched folds and two of three individual sale years. Select a year to see how the conclusion changes.
