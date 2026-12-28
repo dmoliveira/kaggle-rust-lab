@@ -36,7 +36,11 @@ BUDGETS = {
     "tr49": "83467c786a2490e30fd6f35fe66de83fc1ca0352",
     "sk793": "b7e77cb6bc7521194b57f31aff57b34146f6be3a",
 }
-RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws")
+RECALL = {
+    "tr49": BUDGETS["tr49"],
+    "sk800": "5ee942610a0194beb6f8c787bd9d138dc6e55f16",
+}
+RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws", "fixed_recall")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
 EXPERIMENTS = {
     "scikit": "tr27",
@@ -67,6 +71,8 @@ def assemble(root, programs, sources, *, merged=False):
         revisions, sk, mappings = NESTING, "sk775", {"crossfit": "tr33"}
     elif len(programs) == 1 and programs[0] in PAIRED_EXAMPLES and not merged:
         revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
+    elif list(programs) == ["fixed_recall"] and not merged:
+        revisions, sk, mappings = RECALL, "sk800", {"fixed_recall": "tr49"}
     elif len(programs) == 1 and programs[0] in RECENT_EXAMPLES and not merged:
         revisions, sk, mappings = BUDGETS, "sk793", {programs[0]: "tr49"}
     elif set(programs) <= set(EXPERIMENTS):

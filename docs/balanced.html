@@ -135,11 +135,13 @@
         <h2>Reproduce both experiments</h2>
         <p>Run these commands from a <a href="https://github.com/dmoliveira/kaggle-rust-lab">lab checkout</a> with Python, Git and Rust. Each command prepares pinned dependencies in a temporary directory. All inputs are generated locally.</p>
         <pre><code>python3 scripts/verify_extensions.py --example balanced
+python3 scripts/verify_extensions.py --example fixed_recall
 python3 scripts/verify_extensions.py --example budgets</code></pre>
         <p>For the tables alone, use Python’s standard library. The first command reads the eight recorded losses and recalculates both accuracies. The second counts the labels in every possible draw and leaves the balanced change blank when a class disappears.</p>
         <pre><code>python3 scripts/balanced.py checkpoints &gt; checkpoints.csv
 python3 scripts/balanced.py draws &gt; draws.csv</code></pre>
-        <p>Follow the requests for <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/54">checkpoint selection by mean recall in TabRivet</a> and <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/797">paired resampling with a fixed set of labels in Scikit-learn in Rust</a>. Both include the tiny inputs and the expected answers.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/800">Scikit-learn in Rust added paired resampling</a> after we reported <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/797">the missing-class example</a>. Our <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/fixed_recall.rs">new check</a> swaps A and B and verifies all 256 results in each direction. The same 18 draws lack a class either way.</p>
+        <p>The checkpoint example led to a separate request for <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/54">selection by mean recall in TabRivet</a>.</p>
         <p>Inspect the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/balanced.rs">checkpoint and group checks</a> and the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/budgets.rs">vocabulary and AUC checks</a>. The checkpoint example trains eight prefixes with the same seed and checks that their histories match. The grouped comparison checks every draw against a direct copy of the selected rows.</p>
       </section>
     </main>

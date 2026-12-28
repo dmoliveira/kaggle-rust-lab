@@ -431,6 +431,16 @@ python3 scripts/verify_extensions.py --example balanced
 
 [Try both experiments in your browser](https://dmoliveira.github.io/kaggle-rust-lab/balanced.html). The inputs illustrate two measurement choices. They give no estimate of how a model would perform on a competition.
 
+### Retest the fixed set of classes after the merge
+
+[Scikit-learn in Rust #800](https://github.com/dmoliveira/scikit-learn-in-rust/pull/800) implements the paired comparison described in [issue #797](https://github.com/dmoliveira/scikit-learn-in-rust/issues/797). The [new check](previews/fixed_recall.rs) pins `5ee942610a0194beb6f8c787bd9d138dc6e55f16` and keeps TabRivet at #49. The earlier `balanced` check retains its original revisions.
+
+```sh
+python3 scripts/verify_extensions.py --example fixed_recall
+```
+
+Compare the two sets of predictions on the same 19 rows. The change in mean recall is 1/9 for B minus A. Repeating the experiment over all 256 ordered draws of four groups gives 194 wins, 6 ties, 38 losses and 18 draws missing a class. The example checks each change against integer arithmetic. Swapping the predictions reverses the sign and leaves the unsupported draws unchanged. The experiment keeps the fitted predictions fixed, so the counts cannot tell us how much the result might vary after retraining.
+
 ### Compare average precision across stores
 
 The [four-store exercise](https://dmoliveira.github.io/kaggle-rust-lab/precision.html) uses twelve invented requests. North, East and South have one shortage each. West has none. The score is non-interpolated average precision (AP) over the full ranking. Use the same pinned revisions and lockfile as the balanced accuracy exercise above.
@@ -444,5 +454,7 @@ python3 scripts/precision.py draws > draws.csv
 1. Sort each store separately. Over the three stores with shortages, mean AP is 1 for A and 5/6 for B. Now rank all 12 items. A gets 38/105 and B gets 29/36. Count tied scores together. The two East items at 80 give B one new shortage at precision 2/3.
 2. Draw four stores with replacement. Include each selected store’s three rows once per appearance. Use the same picks for both models. The [Rust example](previews/precision_draws.rs) checks a single sort per model against TabRivet on repeated rows and Scikit-learn in Rust on both repeated and weighted rows. The [Python export](../scripts/precision.py) uses exact fractions and labels each ordered draw.
 3. Expect 230 wins, six ties, 19 losses for B and one unsupported draw. On four copies of West the scalar Rust APIs report zero (Scikit-learn in Rust) and an absent value (TabRivet). Exclude that draw before counting wins. Positive-only inputs give AP of one. These figures describe fixed predictions on invented data.
+
+The example is part of the proposals for [Scikit-learn in Rust #802](https://github.com/dmoliveira/scikit-learn-in-rust/issues/802) and [TabRivet #56](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/56).
 
 Use `--offline --sk /path/to/scikit-checkout --tr /path/to/tabrivet-checkout` with locally available commits and a populated Cargo cache. The two CSV exports need only Python’s standard library.
