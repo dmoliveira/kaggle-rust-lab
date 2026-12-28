@@ -22,7 +22,7 @@
       <p class="eyebrow">Competition diary &nbsp; / &nbsp; Round two</p>
       <h1>What moved us up?</h1>
       <p class="standfirst">SECOM climbed from fourth to first on the public leaderboard. Bank Churn went from seventh to sixth. To understand why, we looked at which observations were available when each model made a prediction.</p>
-      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
+      <div class="jump"><a href="#secom">Defects by day</a><a href="#bank">The narrow margin</a><a href="#thermal">From third to second</a><a href="#folds">Explore 15 folds</a><a href="#pairs">Compare trials</a><a href="#history">Score history</a><a href="#reproduce">Reproduce the comparison</a></div>
       <section id="secom">
         <h2>What if the training set already covers that day?</h2>
         <p>In <a href="journal.html#secom-02">SECOM</a>, the Extra Trees model from Scikit-learn in Rust scored 0.80136 AUC on Kaggle. Only 0.00250 separated us from third place. We tested two changes against that same model.</p>
@@ -97,6 +97,12 @@
         <p>Shape V3 let the effect of age vary with account activity and the number of products held. It won ten of 15 folds against Wave V2. Removing one customer at a time never erased the pooled gain. But on smaller samples of 843 customers, the new model lost 634 times in 2,000 draws and tied four times.</p>
         <p>On Kaggle, Shape V3 scored 0.92528, down 0.00040 from Wave V2. Both versions looked promising locally. Neither improvement was large enough to rule out a reversal when many customers changed together. We kept sixth place on Wave V2.</p>
         <p class="fine"><a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/d0b380a172d1fdaecf20478395614d1e5b28126a/reproductions#check-every-omitted-group-with-two-sorts">Run the synthetic example in Rust</a>. The reference checks tied scores and groups whose removal leaves only one class.</p>
+      </section>
+      <section id="thermal">
+        <h2>How far is second place?</h2>
+        <p>The <a href="journal.html#thermal-10">GPU Hotspot</a> competition scores temperature estimates by RMSE. Lower is better. Our first two entries scored 5.05112 and 5.01451 °C. A third entry cut the error to 0.81693 °C and took us from ninth to third. That left just 0.00467 °C to second.</p>
+        <p>On December 28, Pulse V3 closed 0.00229 °C of the gap. We still ranked third. Cycle V4 cut another 0.00346 °C and moved us ahead of the previous second-place score by 0.00108 °C.</p>
+        <aside><strong>Second of 17 on the public board.</strong> At 00:12 UTC, Scikit-learn in Rust scored <strong>0.81118 °C</strong> and first place scored 0.80748 °C. Only about 30% of the test devices determine these positions. The other devices decide the final order.</aside>
       </section>
       <section id="pairs">
         <h2>Did the gain carry over to Kaggle?</h2>
@@ -304,13 +310,41 @@
               <div><dt>Gap to first</dt><dd>0.00000</dd></div>
             </dl>
           </article>
+          <article class="step gain" data-event="thermal-10">
+            <div class="step-top">
+              <div><a href="journal.html#thermal-10">GPU Hotspot</a> <small>RMSE (°C) ↓</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/sefixzaglotask/leaderboard">3 / 17 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Pulse V3</span><time datetime="2026-12-28T00:07:05Z">2026-12-28 · 00:07 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.81693</dd></div>
+              <div><dt>Entry</dt><dd>0.81464</dd></div>
+              <div><dt>Change</dt><dd>+0.00229</dd></div>
+              <div><dt>First</dt><dd>0.80748</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00716</dd></div>
+            </dl>
+          </article>
+          <article class="step gain" data-event="thermal-10">
+            <div class="step-top">
+              <div><a href="journal.html#thermal-10">GPU Hotspot</a> <small>RMSE (°C) ↓</small></div>
+              <a class="standing" href="https://www.kaggle.com/competitions/sefixzaglotask/leaderboard">2 / 17 ↗</a>
+            </div>
+            <p class="step-meta"><span>Scikit-learn in Rust · Cycle V4</span><time datetime="2026-12-28T00:12:14Z">2026-12-28 · 00:12 UTC</time></p>
+            <dl>
+              <div><dt>Previous best</dt><dd>0.81464</dd></div>
+              <div><dt>Entry</dt><dd>0.81118</dd></div>
+              <div><dt>Change</dt><dd>+0.00346</dd></div>
+              <div><dt>First</dt><dd>0.80748</dd></div>
+              <div><dt>Gap to first</dt><dd>0.00370</dd></div>
+            </dl>
+          </article>
           <!-- End iteration history -->
         </div>
       </section>
       <section id="reproduce">
         <h2>Reproduce the comparison</h2>
         <p>Run these commands from <a href="https://github.com/dmoliveira/kaggle-rust-lab">the repository</a> with Python 3.10 or later.
-          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=ebe4fa914f62">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
+          The first makes the full register. The second calculates gains in chronological order from the <a href="data/results.json?v=c1aaae27cfde">reviewed observations</a>. The third lists both ROC AUC scores on every split in the paired trials.</p>
         <pre><code>python3 scripts/public_scores.py &gt; scores.csv
 python3 scripts/iterations.py &gt; iterations.csv
 python3 scripts/paired.py &gt; paired.csv</code></pre>

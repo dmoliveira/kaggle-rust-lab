@@ -29,7 +29,7 @@ The table compares each Rust library with **first place on the same public leade
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [1.00000](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | — | 0.08096 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92568 | — | 0.00270 |
 | [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29003](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00000 |
-| [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 0.81693 | — | 0.00945 |
+| [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 0.81118 | — | 0.00370 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. Each column shows the best submission in its category. We track changes to a single library’s model in its own column. The combined column covers cross-library blends and the original Dal ensembles. The gap uses our strongest entry and the public leader at the precision shown by Kaggle. [See each new score, including ties and misses](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#history).
 
@@ -43,7 +43,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[Schedule Delay listed us first of nine](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#board)** at 17:37 UTC on December 27. Scikit-learn in Rust and the second team both displayed 1.29003 minutes RMSE. TabRivet scored 1.29265. The public board covers 30% of the trips. [Try all five time windows](https://dmoliveira.github.io/kaggle-rust-lab/offset.html) or [move the origin in a two-row Ridge example](https://dmoliveira.github.io/kaggle-rust-lab/offset.html#ridge-precision).
 
-**[GPU Hotspot moved from ninth to third](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10)** on December 27. Our third entry scored 0.81693 °C RMSE, a gap of 0.00945 to first. There were 17 teams at 18:21 UTC. The public board covers about 30% of test devices.
+**[GPU Hotspot moved from ninth to second](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#thermal)** among 17 teams at 00:12 UTC on December 28. Two more Scikit-learn in Rust entries lowered RMSE from 0.81693 to 0.81464 and then **0.81118 °C**. The leader scored 0.80748, a gap of 0.00370 °C. This board covers about 30% of test devices.
 
 **[SECOM moved from fourth to first on the public board](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#secom)** among 24 teams at 23:51 UTC on December 27. Scikit-learn in Rust scored 0.80136, then 0.80884 with same-day context. Giving more weight to nearby measurements and rare readings lifted AUC to **0.83063**, ahead of second by 0.01930. This board covers about half of the test data. [Try the validation splits](https://dmoliveira.github.io/kaggle-rust-lab/groups.html).
 

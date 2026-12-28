@@ -905,17 +905,17 @@
     "id": "thermal-10",
     "competition": "sefixzaglotask",
     "title": "GPU Hotspot",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "metric": "RMSE (°C)",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-27T18:21Z",
+    "boardAt": "2026-12-28T00:12:14Z",
     "publicLeader": 0.80748,
-    "place": 3,
+    "place": 2,
     "teams": 17,
     "precision": 5,
     "split": "The public board covers about 30% of test devices. Scikit-learn in Rust produced all three entries. We evaluated TabRivet locally. We keep the implementation and local results private.",
-    "learning": "Our third entry moved us from ninth to third. RMSE fell by 4.19758 °C from our previous best. Second place scored 0.81226 and first scored 0.80748. The final standings depend on the other devices.",
+    "learning": "Our third entry moved us from ninth to third. RMSE fell by 4.19758 °C from our previous best. Second place scored 0.81226 and first scored 0.80748. Pulse V3 reached 0.81464 and kept third. Cycle V4 moved us into second at 0.81118. That leaves 0.00370 °C to first. The final standings depend on the other devices.",
     "models": [
       {
         "name": "TabRivet",
@@ -940,6 +940,10 @@
       {
         "label": "Competition rules",
         "url": "https://www.kaggle.com/competitions/sefixzaglotask/rules"
+      },
+      {
+        "label": "How two more entries changed our standing",
+        "url": "https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#thermal"
       }
     ],
     "otherEntries": [
@@ -952,6 +956,34 @@
         "name": "Scikit-learn in Rust · entry 2",
         "publicScore": 5.01451,
         "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust · Pulse V3",
+        "publicScore": 0.81464,
+        "privateScore": null
+      },
+      {
+        "name": "Scikit-learn in Rust · Cycle V4",
+        "publicScore": 0.81118,
+        "privateScore": null
+      }
+    ],
+    "iterations": [
+      {
+        "at": "2026-12-28T00:07:05Z",
+        "name": "Scikit-learn in Rust · Pulse V3",
+        "rank": 3,
+        "teams": 17,
+        "leader": 0.80748,
+        "library": "Scikit-learn in Rust"
+      },
+      {
+        "at": "2026-12-28T00:12:14Z",
+        "name": "Scikit-learn in Rust · Cycle V4",
+        "rank": 2,
+        "teams": 17,
+        "leader": 0.80748,
+        "library": "Scikit-learn in Rust"
       }
     ]
   }
