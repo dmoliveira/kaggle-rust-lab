@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The row that vanished · Kaggle Rust Lab</title>
+    <meta name="description" content="Move one training point and see how a zero row can change a prediction. Then fit a covariance reference and change the units. Two interactive checks with small Rust examples.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/references.css?v=c33a610a293c">
+    <script defer src="assets/references.js?v=b628ccab6978"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article references">
+      <p class="eyebrow">Field note 21 &nbsp; / &nbsp; Fitted references &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>The row that vanished</h1>
+      <p class="standfirst">A sensor on bench C contributes a row of zeros to a training matrix. Can moving it still change how the model sees a new reading?</p>
+      <div class="jump"><a href="#bench">Move the sensor</a><a href="#units-check">Change the units</a><a href="#rust">Check the Rust results</a></div>
+      <section id="bench">
+        <h2>Five readings, three benches</h2>
+        <p>Each reading contains two numbers. Benches A and B have two readings each. Bench C has one. We subtract each bench’s own mean to see what varies <em>within</em> it. The only reading on C is its own mean, so it always becomes (0, 0).</p>
+        <figure class="bench-demo">
+          <figcaption>Move C and watch the training mean</figcaption>
+          <p class="hint">The new reading stays at (5, 8). Try moving C from 7 to 12.</p>
+          <div class="scene">
+            <svg viewBox="0 0 420 260" role="img" aria-labelledby="bench-title bench-desc">
+              <title id="bench-title">Two pairs of readings and a single point on bench C</title>
+              <desc id="bench-desc">The orange square slides horizontally. The dashed line starts at the training mean and ends at the new reading. Exact coordinates are shown next to the plot and in the text.</desc>
+              <defs>
+                <pattern id="grid" width="29" height="25" x="30" y="26" patternUnits="userSpaceOnUse">
+                  <path d="M29 0H0V25" stroke="#becfc9" fill="none" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="30" y="26" width="348" height="200" fill="url(#grid)" stroke="#b7c9c5"/>
+              <path d="M30 26V226H378" fill="none" stroke="#54737a" stroke-width="1.4"/>
+              <g class="ticks">
+                <text x="30" y="247">0</text><text x="117" y="247">3</text><text x="204" y="247">6</text>
+                <text x="291" y="247">9</text><text x="378" y="247">12</text>
+                <text x="13" y="231">0</text><text x="13" y="131">4</text><text x="13" y="31">8</text>
+              </g>
+              <line id="query-arrow" x1="117" y1="151" x2="175" y2="26" stroke="#0a324d" stroke-width="2" stroke-dasharray="6 4"/>
+              <g stroke="#007168" stroke-width="2.5">
+                <path d="M59 176H117 M30 151L146 101"/>
+                <g fill="#fffef8"><circle cx="59" cy="176" r="6"/><circle cx="117" cy="176" r="6"/></g>
+                <g fill="#007168"><circle cx="30" cy="151" r="5"/><circle cx="146" cy="101" r="5"/></g>
+              </g>
+              <path d="M175 151H378" stroke="#ba4214" stroke-dasharray="3 4" stroke-width="2"/>
+              <g id="centroid" transform="translate(117,151)"><path d="M-8 0H8M0-8V8" stroke="#062538" stroke-width="3.5"/></g>
+              <path d="M175 17L184 26 175 35 166 26Z" fill="#062538"/>
+              <g class="plot-label"><text x="82" y="201">A</text><text x="58" y="121">B</text><text x="195" y="31">New</text></g>
+              <g id="singleton" transform="translate(233,151)"><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#b23c0f"/><text y="-16" text-anchor="middle" fill="#9a300c">C</text></g>
+            </svg>
+            <div class="readings">
+              <div><span class="square" aria-hidden="true">■</span> Bench C <b id="single-coordinate">(7, 3)</b></div>
+              <div><span aria-hidden="true">✚</span> Training mean <b id="origin">(3, 3)</b></div>
+              <div><span aria-hidden="true">◆</span> New minus mean <b id="displacement">(2, 5)</b></div>
+            </div>
+          </div>
+          <div class="shift">
+            <label for="station">C’s first coordinate</label>
+            <input id="station" type="range" min="5" max="12" value="7" step="1" disabled>
+            <button type="button" disabled data-move="7">Reset to 7</button>
+            <button type="button" disabled data-move="12">Move to 12</button>
+          </div>
+          <div class="score-grid" role="table" aria-label="Dot products between the new reading and each training row">
+            <div role="row" class="score-head"><span role="columnheader">Row</span><span role="columnheader">Global</span><span role="columnheader">Within bench</span><span aria-hidden="true">−10 &nbsp; · &nbsp; +10</span></div>
+            <div role="row"><span role="rowheader">A₁</span><span role="cell" id="gg0">−9</span><span role="cell" id="wg0">−2</span><span aria-hidden="true" class="score-bar" id="bar0" style="--start:40%;--span:10%"></span></div>
+            <div role="row"><span role="rowheader">A₂</span><span role="cell" id="gg1">−5</span><span role="cell" id="wg1">2</span><span aria-hidden="true" class="score-bar" id="bar1" style="--start:50%;--span:10%"></span></div>
+            <div role="row"><span role="rowheader">B₁</span><span role="cell" id="gg2">−6</span><span role="cell" id="wg2">−9</span><span aria-hidden="true" class="score-bar" id="bar2" style="--start:5%;--span:45%"></span></div>
+            <div role="row"><span role="rowheader">B₂</span><span role="cell" id="gg3">12</span><span role="cell" id="wg3">9</span><span aria-hidden="true" class="score-bar" id="bar3" style="--start:50%;--span:45%"></span></div>
+            <div role="row"><span role="rowheader">C</span><span role="cell" id="gg4">8</span><span role="cell" id="wg4">0</span><span aria-hidden="true" class="score-bar" id="bar4" style="--start:50%;--span:0%"></span></div>
+          </div>
+          <p id="kernel-status" class="hint" aria-live="polite">The five within-group scores are −2, 2, −9, 9, 0. Their sum is zero.</p>
+          <noscript>The table shows the starting values. Both endpoints are worked out below.</noscript>
+        </figure>
+        <p>The table uses a linear kernel. Each score is a dot product. In the global column we subtract the overall training mean from both readings. In the within-bench column each training row uses its own bench mean. The new reading has no bench label, so it still uses the overall training mean.</p>
+        <p>For example, the two readings on B are (0, 3) and (4, 5). Their mean is (2, 4), leaving the second reading at (2, 1). At the start the new reading is (2, 5) relative to the overall mean. Their dot product is 2 × 2 + 5 × 1 = <strong>9</strong>.</p>
+        <aside>Move C five units to the right. The mean of all five points moves one unit. The new reading is now (1, 5) relative to that mean, so B’s score becomes <strong>7</strong>. Every training-to-training dot product within the centered matrix stays the same.</aside>
+        <p>A test that only checks the training matrix would miss this. We also check the five scores for a new reading and verify that adding other queries to the batch leaves its result unchanged. This tests the transformation. Whether the final prediction changes depends on the fitted weights.</p>
+        <details>
+          <summary>How this works with a nonlinear kernel</summary>
+          <p>Let H subtract group means, K contain training similarities, and Q contain query-to-training similarities. The centered training matrix is <code>H K H</code>. Subtract the vector of training column means from every row of Q, then multiply on the right by H. Targets use the same group subtraction. The Rust check repeats the calculation with a squared polynomial kernel, unequal groups and interleaved rows.</p>
+        </details>
+      </section>
+      <section id="units-check">
+        <h2>A change that should disappear</h2>
+        <p>Suppose two channels of a sensor vary together. A covariance matrix records each channel’s variance on the diagonal and their joint variation off the diagonal. We want to describe a new matrix relative to a fixed calibration. Multiplying <em>both</em> matrices by the same positive scalar should leave that description alone.</p>
+        <figure class="matrix-demo">
+          <figcaption>Compare a reading with its calibration</figcaption>
+          <div class="presets" role="group" aria-label="Choose a covariance matrix">
+            <button type="button" disabled data-choice="unchanged" aria-pressed="false">Same as reference</button>
+            <button type="button" disabled data-choice="aligned" aria-pressed="false">Same axes</button>
+            <button type="button" disabled data-choice="turned" aria-pressed="true">Different axes</button>
+          </div>
+          <div class="unit-row"><label for="units">Multiply both matrices by</label><select disabled id="units">
+            <option value="1e-12">10⁻¹²</option><option value="1" selected>1</option><option value="1e12">10¹²</option>
+          </select></div>
+          <p class="hint">The first two matrices share a factor of <b id="multiplier">1</b>, shown separately.</p>
+          <div class="pipeline">
+            <div><span>Reference</span><div class="matrix"><b>2</b><b>1</b><b>1</b><b>2</b></div></div>
+            <div><span>Reading</span><div class="matrix" id="input-matrix"><b>4</b><b>0</b><b>0</b><b>1</b></div></div>
+            <div><span>Whitened</span><div class="matrix" id="relative-matrix"><b>2.533</b><b>−0.833</b><b>−0.833</b><b>0.801</b></div></div>
+            <div><span>Matrix log</span><div class="matrix" id="log-matrix"><b>0.8</b><b>−0.631</b><b>−0.631</b><b>−0.512</b></div></div>
+          </div>
+          <div class="coordinates" aria-live="polite"><span>Three coordinates <b id="log-vector">[0.799533, −0.892283, −0.511851]</b></span><span>Length <b id="log-length">1.302848</b></span></div>
+          <p class="hint" id="matrix-caption">The axes differ. Multiplying the inverse square root on both sides keeps the whitened matrix symmetric.</p>
+        </figure>
+        <p>The reference is the average of two calibration matrices. Their diagonals are (2.5, 1.5) and (1.5, 2.5), and both off-diagonals are 1. To <strong>whiten</strong> the reading, multiply it on each side by the inverse square root of the reference. This sends the reference itself to the identity matrix.</p>
+        <p>Next, take the natural log of the whitened matrix’s eigenvalues and rebuild it in the same axes. The two off-diagonal entries are equal. We keep one and multiply it by √2 so that our three numbers have the same squared length as the four entries together.</p>
+        <p>Choose <strong>Same axes</strong> to square the reference matrix. Its whitened form has eigenvalues 3 and 1. The three coordinates should have length ln(3), about 1.098612. Try the largest and smallest multipliers. The coordinates should stay fixed.</p>
+        <aside>Fit the reference where it would be available at prediction time. For an ordinary held-out test, that means estimating it on the training fold. Computing a reference from an entire recording requires access to that recording in advance. A live system would need a separate calibration period or a rule that uses only the past.</aside>
+      </section>
+      <section id="rust">
+        <h2>What the Rust changes did</h2>
+        <p>Both transforms came from questions we raised while checking our competition runs. Scikit-learn in Rust added the <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/813">covariance transform</a> after <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/810">issue #810</a> and the <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/815">group kernel centerer</a> after <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/812">issue #812</a>.</p>
+        <p>In a private replay, the new covariance transform reproduced all 680 submitted decisions. In a separate development check, replacing the group calculation preserved every decision across 1,728 rows. These were checks on existing predictions. Neither required a fresh submission.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example references</code></pre>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/references.rs">Rust example</a> also checks an empty query batch, mismatched dimensions and recovery after a singular covariance matrix. All numbers in the two demos are invented. The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md">reproduction guide</a> lists the exact revisions and offline commands.</p>
+      </section>
+    </main>
+    <footer><a href="crossed.html">Previous note · A new charger at a new depot</a> · <a href="journal.html">Field notes</a> · <a href="./">Explorer</a></footer>
+  </body>
+</html>

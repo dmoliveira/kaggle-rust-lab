@@ -135,7 +135,7 @@ class ExtensionTests(unittest.TestCase):
             self.assertFalse(run.call_args.kwargs["cwd"].exists())
 
     def test_counts_and_vocabularies(self):
-        for name in ("auc_draws", "vocabulary", "budgets", "balanced", "precision_draws", "fixed_recall", *runner.RANKING_EXAMPLES):
+        for name in ("auc_draws", "vocabulary", "budgets", "balanced", "precision_draws", "fixed_recall", *runner.RANKING_EXAMPLES, *runner.STANDALONE):
             with self.subTest(name=name), patch.object(runner, "prepare") as fetch, \
                     patch.object(runner.subprocess, "run") as run:
                 with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
@@ -151,7 +151,13 @@ class ExtensionTests(unittest.TestCase):
                     self.assertEqual((cwd / f"src/bin/{name}.rs").read_bytes(),
                                      (runner.EXAMPLES / f"previews/{name}.rs").read_bytes())
                     lock = (cwd / "Cargo.lock").read_bytes()
-                    if name in runner.RANKING_EXAMPLES:
+                    if name in runner.STANDALONE:
+                        self.assertEqual(lock, (runner.EXAMPLES / "previews/budgets.lock").read_bytes())
+                        pins = {"references": ("sk815", "tr51"), "rechecks": ("sk817", "tr63")}
+                        for pin in pins[name]:
+                            self.assertIn("../" + pin, (cwd / "Cargo.toml").read_text())
+                        self.assertEqual([p.stem for p in (cwd / "src/bin").iterdir()], [name])
+                    elif name in runner.RANKING_EXAMPLES:
                         self.assertEqual(lock, (runner.EXAMPLES / "previews/budgets.lock").read_bytes())
                         self.assertIn("../sk806", (cwd / "Cargo.toml").read_text())
                         self.assertIn("../tr51", (cwd / "Cargo.toml").read_text())
@@ -179,6 +185,8 @@ class ExtensionTests(unittest.TestCase):
                     revisions = runner.RECALL
                 if name in runner.RANKING_EXAMPLES:
                     revisions = runner.RANKING
+                if name in runner.STANDALONE:
+                    revisions = runner.REFERENCES if name == "references" else runner.RECHECKS
                 self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(revisions.values()))
                 for pin in revisions.values():
                     self.assertRegex(pin, r"^[0-9a-f]{40}$")
@@ -188,7 +196,7 @@ class ExtensionTests(unittest.TestCase):
 
     def test_different_generations_cannot_share_build(self):
         with patch.object(runner, "prepare") as fetch:
-            for other in ("paired", "vocabulary", "auc_draws", "coverage"):
+            for other in ("paired", "vocabulary", "auc_draws", "coverage", *runner.STANDALONE):
                 with self.subTest(other=other), self.assertRaises(ValueError):
                     runner.assemble(Path("."), ["budgets", other], {})
             fetch.assert_not_called()

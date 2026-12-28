@@ -1,0 +1,141 @@
+.references h1 { letter-spacing: -.05em; line-height: 1.04; }
+.references figure {
+  padding: clamp(14px, 3.8vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+}
+.references figcaption {
+  font: 650 clamp(20px, 3vw, 26px)/1.16 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -.028em;
+  margin-bottom: 8px;
+}
+.references p.hint { font-size: 15px; color: var(--muted); }
+.references #kernel-status, .references .hint:last-child { margin: 14px 0 0; }
+.references .scene {
+  display: grid;
+  grid-template-columns: 2.1fr minmax(180px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.references svg { width: 100%; background: #edf4f0; border-radius: 12px; display: block; }
+.references .ticks { text-anchor: middle; font: 14px var(--mono); fill: var(--muted); }
+.references .plot-label, #singleton { font: 700 16px var(--mono); }
+.references .plot-label { fill: var(--ink); }
+.references .readings { display: grid; gap: 20px; }
+.references .readings div { font-size: 15px; color: var(--muted); }
+.references .readings span { color: var(--ink); }
+.references .readings .square { color: var(--rust); }
+.references .readings b {
+  display: block;
+  font: 600 clamp(18px, 3vw, 25px)/1.35 var(--mono);
+  letter-spacing: -.06em;
+  color: var(--ink);
+}
+.references .shift, .references .presets, .references .unit-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.references .shift { margin: 16px 0; }
+.references .shift input { flex: 1; min-width: 112px; padding: 0; cursor: pointer; margin-inline: 8px; }
+.references button, .references select, .references label { font-weight: 600; font-size: 15px; }
+.references button { padding-inline: 13px; }
+.references button:disabled { opacity: 1; }
+.references .score-grid {
+  border-block: 1px solid var(--line);
+  font: 16px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.references .score-grid [role="row"] {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.2fr 1.6fr 3fr;
+  gap: 20px;
+  padding: 8px 6px;
+  text-align: right;
+}
+.references .score-grid [role="row"] + [role="row"] { border-top: 1px solid #e0e7e1; }
+.references .score-grid [role="row"] > :first-child { text-align: left; }
+.references .score-head { font: 600 14px/1.25 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--muted); }
+.references .score-head span:last-child { text-align: center; }
+.references .score-grid [role="cell"]:nth-child(3) { color: var(--sea); font-weight: 750; }
+.references .score-bar {
+  position: relative;
+  height: 15px;
+  background: linear-gradient(to right, #ebf3ec calc(50% - 1px), #688079 calc(50% - 1px) calc(50% + 1px), #ebf3ec calc(50% + 1px));
+  border-radius: 3px;
+}
+.references .score-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 2px;
+  left: var(--start);
+  width: var(--span);
+  background: var(--sea);
+  border-radius: 2px;
+}
+.references .presets { margin: 18px 0 10px; }
+.references .unit-row { margin: 12px 0; }
+.references .unit-row select { min-width: 96px; }
+.references .pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  gap: 18px;
+}
+.references .pipeline span, .references .coordinates { font-size: 14px; font-weight: 600; }
+.references .matrix {
+  margin: 9px auto 0;
+  padding: 6px 3px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-inline: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  gap: 4px 1px;
+  font: 15px/1.6 var(--mono);
+}
+.references .matrix b { font-weight: 500; }
+.references .pipeline > :nth-child(n+3) .matrix { background: #e1f1e8; border-color: var(--sea); }
+.references .coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--ink);
+  color: #d3e4e4;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  margin-top: 24px;
+}
+.references .coordinates b { display: block; color: #ffca98; font: 550 16px/1.55 var(--mono); }
+.references details { padding: 16px 0; border-block: 1px solid var(--line); }
+.references summary { color: var(--sea); font-weight: 650; }
+.references details p { margin: 14px 0 0; }
+@media (max-width: 745px) {
+  .references .pipeline { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  .references .matrix { max-width: 200px; }
+  .references .shift { display: grid; grid-template-columns: 1fr 1fr; }
+  .references .shift input { width: 100%; min-width: 0; margin: 0; }
+  .references .score-grid [role="row"] { gap: 12px; grid-template-columns: .8fr 1fr 1.65fr 2fr; }
+}
+@media (max-width: 600px) {
+  .references .scene { display: flex; flex-direction: column; }
+  .references .readings { grid-template-columns: repeat(3,1fr); width: 100%; gap: 6px; }
+  .references .readings div { font-size: 13px; display: flex; flex-direction: column; }
+  .references .readings b { margin-top: auto; padding-top: 3px; font-size: clamp(14px, 3.7vw, 18px); }
+  .references .coordinates b { line-height: 1.65; }
+  .references .score-grid [role="row"] { gap: 8px; padding-inline: 0; }
+  .references .score-head { font-size: 13px; }
+  .references .score-grid [role="row"] > span:not(.score-bar) { min-width: 0; }
+  .references .presets button { flex: 1 1 100%; }
+}
+@media (max-width: 410px) {
+  .references .pipeline { gap: 15px 8px; }
+  .references .ticks { font-size: 16px; }
+  .references .plot-label, #singleton { font-size: 18px; }
+  .references .matrix { font-size: clamp(12px, 3.72vw, 15px); }
+  .references .score-grid { font-size: 14px; }
+  .references .score-grid [role="row"] { grid-template-columns: 0.7fr 1.1fr 1.4fr 1.7fr; }
+  .references .readings b { font-size: 13px; }
+  .references .shift button { padding-inline: 3px; }
+  .references .score-head span:last-child { font-size: 12px; }
+}

@@ -118,9 +118,10 @@
         <pre><code>python3 scripts/crossed.py splits
 python3 scripts/crossed.py draws &gt; draws.csv
 python3 scripts/verify_extensions.py --example crossed</code></pre>
+        <aside><strong>Follow-up on December 28.</strong> The <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/817">new crossed bootstrap</a> now handles the two sets of counts directly. Our <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/rechecks.rs">second Rust check</a> matched the original enumeration on all 727 usable draws and recognized the two empty ones. Run <code>python3 scripts/verify_extensions.py --example rechecks</code> to verify both paths.</aside>
         <p class="muted">Python 3.11 or later uses only the standard library for the tables. The first Rust build needs Git, Cargo and access to the pinned sources and crates.</p>
       </section>
     </main>
-    <footer><a href="progress.html">Previous note · When a score rose and a rank fell</a> · <a href="journal.html">Field notes</a> · <a href="./">Explorer</a></footer>
+    <footer><a href="progress.html">Previous note · When a score rose and a rank fell</a> · <a href="references.html">Next · The row that vanished</a> · <a href="journal.html">Field notes</a></footer>
   </body>
 </html>

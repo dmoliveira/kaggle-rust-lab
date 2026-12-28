@@ -2,6 +2,20 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Fitted references and two resampling checks
+
+[Field note 21](https://dmoliveira.github.io/kaggle-rust-lab/references.html) asks why a training row can vanish from a centered matrix yet still affect a query. Run these commands from the repository root. Each uses its own checkout in a temporary directory. The examples need Python 3.11+, Git, Cargo, and network access on the first run. For cached dependencies and local repositories append `--offline --sk /path/to/scikit-learn-in-rust --tr /path/to/TabRivet`.
+
+```sh
+python3 scripts/verify_extensions.py --example references
+python3 scripts/verify_extensions.py --example rechecks
+```
+
+- [references.rs](previews/references.rs) checks a covariance reference, scale changes, a singular input, and two kernels. For the first query, moving a lone observation changes the five contrasts from −2, 2, −9, 9, 0 to −1, 1, −7, 7, 0. The training contrasts stay fixed. The paired project uses [Scikit-learn in Rust #815](https://github.com/dmoliveira/scikit-learn-in-rust/pull/815) at `d53bd4b57515b59554ae7fab11278ab3c03234e6` and TabRivet at `31a717331ee76dbdb3d812767bf351502189be83`. The transforms come from Scikit-learn in Rust.
+- [rechecks.rs](previews/rechecks.rs) exercises two subsequent additions to Scikit-learn in Rust at `a38fc3fe46a795a3cdc19e6d929d7fd63705ad15`, with TabRivet at `8339e1b1cc2851dc8ef5c4cfd872090823f6a994`. The [stratified rate check](https://github.com/dmoliveira/scikit-learn-in-rust/pull/816) has 28 wins, 3 ties, 76 losses and one undefined draw. The [crossed error check](https://github.com/dmoliveira/scikit-learn-in-rust/pull/817) compares the new implementation to an explicit enumeration of all 729 draws below. Two contain no observation. Of the remaining 727, 63 favor opposite models by MAE and RMSE.
+
+Both programs use invented numbers. They check arithmetic and input handling. They make no predictions for a competition.
+
 ## Two independent groups
 
 [Field note 20](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) uses nine invented sessions at three depots with three charger families. From the repository root, use Python 3.11 or later to print the data, four roles for each split, a count of outcomes and every ordered draw. Only the last command needs Rust, Git and access to the two pinned revisions and dependencies.

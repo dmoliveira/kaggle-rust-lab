@@ -44,6 +44,18 @@ RANKING = {
     "sk806": "e487a161e19f1ad7510a329afaddd45c4158ed5f",
     "tr51": "31a717331ee76dbdb3d812767bf351502189be83",
 }
+REFERENCES = {
+    "sk815": "d53bd4b57515b59554ae7fab11278ab3c03234e6",
+    "tr51": RANKING["tr51"],
+}
+RECHECKS = {
+    "sk817": "a38fc3fe46a795a3cdc19e6d929d7fd63705ad15",
+    "tr63": "8339e1b1cc2851dc8ef5c4cfd872090823f6a994",
+}
+STANDALONE = {
+    "references": (REFERENCES, "sk815", "tr51"),
+    "rechecks": (RECHECKS, "sk817", "tr63"),
+}
 RANKING_EXAMPLES = ("follow_up", "fixed_precision", "crossed")
 RECENT_EXAMPLES = ("budgets", "balanced", "precision_draws", "fixed_recall")
 PAIRED_EXAMPLES = ("paired", "auc_draws", "vocabulary")
@@ -78,6 +90,9 @@ def assemble(root, programs, sources, *, merged=False):
         revisions, sk, mappings = PAIRED, "sk779", {programs[0]: "tr36"}
     elif len(programs) == 1 and programs[0] in RANKING_EXAMPLES and not merged:
         revisions, sk, mappings = RANKING, "sk806", {programs[0]: "tr51"}
+    elif len(programs) == 1 and programs[0] in STANDALONE and not merged:
+        revisions, sk, tr = STANDALONE[programs[0]]
+        mappings = {programs[0]: tr}
     elif list(programs) == ["fixed_recall"] and not merged:
         revisions, sk, mappings = RECALL, "sk800", {"fixed_recall": "tr49"}
     elif len(programs) == 1 and programs[0] in RECENT_EXAMPLES and not merged:
@@ -104,7 +119,7 @@ def assemble(root, programs, sources, *, merged=False):
         dest.mkdir(parents=True)
         contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
-        if key in {"tr49", "tr51"}:
+        if key in {"tr49", "tr51", "tr63"}:
             lock = (EXAMPLES / "previews" / "budgets.lock").read_bytes()
         else:
             lock = (template / "Cargo.lock").read_bytes()
@@ -131,10 +146,10 @@ def main(argv=None):
     p.add_argument("--tr", type=Path, help="Local repository with the TabRivet commit(s)")
     p.add_argument("--sk", type=Path, help="Local repository with the Scikit-learn in Rust commit")
     p.add_argument("--offline", action="store_true", help="Use local repositories and cached crates")
-    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES], help="Restrict the checks to one binary")
+    p.add_argument("--example", choices=[*EXPERIMENTS, "crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES, *STANDALONE], help="Restrict the checks to one binary")
     p.add_argument("--merged", action="store_true", help="Use one pinned pair after all three merges")
     args = p.parse_args(argv)
-    if args.merged and args.example in {"crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES}:
+    if args.merged and args.example in {"crossfit", *RECENT_EXAMPLES, *PAIRED_EXAMPLES, *RANKING_EXAMPLES, *STANDALONE}:
         p.error(f"{args.example} requires its own revisions. Omit --merged for this example")
     if args.offline and (args.tr is None or args.sk is None):
         p.error("--offline needs --tr and --sk")

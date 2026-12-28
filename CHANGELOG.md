@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.18.0 · 2026-12-28
+
+- [The row that vanished](https://dmoliveira.github.io/kaggle-rust-lab/references.html) shows how changing a training mean can move a query even when the centered training matrix stays fixed. A second exercise changes the units of two covariance matrices.
+- [Two Rust programs](reproductions/README.md#fitted-references-and-two-resampling-checks) check four library additions against independent calculations. These include all 108 factory draws and 729 charging-session draws, including draws with no data.
+- [The ordered catalog](CATALOG.md) now covers 507 competitions. It gives a task type, score direction and source for each row, with six additions and 33 scoring rules flagged for review.
+
 ## v0.17.0 · 2026-12-28
 
 - [A new charger at a new depot](https://dmoliveira.github.io/kaggle-rust-lab/crossed.html) lets you test two unfamiliar groups at once. Choose a depot and charger family to see what stays in training and when no test observation exists.
