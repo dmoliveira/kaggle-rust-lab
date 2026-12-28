@@ -6,8 +6,8 @@
     <title>What moved us up? · Kaggle Rust Lab</title>
     <meta name="description" content="Follow public scores from ten Kaggle competitions. Explore how the groups we held out affected our SECOM and Bank Churn results.">
     <link rel="stylesheet" href="assets/lab.css?v=c1afb3adc48f">
-    <link rel="stylesheet" href="assets/iterations.css?v=94bbca3afaef">
-    <script defer src="assets/iterations.js?v=d838c4bc9f94"></script>
+    <link rel="stylesheet" href="assets/iterations.css?v=30c465dbbf96">
+    <script defer src="assets/iterations.js?v=8b255514d2eb"></script>
   </head>
   <body>
     <header>
@@ -242,6 +242,32 @@
         <!-- End paired trials -->
         </div>
         <p class="fine">The interval comes from resampling whole groups with replacement, keeping each pair of predictions together. A range that crosses zero includes both gains and losses. It leaves out the effects of choosing a model and refitting it. <a href="data/checks.json?v=c3e1140c7a5d">Download the paired results</a>.</p>
+      </section>
+      <section id="resample">
+        <h2>Can every deletion agree and a bootstrap disagree?</h2>
+        <p>Yes. Imagine three groups, A, B and C. Each has one positive and one negative example. On all six rows the first ranking beats the second by 5/9 AUC. Remove A, B or C and the first still wins, by 1, 3/8 or 1/4.</p>
+        <p>Now draw three groups with replacement. Each time you draw A, both forecasts for both rows from A come along. AAB, ABA and BAA give the same scores, but count as three distinct draws.</p>
+        <figure id="group-draws" hidden>
+          <figcaption>All 27 ordered draws · Select a sample to see both scores</figcaption>
+          <div class="draw-grid" role="group" aria-label="Three groups sampled with replacement"></div>
+          <p class="draw-result" aria-live="polite" aria-atomic="true"></p>
+          <p class="fine">+ First wins &nbsp; · &nbsp; = Tie &nbsp; · &nbsp; − Second wins</p>
+        </figure>
+        <p>Across those 27 draws, the first ranking wins 23 times, ties three times and loses once. Select <strong>AAA</strong>. The first ranking assigns the same score to both rows, so it gets 0.5. The second always puts the positive above the negative, so it gets 1.</p>
+        <details class="draw-inputs">
+          <summary>Check the six invented scores</summary>
+          <p>Each cell shows the positive row’s score followed by the negative row’s score. Larger values indicate a stronger prediction of the positive class. These are ranking scores.</p>
+          <table>
+            <thead><tr><th scope="col">Group</th><th scope="col">First</th><th scope="col">Second</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1, 1</td><td>4, 1</td></tr>
+              <tr><th scope="row">B</th><td>2, 1</td><td>0, 2</td></tr>
+              <tr><th scope="row">C</th><td>3, 0</td><td>0, 2</td></tr>
+            </tbody>
+          </table>
+          <p>Compare each selected positive with every selected negative. A higher positive gets one point and a tie gets half. Divide by nine. For ABC the two totals are 8 and 3, so the AUC difference is (8 − 3) / 9.</p>
+        </details>
+        <p>Group deletion isolates the effect of one group. A bootstrap changes the mix of groups together. Neither procedure refits a model. The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/2bd0d1c25b662622969392ddb3931c1cb3a3d74e/reproductions/updates/src/bin/resample_replay.rs">Rust replay</a> checks every draw three ways. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/768">Scikit-learn in Rust #768</a> proposes a reusable API.</p>
       </section>
       <section id="history">
         <h2>Every new entry</h2>

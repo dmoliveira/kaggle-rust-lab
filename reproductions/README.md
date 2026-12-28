@@ -208,6 +208,8 @@ The [instrument checks](updates/src/bin/device_replay.rs) exercise the implement
 
 ### What changes when a group can appear twice?
 
+[Inspect all 27 draws](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#resample) and [review the proposed API](https://github.com/dmoliveira/scikit-learn-in-rust/issues/768).
+
 The [paired bootstrap check](updates/src/bin/resample_replay.rs) enumerates all 27 ordered samples of three groups, drawn with replacement. Each group contributes one positive and one negative. The paired AUC difference is +5/9 on all six rows. Removing any single group keeps it positive. In the bootstrap, the first score wins 23 times, ties three times and loses once. Sampling the first group three times gives −1/2.
 
 A second case has unequal group sizes and two scores tied at signed zero. Nine of the 27 draws have only one class, so their AUC is undefined. The check explicitly counts them. Every draw is checked against physical row duplication, a cached ordering for each score and the weighted AUC in Scikit-learn in Rust.

@@ -26,6 +26,62 @@ function element(tagName, content) {
   return node;
 }
 
+// Each synthetic group contains a positive followed by a negative.
+// Count tied pairs in half units so the sign is exact.
+function groupDraw(draw) {
+  if (typeof draw !== 'string' || !/^[ABC]{1,3}$/.test(draw)) throw new RangeError('Choose groups A, B or C');
+  const scores = { A: [[1, 4], [1, 1]], B: [[2, 0], [1, 2]], C: [[3, 0], [0, 2]] };
+  const twice = [0, 0];
+  for (const a of draw) {
+    for (const b of draw) {
+      for (const j of [0, 1]) {
+        const gap = scores[a][0][j] - scores[b][1][j];
+        twice[j] += gap > 0 ? 2 : gap === 0 ? 1 : 0;
+      }
+    }
+  }
+  const denom = 2 * draw.length ** 2;
+  return { first: twice[0] / denom, second: twice[1] / denom, diff: (twice[0] - twice[1]) / denom };
+}
+
+function showDraws() {
+  const panel = document.querySelector('#group-draws');
+  if (!panel) return;
+  const grid = panel.querySelector('.draw-grid');
+  const readout = panel.querySelector('.draw-result');
+  const digits = v => v.toFixed(3);
+  const explain = selected => {
+    const seq = selected.dataset.sample;
+    const { first, second, diff } = groupDraw(seq);
+    for (const b of grid.children) b.setAttribute('aria-pressed', String(b === selected));
+    const intro = element('strong', [...seq].join(' · ') + '   ');
+    const delta = (diff < 0 ? '−' : diff > 0 ? '+' : '') + digits(Math.abs(diff));
+    const comment = diff > 0 ? 'The first ranking wins.' : diff < 0 ? 'The second ranking wins.' : 'A tie.';
+    readout.replaceChildren(intro, document.createTextNode(' AUC ' + digits(first) + ' − ' +
+      digits(second) + ' ≈ ' + delta + '. ' + comment));
+  };
+  for (const a of 'ABC') {
+    for (const b of 'ABC') {
+      for (const c of 'ABC') {
+        const seq = a + b + c;
+        const result = groupDraw(seq).diff;
+        const sign = result > 0 ? '+' : result < 0 ? '−' : '=';
+        const button = element('button', seq);
+        button.type = 'button';
+        button.dataset.sample = seq;
+        button.className = result > 0 ? 'win' : result < 0 ? 'loss' : 'tie';
+        button.setAttribute('aria-label', [...seq].join(', ') + (result > 0 ?
+          ', first ranking wins' : result < 0 ? ', second ranking wins' : ', tied'));
+        button.append(element('span', sign));
+        button.addEventListener('click', () => explain(button));
+        grid.append(button);
+      }
+    }
+  }
+  explain(grid.querySelector('[data-sample="ABC"]'));
+  panel.hidden = false;
+}
+
 function fillHistory() {
   const items = [...document.querySelectorAll('#steps .step')];
   if (!items.length) return;
@@ -93,8 +149,9 @@ function displayPairs({labels, pairs}) {
 
 if (typeof document !== 'undefined') {
   fillHistory();
+  showDraws();
   fetch('data/bank.json?v=497952673193').then((r) => r.json()).then(displayPairs).catch(() => {
     // The static text and downloadable pairs remain available without the chart.
   });
 }
-if (typeof module !== 'undefined') module.exports = {foldReview};
+if (typeof module !== 'undefined') module.exports = {foldReview, groupDraw};

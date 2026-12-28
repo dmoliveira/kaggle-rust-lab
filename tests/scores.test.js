@@ -489,7 +489,27 @@ test('blend wins keep ties in the denominator and missing outcomes out of losses
   assert.throws(() => evaluatePolicy([{deltas: [1], public: Infinity}], 60));
 });
 
-const { foldReview } = require('../docs/assets/iterations.js');
+const { foldReview, groupDraw } = require('../docs/assets/iterations.js');
+
+test('paired AUC agrees with all 27 ordered resamples in the Rust reference', () => {
+  assert.deepEqual(groupDraw('ABC'), {first: 8 / 9, second: 3 / 9, diff: 5 / 9});
+  assert.deepEqual(groupDraw('AAA'), {first: 0.5, second: 1, diff: -0.5});
+  assert.deepEqual(['BC', 'AC', 'AB'].map(s => groupDraw(s).diff), [1, 3 / 8, 1 / 4]);
+  const hist = {};
+  for (const a of 'ABC') {
+    for (const b of 'ABC') {
+      for (const c of 'ABC') {
+        const s = groupDraw(a + b + c);
+        assert.deepEqual(s, groupDraw(c + b + a));
+        const key = Math.round(s.diff * 18);
+        hist[key] = (hist[key] || 0) + 1;
+      }
+    }
+  }
+  assert.deepEqual(hist, {'-9': 1, 0: 3, 2: 3, 9: 3, 10: 6, 11: 3, 18: 8});
+  for (const invalid of ['', 'X', 'AX', '123', 'AAAB', null, []]) assert.throws(() => groupDraw(invalid));
+});
+
 const { pairs } = require('../docs/data/bank.json');
 
 test('repeated fold comparisons hold the plotting scale constant when leaving a repeat out', () => {
