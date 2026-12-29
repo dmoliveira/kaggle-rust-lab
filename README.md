@@ -12,7 +12,9 @@
 
 **[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[Three scans, one repair](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html)** · Watch a repeated scan cut a repair quote by twenty minutes. Move a technician to the test crew, [run the notebook](reproductions/tickets.ipynb) or [check the arithmetic in Rust](reproductions/README.md#three-scans-one-repair).
+**[Which models get a vote?](https://dmoliveira.github.io/kaggle-rust-lab/depots.html)** · Three forecasts average six minutes. Only the twelve-minute forecast simulates a first day at East. [Run the notebook](reproductions/depots.ipynb) or [check the calculation in Rust](reproductions/README.md#which-models-get-a-vote).
+
+[Three scans, one repair](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html) · Watch a repeated scan cut a repair quote by twenty minutes. Move a technician to the test crew, [run the notebook](reproductions/tickets.ipynb) or [check the arithmetic in Rust](reproductions/README.md#three-scans-one-repair).
 
 [Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) · Follow eight parcels through a change of forecast. Try adding each model, [reproduce the 256 route samples](reproductions/README.md#perfect-ranking-higher-log-loss) and see why the [bank churn experiment](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html#churn) stopped after one submission.
 
@@ -34,7 +36,7 @@ The December 29 snapshot records rank and the time of each team count separately
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
-**Ranks changed on 3 boards while our ten scores stayed the same.** Between the 04:42 and 05:57 UTC checks on December 29, SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
+**Ranks changed on 2 boards while our ten scores stayed the same.** Between the 05:57 and 06:58 UTC checks on December 29, SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
@@ -55,9 +57,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🛠️ From winning ideas to better Rust libraries
 
-[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include three December 30 deadlines. Bank Churn · Zhenliu reached 0.93192 ROC AUC, against 0.94080 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000 in first place. Track popularity reached 9.60782 RMSE, against 6.21457 in first place. These are separate from the original ten. [What TabRivet added on unseen recordings](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity)
+**[Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) · 29.2% lower public RMSE.** We went from 9.60782 (12th of 19) to 6.80310 (6th of 20). First place scored 6.21457 at the second check. On unseen recording families, the revised tree scored 8.40451 locally. Adding TabRivet reduced that to 8.36145.
 
-**[Follow all 65 library issues](LIBRARY-ISSUES.md)** · By 06:12 UTC on December 29, merged pull requests had resolved 54 issues. The register links each fix to its code and describes the 11 questions still open. We check score gains separately on the same validation rows.
+[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) cover seven competitions beyond the original ten. Bank Churn · Zhenliu reached 0.93192 ROC AUC, against 0.94080 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000 in first place. [Why we withheld two follow-ups](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#two-decisions)
+
+**[Follow all 68 library issues](LIBRARY-ISSUES.md)** · By 07:15 UTC on December 29, merged pull requests had resolved 55 issues. The register links each fix to its code and describes the 13 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

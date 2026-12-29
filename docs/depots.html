@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Which models get a vote? · Kaggle Rust Lab</title>
+    <meta name="description" content="Three models predict a delay. Try four depot readings and see why the model that never saw East can give a different estimate from the average.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/depots.css?v=a5e7c1e9602a">
+    <script defer src="assets/depots.js?v=31d8ea6272fc"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article depots">
+      <p class="eyebrow">Field note 27 &nbsp; / &nbsp; Grouped validation &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>Which models get a vote?</h1>
+      <p class="standfirst">A dispatcher wants an estimate for a depot on its first day. Three models predict delays of 12, 3 and 3 minutes. Why would we use 12 when the average is 6?</p>
+      <div class="jump"><a href="#dispatch">Try the forecasts</a><a href="#manifest">Follow four readings</a><a href="#support">Check the evidence</a><a href="#replay">Reproduce it</a></div>
+
+      <section id="dispatch">
+        <h2>Hide a depot’s history</h2>
+        <p>Our fictional fleet has three depots. We trained each model on two depots and kept the third out of every step, including model selection. Each excluded set is called a fold. To simulate a first day at East, we need the model that never saw East.</p>
+        <figure class="dispatch">
+          <figcaption>01 &nbsp; / &nbsp; Dispatch desk &nbsp; · &nbsp; Delays in minutes</figcaption>
+          <div class="desk">
+            <label for="reading">Choose a reading</label>
+            <select id="reading" disabled>
+              <option value="0">R1 · East</option>
+              <option value="1">R2 · New depot</option>
+              <option value="2">R3 · North</option>
+              <option value="3">R4 · East</option>
+            </select>
+            <button id="default" type="button" disabled>Reset</button>
+          </div>
+          <div class="voters">
+            <div data-use="true" id="voter-0">
+              <small>Model 1</small>
+              <span>Left out East</span>
+              <strong id="value-0">12 min</strong>
+              <b id="decision-0">Use</b>
+            </div>
+            <div data-use="false" id="voter-1">
+              <small>Model 2</small>
+              <span>Left out North</span>
+              <strong id="value-1">3 min</strong>
+              <b id="decision-1">Skip</b>
+            </div>
+            <div data-use="false" id="voter-2">
+              <small>Model 3</small>
+              <span>Left out West</span>
+              <strong id="value-2">3 min</strong>
+              <b id="decision-2">Skip</b>
+            </div>
+          </div>
+          <div class="offset">
+            <label for="shift">Add time to the skipped forecasts</label>
+            <b id="added">+0 min</b>
+            <input type="range" id="shift" min="0" max="18" step="1" value="0" aria-describedby="details" disabled>
+          </div>
+          <p id="details">Only model 1 left East out. The slider changes the other two forecasts.</p>
+          <div class="lineup">
+            <div><b>All models</b><small id="sum">(12 + 3 + 3) ÷ 3</small></div>
+            <div class="meter"><span id="mean-bar" style="width:25%"></span></div><strong id="mean">6 min</strong>
+            <div><b>Eligible models</b><small id="votes">1 of 3 votes</small></div>
+            <div class="meter"><span id="eligible-bar" style="width:50%"></span></div><strong id="eligible">12 min</strong>
+          </div>
+          <p class="annotation">Both bars use a scale of 0 to 24 minutes. The extra time changes the example forecasts only.</p>
+          <span role="status" id="announce" class="reader"></span>
+        </figure>
+        <noscript><p>The figure shows the first reading at its default settings. The table gives the other three readings and the calculation below works without JavaScript.</p></noscript>
+        <p><b>Try adding nine minutes.</b> The three numbers for the first reading now agree. Two of those models still saw East. A matching estimate does not tell you whether the comparison held East out.</p>
+        <p>Switch to the new depot. No model has seen it, so all three forecasts count. The slider can no longer move either estimate.</p>
+      </section>
+
+      <section id="manifest">
+        <h2>Keep the readings in order</h2>
+        <p>A query can have a unique row ID while sharing a depot with another query. Use the depot to decide which forecasts qualify. Use the row ID to match the results to the original request.</p>
+        <figure class="manifest">
+          <figcaption>02 &nbsp; / &nbsp; All four readings at the initial settings</figcaption>
+          <table aria-label="Original forecasts in minutes">
+            <thead><tr><th scope="col">Reading</th><th scope="col">All three</th><th scope="col">Model used</th><th scope="col">Estimate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">R1 · East</th><td>6</td><td>1</td><td>12</td></tr>
+              <tr><th scope="row">R2 · New</th><td>9</td><td>1, 2, 3</td><td>9</td></tr>
+              <tr><th scope="row">R3 · North</th><td>8</td><td>2</td><td>14</td></tr>
+              <tr><th scope="row">R4 · East</th><td>9</td><td>1</td><td>15</td></tr>
+            </tbody>
+          </table>
+          <p class="annotation">R1 and R4 use the same model. Their forecasts differ because the readings differ. All quantities are invented.</p>
+        </figure>
+        <aside><b>What would a dispatcher actually do?</b> If a depot already has a reliable history, using it may improve tomorrow’s forecast. Excluding that history answers the narrower question of how a model behaves at a new depot. We have no observed delays here, so neither estimate earns a performance claim.</aside>
+      </section>
+
+      <section id="support">
+        <h2>How much evidence lies behind a mean?</h2>
+        <p>A separate workshop example makes the same problem visible in an input feature. Every part gets a four-hour estimate, including a new part that falls back to the overall mean. You cannot recover the amount of training evidence from the estimate alone.</p>
+        <figure class="evidence">
+          <figcaption>03 &nbsp; / &nbsp; Parts in a new batch &nbsp; · &nbsp; Fitted using nine examples</figcaption>
+          <div class="support-row"><b>A</b><span>4 h</span><i aria-hidden="true"><u></u><u></u><u></u></i><span>3 units</span></div>
+          <div class="support-row"><b>B</b><span>4 h</span><i aria-hidden="true"><u></u><u></u></i><span>2 units</span></div>
+          <div class="support-row"><b>C</b><span>4 h</span><i aria-hidden="true"><u></u></i><span>1 unit</span></div>
+          <div class="support-row"><b>D</b><span>4 h</span><i aria-hidden="true"></i><span>0 units</span></div>
+          <div class="support-row"><b>E</b><span>4 h</span><i aria-hidden="true"></i><span>0 units</span></div>
+          <p class="annotation">One block is one unit of training weight. Part D appeared with zero weight. Part E never appeared. Both receive the prior.</p>
+        </figure>
+        <p>When we encode a training row, we also exclude every other row assigned to the same fold. Part A has three units across all training rows. A row in its first fold sees only two units. A row in its second fold sees one. The notebook reconstructs both numbers from the individual weights.</p>
+      </section>
+      <section id="replay">
+        <h2>Run the checks</h2>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a> and <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/depots.rs">standalone Rust checks</a> use invented inputs. They test shuffled arrivals and missing votes. The examples require no competition files.</p>
+        <p>For the library versions, <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75">TabRivet #75</a> proposes a checked way to combine predictions. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/834">Scikit-learn in Rust #834</a> implements weighted target encoding. We requested the matching training weights in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/836">#836</a>.</p>
+        <p>In a separate comparison across seven splits we checked 7,812,574 encoded values against a second implementation. The largest absolute difference was 1.07 × 10<sup>−13</sup>. That check establishes numerical agreement on those inputs. A change in prediction quality requires a separate test.</p>
+      </section>
+    </main>
+    <footer><a href="tickets.html">← Three scans, one repair</a> · <a href="journal.html#track-popularity">Competition results</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

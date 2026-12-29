@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.24.0 · 2026-12-29
+
+- [Which models get a vote?](https://dmoliveira.github.io/kaggle-rust-lab/depots.html) explores 76 combinations of trips and delay forecasts. The [notebook](reproductions/depots.ipynb) and [Rust checks](reproductions/checks/depots.rs) also show how five parts can receive the same estimate with different training weights.
+- [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) improved from 9.60782 to 6.80310 public RMSE. We separate the change in the full model from the effect of adding TabRivet, and report two experiments that stopped in validation.
+- [The issue register](LIBRARY-ISSUES.md) links 55 of 68 requests to merged changes. We checked 7,812,574 encoded values across seven splits after weighted target encoding landed.
+- Refresh public standings for our first ten and seven additional competitions. The final private DAL result remains separate.
+
 ## v0.23.0 · 2026-12-29
 
 - [Three scans, one repair](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html) shows how duplicating a job changes two time estimates. Move one technician across the split to see which jobs still belong in training.

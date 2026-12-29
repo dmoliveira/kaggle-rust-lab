@@ -2,6 +2,29 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Which models get a vote?
+
+[Field note 27](https://dmoliveira.github.io/kaggle-rust-lab/depots.html) asks which forecasts match a dispatcher's question. The [executed notebook](depots.ipynb) contains four fictional trips, nine workshop records, two figures and two result tables. Open the notebook in a Python 3.12 kernel with IPython and Matplotlib and run all cells. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7.
+
+For a second implementation, run these commands from the repository root with Rust 2024 and Node. They need no external crates, downloads or competition files.
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/depots.rs -o depots
+./depots
+rustc --edition 2024 -D warnings --test reproductions/checks/depots.rs -o check-depots
+./check-depots
+node --test tests/depots.test.js
+~~~
+
+| Request | Depot | All forecasts | Eligible forecasts | Votes |
+|---|---|---:|---:|---:|
+| R1 | East | 6 min | 12 min | 1 |
+| R2 | New | 9 min | 9 min | 3 |
+| R3 | North | 8 min | 14 min | 1 |
+| R4 | East | 9 min | 15 min | 1 |
+
+The [browser](../docs/assets/depots.js) and [Rust checks](checks/depots.rs) cover four trips under 19 changes to the other forecasts. Even when the numbers agree, eligibility still depends on what each model saw. Rust and Python remove each report in turn, check order and verify why five parts with different training weights all get a four-hour estimate. There are no observed trip delays to score.
+
 ## Three scans, one repair
 
 [Field note 26](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html) asks whether a bike shop’s next quote should change when a scanner repeats one repair. The [executed notebook](tickets.ipynb) contains both charts and all seven invented repair tickets. Open it in a Python 3.12 kernel with IPython and Matplotlib, then run all cells. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7.
