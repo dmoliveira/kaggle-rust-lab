@@ -52,7 +52,12 @@ RECHECKS = {
     "sk817": "a38fc3fe46a795a3cdc19e6d929d7fd63705ad15",
     "tr63": "8339e1b1cc2851dc8ef5c4cfd872090823f6a994",
 }
+TRANSFERS = {
+    "sk820": "69df6b933e9d2795e23534020bdc3aaa92b671da",
+    "tr64": "25d1f26b4fbf2992b3c5989d321439f093294472",
+}
 STANDALONE = {
+    "transfers": (TRANSFERS, "sk820", "tr64"),
     "references": (REFERENCES, "sk815", "tr51"),
     "rechecks": (RECHECKS, "sk817", "tr63"),
 }
@@ -119,7 +124,7 @@ def assemble(root, programs, sources, *, merged=False):
         dest.mkdir(parents=True)
         contents = manifest.replace("../pinned/sk", "../" + sk).replace("../pinned/tr", "../" + key)
         (app / "Cargo.toml").write_text(contents)
-        if key in {"tr49", "tr51", "tr63"}:
+        if key in {"tr49", "tr51", "tr63", "tr64"}:
             lock = (EXAMPLES / "previews" / "budgets.lock").read_bytes()
         else:
             lock = (template / "Cargo.lock").read_bytes()

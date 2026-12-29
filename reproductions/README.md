@@ -2,6 +2,18 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## One stop on both sides
+
+[Field note 22](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) uses six invented bus routes. A transfer stop can be the end of a training route and the start of a validation route. Checking the columns separately misses all three shared stops.
+
+```sh
+python3 scripts/verify_extensions.py --example transfers
+```
+
+[transfers.rs](previews/transfers.rs) uses Scikit-learn in Rust at `69df6b933e9d2795e23534020bdc3aaa92b671da` and TabRivet at `25d1f26b4fbf2992b3c5989d321439f093294472`. The command builds a temporary copy of each pinned revision. For an offline run with the Git checkouts and cached Rust dependencies, add `--offline --sk /path/to/sk --tr /path/to/tr`.
+
+The first check finds three connected networks and verifies that a transfer leaves only two. The second check keeps the original three networks, pairs the model predictions on every ordered draw and checks weighted average precision against a direct threshold count. A leads 16 times, B leads 10 times and one draw has no positive example. The two tied scores enter together.
+
 ## Fitted references and two resampling checks
 
 [Field note 21](https://dmoliveira.github.io/kaggle-rust-lab/references.html) asks why a training row can vanish from a centered matrix yet still affect a query. Run these commands from the repository root. Each uses its own checkout in a temporary directory. The examples need Python 3.11+, Git, Cargo, and network access on the first run. For cached dependencies and local repositories append `--offline --sk /path/to/scikit-learn-in-rust --tr /path/to/TabRivet`.

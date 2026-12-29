@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>One stop on both sides · Kaggle Rust Lab</title>
+    <meta name="description" content="Spot a transfer between training and validation on six invented bus routes. Then see how the mix of networks can change which forecast leads on average precision.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/transfers.css?v=93be96f30fa1">
+    <script defer src="assets/transfers.js?v=3430347b8ac2"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article transfers">
+      <p class="eyebrow">Field note 22 &nbsp; / &nbsp; Grouped validation &nbsp; / &nbsp; 28 December 2026</p>
+      <h1>One stop on both sides</h1>
+      <p class="standfirst">A bus leaves A and arrives at B. The next bus starts at B. If one trip trains a model and the other tests it, has the model really encountered two new stops?</p>
+      <div class="jump"><a href="#map">Find a leak</a><a href="#ranking">Change the ranking</a><a href="#rust">Run the Rust check</a></div>
+      <noscript><p>The diagrams show the starting values. The text gives the results for both splits and all 27 draws.</p></noscript>
+      <section id="map">
+        <h2>Three stops escape two checks</h2>
+        <p>Our six invented journeys each have an origin and a destination. Suppose we want to predict delays between stops that the model has never seen. Every origin is unique. Every destination is unique. Check either column on its own and the split looks clean.</p>
+        <figure id="routes">
+          <figcaption>01 &nbsp; / &nbsp; Follow the folds</figcaption>
+          <div class="switches">
+            <label><input type="checkbox" disabled id="group-stops"> Keep networks together</label>
+            <label><input type="checkbox" disabled id="new-stop"> Start E → F at D instead</label>
+          </div>
+          <svg viewBox="0 0 480 240" role="img" aria-labelledby="map-label" class="network">
+            <title id="map-label">A to B in fold 1. B to C in fold 2. C to D in fold 3. E to F in fold 1. F to G in fold 2. H to I in fold 3.</title>
+            <defs><pattern id="paper-grid" patternUnits="userSpaceOnUse" width="16" height="16"><circle cx="8" cy="8" r="0.95" fill="#bccac8"/></pattern></defs>
+            <rect width="480" height="240" fill="url(#paper-grid)"/>
+            <path id="transfer-link" visibility="hidden" d="M416 46V124"/>
+            <g id="line-0" class="fold-1"><path d="M56 46H176"/><polygon points="122,46 112,40 112,52"/><text id="fold-0" x="116" y="31">F1</text></g>
+            <g id="line-1" class="fold-2"><path d="M176 46H296"/><polygon points="242,46 232,40 232,52"/><text id="fold-1" x="236" y="31">F2</text></g>
+            <g id="line-2" class="fold-3"><path d="M296 46H416"/><polygon points="362,46 352,40 352,52"/><text id="fold-2" x="356" y="31">F3</text></g>
+            <g id="line-3" class="fold-1"><path d="M416 124H296"/><polygon points="350,124 360,118 360,130"/><text id="fold-3" x="356" y="109">F1</text></g>
+            <g id="line-4" class="fold-2"><path d="M296 124H176"/><polygon points="230,124 240,118 240,130"/><text id="fold-4" x="236" y="109">F2</text></g>
+            <g id="line-5" class="fold-3"><path d="M176 202H296"/><polygon points="242,202 232,196 232,208"/><text id="fold-5" x="236" y="187">F3</text></g>
+            <g id="pt-0" class="point" transform="translate(56 46)"><circle r="22"/><circle r="16"/><text y="6.5">A</text></g>
+            <g id="pt-1" class="point shared" transform="translate(176 46)"><circle r="22"/><circle r="16"/><text y="6.5">B</text></g>
+            <g id="pt-2" class="point shared" transform="translate(296 46)"><circle r="22"/><circle r="16"/><text y="6.5">C</text></g>
+            <g id="pt-3" class="point" transform="translate(416 46)"><circle r="22"/><circle r="16"/><text y="6.5">D</text></g>
+            <g id="pt-4" class="point" transform="translate(416 124)"><circle r="22"/><circle r="16"/><text y="6.5">E</text></g>
+            <g id="pt-5" class="point shared" transform="translate(296 124)"><circle r="22"/><circle r="16"/><text y="6.5">F</text></g>
+            <g id="pt-6" class="point" transform="translate(176 124)"><circle r="22"/><circle r="16"/><text y="6.5">G</text></g>
+            <g id="pt-7" class="point" transform="translate(176 202)"><circle r="22"/><circle r="16"/><text y="6.5">H</text></g>
+            <g id="pt-8" class="point" transform="translate(296 202)"><circle r="22"/><circle r="16"/><text y="6.5">I</text></g>
+          </svg>
+          <p class="key"><span aria-hidden="true">◎</span> A ring marks a stop used in more than one fold. F1, F2 and F3 are validation folds.</p>
+          <div class="map-values">
+            <span><b id="leaks">3</b>Shared stops</span><span><b id="networks">3</b>Networks</span><span><b id="folds">3</b>Folds in use</span>
+          </div>
+          <p id="reading" role="status">Stops in multiple folds include B, C, F. Separate checks on the two columns each report zero.</p>
+        </figure>
+        <p>Read across the columns. B ends the first journey and starts the second. The same thing happens at C and F. A model could recognise a stop from its training history even when the validation journey is new.</p>
+        <p>Give each stop a single identity across both columns. Connect the two stops in every row, then put all journeys in each connected network into the same fold. This leaves three networks, containing three, two and one journeys. Every validation stop is now unfamiliar.</p>
+        <p>Try the transfer at D. Two networks become one. A request for three disjoint folds must fail because only two groups remain. A different random seed cannot make a third group.</p>
+        <aside><strong>First decide what should be new.</strong> If the task is to predict tomorrow’s trips between familiar stops, hold out later dates. If the two columns mean different things, such as a passenger ID and a stop ID, give them different namespaces before linking anything.</aside>
+      </section>
+      <section id="ranking">
+        <h2>Can the same forecasts swap places?</h2>
+        <p>Return to the original three networks. Two forecasts rank the journeys by their chance of being late. We kept the six forecasts from each model fixed. Only the number of times a network appears in the comparison changes.</p>
+        <p>Average precision rewards finding late journeys near the top. At each score that adds a late journey, count how many journeys so far are late and divide by the number seen. Add that fraction once for each new late journey, then divide by the total number of late journeys. Tied scores enter together.</p>
+        <figure class="ranking">
+          <figcaption>02 &nbsp; / &nbsp; Draw three whole networks with replacement</figcaption>
+          <div class="draws">
+            <label>Pick 1<select id="draw-one" disabled><option value="1" selected>1 · A–D</option><option value="2">2 · E–G</option><option value="3">3 · H–I</option></select></label>
+            <label>Pick 2<select id="draw-two" disabled><option value="1">1 · A–D</option><option value="2" selected>2 · E–G</option><option value="3">3 · H–I</option></select></label>
+            <label>Pick 3<select id="draw-three" disabled><option value="1">1 · A–D</option><option value="2">2 · E–G</option><option value="3" selected>3 · H–I</option></select></label>
+          </div>
+          <div class="presets">
+            <button type="button" data-draw="123" disabled>One of each</button>
+            <button type="button" data-draw="122" disabled>Double network 2</button>
+            <button type="button" data-draw="333" disabled>Only network 3</button>
+          </div>
+          <div class="ap-results">
+            <div><strong>A</strong><span class="scale"><i id="bar-a" style="width:91.6667%"></i></span><b id="value-a">0.9167</b></div>
+            <div><strong>B</strong><span class="scale"><i id="bar-b" style="width:80.5556%"></i></span><b id="value-b">0.8056</b></div>
+          </div>
+          <p id="verdict" role="status">A leads by 0.1111.</p>
+          <div class="trips" tabindex="0" role="region" aria-label="Six journey predictions">
+            <table>
+              <caption>Fixed scores and the current number of copies</caption>
+              <thead><tr><th scope="col">Trip</th><th scope="col">Network</th><th scope="col">Arrival</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Copies</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A → B</th><td>1</td><td>Late</td><td>0.90</td><td>0.65</td><td id="copies-0">1</td></tr>
+                <tr><th scope="row">B → C</th><td>1</td><td>On time</td><td>0.40</td><td>0.65</td><td id="copies-1">1</td></tr>
+                <tr><th scope="row">C → D</th><td>1</td><td>Late</td><td>0.80</td><td>0.45</td><td id="copies-2">1</td></tr>
+                <tr><th scope="row">E → F</th><td>2</td><td>Late</td><td>0.45</td><td>0.92</td><td id="copies-3">1</td></tr>
+                <tr><th scope="row">F → G</th><td>2</td><td>On time</td><td>0.75</td><td>0.25</td><td id="copies-4">1</td></tr>
+                <tr><th scope="row">H → I</th><td>3</td><td>On time</td><td>0.35</td><td>0.35</td><td id="copies-5">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fractions">
+            <p><strong>A</strong> <span id="hits-a">1/1 + 2/2 + 3/4</span></p>
+            <p><strong>B</strong> <span id="hits-b">1/1 + 2/3 + 3/4</span></p>
+            <p>Divide each sum by the number of late journeys in the draw (<span id="positive-count">3</span>). When that count is zero, average precision is undefined.</p>
+          </div>
+        </figure>
+        <p>With one copy of each network, B gives the same score, 0.65, to A → B and B → C. Only one of those trips was late. Both join the ranking at once, so precision at that point is 2/3. Sorting the late trip first and counting it alone would give B unearned credit.</p>
+        <p>Now take one copy of network 1 and two of network 2. Network 2 has a late trip that B ranks first. Counting that pair of trips twice puts <strong>B ahead, 0.8875 to 0.8333</strong>. The predictions never changed.</p>
+        <h3>All 27 ordered draws</h3>
+        <div class="outcomes" role="img" aria-label="A leads in 16 draws, B leads in 10 and one is undefined"><span>A · 16</span><span>B · 10</span><span>1</span></div>
+        <p>Three picks with three choices each give 27 equally likely ordered draws. A leads in 16 and B leads in 10. The remaining draw repeats H → I three times. It contains no late journey, so neither forecast has a score.</p>
+        <p>This is a sensitivity check on three networks. The 27 draws reuse six observations. They cannot tell us the odds that A wins on the next bus network.</p>
+      </section>
+      <section id="rust">
+        <h2>Check the two libraries together</h2>
+        <p>Scikit-learn in Rust’s <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/820"><code>endpoint_groups</code></a> assigns a group before we split. TabRivet’s <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/64"><code>WeightedBinaryScores</code></a> gives each journey the number of copies of its network as a weight.</p>
+        <p>From the repository root, run the example with Python, Git and Rust installed.</p>
+        <pre><code>python3 scripts/verify_extensions.py --example transfers</code></pre>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/transfers.rs">Rust example</a> counts rows at each cutoff independently, then checks the difference between the two scores against Scikit-learn in Rust’s paired average precision calculation. It tests all 27 draws, including the undefined one.</p>
+      </section>
+    </main>
+    <footer><a href="references.html">Previous note · The row that vanished</a> · <a href="journal.html">Field notes</a> · <a href="./">Explorer</a></footer>
+  </body>
+</html>

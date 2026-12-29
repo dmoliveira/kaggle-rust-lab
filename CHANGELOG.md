@@ -1,5 +1,10 @@
 # Release notes
 
+## v0.19.0 · 2026-12-29
+
+- [One stop on both sides](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) follows six invented bus journeys. Find three shared stops that escape separate column checks, then try a transfer that makes three disjoint folds impossible.
+- [The Rust example](reproductions/README.md#one-stop-on-both-sides) connects [Scikit-learn in Rust #820](https://github.com/dmoliveira/scikit-learn-in-rust/pull/820) and [TabRivet #64](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/64). It checks both rankings on all 27 ordered draws, including one without positive examples.
+
 ## v0.18.0 · 2026-12-28
 
 - [The row that vanished](https://dmoliveira.github.io/kaggle-rust-lab/references.html) shows how changing a training mean can move a query even when the centered training matrix stays fixed. A second exercise changes the units of two covariance matrices.

@@ -153,7 +153,8 @@ class ExtensionTests(unittest.TestCase):
                     lock = (cwd / "Cargo.lock").read_bytes()
                     if name in runner.STANDALONE:
                         self.assertEqual(lock, (runner.EXAMPLES / "previews/budgets.lock").read_bytes())
-                        pins = {"references": ("sk815", "tr51"), "rechecks": ("sk817", "tr63")}
+                        pins = {"references": ("sk815", "tr51"), "rechecks": ("sk817", "tr63"),
+                                "transfers": ("sk820", "tr64")}
                         for pin in pins[name]:
                             self.assertIn("../" + pin, (cwd / "Cargo.toml").read_text())
                         self.assertEqual([p.stem for p in (cwd / "src/bin").iterdir()], [name])
@@ -186,7 +187,8 @@ class ExtensionTests(unittest.TestCase):
                 if name in runner.RANKING_EXAMPLES:
                     revisions = runner.RANKING
                 if name in runner.STANDALONE:
-                    revisions = runner.REFERENCES if name == "references" else runner.RECHECKS
+                    revisions = {"references": runner.REFERENCES, "rechecks": runner.RECHECKS,
+                                 "transfers": runner.TRANSFERS}[name]
                 self.assertEqual({q.args[1]["revision"] for q in fetch.call_args_list}, set(revisions.values()))
                 for pin in revisions.values():
                     self.assertRegex(pin, r"^[0-9a-f]{40}$")
