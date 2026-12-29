@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where we stand · Kaggle Rust Lab</title>
+    <meta name="description" content="Compare the first scores, current bests, ranks and leaders for our Rust experiments on Kaggle. Review the final DAL result separately." />
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
+    <link rel="stylesheet" href="assets/standings.css?v=f3e6d44ac1d2" />
+    <script defer src="assets/standings.js?v=2ddddb3f6b6a"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html">Field notes</a>
+        <a aria-current="page" href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <!-- Standings snapshot -->
+      <section class="mast">
+        <div>
+          <p class="overline">Standings &nbsp; / &nbsp; 29 Dec 2026 · 07:52–07:54 UTC</p>
+          <h1>Where we stand</h1>
+          <p>We improved our opening score in <b>10 of 16</b> open competitions shown here. Public ranks can change until the host scores the final entries.</p>
+        </div>
+        <dl>
+          <div><dt>Ranked first</dt><dd>2</dd></div>
+          <div><dt>In the top ten</dt><dd>6</dd></div>
+          <div><dt>Final results</dt><dd>1</dd></div>
+        </dl>
+      </section>
+      <section class="reports" aria-labelledby="active">
+        <div class="heading"><h2 id="active">Open competitions</h2>
+          <a download href="data/standings.csv">Download scores ↓</a>
+        </div>
+        <div class="options" hidden>
+          <div role="group" aria-label="Filter competitions">
+            <button type="button" data-show="all" aria-pressed="true">All</button>
+            <button type="button" data-show="top" aria-pressed="false">Top ten</button>
+            <button type="button" data-show="big" aria-pressed="false">100+ teams</button>
+            <button type="button" data-show="soon" aria-pressed="false">Closing within 72 hours</button>
+          </div>
+          <label>Order by <select id="sort">
+            <option value="place">Rank</option><option value="ratio">Rank ÷ teams</option>
+            <option value="field">Largest field</option><option value="deadline">Deadline</option>
+          </select></label>
+        </div>
+        <p class="key" id="notes"><span id="count" aria-live="polite">16 of 16</span>
+          <span><i class="open-dot"></i> Opening rank</span>
+          <span><i class="now-dot"></i> Latest rank</span>
+          <span>First on the left, last on the right. <a href="#method">How to read this</a></span>
+        </p>
+        <table aria-describedby="notes">
+          <thead><tr><th scope="col">Competition</th><th scope="col">Opening</th><th scope="col">Previous</th>
+            <th scope="col">Our best</th><th scope="col">Leader</th><th scope="col">Rank / teams</th></tr></thead>
+          <tbody>
+            <tr data-place="1" data-field="24" data-soon="0"
+                data-deadline="2027-03-06T17:00:00Z" class="board-row lead">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard">SECOM Defects</a><small>ROC AUC ↑</small><small>06 Mar 2027 · 17:00 UTC</small></th>
+              <td data-label="Opening">0.73536<small>4 / 23</small></td>
+              <td data-label="Previous">0.80884</td>
+              <td data-label="Our best"><strong>0.83063</strong></td>
+              <td data-label="Leader">0.83063<small>Level</small></td>
+              <td data-label="Rank / teams"><b>1 / 24</b>
+                <span class="field" aria-hidden="true" style="--start:13.636%;--now:0.000%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="1" data-field="12" data-soon="0"
+                data-deadline="2027-01-01T21:00:00Z" class="board-row lead">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/schedule-delay/leaderboard">Schedule Delay</a><small>RMSE (min) ↓</small><small>01 Jan 2027 · 21:00 UTC</small></th>
+              <td data-label="Opening">1.29265<small>1 / 9</small></td>
+              <td data-label="Previous">1.29003</td>
+              <td data-label="Our best"><strong>1.29003</strong></td>
+              <td data-label="Leader">1.29003<small>Level</small></td>
+              <td data-label="Rank / teams"><b>1 / 12</b>
+                <span class="field" aria-hidden="true" style="--start:0.000%;--now:0.000%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="2" data-field="18" data-soon="0"
+                data-deadline="2027-07-16T11:03:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/sefixzaglotask/leaderboard">GPU Hotspot</a><small>RMSE (°C) ↓</small><small>16 Jul 2027 · 11:03 UTC</small></th>
+              <td data-label="Opening">5.05112<small>3 / 17</small></td>
+              <td data-label="Previous">0.81693</td>
+              <td data-label="Our best"><strong>0.81118</strong></td>
+              <td data-label="Leader">0.80748<small>Gap 0.00370</small></td>
+              <td data-label="Rank / teams"><b>2 / 18</b>
+                <span class="field" aria-hidden="true" style="--start:12.500%;--now:5.882%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="6" data-field="20" data-soon="1"
+                data-deadline="2026-12-30T23:00:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/predict-spotify-track-popularity/leaderboard">Track popularity</a><small>RMSE ↓</small><small>30 Dec 2026 · 23:00 UTC</small></th>
+              <td data-label="Opening">9.60782<small>12 / 19</small></td>
+              <td data-label="Previous">9.60782</td>
+              <td data-label="Our best"><strong>6.80310</strong></td>
+              <td data-label="Leader">6.21457<small>Gap 0.58853</small></td>
+              <td data-label="Rank / teams"><b>6 / 20</b>
+                <span class="field" aria-hidden="true" style="--start:61.111%;--now:26.316%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="6" data-field="16" data-soon="0"
+                data-deadline="2027-01-01T12:20:24Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard">Bank Churn</a><small>ROC AUC ↑</small><small>01 Jan 2027 · 12:20 UTC</small></th>
+              <td data-label="Opening">0.92548<small>7 / 15</small></td>
+              <td data-label="Previous">0.92568</td>
+              <td data-label="Our best"><strong>0.92568</strong></td>
+              <td data-label="Leader">0.92838<small>Gap 0.00270</small></td>
+              <td data-label="Rank / teams"><b>6 / 16</b>
+                <span class="field" aria-hidden="true" style="--start:42.857%;--now:33.333%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="6" data-field="13" data-soon="1"
+                data-deadline="2026-12-30T16:00:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/housing-price-prediction-2026/leaderboard">Housing · 2026</a><small>MSE ↓</small><small>30 Dec 2026 · 16:00 UTC</small></th>
+              <td data-label="Opening">7.87103<small>6 / 12</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>7.87103</strong></td>
+              <td data-label="Leader">0.00000<small>Gap 7.87103</small></td>
+              <td data-label="Rank / teams"><b>6 / 13</b>
+                <span class="field" aria-hidden="true" style="--start:45.455%;--now:41.667%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="17" data-field="85" data-soon="1"
+                data-deadline="2026-12-30T16:00:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu/leaderboard">Bank Churn · Zhenliu</a><small>ROC AUC ↑</small><small>30 Dec 2026 · 16:00 UTC</small></th>
+              <td data-label="Opening">0.93192<small>17 / 84</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>0.93192</strong></td>
+              <td data-label="Leader">0.94080<small>Gap 0.00888</small></td>
+              <td data-label="Rank / teams"><b>17 / 85</b>
+                <span class="field" aria-hidden="true" style="--start:19.277%;--now:19.048%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="31" data-field="42" data-soon="0"
+                data-deadline="2027-01-02T18:30:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard">HackIEEE ML Challenge</a><small>ROC AUC ↑</small><small>02 Jan 2027 · 18:30 UTC</small></th>
+              <td data-label="Opening">0.91904<small>33 / 37</small></td>
+              <td data-label="Previous">0.91904</td>
+              <td data-label="Our best"><strong>0.91976</strong></td>
+              <td data-label="Leader">0.92486<small>Gap 0.00510</small></td>
+              <td data-label="Rank / teams"><b>31 / 42</b>
+                <span class="field" aria-hidden="true" style="--start:88.889%;--now:73.171%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="118" data-field="219" data-soon="0"
+                data-deadline="2027-02-19T23:59:59Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab/leaderboard">EEG · single-subject</a><small>Accuracy ↑</small><small>19 Feb 2027 · 23:59 UTC</small></th>
+              <td data-label="Opening">0.82<small>115 / 213</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>0.82</strong></td>
+              <td data-label="Leader">0.94<small>Gap 0.12</small></td>
+              <td data-label="Rank / teams"><b>118 / 219</b>
+                <span class="field" aria-hidden="true" style="--start:53.774%;--now:53.670%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="164" data-field="189" data-soon="0"
+                data-deadline="2027-02-19T00:00:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab-cross-subject/leaderboard">EEG · cross-subject</a><small>Accuracy ↑</small><small>19 Feb 2027 · 00:00 UTC</small></th>
+              <td data-label="Opening">0.65<small>161 / 184</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>0.65</strong></td>
+              <td data-label="Leader">0.97<small>Gap 0.32</small></td>
+              <td data-label="Rank / teams"><b>164 / 189</b>
+                <span class="field" aria-hidden="true" style="--start:87.432%;--now:86.702%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="243" data-field="250" data-soon="0"
+                data-deadline="2027-01-23T21:59:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/mesogeos-plus-one/leaderboard">MeDiTwin</a><small>Average precision ↑</small><small>23 Jan 2027 · 21:59 UTC</small></th>
+              <td data-label="Opening">0.84535<small>237 / 242</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>0.84535</strong></td>
+              <td data-label="Leader">0.94208<small>Gap 0.09673</small></td>
+              <td data-label="Rank / teams"><b>243 / 250</b>
+                <span class="field" aria-hidden="true" style="--start:97.925%;--now:97.189%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="244" data-field="346" data-soon="0"
+                data-deadline="2027-03-31T23:59:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/strela-challenge/leaderboard">Strela Challenge</a><small>Host score ↑</small><small>31 Mar 2027 · 23:59 UTC</small></th>
+              <td data-label="Opening">0.19319<small>193 / 286</small></td>
+              <td data-label="Previous">0.19702</td>
+              <td data-label="Our best"><strong>0.19702</strong></td>
+              <td data-label="Leader">0.21533<small>Gap 0.01831</small></td>
+              <td data-label="Rank / teams"><b>244 / 346</b>
+                <span class="field" aria-hidden="true" style="--start:67.368%;--now:70.435%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="367" data-field="2300" data-soon="0"
+                data-deadline="" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/spaceship-titanic/leaderboard">Spaceship Titanic</a><small>Accuracy ↑</small><small>Ongoing practice</small></th>
+              <td data-label="Opening">0.80664<small>368 / 2,322</small></td>
+              <td data-label="Previous">0.80991</td>
+              <td data-label="Our best"><strong>0.80991</strong></td>
+              <td data-label="Leader">0.96539<small>Gap 0.15548</small></td>
+              <td data-label="Rank / teams"><b>367 / 2,300</b>
+                <span class="field" aria-hidden="true" style="--start:15.812%;--now:15.920%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="473" data-field="4126" data-soon="0"
+                data-deadline="" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard">House Prices</a><small>RMSLE ↓</small><small>Ongoing practice</small></th>
+              <td data-label="Opening">0.12464<small>604 / 4,215</small></td>
+              <td data-label="Previous">0.11995</td>
+              <td data-label="Our best"><strong>0.11892</strong></td>
+              <td data-label="Leader">0.00000<small>Gap 0.11892</small></td>
+              <td data-label="Rank / teams"><b>473 / 4,126</b>
+                <span class="field" aria-hidden="true" style="--start:14.309%;--now:11.442%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="1186" data-field="1605" data-soon="0"
+                data-deadline="2027-01-15T17:59:59Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/leaderboard">Smart Buildings</a><small>MAE ↓</small><small>15 Jan 2027 · 17:59 UTC</small></th>
+              <td data-label="Opening">0.01067<small>1,170 / 1,580</small></td>
+              <td data-label="Previous">—</td>
+              <td data-label="Our best"><strong>0.01067</strong></td>
+              <td data-label="Leader">0.00760<small>Gap 0.00307</small></td>
+              <td data-label="Rank / teams"><b>1,186 / 1,605</b>
+                <span class="field" aria-hidden="true" style="--start:74.034%;--now:73.878%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+            <tr data-place="2053" data-field="3222" data-soon="1"
+                data-deadline="2026-12-31T23:59:00Z" class="board-row">
+              <th scope="row"><a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard">Employee Attrition</a><small>ROC AUC ↑</small><small>31 Dec 2026 · 23:59 UTC</small></th>
+              <td data-label="Opening">0.83678<small>1,925 / 3,064</small></td>
+              <td data-label="Previous">0.83730</td>
+              <td data-label="Our best"><strong>0.83730</strong></td>
+              <td data-label="Leader">0.84773<small>Gap 0.01043</small></td>
+              <td data-label="Rank / teams"><b>2,053 / 3,222</b>
+                <span class="field" aria-hidden="true" style="--start:62.814%;--now:63.707%">
+                  <i></i><i></i>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="empty" hidden>No competitions match this filter.</p>
+      </section>
+        <section class="closed" aria-label="Final result">
+          <div><p class="overline">Final · Mean AUC</p><h2><a href="https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard">Dal Tabular Turing Test</a></h2>
+            <p>Opening 0.87424 · Previous 0.88463 · Public best 0.88558 (140 / 294)</p></div>
+          <div><p class="overline">Final rank</p><b>146 / 294</b></div>
+          <div><p class="overline">Our private score</p><b>0.88003</b></div>
+          <div><p class="overline">Winning score</p><b>0.99132</b></div>
+        </section>
+      <!-- End standings snapshot -->
+      <section class="notes" aria-labelledby="reading">
+        <h2 id="reading">Three results worth a closer look</h2>
+        <div class="stories">
+          <article>
+            <p class="overline">Schedule Delay</p>
+            <h3>A first place can be shared</h3>
+            <p>Kaggle lists us first. Another submission has the same displayed RMSE. Extra decimal places could change the comparison.</p>
+            <a href="offset.html#board">Check the intervals →</a>
+          </article>
+          <article>
+            <p class="overline">Track popularity</p>
+            <h3>What did the model know?</h3>
+            <p>Our second entry cut public RMSE by 29.2%. We tested whether the improvement survived when every version of a recording stayed together.</p>
+            <a href="journal.html#track-popularity">See the held-out results →</a>
+          </article>
+          <article>
+            <p class="overline">Housing · 2026</p>
+            <h3>Two better averages. No upload.</h3>
+            <p>The new forecast improved mean squared error on two splits. It lost on half the folds, and resampling whole groups left room for a loss on both splits.</p>
+            <a href="journal.html#housing-decision">Read the decision →</a>
+          </article>
+        </div>
+      </section>
+      <section class="explain">
+        <div>
+          <h2 id="method">How to read this</h2>
+          <p>Each competition links to its public leaderboard. An arrow shows whether a higher ↑ or lower ↓ score wins. The gap uses the displayed precision. “Level” means equal at that precision.</p>
+          <p><b>Opening</b> shows our first submitted score and the earliest rank we recorded. The two checks can be hours apart. <b>Previous</b> uses the December 27 checkpoint for the original ten and the best score before our latest submission for later entries. A dash means there was no earlier attempt to compare.</p>
+          <p><b>Our best</b> is the strongest public score to date. The dots show relative rank within each field. If they overlap, the solid dot sits inside the ring. The left edge is first and the right edge is last. The sort by rank divided by team count puts smaller ratios first. Read the field sizes alongside the dots.</p>
+          <p>All times are UTC. The 72-hour window starts at the last check in the snapshot. Team counts come from the account listing and can differ from the number of visible rows. The CSV includes the check times. Public position alone cannot establish a win or a prize.</p>
+        </div>
+        <aside>
+          <h2>Under review</h2>
+          <p>These three submissions go to judges. Read the work while we wait for results.</p>
+          <ul>
+            <li><a href="journal.html#nfl">NFL · Rookie receivers on crossing routes</a></li>
+            <li><a href="https://www.kaggle.com/competitions/soccer-feature-design-hackathon/writeups/after-the-first-ball">Soccer · After the First Ball ↗</a></li>
+            <li><a href="https://www.kaggle.com/competitions/baseball-feature-design-hackathon/writeups/one-pitch-later">Baseball · One Pitch Later ↗</a></li>
+          </ul>
+          <h2>More evidence</h2>
+          <p><a href="journal.html#results">Results by model</a><br />
+            <a href="progress.html#ten">The opening ten</a><br />
+            <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Library issues and fixes ↗</a></p>
+        </aside>
+      </section>
+    </main>
+    <footer><a href="./">Kaggle Rust Lab</a><a href="#active">Back to the standings ↑</a></footer>
+  </body>
+</html>

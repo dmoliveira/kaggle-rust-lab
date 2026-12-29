@@ -239,4 +239,9 @@
   .progress-boards td:nth-child(2)::before { content: 'Our score'; }
   .progress-boards td:nth-child(3)::before { content: 'First'; }
   .progress-boards td:nth-child(4)::before { content: 'Rank'; }
+  .comparison td:nth-child(2)::before { content: 'Original MSE'; }
+  .comparison td:nth-child(3)::before { content: 'Trial MSE'; }
+  .comparison td:nth-child(4)::before { content: '95% range for reduction'; }
+  .comparison td:nth-child(4) { grid-column: 1 / -1; }
+  .comparison tr { grid-template-columns: 1fr 1fr; }
 }

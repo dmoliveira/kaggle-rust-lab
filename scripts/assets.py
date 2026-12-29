@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 if __package__:
-    from . import blend_summary, housing, iteration_summary, paired, progress
+    from . import blend_summary, housing, iteration_summary, paired, progress, standings
     from .iterations import best_by_column
 else:
     import blend_summary
@@ -16,6 +16,7 @@ else:
     import iteration_summary
     import paired
     import progress
+    import standings
     from iterations import best_by_column
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -120,6 +121,7 @@ def stamp(text):
     text = iteration_summary.replace(text, DOCS / "data/results.json")
     text = paired.replace(text, DOCS / "data")
     text = progress.replace(text)
+    text = standings.replace(text)
     text = housing.replace(text, DOCS / "data/housing.json")
     if START in text or END in text:
         if (

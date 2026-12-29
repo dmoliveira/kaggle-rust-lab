@@ -9,8 +9,8 @@
       content="Public Kaggle scores, gaps to first place, fold results and lessons from using TabRivet and Scikit-learn in Rust."
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
-    <link rel="stylesheet" href="assets/progress.css?v=6ece993cb1bc" />
-    <script defer src="assets/results.js?v=72e2ac154b47"></script>
+    <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
+    <script defer src="assets/results.js?v=47bb122ebd60"></script>
   </head>
   <body>
     <header>
@@ -447,7 +447,8 @@
       </section>
       <section id="other-boards">
         <h2>Other public scores</h2>
-        <p>Each row shows our best public score in that competition. We checked these standings on December 29 between 07:00 and 07:02 UTC. Smart Buildings measures <a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation">absolute error against zero</a> across simulated buildings and weather conditions. The two EEG tasks have separate training data and separate leaderboards. The question in one is whether a classifier works for an unfamiliar participant. In the other we calibrate for the same person.</p>
+        <p><a href="standings.html">Compare opening scores, current leaders and field sizes →</a> The standings also separate the final DAL result from the public rankings.</p>
+        <p>Each row shows our best public score in that competition. We checked these standings on December 29 between 07:53 and 07:54 UTC. Smart Buildings measures <a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation">absolute error against zero</a> across simulated buildings and weather conditions. The two EEG tasks have separate training data and separate leaderboards. The question in one is whether a classifier works for an unfamiliar participant. In the other we calibrate for the same person.</p>
         <div class="progress-boards">
           <table>
             <thead><tr><th scope="col">Competition</th><th scope="col">Our score</th><th scope="col">First</th><th scope="col">Rank</th></tr></thead>
@@ -455,7 +456,7 @@
               <tr><td><a href="https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu/leaderboard">Bank Churn · Zhenliu</a><small>ROC AUC ↑</small></td><td>0.93192</td><td>0.94080</td><td>17 / 85</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/housing-price-prediction-2026/leaderboard">Housing · 2026</a><small>MSE ↓</small></td><td>7.87103</td><td>0.00000</td><td>6 / 13</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/predict-spotify-track-popularity/leaderboard">Track popularity</a><small>RMSE ↓</small></td><td>6.80310</td><td>6.21457</td><td>6 / 20</td></tr>
-              <tr><td><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/leaderboard">Smart Buildings</a><small>MAE ↓</small></td><td>0.01067</td><td>0.00760</td><td>1,185 / 1,603</td></tr>
+              <tr><td><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/leaderboard">Smart Buildings</a><small>MAE ↓</small></td><td>0.01067</td><td>0.00760</td><td>1,186 / 1,605</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/mesogeos-plus-one/leaderboard">MeDiTwin</a><small>Average precision ↑</small></td><td>0.84535</td><td>0.94208</td><td>243 / 250</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab/leaderboard">EEG · same participant</a><small>Accuracy ↑</small></td><td>0.82</td><td>0.94</td><td>118 / 219</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab-cross-subject/leaderboard">EEG · new participant</a><small>Accuracy ↑</small></td><td>0.65</td><td>0.97</td><td>164 / 189</td></tr>
@@ -482,7 +483,28 @@
         </ul>
         <p>We held predictions fixed and resampled lead performers 2,000 times. The middle 95% of reductions in RMSE from adding TabRivet ranged from 0.019 to 0.051 for new recordings and from -0.056 to 0.085 for unfamiliar performers. The latter range includes zero. These intervals leave out variation from retraining.</p>
         <p>We checked exact repeat measurements separately. They occurred in 8,386 of 22,800 prediction rows. Only those rows received a repeat adjustment. Neither local comparison above includes that adjustment.</p>
-        <h3 id="two-decisions">Two changes we kept off the leaderboard</h3>
+        <h3 id="housing-decision">Would a similar area improve the forecast?</h3>
+        <p>In the historical Housing benchmark, the answer depended on the split. We grouped 355 training rows by shared context. These 92 groups are proxies for local conditions. We have no independent location labels. We excluded both the row identifier and the race-derived field.</p>
+        <p>We compared the submitted method with one that also uses information from similar observations. Before seeing the results, we required at least 2% lower mean squared error and four fold wins out of five on <em>each</em> split. We also required a positive lower bound when resampling whole groups.</p>
+        <div class="progress-boards comparison">
+          <table>
+            <thead><tr><th scope="col">Validation</th><th scope="col">Original MSE</th><th scope="col">Trial MSE</th><th scope="col">95% range for MSE reduction</th></tr></thead>
+            <tbody>
+              <tr><td>Split 1<small>2 of 5 folds improved</small></td><td>12.0914</td><td>11.9875</td><td>-2.019 to +2.293</td></tr>
+              <tr><td>Split 2<small>3 of 5 folds improved</small></td><td>11.5630</td><td>10.7268</td><td>-0.728 to +3.144</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>We kept the original entry.</b> Average error fell by 0.86% and 7.23%, yet the trial lost five of the ten fold comparisons. Both ranges include a loss. Each range covers the middle 95% of 4,000 paired resamples with predictions fixed. Both splits reuse the same 355 rows.</p>
+        <p>In a separate check, every group was new to the model. The two methods gave identical predictions on all 355 rows. Even a convincing gain on familiar groups would say little about performance in a new setting.</p>
+        <h3 id="catalog-check">Do more complete counts explain the gain?</h3>
+        <p>The second Track popularity model used information about repeated observations. We tested one possible refinement by changing which catalog counts were available during training. Both methods used the same observations for scoring.</p>
+        <ul>
+          <li>On 18,240 rows with outcomes hidden, RMSE fell by 0.00193.</li>
+          <li>With entire recording families held out, the reduction was 0.01014 across 91,200 rows.</li>
+        </ul>
+        <p>We had required a reduction of 0.040 in both checks. Both resampling ranges included zero. A different split raised RMSE by 0.00608. We left this change out of the submission.</p>
+        <h3 id="two-decisions">Two more changes we kept off the leaderboard</h3>
         <ul>
           <li><b>Bank Churn · Zhenliu.</b> Across 6,246 customer groups, the candidate improved log loss and Brier score. It won three of five folds on ROC AUC, the competition metric, but pooled ROC AUC fell from 0.93556444 to 0.93556203.</li>
           <li><b>Employee Attrition.</b> The sparse model blend improved ROC AUC by 0.000275 on 559,752 development rows. We had required 0.000350. We left the final holdout untouched for this test.</li>
@@ -509,53 +531,53 @@
           <!-- Reviewed score summaries -->
           <article id="attrition-01" class="entry-card">
             <h3>Employee Attrition</h3>
-            <p>ROC AUC ↑ · Rank 2,050 of 3,220 · 2026-12-29 06:56:04 UTC · Team count at 2026-12-29 06:58:33 UTC</p>
+            <p>ROC AUC ↑ · Rank 2,053 of 3,222 · 2026-12-29 07:52:43 UTC · Team count at 2026-12-29 07:52:52 UTC</p>
             <p>Public leader <b>0.84773</b> · TabRivet <b>0.83678</b> · Scikit-learn in Rust <b>0.83698</b> · Combined entry <b>0.83730</b></p>
           </article>
           <article id="secom-02" class="entry-card">
             <h3>SECOM Defects</h3>
-            <p>ROC AUC ↑ · Rank 1 of 24 · 2026-12-29 06:55:36 UTC · Team count at 2026-12-29 06:58:34 UTC</p>
+            <p>ROC AUC ↑ · Rank 1 of 24 · 2026-12-29 07:52:05 UTC · Team count at 2026-12-29 07:52:58 UTC</p>
             <p>Public leader <b>0.83063</b> · TabRivet <b>0.73536</b> · Scikit-learn in Rust <b>0.80136</b> · Combined entry <b>0.78019</b> · Scikit-learn in Rust · Batch V2 <b>0.80884</b> · Scikit-learn in Rust · Near V3 <b>0.83063</b></p>
           </article>
           <article id="strela-03" class="entry-card">
             <h3>Strela Challenge</h3>
-            <p>Host score ↑ · Rank 242 of 342 · 2026-12-29 06:55:57 UTC · Team count at 2026-12-29 06:58:33 UTC</p>
+            <p>Host score ↑ · Rank 244 of 346 · 2026-12-29 07:52:32 UTC · Team count at 2026-12-29 07:52:42 UTC</p>
             <p>Public leader <b>0.21533</b> · TabRivet <b>0.19319</b> · Scikit-learn in Rust <b>0.19573</b> · Combined entry <b>0.19702</b></p>
           </article>
           <article id="house-04" class="entry-card">
             <h3>House Prices</h3>
-            <p>RMSLE ↓ · Rank 473 of 4,123 · 2026-12-29 06:55:56 UTC · Team count at 2026-12-29 06:58:34 UTC</p>
+            <p>RMSLE ↓ · Rank 473 of 4,126 · 2026-12-29 07:52:30 UTC · Team count at 2026-12-29 07:53:02 UTC</p>
             <p>Public leader <b>0.00000</b> · TabRivet <b>0.12464</b> · Scikit-learn in Rust <b>0.11995</b> · Combined · Group and ordinal V2 <b>0.11892</b></p>
           </article>
           <article id="space-05" class="entry-card">
             <h3>Spaceship Titanic</h3>
-            <p>Accuracy ↑ · Rank 368 of 2,299 · 2026-12-29 06:55:47 UTC · Team count at 2026-12-29 06:58:35 UTC</p>
+            <p>Accuracy ↑ · Rank 367 of 2,300 · 2026-12-29 07:52:19 UTC · Team count at 2026-12-29 07:53:09 UTC</p>
             <p>Public leader <b>0.96539</b> · TabRivet <b>0.80664</b> · Scikit-learn in Rust <b>0.80897</b> · Combined entry <b>0.80991</b></p>
           </article>
           <article id="dal-06" class="entry-card">
             <h3>Dal Tabular Turing Test</h3>
-            <p>Mean AUC ↑ · Rank 140 of 294 · 2026-12-29 06:55:41 UTC · Team count at 2026-12-29 06:58:36 UTC</p>
+            <p>Mean AUC ↑ · Rank 140 of 294 · 2026-12-29 07:52:12 UTC · Team count at 2026-12-29 07:53:13 UTC</p>
             <p>Public leader <b>0.99251</b> · Scikit-learn in Rust <b>0.87424</b> · Rust ensemble B <b>0.88263</b> · Rust ensemble C <b>0.88463</b> · Scikit-learn in Rust · Scope D <b>0.88558</b> · Scikit-learn in Rust · Focus F <b>0.87265</b></p>
             <p>Private rank 146 of 294 · Scikit-learn in Rust · Scope D <b>0.88003</b> · Private leader <b>0.99132</b></p>
           </article>
           <article id="hack-07" class="entry-card">
             <h3>HackIEEE ML Challenge</h3>
-            <p>ROC AUC ↑ · Rank 31 of 42 · 2026-12-29 06:55:40 UTC · Team count at 2026-12-29 06:58:36 UTC</p>
+            <p>ROC AUC ↑ · Rank 31 of 42 · 2026-12-29 07:52:11 UTC · Team count at 2026-12-29 07:53:17 UTC</p>
             <p>Public leader <b>0.92486</b> · TabRivet <b>0.91904</b> · Scikit-learn in Rust <b>0.91818</b> · Combined · Cross V2 <b>0.91976</b></p>
           </article>
           <article id="bank-08" class="entry-card">
             <h3>Bank Churn</h3>
-            <p>ROC AUC ↑ · Rank 6 of 16 · 2026-12-29 06:55:37 UTC · Team count at 2026-12-29 06:58:37 UTC</p>
+            <p>ROC AUC ↑ · Rank 6 of 16 · 2026-12-29 07:52:07 UTC · Team count at 2026-12-29 07:53:22 UTC</p>
             <p>Public leader <b>0.92838</b> · TabRivet <b>0.92548</b> · Scikit-learn in Rust <b>0.92565</b> · Scikit-learn in Rust · Wave V2 <b>0.92568</b> · Scikit-learn in Rust · Shape V3 <b>0.92528</b></p>
           </article>
           <article id="delay-09" class="entry-card">
             <h3>Schedule Delay</h3>
-            <p>RMSE (min) ↓ · Rank 1 of 11 · 2026-12-29 06:55:39 UTC · Team count at 2026-12-29 06:58:37 UTC</p>
+            <p>RMSE (min) ↓ · Rank 1 of 12 · 2026-12-29 07:52:10 UTC · Team count at 2026-12-29 07:53:26 UTC</p>
             <p>Public leader <b>1.29003</b> · TabRivet <b>1.29265</b> · Scikit-learn in Rust <b>1.29003</b></p>
           </article>
           <article id="thermal-10" class="entry-card">
             <h3>GPU Hotspot</h3>
-            <p>RMSE (°C) ↓ · Rank 2 of 18 · 2026-12-29 06:55:37 UTC · Team count at 2026-12-29 06:58:38 UTC</p>
+            <p>RMSE (°C) ↓ · Rank 2 of 18 · 2026-12-29 07:52:09 UTC · Team count at 2026-12-29 07:53:30 UTC</p>
             <p>Public leader <b>0.80748</b> · Scikit-learn in Rust <b>0.81693</b> · Scikit-learn in Rust · entry 1 <b>5.05112</b> · Scikit-learn in Rust · entry 2 <b>5.01451</b> · Scikit-learn in Rust · Pulse V3 <b>0.81464</b> · Scikit-learn in Rust · Cycle V4 <b>0.81118</b></p>
           </article>
           <!-- End score summaries -->
@@ -570,7 +592,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=165ab07ba3b8">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=b8106c9682f7">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>

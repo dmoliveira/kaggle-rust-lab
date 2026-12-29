@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.25.0 · 2026-12-29
+
+- [Where we stand](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) puts opening scores and the latest rankings alongside the leader on 16 public boards. Filter by field size, deadlines and top-ten places or use the [dated CSV](docs/data/standings.csv). DAL has a separate final result.
+- [Housing](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision) shows how two better averages can hide five losses in ten folds. A [Track popularity check](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) measures how much complete counts mattered.
+- [The library register](LIBRARY-ISSUES.md) connects 55 of 68 reports to merged changes. It includes a reproduction or a test case for each open proposal.
+
 ## v0.24.0 · 2026-12-29
 
 - [Which models get a vote?](https://dmoliveira.github.io/kaggle-rust-lab/depots.html) explores 76 combinations of trips and delay forecasts. The [notebook](reproductions/depots.ipynb) and [Rust checks](reproductions/checks/depots.rs) also show how five parts can receive the same estimate with different training weights.
