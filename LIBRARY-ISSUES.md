@@ -1,25 +1,26 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 02:34 UTC
+GitHub snapshot · 2026-12-29 04:56 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 30 | 22 | 8 | 11 |
-| Scikit-learn in Rust | 31 | 31 | 0 | 19 |
-| All | 61 | 53 | 8 | 30 |
+| TabRivet | 31 | 23 | 8 | 12 |
+| Scikit-learn in Rust | 32 | 31 | 1 | 19 |
+| All | 63 | 54 | 9 | 31 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Fixed probability blends | Remove each member in turn and compare ranking, Brier score and log loss at the original weights after renormalization. |
+| [Scikit-learn in Rust #828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Repeated customers | Resample the same whole customers for both probability losses, including single-class draws. |
 | [TabRivet #69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Simulator comparisons | Check whether removing one building in one climate changes the result, even with unequal weights. |
 | [TabRivet #67](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67) | Employee Attrition | Separate pairs that share a fitted model from pairs scored in different folds. |
 | [TabRivet #68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Choosing a small set of methods | Compare the actual cost of the best options tried under an equal budget. |
 | [TabRivet #62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) | New buildings and weather | Exclude both groups before fitting, with no reuse of either group. |
 | [TabRivet #60](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/60) | Time series | Keep sensor windows in order without bridging gaps or crossing recording boundaries. |
-| [TabRivet #59](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/59) | Grouped signals | Compare recordings after removing group-specific offsets without pooling their samples. |
 | [TabRivet #61](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/61) | Text counts | Select sparse columns from training data and reuse the exact mapping for new examples. |
 | [TabRivet #57](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57) | Time to an event | Create valid ranking pairs when the end of observation precedes the event. |
 
@@ -49,7 +50,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#54](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/54) | Allow the matrix classifier to keep the checkpoint with the best balanced accuracy | [Merged in #63](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/63) |
 | [#56](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/56) | Support optional weighted binary average precision without repeating rows | [Merged in #64](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/64) |
 | [#57](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57) | Construct comparable ranking pairs from right-censored times without copying feature rows | Open |
-| [#59](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/59) | Add robust column centering for complete groups in DenseMatrix | Open |
+| [#59](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/59) | Add robust column centering for complete groups in DenseMatrix | [Merged in #71](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/71) |
 | [#60](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/60) | Provide gap-aware sliding windows across chunks of ordered events | Open |
 | [#61](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/61) | Fit a bounded column filter and frequency weights on existing CSR count matrices | Open |
 | [#62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) | Add a two-way holdout plan for testing two unseen groups on sparse tables | Open |
@@ -57,6 +58,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#67](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67) | Audit binary out-of-fold ROC AUC across two aligned exports and identify fold offset reversals | Open |
 | [#68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Evaluate a ranked shortlist on the realized cost column of each grouped CSV query | Open |
 | [#69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Compare two weighted regression streams and count reversals when a whole group is omitted | Open |
+| [#72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Show what each member contributes to a fixed blend of binary probability exports | Open |
 
 ## Scikit-learn in Rust
 
@@ -93,5 +95,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#821](https://github.com/dmoliveira/scikit-learn-in-rust/issues/821) | Expose the contribution of within-group and between-group pairs to paired ROC AUC changes | [Merged in #823](https://github.com/dmoliveira/scikit-learn-in-rust/pull/823) |
 | [#822](https://github.com/dmoliveira/scikit-learn-in-rust/issues/822) | Measure realized cost and regret for a decision or top-k shortlist using per-row action costs | [Merged in #825](https://github.com/dmoliveira/scikit-learn-in-rust/pull/825) |
 | [#824](https://github.com/dmoliveira/scikit-learn-in-rust/issues/824) | Report the effect of leaving out one observed intersection in paired regression | [Merged in #826](https://github.com/dmoliveira/scikit-learn-in-rust/pull/826) |
+| [#828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Resample whole groups once for paired binary log loss and Brier score changes | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

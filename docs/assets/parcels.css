@@ -1,0 +1,283 @@
+.parcels figure {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.parcels button:disabled {
+  opacity: 1;
+}
+.members {
+  display: flex;
+  gap: 10px;
+}
+.members button {
+  flex: 1;
+  padding: 10px 4px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.members small {
+  padding-left: 5px;
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.parcels #ratio {
+  margin: 11px 0 15px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.parcels table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.parcels th, .parcels td {
+  text-align: right;
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--line);
+}
+.parcels th:first-child {
+  text-align: left;
+}
+.parcels thead {
+  background: #edf2eb;
+}
+.parcels thead th {
+  font-size: 14px;
+}
+.summary tr td:last-child {
+  font-weight: 650;
+}
+.parcels .better, .key span:last-child {
+  color: var(--sea);
+}
+.parcels .worse, .key span:first-of-type {
+  color: var(--rust);
+}
+.parcels .message, .parcels #explain {
+  margin: 14px 0 20px;
+  padding: 12px 14px;
+  background: #e4f0e9;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.parcels #explain {
+  margin-bottom: 0;
+  background: #f4efe2;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: 15px;
+}
+.key strong {
+  margin-right: auto;
+}
+.key span {
+  font-weight: bold;
+}
+.parcels .axis, .parcels .trace {
+  display: grid;
+  grid-template-columns: 6.3em 4.2em minmax(0, 1fr) 4.2em;
+  align-items: center;
+  text-align: right;
+  gap: 10px;
+  padding: 6px 12px;
+  line-height: 1.3;
+  width: 100%;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+.parcels .trace {
+  min-height: 43px;
+  border-bottom-color: var(--line);
+  color: var(--ink);
+  border-radius: 0;
+}
+.parcels .trace:hover, .parcels .trace:focus-visible {
+  border-color: var(--sea);
+  background: #f4efe2;
+  border-radius: 6px;
+}
+.parcels .trace[aria-pressed="true"] {
+  border-color: var(--sea);
+  border-radius: 6px;
+  background: #deeee5;
+  box-shadow: inset 3px 0 var(--sea);
+}
+.axis {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+}
+.scale i {
+  font-size: 13px;
+  font-style: normal;
+}
+.observed, .axis > span:first-child {
+  text-align: left;
+}
+.observed b {
+  margin-right: 6px;
+}
+.rail, .track {
+  display: block;
+  background: #dae4df;
+  border-radius: 4px;
+}
+.rail {
+  position: relative;
+  height: 3px;
+}
+.rail i {
+  position: absolute;
+  left: min(var(--from), var(--to));
+  right: calc(100% - max(var(--from), var(--to)));
+  height: 3px;
+  background: var(--muted);
+}
+.rail::before, .rail::after {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  left: var(--from);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rust);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+}
+.rail::after {
+  left: var(--to);
+  background: var(--sea);
+  border: 1px solid var(--paper);
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.route-row {
+  display: grid;
+  grid-template-columns: 6em 1fr 6em 11em;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 16px;
+}
+.route-row strong, .route-row span:last-child {
+  text-align: right;
+}
+.route-row span:last-child {
+  color: var(--muted);
+  font-size: 15px;
+}
+.track i {
+  height: 12px;
+  display: block;
+  border-radius: 4px;
+  background: var(--sea);
+}
+.parcels .route-lab p {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.parcels details {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  background: var(--paper);
+}
+.parcels summary {
+  font-weight: 600;
+  color: var(--sea);
+}
+.inputs caption {
+  padding-block: 12px;
+}
+@media (max-width: 680px) {
+  .route-row {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6px;
+  }
+  .route-row .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .route-row span:last-child {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .parcels .axis, .parcels .trace {
+    font-size: 13px;
+    gap: 6px;
+    grid-template-columns: 5.5em 3.9em minmax(0, 1fr) 3.9em;
+    padding: 6px 5px;
+  }
+  .rail::before {
+    top: -4px;
+  }
+  .rail::after {
+    top: 7px;
+  }
+  .scale i:nth-child(2) {
+    display: none;
+  }
+  .observed b {
+    margin-right: 1px;
+  }
+  .parcels table {
+    font-size: 14px;
+  }
+}
+@media (max-width: 490px) {
+  .key strong {
+    flex-basis: 100%;
+  }
+  .parcels .summary tr td:last-child {
+    width: 26%;
+    line-height: 1.3;
+  }
+  .parcels table {
+    font-size: 13px;
+  }
+  .parcels thead th {
+    font-size: 12px;
+  }
+  .parcels th, .parcels td {
+    padding: 7px 3px;
+  }
+  .parcels .message, .parcels #explain {
+    font-size: 15px;
+    padding: 11px;
+  }
+  .members {
+    gap: 6px;
+  }
+  .members small {
+    padding: 0;
+    display: block;
+  }
+  .parcels figure, .parcels details {
+    padding: 12px 9px;
+  }
+  .parcels .trace, .parcels .axis {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .scale i {
+    font-size: 10px;
+  }
+  .rail::before, .rail::after {
+    width: 9px;
+    height: 9px;
+  }
+}

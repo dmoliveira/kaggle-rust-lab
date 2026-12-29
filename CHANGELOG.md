@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.22.0 · 2026-12-29
+
+- [Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) traces the one pair that changes ROC AUC and the six forecasts that push log loss the other way. Rust and JavaScript reproduce all three blend comparisons on 256 route samples.
+- [Additional scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include the December 30 bank churn and housing entries. The article explains why the bank result gave us little reason to resubmit. The original ten keep their separate score histories.
+- The [issue register](LIBRARY-ISSUES.md) traces 54 of 63 reports to merged code. Two requests cover leaving one model out of a fixed blend and comparing probability losses across repeated customers.
+- The [catalog](CATALOG.md) records the closed SCIRehab data registration and the verified Housing archive contents. The December 29 survey now has 132 direct Rust candidates within its planning budget.
+
 ## v0.21.0 · 2026-12-29
 
 - The [library register](LIBRARY-ISSUES.md) traces 61 issues from our experiments to 53 fixes in merged pull requests and 8 open questions.

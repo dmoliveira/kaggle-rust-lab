@@ -123,9 +123,15 @@ class TestSurvey(unittest.TestCase):
             and r["access"] not in ("Course check", "Hold")
             and r["fit"] == "Direct"
         ]
-        self.assertEqual(len(adequate), 133)
+        self.assertEqual(len(adequate), 132)
         self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 200)
-        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 26)
+        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 27)
+
+    def test_access_and_archive_checks(self):
+        rows = {r["slug"]: r for r in self.rows}
+        self.assertEqual(rows["asia-2027-sci-rehab-recovery-prediction-challenge"]["access"], "Hold")
+        self.assertEqual(rows["housing-price-prediction-2026"]["extracted"], 38209)
+        self.assertEqual(rows["bank-customer-churn-prediction-challeng-zhenliu"]["extracted"], 2152330)
 
     def test_budget_edges(self):
         test = {"archive": 400, "extracted": 800}
@@ -423,6 +429,9 @@ class TestSurvey(unittest.TestCase):
             "references.html",
             "assets/references.css",
             "assets/references.js",
+            "parcels.html",
+            "assets/parcels.css",
+            "assets/parcels.js",
             "shifts.html",
             "assets/shifts.css",
             "assets/shifts.js",

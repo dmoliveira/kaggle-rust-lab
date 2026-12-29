@@ -2,6 +2,28 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Perfect ranking, higher log loss
+
+[Field note 25](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) uses eight invented parcels. Run these commands from the repository root. The Rust program needs only the standard library. The JavaScript tests use Node’s built-in test runner.
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/parcels.rs -o parcels
+./parcels
+rustc --edition 2024 -D warnings --test reproductions/checks/parcels.rs -o check-parcels
+./check-parcels
+node --test tests/parcels.test.js
+~~~
+
+The [Rust program](checks/parcels.rs) counts copies of each route and compares integer numerators. The [browser](../docs/assets/parcels.js) expands the same draws into rows and compares probabilities. Each program enumerates 256 ordered route samples per comparison. The same draws feed both sides of each test. AUC gives half credit for a tied pair and skips two one-class draws.
+
+| Add back | AUC improves / valid | Brier improves / valid | Log loss improves / valid | Both losses improve |
+|---|---:|---:|---:|---:|
+| A | 0 / 254 | 149 / 256 | 189 / 256 | 149 / 256 |
+| B | 0 / 254 | 85 / 256 | 121 / 256 | 85 / 256 |
+| C | 175 / 254 | 175 / 256 | 95 / 256 | 95 / 256 |
+
+The full blend gives 1.0 AUC, 0.080956 Brier score and 0.309630 log loss on the original eight parcels. Use unrounded probabilities throughout. The [paired loss request](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) and [blend request](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) include independent examples. All rows in these checks are synthetic. The competition experiment is described separately in the article.
+
 ## The morning that changed the winner
 
 [Field note 24](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html) asks how much one shop on one morning changes the result. Each customer counts once. The standalone Rust program uses customer counts as weights and keeps the two North morning batches separate. The browser tests expand one row per customer. Both check every positive shop, shift and intersection at counts from zero to sixteen.

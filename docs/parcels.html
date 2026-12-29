@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Perfect ranking, higher log loss · Kaggle Rust Lab</title>
+    <meta name="description" content="Trace two parcels that change a ranking. Compare the forecasts on four delivery routes, then see what the same test told us about a bank churn entry.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/parcels.css?v=718538e5e934">
+    <script defer src="assets/parcels.js?v=0dbbbca26892"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article parcels">
+      <p class="eyebrow">Field note 25 &nbsp; / &nbsp; Classification &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>Perfect ranking, higher log loss</h1>
+      <p class="standfirst">A dispatcher has time to check four deliveries. Adding one forecast puts all four late parcels at the top of the list. So why does the new forecast score worse on log loss?</p>
+      <div class="jump"><a href="#dispatch">Move the forecasts</a><a href="#routes">Resample the routes</a><a href="#churn">See the bank result</a><a href="#verify">Reproduce it</a></div>
+      <section id="dispatch">
+        <h2>Watch parcels 5 and 6 trade places</h2>
+        <p>These eight deliveries are invented. A, B and C each put a probability on a parcel arriving late. We give them weights of 50%, 35% and 15%. To measure what one adds, we first leave it out and adjust the other weights to sum to one. Then we put it back. The forecasts stay fixed.</p>
+        <noscript><p>The page shows the result of adding C. The input table and the Rust program below let you check all three comparisons.</p></noscript>
+        <figure id="parcel-lab">
+          <figcaption>01 &nbsp; / &nbsp; Which forecast should we add back?</figcaption>
+          <div class="members" role="group" aria-label="Choose a forecast to add back">
+            <button type="button" disabled aria-pressed="true" data-skip="2">Add C <small>15%</small></button>
+            <button type="button" disabled aria-pressed="false" data-skip="0">Add A <small>50%</small></button>
+            <button type="button" disabled aria-pressed="false" data-skip="1">Add B <small>35%</small></button>
+          </div>
+          <p id="ratio">The two remaining weights are 10/17 and 7/17.</p>
+          <table class="summary">
+            <thead><tr><th scope="col">Score</th><th scope="col" id="base">A + B</th><th scope="col">All three</th><th scope="col">Effect</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ROC AUC ↑</th><td id="base-auc">0.9375</td><td>1.0000</td><td id="sign-auc" class="better">Better by 0.0625</td></tr>
+              <tr><th scope="row">Brier ↓</th><td id="base-brier">0.0874</td><td>0.0810</td><td id="sign-brier" class="better">Better by 0.0065</td></tr>
+              <tr><th scope="row">Log loss ↓</th><td id="base-loss">0.3046</td><td>0.3096</td><td id="sign-loss" class="worse">Worse by 0.0051</td></tr>
+            </tbody>
+          </table>
+          <p class="message" id="story" aria-live="polite">Adding C fixes the last pair. It lowers the Brier score but raises log loss. Inspect parcels 5 and 6, then try parcel 1.</p>
+          <div class="key"><strong>Chance of arriving late</strong><span>○ Before</span><span>◆ After</span></div>
+          <div class="axis"><span>Parcel</span><span>Before</span><span class="scale"><i>0%</i><i>50%</i><i>100%</i></span><span>After</span></div>
+          <div class="traces" role="group" aria-label="Inspect an individual parcel">
+            <button class="trace" type="button" id="parcel-0" data-parcel="0" disabled aria-pressed="false" aria-label="Parcel 1, on time. Predicted late 10.2% then 15.3%" style="--from:10.2%;--to:15.3%">
+              <span class="observed"><b>1</b> on time</span><span class="start">10.2%</span><span class="rail" aria-hidden="true"><i></i></span><strong>15.3%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-1" data-parcel="1" disabled aria-pressed="false" aria-label="Parcel 2, late. Predicted late 89.5% then 85.1%" style="--from:89.5%;--to:85.1%">
+              <span class="observed"><b>2</b> late</span><span class="start">89.5%</span><span class="rail" aria-hidden="true"><i></i></span><strong>85.1%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-2" data-parcel="2" disabled aria-pressed="false" aria-label="Parcel 3, late. Predicted late 80.8% then 76.8%" style="--from:80.8%;--to:76.8%">
+              <span class="observed"><b>3</b> late</span><span class="start">80.8%</span><span class="rail" aria-hidden="true"><i></i></span><strong>76.8%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-3" data-parcel="3" disabled aria-pressed="false" aria-label="Parcel 4, on time. Predicted late 20.6% then 24.7%" style="--from:20.6%;--to:24.7%">
+              <span class="observed"><b>4</b> on time</span><span class="start">20.6%</span><span class="rail" aria-hidden="true"><i></i></span><strong>24.7%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-4" data-parcel="4" disabled aria-pressed="false" aria-label="Parcel 5, on time. Predicted late 53.2% then 47.5%" style="--from:53.2%;--to:47.5%">
+              <span class="observed"><b>5</b> on time</span><span class="start">53.2%</span><span class="rail" aria-hidden="true"><i></i></span><strong>47.5%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-5" data-parcel="5" disabled aria-pressed="true" aria-label="Parcel 6, late. Predicted late 46.2% then 53.8%" style="--from:46.2%;--to:53.8%">
+              <span class="observed"><b>6</b> late</span><span class="start">46.2%</span><span class="rail" aria-hidden="true"><i></i></span><strong>53.8%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-6" data-parcel="6" disabled aria-pressed="false" aria-label="Parcel 7, late. Predicted late 88.8% then 84.8%" style="--from:88.8%;--to:84.8%">
+              <span class="observed"><b>7</b> late</span><span class="start">88.8%</span><span class="rail" aria-hidden="true"><i></i></span><strong>84.8%</strong>
+            </button>
+            <button class="trace" type="button" id="parcel-7" data-parcel="7" disabled aria-pressed="false" aria-label="Parcel 8, on time. Predicted late 11.6% then 15.9%" style="--from:11.6%;--to:15.9%">
+              <span class="observed"><b>8</b> on time</span><span class="start">11.6%</span><span class="rail" aria-hidden="true"><i></i></span><strong>15.9%</strong>
+            </button>
+          </div>
+          <p id="explain" aria-live="polite">Parcel 6 arrived late. The probability assigned to that outcome went from 46.2% to 53.8%. Its log loss fell from 0.7727 to 0.6199.</p>
+        </figure>
+        <h3>One pair decides the ranking</h3>
+        <p>Compare each of four late parcels with each of four on-time ones. A and B together get 15 of the 16 pairs right. Parcel 5 arrived on time, but it outranks the late parcel 6. C reverses that pair. With every late parcel now ahead of every on-time parcel, ROC AUC reaches 1.</p>
+        <h3>Six smaller moves decide the loss</h3>
+        <p>For the pair that changed places, C raises the probability of what happened. For the other six, C lowers it. For example, parcel 1 arrived on time. Its chance of doing so falls from 89.8% to 84.7%. Its contribution to log loss rises from 0.1080 to 0.1661.</p>
+        <p>Log loss averages the negative natural log of the probability assigned to the observed outcome. Across these eight parcels, the six increases outweigh the two decreases. The Brier score averages squared probability errors. By that measure the two corrections are big enough to win. Each score answers a different question.</p>
+      </section>
+      <section id="routes">
+        <h2>How much depends on one route?</h2>
+        <p>Parcels 5 and 6 ride together on route 9. A forecast tested on a different set of routes might never see that pair. Draw four routes with replacement and take every parcel on each selected route, including repeats. Use the same draw for the two forecasts.</p>
+        <figure class="route-lab">
+          <figcaption>02 &nbsp; / &nbsp; Draws where adding the selected forecast helps</figcaption>
+          <div class="route-row"><b>ROC AUC ↑</b><span class="track" aria-hidden="true"><i id="strip-auc" style="width:68.89763779527559%"></i></span><strong id="wins-auc">175 / 254</strong><span id="counts-auc">0 worse · 79 tied</span></div>
+          <div class="route-row"><b>Brier ↓</b><span class="track" aria-hidden="true"><i id="strip-brier" style="width:68.359375%"></i></span><strong id="wins-brier">175 / 256</strong><span id="counts-brier">81 worse · 0 tied</span></div>
+          <div class="route-row"><b>Log loss ↓</b><span class="track" aria-hidden="true"><i id="strip-loss" style="width:37.109375%"></i></span><strong id="wins-loss">95 / 256</strong><span id="counts-loss">161 worse · 0 tied</span></div>
+          <p>Both probability losses fall in <strong id="joint">95 of 256</strong> draws.</p>
+        </figure>
+        <p>Four choices at each of four draws give 256 equally likely sequences. Only route 4 has exclusively late parcels and only route 31 has exclusively on-time ones. Selecting either route four times leaves no pair to rank, so AUC has 254 valid draws. Both losses still use all 256.</p>
+        <aside><strong>Why 175 ranking wins with C?</strong> Each sequence that includes route 9 gets the corrected pair. The other three routes alone make 3⁴ = 81 sequences. Subtract them from 256 and you get 175. This is an exact count for these four routes. It cannot tell us the chance of winning on new routes.</aside>
+      </section>
+      <section id="churn">
+        <h2>What did the third model add at the bank?</h2>
+        <p>On <a href="https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu/leaderboard">Bank Customer Churn · Zhenliu</a>, we made one submission. A Rust logistic model with curved effects, a histogram tree ensemble and a TabRivet network shared the same weights as A, B and C above. The public score was <strong>0.93192 AUC</strong>. The leader had 0.94080 when we checked on 29 December.</p>
+        <p>After submitting, we compared the saved predictions from five validation folds. The full blend reached 0.935564 AUC on those folds. Removing the network and rescaling the other two weights gave 0.935629. The network helped in two folds out of five.</p>
+        <p>We resampled 6,246 customers 3,000 times, keeping each customer’s records together across the 15,000 rows. The middle 95% of the paired AUC differences ran from −0.000191 to +0.000066. Both probability losses also had intervals spanning zero. These comparisons hold the fitted models fixed and omit the uncertainty from retraining.</p>
+        <p><strong>Decision.</strong> Keep the original entry. The data give little reason to expect that removing the network would help on new customers. The next experiment needs fresh validation evidence before another submission.</p>
+      </section>
+      <section id="verify">
+        <h2>Check the arithmetic</h2>
+        <details>
+          <summary>Eight parcels and all three forecasts</summary>
+          <table class="inputs">
+            <caption>Predicted probability of arriving late</caption>
+            <thead><tr><th scope="col">Parcel</th><th scope="col">Route</th><th scope="col">Arrival</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>20</td><td>On time</td><td>9%</td><td>12%</td><td>44%</td></tr>
+              <tr><th scope="row">2</th><td>9</td><td>Late</td><td>92%</td><td>86%</td><td>60%</td></tr>
+              <tr><th scope="row">3</th><td>20</td><td>Late</td><td>82%</td><td>79%</td><td>54%</td></tr>
+              <tr><th scope="row">4</th><td>31</td><td>On time</td><td>21%</td><td>20%</td><td>48%</td></tr>
+              <tr><th scope="row">5</th><td>9</td><td>On time</td><td>54%</td><td>52%</td><td>15%</td></tr>
+              <tr><th scope="row">6</th><td>9</td><td>Late</td><td>47%</td><td>45%</td><td>97%</td></tr>
+              <tr><th scope="row">7</th><td>4</td><td>Late</td><td>90%</td><td>87%</td><td>62%</td></tr>
+              <tr><th scope="row">8</th><td>31</td><td>On time</td><td>12%</td><td>11%</td><td>40%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#perfect-ranking-higher-log-loss">standalone Rust check</a> counts route copies and compares integer scores. The page expands each sequence into parcel rows. The tests check all three omissions.</p>
+        <p>We filed two requests with runnable examples. <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72">TabRivet #72</a> covers removing one member from a weighted blend. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/828">Scikit-learn in Rust #828</a> covers resampling both probability losses together.</p>
+      </section>
+    </main>
+    <footer><a href="shifts.html">← The morning that changed the winner</a> · <a href="calibration.html">Calibration</a> · <a href="journal.html#results">Results</a></footer>
+  </body>
+</html>

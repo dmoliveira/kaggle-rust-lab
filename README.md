@@ -12,7 +12,9 @@
 
 **[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[The morning that changed the winner](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html)** · One shop on one shift accounts for more than the entire improvement. Try changing the customer count, then [check all 203 omissions in Rust](reproductions/README.md#the-morning-that-changed-the-winner).
+**[Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html)** · Follow eight parcels through a change of forecast. Try adding each model, [reproduce the 256 route samples](reproductions/README.md#perfect-ranking-higher-log-loss) and see why the [bank churn experiment](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html#churn) stopped after one submission.
+
+[The morning that changed the winner](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html) · One shop on one shift accounts for more than the entire improvement. Try changing the customer count, then [check all 203 omissions in Rust](reproductions/README.md#the-morning-that-changed-the-winner).
 
 [Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) · What does one wrong choice cost? Give a ranker two attempts per file and the result flips. Then find the comparisons behind a misleading AUC gain. [Check the arithmetic in Rust](reproductions/README.md#four-hits-a-bigger-archive).
 
@@ -30,7 +32,7 @@ The December 29 snapshot records rank and the time of each team count separately
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
-**Since the December 28 check, four ranks changed without a score change.** By 02:35 UTC on December 29, House Prices rose one place. Employee Attrition fell twelve, Strela nine and HackIEEE one. SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
+**Ranks changed on 3 boards while our ten scores stayed the same.** Between the 02:35 and 04:42 UTC checks on December 29, SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
@@ -51,7 +53,9 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🛠️ From winning ideas to better Rust libraries
 
-**[Follow all 61 library issues](LIBRARY-ISSUES.md)** · By 02:34 UTC on December 29, merged pull requests had resolved 53 issues. The register links each fix to its code and describes the 8 questions still open. We check score gains separately on the same validation rows.
+[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include two December 30 deadlines. Bank Churn · Zhenliu reached 0.93192 AUC, against 0.94080 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000. Both are separate from the bank and housing tasks in the table above.
+
+**[Follow all 63 library issues](LIBRARY-ISSUES.md)** · By 04:56 UTC on December 29, merged pull requests had resolved 54 issues. The register links each fix to its code and describes the 9 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
@@ -102,7 +106,7 @@ On December 29 at 00:05 UTC, Kaggle listed **23 main and 481 community events** 
 
 The planning estimate is **archive + 2 × extracted bytes**. Even the largest known extracted set fits alone on the reference share. Full staging, extra datasets, model weights and peak RAM are separate considerations. The explorer lets you adjust the budget and export any selection as CSV.
 
-- [133 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 132 small fits and one larger staged run. Five more candidates have unverified sizes.
+- [132 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 131 small fits and one larger staged run. Five more candidates have unverified sizes.
 - [Check 33 scoring rules](https://dmoliveira.github.io/kaggle-rust-lab/?source=verify#explore) before fitting. In 18 cases the index and host description disagree. Another 15 need formula checks. Each catalog entry gives the task, metric and direction of improvement.
 - [Participation holds](https://dmoliveira.github.io/kaggle-rust-lab/?access=Hold#explore) and [course checks](https://dmoliveira.github.io/kaggle-rust-lab/?access=Course+check#explore) are separate from disk limits.
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
