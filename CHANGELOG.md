@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.23.0 · 2026-12-29
+
+- [Three scans, one repair](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html) shows how duplicating a job changes two time estimates. Move one technician across the split to see which jobs still belong in training.
+- The [executed notebook](reproductions/tickets.ipynb), Rust and browser checks cover all 90 combinations of repeat counts, prior weights and held-out crews. The examples use invented tickets.
+- The [issue register](LIBRARY-ISSUES.md) traces 54 of 65 reports to merged code. The latest examples cover weighted target encoding and holding out whole crews.
+- [Leaderboard checks](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) show how ranks moved on 3 of the original ten competitions with no changes to the ten scores.
+
 ## v0.22.0 · 2026-12-29
 
 - [Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) traces the one pair that changes ROC AUC and the six forecasts that push log loss the other way. Rust and JavaScript reproduce all three blend comparisons on 256 route samples.

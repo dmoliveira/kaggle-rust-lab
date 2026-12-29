@@ -12,7 +12,9 @@
 
 **[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html)** · Follow eight parcels through a change of forecast. Try adding each model, [reproduce the 256 route samples](reproductions/README.md#perfect-ranking-higher-log-loss) and see why the [bank churn experiment](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html#churn) stopped after one submission.
+**[Three scans, one repair](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html)** · Watch a repeated scan cut a repair quote by twenty minutes. Move a technician to the test crew, [run the notebook](reproductions/tickets.ipynb) or [check the arithmetic in Rust](reproductions/README.md#three-scans-one-repair).
+
+[Perfect ranking, higher log loss](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) · Follow eight parcels through a change of forecast. Try adding each model, [reproduce the 256 route samples](reproductions/README.md#perfect-ranking-higher-log-loss) and see why the [bank churn experiment](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html#churn) stopped after one submission.
 
 [The morning that changed the winner](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html) · One shop on one shift accounts for more than the entire improvement. Try changing the customer count, then [check all 203 omissions in Rust](reproductions/README.md#the-morning-that-changed-the-winner).
 
@@ -32,7 +34,7 @@ The December 29 snapshot records rank and the time of each team count separately
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
-**Ranks changed on 3 boards while our ten scores stayed the same.** Between the 02:35 and 04:42 UTC checks on December 29, SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
+**Ranks changed on 3 boards while our ten scores stayed the same.** Between the 04:42 and 05:57 UTC checks on December 29, SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
@@ -53,9 +55,9 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🛠️ From winning ideas to better Rust libraries
 
-[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include two December 30 deadlines. Bank Churn · Zhenliu reached 0.93192 AUC, against 0.94080 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000. Both are separate from the bank and housing tasks in the table above.
+[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include three December 30 deadlines. Bank Churn · Zhenliu reached 0.93192 ROC AUC, against 0.94080 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000 in first place. Track popularity reached 9.60782 RMSE, against 6.21457 in first place. These are separate from the original ten. [What TabRivet added on unseen recordings](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity)
 
-**[Follow all 63 library issues](LIBRARY-ISSUES.md)** · By 04:56 UTC on December 29, merged pull requests had resolved 54 issues. The register links each fix to its code and describes the 9 questions still open. We check score gains separately on the same validation rows.
+**[Follow all 65 library issues](LIBRARY-ISSUES.md)** · By 06:12 UTC on December 29, merged pull requests had resolved 54 issues. The register links each fix to its code and describes the 11 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

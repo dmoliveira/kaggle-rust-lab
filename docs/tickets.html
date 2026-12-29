@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Three scans, one repair · Kaggle Rust Lab</title>
+    <meta name="description" content="A repair takes ten minutes. Add two scans to its log and watch an estimate fall by twenty minutes. Test one vote per ticket and a holdout for new technicians.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/tickets.css?v=62c19ae2cf52">
+    <script defer src="assets/tickets.js?v=29e4b6395ad6"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article tickets">
+      <p class="eyebrow">Field note 26 &nbsp; / &nbsp; Validation &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>Three scans, one repair</h1>
+      <p class="standfirst">A mechanic fixes a bicycle in ten minutes. A scanner logs the ticket three times. The shop’s estimate for the next repair drops from 50 minutes to 30. Nobody got faster.</p>
+      <div class="jump"><a href="#shop">Try the scanner</a><a href="#split">Trace the crews</a><a href="#math">Check the arithmetic</a><a href="#replay">Run it yourself</a></div>
+      <section id="shop">
+        <h2>What gets a vote?</h2>
+        <p>Our imaginary bike shop wants to quote a time for one repair. The invoice records its total duration. Every scan repeats that number. The initial estimate uses repairs by technicians 1 to 4. We set aside technicians 5 and 6 to represent a new crew. Try logging the same quick repair more often.</p>
+        <noscript><p>The figure shows the original settings. The table below and the worked example give all the inputs for the calculation.</p></noscript>
+        <figure class="quote">
+          <figcaption>Estimated repair time · minutes</figcaption>
+          <div class="adjust">
+            <div><label for="copies">Scans of ticket 11 <strong id="scans">3</strong></label><input type="range" id="copies" min="1" max="9" value="3" step="1" disabled></div>
+            <div><label for="alpha">Prior weight <strong id="mass">2</strong></label><input type="range" id="alpha" min="0" max="4" value="2" step="1" disabled></div>
+          </div>
+          <div class="change">
+            <label><input type="checkbox" id="crew" disabled> Hold out technician 2 as well</label>
+            <button type="button" id="reset" disabled>Reset</button>
+          </div>
+          <section class="bars-pair" aria-label="Bike A">
+            <h3>Bike A <small>Two repairs at the start</small></h3>
+            <div class="stripe r"><span>Per scan</span><span class="track" aria-hidden="true"><span id="r0bar" style="width: 30%"></span></span><span><b id="r0">30</b> min</span></div>
+            <div class="stripe t"><span>Per ticket</span><span class="track" aria-hidden="true"><span id="t0bar" style="width: 50%"></span></span><span><b id="t0">50</b> min</span></div>
+          </section>
+          <section class="bars-pair" aria-label="Bike C">
+            <h3>Bike C <small>No repair times in training</small></h3>
+            <div class="stripe r"><span>Per scan</span><span class="track" aria-hidden="true"><span id="r1bar" style="width: 40%"></span></span><span><b id="r1">40</b> min</span></div>
+            <div class="stripe t"><span>Per ticket</span><span class="track" aria-hidden="true"><span id="t1bar" style="width: 60%"></span></span><span><b id="t1">60</b> min</span></div>
+          </section>
+          <p id="effect">Counting scans gives ticket 11 extra influence. The estimate for A falls by 20 minutes.</p>
+          <p class="note">Both charts run from 0 to 100 minutes. The prior weight controls how much influence the shop average has on a model’s estimate.</p>
+          <div id="reader" role="status" class="announce"></div>
+        </figure>
+        <p>With one vote per scan, frequent scanning makes the quick job look common. With one vote per ticket, the scanner can repeat itself all day without changing the estimate. Bike C moves too, because its only evidence is the shop average.</p>
+      </section>
+      <section id="split">
+        <h2>Can we quote a job for a new crew?</h2>
+        <p>Imagine sending the estimates to technicians 5 and 6 on their first day. To simulate that, hold back every ticket worked on exclusively by those technicians. Train on tickets with neither person. Set aside any ticket that mixes familiar and new technicians.</p>
+        <figure class="log">
+          <figcaption id="count">Train 3 · Test 2 · Exclude 2</figcaption>
+          <table>
+            <caption>Seven repair tickets under the settings above</caption>
+            <thead><tr><th scope="col">Ticket</th><th scope="col">Bike</th><th scope="col">Technicians by scan</th><th scope="col">Min</th><th scope="col">Use</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">11</th><td>A</td><td id="visits">1 + 2, then 2 × 2</td><td>10</td><td id="role11" data-side="Train">Train</td></tr>
+              <tr><th scope="row">12</th><td>A</td><td>5 + 6, then 6</td><td>—</td><td id="role12" data-side="Test">Test</td></tr>
+              <tr><th scope="row">13</th><td>A</td><td>2 + 5, then 2</td><td>—</td><td id="role13" data-side="Exclude">Exclude</td></tr>
+              <tr><th scope="row">14</th><td>C</td><td>1, then 6</td><td>—</td><td id="role14" data-side="Exclude">Exclude</td></tr>
+              <tr><th scope="row">15</th><td>A</td><td>3</td><td>70</td><td id="role15" data-side="Train">Train</td></tr>
+              <tr><th scope="row">16</th><td>C</td><td>5</td><td>—</td><td id="role16" data-side="Test">Test</td></tr>
+              <tr><th scope="row">17</th><td>B</td><td>4</td><td>100</td><td id="role17" data-side="Train">Train</td></tr>
+            </tbody>
+          </table>
+          <p class="note">The plus sign joins two technicians on one scan. The multiplication sign counts repeated scans. A dash means no duration is supplied. Only the training tickets enter the calculation.</p>
+          <p id="reason">Ticket 13 mixes technicians in one scan. Ticket 14 mixes them across visits. Exclude both tickets in full, including the scans that look safe alone.</p>
+        </figure>
+        <p>Now <a href="#shop">hold out technician 2</a>. Ticket 13 becomes a test case. Ticket 11 leaves training, so even nine copies cannot move the estimate. This check tells us that excluded records stay excluded. We have no observed test durations here, so we cannot tell which estimate predicts best.</p>
+      </section>
+      <section id="math">
+        <h2>Where the twenty minutes went</h2>
+        <p>At the original settings, the three training jobs took 10, 70 and 100 minutes. Their mean is 60. Count the ten-minute job three times and the mean falls to 40. Both averages include bike B’s long repair.</p>
+        <p>For model A, add two imaginary repairs at the shop average before taking the mean. This is a smoothed target encoding. It makes a category with little history depend more on the overall average. If a bike model has no history, use that average directly.</p>
+        <figure class="proof">
+          <figcaption>Bike A · calculation at the current settings</figcaption>
+          <div><strong>Per scan</strong><span>Shop mean <b id="rprior">40</b> min</span><code id="requation">(100 + 2 × 40) ÷ (4 + 2)</code></div>
+          <div><strong>Per ticket</strong><span>Shop mean <b id="tprior">60</b> min</span><code id="tequation">(80 + 2 × 60) ÷ (2 + 2)</code></div>
+          <p class="note">Each numerator adds the observed repair time to the prior contribution. Divide by the combined weight. Only displayed numbers are rounded.</p>
+        </figure>
+        <aside><strong>Two choices to write down before training.</strong> Who must the model generalise to? That decides the split. What should count equally? That decides the weights. An audit can pass the first test while the busiest scanner still shapes the forecast.</aside>
+      </section>
+      <section id="replay">
+        <h2>Run the checks</h2>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/tickets.ipynb">illustrated notebook</a> traces all seven tickets. The <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#three-scans-one-repair">Rust program</a> counts each repair once after verifying identical records. This page divides a ticket’s weight among its scans. Both calculations cover all 90 settings.</p>
+        <p>That equivalence depends on the repeated values being identical. If readings change over time, decide which measurement belongs to the prediction first. When fitting a predictive model, compute the category means for each training fold using only other eligible tickets.</p>
+        <p>Two library requests came out of this work. <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74">TabRivet #74</a> covers mixed crews. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/832">Scikit-learn in Rust #832</a> covers weighted target encoding. Both include runnable examples.</p>
+      </section>
+    </main>
+    <footer><a href="parcels.html">← Perfect ranking, higher log loss</a> · <a href="transfers.html">Shared stops</a> · <a href="journal.html#results">Results</a></footer>
+  </body>
+</html>

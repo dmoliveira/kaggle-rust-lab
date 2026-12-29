@@ -30,6 +30,7 @@ jobs:
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/choices.rs -o "$RUNNER_TEMP/choices" && "$RUNNER_TEMP/choices"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/shifts.rs -o "$RUNNER_TEMP/shifts" && "$RUNNER_TEMP/shifts"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/parcels.rs -o "$RUNNER_TEMP/parcels" && "$RUNNER_TEMP/parcels"
+      - run: rustc --edition 2024 -D warnings --test reproductions/checks/tickets.rs -o "$RUNNER_TEMP/tickets" && "$RUNNER_TEMP/tickets"
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

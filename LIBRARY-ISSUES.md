@@ -1,19 +1,21 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 04:56 UTC
+GitHub snapshot · 2026-12-29 06:12 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 31 | 23 | 8 | 12 |
-| Scikit-learn in Rust | 32 | 31 | 1 | 19 |
-| All | 63 | 54 | 9 | 31 |
+| TabRivet | 32 | 23 | 9 | 12 |
+| Scikit-learn in Rust | 33 | 31 | 2 | 19 |
+| All | 65 | 54 | 11 | 31 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #74](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74) | Separate unfamiliar teams | Keep whole cases together and drop cases involving both groups when testing on a chosen set of people. |
+| [Scikit-learn in Rust #832](https://github.com/dmoliveira/scikit-learn-in-rust/issues/832) | Equal influence per case | Let each case carry one vote in a target encoder even when some cases have many repeated observations. |
 | [TabRivet #72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Fixed probability blends | Remove each member in turn and compare ranking, Brier score and log loss at the original weights after renormalization. |
 | [Scikit-learn in Rust #828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Repeated customers | Resample the same whole customers for both probability losses, including single-class draws. |
 | [TabRivet #69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Simulator comparisons | Check whether removing one building in one climate changes the result, even with unequal weights. |
@@ -59,6 +61,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Evaluate a ranked shortlist on the realized cost column of each grouped CSV query | Open |
 | [#69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Compare two weighted regression streams and count reversals when a whole group is omitted | Open |
 | [#72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Show what each member contributes to a fixed blend of binary probability exports | Open |
+| [#74](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74) | Add a whole-case holdout that drops mixed memberships for a predefined set of people | Open |
 
 ## Scikit-learn in Rust
 
@@ -96,5 +99,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#822](https://github.com/dmoliveira/scikit-learn-in-rust/issues/822) | Measure realized cost and regret for a decision or top-k shortlist using per-row action costs | [Merged in #825](https://github.com/dmoliveira/scikit-learn-in-rust/pull/825) |
 | [#824](https://github.com/dmoliveira/scikit-learn-in-rust/issues/824) | Report the effect of leaving out one observed intersection in paired regression | [Merged in #826](https://github.com/dmoliveira/scikit-learn-in-rust/pull/826) |
 | [#828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Resample whole groups once for paired binary log loss and Brier score changes | Open |
+| [#832](https://github.com/dmoliveira/scikit-learn-in-rust/issues/832) | TargetEncoder: support sample weights for fixed-smoothing regression with assigned folds | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

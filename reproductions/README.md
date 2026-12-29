@@ -2,6 +2,27 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Three scans, one repair
+
+[Field note 26](https://dmoliveira.github.io/kaggle-rust-lab/tickets.html) asks whether a bike shop’s next quote should change when a scanner repeats one repair. The [executed notebook](tickets.ipynb) contains both charts and all seven invented repair tickets. Open it in a Python 3.12 kernel with IPython and Matplotlib, then run all cells. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7.
+
+From the repository root, use Rust 2024 and Node to check the arithmetic with no external data or crates.
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/tickets.rs -o tickets
+./tickets
+rustc --edition 2024 -D warnings --test reproductions/checks/tickets.rs -o check-tickets
+./check-tickets
+node --test tests/tickets.test.js
+~~~
+
+| One vote per | Bike A | Bike C | Why C changes |
+|---|---:|---:|---|
+| Scan | 30 min | 40 min | Repeated jobs move the shop average. |
+| Ticket | 50 min | 60 min | All three jobs carry equal weight. |
+
+The [browser](../docs/assets/tickets.js) divides the weight across scans. The [Rust check](checks/tickets.rs) counts one copy after verifying that repeated values agree. Each implementation covers nine scan counts, five prior weights and two sets of held-out technicians. The notebook also changes all excluded and test durations to make sure that estimates hold. These checks measure sensitivity. No test labels are supplied.
+
 ## Perfect ranking, higher log loss
 
 [Field note 25](https://dmoliveira.github.io/kaggle-rust-lab/parcels.html) uses eight invented parcels. Run these commands from the repository root. The Rust program needs only the standard library. The JavaScript tests use Node’s built-in test runner.

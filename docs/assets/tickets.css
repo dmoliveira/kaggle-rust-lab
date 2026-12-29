@@ -1,0 +1,162 @@
+.tickets figure {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #05243609;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.tickets figcaption {
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+.tickets :is(button, input):focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.tickets .adjust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.adjust label, .change {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.adjust strong {
+  font: bold 17px var(--mono);
+  padding: 3px 8px;
+  background: #e4f0ea;
+  color: var(--sea);
+  border-radius: 5px;
+}
+.tickets [type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.change {
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.change label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.change input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0;
+}
+.change button {font-size: 15px; font-weight: 650;}
+.tickets .bars-pair h3 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  align-items: baseline;
+  font-size: 19px;
+  margin: 16px 0 6px;
+}
+.bars-pair small {font-weight: 400; color: var(--muted); font-size: 14px;}
+.stripe {
+  display: grid;
+  grid-template-columns: 5em 1fr 5em;
+  gap: 10px;
+  align-items: center;
+  line-height: 1.95;
+}
+.stripe > span:last-child {text-align: right;}
+.stripe.r {color: var(--rust);}
+.stripe.t {color: var(--sea);}
+.track {
+  height: 16px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to right, #e7ece8, #e7ece8 calc(25% - 1px), #b9cfc5 calc(25% - 1px), #b9cfc5 25%);
+}
+.track span {
+  display: block;
+  background: currentColor;
+  height: 100%;
+  border-radius: inherit;
+}
+.tickets #effect, .tickets #reason {
+  margin: 18px 0 0;
+  background: #e4f0ea;
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+.tickets #reason {background: #f7eddf;}
+.tickets .note {margin: 12px 0 0; font-size: 14px; color: var(--muted);}
+.tickets .announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.log table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+  text-align: left;
+}
+.log caption {
+  font-size: 14px;
+  text-align: left;
+  padding-bottom: 10px;
+}
+.log th, .log td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.log :is(th, td):nth-child(4) {text-align: right;}
+.log :is(th, td):last-child {text-align: center; width: 18%;}
+.log thead {background: var(--ink); color: var(--paper); font-size: 14px;}
+.log [data-side] {font-weight: 650;}
+.log [data-side="Train"] {background: #e2f1e7; color: var(--sea);}
+.log [data-side="Test"] {background: #e2ebf8; color: #173c6b;}
+.log [data-side="Exclude"] {background: #f8e9dc; color: var(--rust);}
+.proof div {
+  display: grid;
+  grid-template-columns: .7fr 1fr 1.5fr;
+  gap: 6px;
+  padding: 10px 0;
+  border-block-end: 1px solid var(--line);
+  align-items: center;
+}
+.proof code {font-family: var(--mono); text-align: right;}
+.proof div:first-of-type strong {color: var(--rust);}
+.proof div:last-of-type strong {color: var(--sea);}
+@media (max-width: 660px) {
+  .proof div {grid-template-columns: auto 1fr;}
+  .proof span {text-align: right;}
+  .proof code {grid-column: 1/-1; text-align: left;}
+  .tickets figure {padding: 14px;}
+  .log th, .log td {padding: 8px 4px;}
+}
+@media (max-width: 530px) {
+  .tickets .adjust {grid-template-columns: 1fr; gap: 0;}
+  .tickets figure {font-size: 15px;}
+  .tickets .log {padding: 12px 8px;}
+  .log th, .log td {padding: 8px 3px;}
+  .log table {font-size: 14px;}
+  .log thead {font-size: 13px;}
+  .log :is(td,th):nth-child(3) {overflow-wrap: anywhere;}
+  .stripe {gap: 6px; grid-template-columns: 4.6em 1fr 4.7em;}
+  .tickets h1 {font-size: clamp(36px,10vw,48px);}
+  .tickets .standfirst {font-size: 19px;}
+}
+@media (max-width: 390px) {
+  .tickets .quote {padding: 12px;}
+  .change {align-items: stretch; flex-direction: column; gap: 12px;}
+  .log table, .log thead {font-size: 13px;}
+  .log th, .log td {padding: 8px 2px;}
+  .proof span, .proof strong {font-size: 14px;}
+}

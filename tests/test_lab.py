@@ -131,6 +131,7 @@ class TestSurvey(unittest.TestCase):
         rows = {r["slug"]: r for r in self.rows}
         self.assertEqual(rows["asia-2027-sci-rehab-recovery-prediction-challenge"]["access"], "Hold")
         self.assertEqual(rows["housing-price-prediction-2026"]["extracted"], 38209)
+        self.assertEqual(rows["predict-spotify-track-popularity"]["extracted"], 20319385)
         self.assertEqual(rows["bank-customer-churn-prediction-challeng-zhenliu"]["extracted"], 2152330)
 
     def test_budget_edges(self):
@@ -429,6 +430,9 @@ class TestSurvey(unittest.TestCase):
             "references.html",
             "assets/references.css",
             "assets/references.js",
+            "tickets.html",
+            "assets/tickets.js",
+            "assets/tickets.css",
             "parcels.html",
             "assets/parcels.css",
             "assets/parcels.js",
