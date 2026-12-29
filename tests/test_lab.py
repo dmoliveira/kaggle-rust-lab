@@ -41,10 +41,10 @@ class TestSurvey(unittest.TestCase):
 
     def test_directory(self):
         self.assertEqual(len(self.slugs), len(self.rows))
-        self.assertEqual(len(self.rows), 504)
+        self.assertEqual(len(self.rows), 506)
         self.assertEqual(scan.fingerprint(self.rows), self.data["directoryCheck"])
-        self.assertEqual(self.data["directoryCheck"], 3147543968)
-        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 481)
+        self.assertEqual(self.data["directoryCheck"], 1967964296)
+        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 483)
         self.assertEqual(sum(r["format"] == "Hackathon" for r in self.rows), 29)
         self.assertEqual(sum(r["tier"] for r in self.rows), 5)
         self.assertEqual(
@@ -70,21 +70,22 @@ class TestSurvey(unittest.TestCase):
         new = {r["slug"] for r in self.rows if r.get("new")}
         old = set(self.data["expired"])
         self.assertEqual(new, set(self.data["added"]))
-        self.assertEqual((len(new), len(old)), (6, 8))
+        self.assertEqual((len(new), len(old)), (4, 2))
         self.assertTrue(self.slugs.isdisjoint(old))
-        self.assertIn("dal-tabular-turing", old)
+        self.assertEqual(old, {"exp-7-2026", "ai-team-msk-molecular-spectra"})
+        self.assertNotIn("dal-tabular-turing", self.slugs)
         self.assertEqual(sum(r["archive"] is None and r["slug"] in new for r in self.rows), 4)
-        indexed = [r for r in self.rows if r["slug"] not in new or r["archive"] is not None]
-        self.assertEqual((len(indexed), scan.fingerprint(indexed)), (500, 2035246215))
+        indexed = [r for r in self.rows if r["slug"] not in new]
+        self.assertEqual((len(indexed), scan.fingerprint(indexed)), (502, 1759038090))
         self.assertEqual(self.data["indexRows"], len(indexed))
         self.assertEqual(self.data["indexCheck"], scan.fingerprint(indexed))
-        self.assertEqual(self.data["asOf"], "2026-12-29T00:05:29Z")
+        self.assertEqual(self.data["asOf"], "2026-12-29T23:16:45Z")
 
     def test_objectives(self):
         self.assertEqual(Counter(r["direction"] for r in self.rows),
-                         {"Maximise": 349, "Minimise": 123, "Judged": 30, "Unknown": 2})
+                         {"Maximise": 351, "Minimise": 122, "Judged": 30, "Unknown": 3})
         flags = Counter(r["metricSource"] for r in self.rows)
-        self.assertEqual((flags["Check conflict"], flags["Check formula"]), (18, 15))
+        self.assertEqual((flags["Check conflict"], flags["Check formula"]), (19, 16))
         for row in self.rows:
             self.assertTrue(row["kind"].strip() and row["metric"].strip())
             if row["format"] == "Hackathon":
@@ -109,7 +110,7 @@ class TestSurvey(unittest.TestCase):
     def test_sizes(self):
         self.assertEqual(
             Counter(r["storage"] for r in self.rows),
-            {"Fits": 465, "Stage": 3, "Over budget": 3, "Unknown": 33},
+            {"Fits": 467, "Stage": 3, "Over budget": 3, "Unknown": 33},
         )
         self.assertEqual(self.data["budgetGiB"] * workspace.GIB, workspace.CAP)
         self.assertEqual(self.data["reserveGiB"] * workspace.GIB, workspace.RESERVE)
@@ -123,9 +124,9 @@ class TestSurvey(unittest.TestCase):
             and r["access"] not in ("Course check", "Hold")
             and r["fit"] == "Direct"
         ]
-        self.assertEqual(len(adequate), 132)
-        self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 200)
-        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 27)
+        self.assertEqual(len(adequate), 133)
+        self.assertEqual(sum(r["fit"] == "Direct" for r in self.rows), 202)
+        self.assertEqual(sum(r["access"] == "Hold" for r in self.rows), 30)
 
     def test_access_and_archive_checks(self):
         rows = {r["slug"]: r for r in self.rows}
@@ -133,6 +134,21 @@ class TestSurvey(unittest.TestCase):
         self.assertEqual(rows["housing-price-prediction-2026"]["extracted"], 38209)
         self.assertEqual(rows["predict-spotify-track-popularity"]["extracted"], 20319385)
         self.assertEqual(rows["bank-customer-churn-prediction-challeng-zhenliu"]["extracted"], 2152330)
+
+    def test_fresh_listings_require_separate_size_and_rules_checks(self):
+        rows = {r["slug"]: r for r in self.rows}
+        for slug in self.data["added"]:
+            row = rows[slug]
+            self.assertGreater(row["extracted"], 300)
+            self.assertIsNone(row["archive"])
+            self.assertIsNone(row["working"])
+            self.assertEqual(row["storage"], "Unknown")
+        self.assertEqual(rows["sip-score-predict"]["metric"], "Quadratic weighted kappa")
+        self.assertEqual(rows["the-voshti-tablets-63"]["metric"], "MRR@5")
+        for slug in ("smoking-challenge", "sip-score-predict",
+                     "rx-guard-sprint-serious-drug-side-effect-prediction"):
+            self.assertEqual(rows[slug]["access"], "Hold")
+        self.assertEqual(rows["tabular-arena-s-1-e-1-bureaucratic-tenure-risk"]["archive"], 2364165)
 
     def test_budget_edges(self):
         test = {"archive": 400, "extracted": 800}
@@ -251,7 +267,8 @@ class TestSurvey(unittest.TestCase):
                 url = urlsplit(ref["url"])
                 self.assertTrue(url.scheme == "https" and url.hostname)
                 self.assertTrue(ref["label"].strip())
-            self.assertIn(r["competition"], self.slugs | set(self.data["expired"]))
+            # The catalog's expiry list is a delta. DAL closed before the previous snapshot.
+            self.assertIn(r["competition"], self.slugs | {"dal-tabular-turing"})
             if r["competition"] not in self.slugs:
                 self.assertEqual(r["competition"], "dal-tabular-turing")
                 self.assertEqual(r["privatePlace"], 146)
@@ -434,6 +451,11 @@ class TestSurvey(unittest.TestCase):
             "assets/standings.js",
             "assets/standings.css",
             "data/standings.csv",
+            "kits.html",
+            "assets/evidence.js",
+            "assets/evidence.css",
+            "assets/kits.js",
+            "assets/kits.css",
             "meter.html",
             "assets/meter.js",
             "assets/meter.css",

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Can a kit count itself? · Kaggle Rust Lab</title>
+    <meta name="description" content="Change the adapter count in one of four invented weather station kits. See how a second line from the same visit can leak into a count.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/kits.css?v=6e6aaa96588c">
+    <script defer src="assets/kits.js?v=e2a26d1045df"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article kits-note">
+      <p class="eyebrow">Field note 29 &nbsp; / &nbsp; Counting parts across visits</p>
+      <h1>Can a kit count itself?</h1>
+      <p class="standfirst">North lists adapters twice. If we hide just one line, the other can still give away part of North’s count.</p>
+      <div class="jump">
+        <a href="#experiment">Try a count</a>
+        <a href="#visits">Five lines</a>
+        <a href="#summaries">Four kits</a>
+        <a href="#future">New kits</a>
+      </div>
+
+      <section id="experiment">
+        <h2>How many adapters are elsewhere?</h2>
+        <p>Four invented weather station kits each get one visit. The visits happen in parallel, with no time order. For each line, our feature counts units of the same part in all the other kits.</p>
+        <figure class="experiment">
+          <figcaption>North’s two adapter lines</figcaption>
+          <div class="comparison">
+            <div class="controls">
+              <div class="setting">
+                <label for="west-units">Adapters in West</label>
+                <b id="amount">3</b>
+              </div>
+              <input id="west-units" type="range" min="0" max="9" step="1" value="3" aria-valuetext="3 adapters" aria-describedby="hint" disabled>
+              <div class="ends" aria-hidden="true"><span>0</span><span>9</span></div>
+              <button id="reset" type="button" disabled>Reset to 3</button>
+              <p id="hint">Try zero. How many adapters remain if you hide just one North line?</p>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 360 190" aria-hidden="true">
+                <defs>
+                  <pattern id="slots" width="18" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M17 0V20" stroke="white" stroke-width="2"/>
+                  </pattern>
+                  <g id="tracks">
+                    <rect width="216" height="20"/>
+                    <rect y="30" width="216" height="20"/>
+                  </g>
+                  <g id="labels">
+                    <text y="16">Other kits</text>
+                    <text y="46">Other lines</text>
+                  </g>
+                </defs>
+                <text class="line-title" y="17">North · 2 adapters</text>
+                <text class="line-title" y="112">North · 1 adapter</text>
+                <g transform="translate(0 30)">
+                  <use href="#labels"/>
+                  <g transform="translate(103 0)">
+                    <use href="#tracks" class="track"/>
+                    <rect class="outside" width="54" height="20"/>
+                    <rect class="outside" width="54" height="20" y="30"/>
+                    <rect class="extra" x="54" y="30" width="18" height="20"/>
+                    <use href="#tracks" fill="url(#slots)"/>
+                  </g>
+                  <text class="north-count" x="348" y="16">3</text>
+                  <text id="north-first" x="348" y="46">4</text>
+                </g>
+                <g transform="translate(0 125)">
+                  <use href="#labels"/>
+                  <g transform="translate(103 0)">
+                    <use href="#tracks" class="track"/>
+                    <rect class="outside" width="54" height="20"/>
+                    <rect class="outside" width="54" height="20" y="30"/>
+                    <rect class="extra" x="54" y="30" width="36" height="20"/>
+                    <use href="#tracks" fill="url(#slots)"/>
+                  </g>
+                  <text class="north-count" x="348" y="16">3</text>
+                  <text id="north-second" x="348" y="46">5</text>
+                </g>
+              </svg>
+              <div class="chart-key">
+                <span>From West</span>
+                <span>Leaked from North</span>
+              </div>
+            </div>
+          </div>
+          <p id="message" role="status" aria-atomic="true">Both North lines see 3 adapters in other kits. Hiding one line gives 4 and 5. West still sees 3 adapters, all from North.</p>
+          <noscript>The example shows West with three adapters. Enable JavaScript to vary that count.</noscript>
+        </figure>
+        <p>With West at 3, hiding North’s first line leaves <b>3 + 1 = 4</b>. Hiding its second leaves <b>3 + 2 = 5</b>. The extra units come from the same visit. Hiding both North lines leaves just West’s 3 for each.</p>
+        <aside><b>Change a kit’s own quantity and its feature stays fixed.</b> West always sees North’s 2 + 1 adapters. Even at zero, West still has an adapter line and sees 3 elsewhere.</aside>
+      </section>
+
+      <section id="visits">
+        <h2>Follow the five lines</h2>
+        <p>A is an adapter, B a battery, C a cable and D a dial. East has no lines. West checked for a cable and found none, so it has a C line with zero units.</p>
+        <table>
+          <caption>Units of the same part after hiding a kit or one line</caption>
+          <thead>
+            <tr><th scope="col">Kit</th><th scope="col">Part</th><th scope="col">Units</th><th scope="col">Other kits</th><th scope="col">Other lines</th></tr>
+          </thead>
+          <tbody id="lines">
+            <tr><th scope="row">North</th><td>A</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><th scope="row">North</th><td>A</td><td>1</td><td>3</td><td>5</td></tr>
+            <tr><th scope="row">South</th><td>B</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">West</th><td>A</td><td>3</td><td>3</td><td>3</td></tr>
+            <tr><th scope="row">West</th><td>C</td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>South has the only battery line. Once we hide South, there are zero batteries elsewhere. West’s cable also gets zero because no other kit lists one.</p>
+      </section>
+
+      <section id="summaries">
+        <h2>Give each kit one result</h2>
+        <p>Take the smallest, average and largest values in the <b>Other kits</b> column for each visit. Count the lines separately.</p>
+        <table>
+          <caption>Features across each kit’s lines</caption>
+          <thead>
+            <tr><th scope="col">Kit</th><th scope="col">Lines</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th></tr>
+          </thead>
+          <tbody id="kit-results">
+            <tr><th scope="row">North</th><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+            <tr><th scope="row">East</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">South</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">West</th><td>2</td><td>0</td><td>1.5</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <p>West’s two lines see 3 and 0, so the mean is <b>(3 + 0) ÷ 2 = 1.5</b>. We fill East’s empty summary with zeros. Its line count distinguishes it from South, which has one measured zero.</p>
+        <p>The block offsets <code>[0, 2, 2, 3, 5]</code> mark the cuts in the list. Subtract adjacent offsets to get each kit’s line count. East starts and ends at 2, so it has 2 − 2 = 0 lines.</p>
+      </section>
+
+      <section id="future">
+        <h2>Look up a new kit</h2>
+        <p>For a kit outside the training set, all four training kits count as other kits. Add up the units once and use the same totals for every new visit.</p>
+        <dl class="lookup">
+          <div><dt>A · Adapter</dt><dd id="lookup-a">6</dd></div>
+          <div><dt>B · Battery</dt><dd>1</dd></div>
+          <div><dt>C · Cable</dt><dd>0</dd></div>
+          <div><dt>D · Dial</dt><dd>0</dd></div>
+        </dl>
+        <p>At the starting setting, a new adapter line gets 6 from North’s 2 + 1 and West’s 3. Even if the new kit lists ten adapters, its line still gets 6. New visits never add to the lookup.</p>
+        <p>The cable and dial both give zero, even though only the cable was checked. To tell those cases apart, keep track of which parts were checked. This example assumes whole visits are available together. For a forecast, use only records available when you make it.</p>
+        <h2>How would this affect a model?</h2>
+        <p>Suppose each customer has several orders. If the goal is to predict for a new customer, hiding one order can leave the same customer in the training counts. Give every order from one customer the same fold. Build each lookup from the other folds, then score the same held-out customers with and without the new counts.</p>
+        <p>We tried this type of count in a classification study. Even after checking every count, the model lost on all five folds. The arithmetic worked. The feature stayed out.</p>
+        <p>Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/kits.rs">Rust checks</a> or explore the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/kits.ipynb">worked notebook</a> and the proposals in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/980">Scikit-learn in Rust #980</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77">TabRivet #77</a>.</p>
+      </section>
+    </main>
+    <footer><a href="meter.html">← When a better blend gets worse</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.27.0 · 2026-12-29
+
+- [Housing](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-distance) moved from sixth to third and [track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#guest-credits) from sixth to fifth. The [fold chart](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-gains) shows how much each result depends on one large improvement. All 35 changes are available without JavaScript.
+- [Can a kit count itself?](https://dmoliveira.github.io/kaggle-rust-lab/kits.html) follows five fictional inventory lines. Try all ten quantities, rerun the [notebook](reproductions/kits.ipynb) or check the [Rust example](reproductions/checks/kits.rs). The lesson grew out of a classification trial that lost on every fold.
+- [Standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) compare 16 open public boards with the previous release and show DAL separately. [The survey](CATALOG.md) covers 506 competitions. The [issue register](LIBRARY-ISSUES.md) links 59 of 72 issues to merged changes.
+
 ## v0.26.0 · 2026-12-29
 
 - [When a better blend gets worse](https://dmoliveira.github.io/kaggle-rust-lab/meter.html) follows seven fictional readings. Compare fitting and scoring together with holding out each batch. Try 101 weights or repeat the calculation in the [notebook](reproductions/meter.ipynb) and [Rust](reproductions/checks/meter.rs).

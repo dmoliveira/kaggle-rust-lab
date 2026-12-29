@@ -1,27 +1,25 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 09:19 UTC
+GitHub snapshot · 2026-12-29 23:36 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 34 | 23 | 11 | 12 |
-| Scikit-learn in Rust | 36 | 32 | 4 | 20 |
-| All | 70 | 55 | 15 | 32 |
+| TabRivet | 35 | 23 | 12 | 12 |
+| Scikit-learn in Rust | 37 | 36 | 1 | 23 |
+| All | 72 | 59 | 13 | 35 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Counts with no target column | Fit a category frequency table without supplying dummy labels. Subtract every row in the assigned fold, including repeated groups, and retain a separate full lookup for new queries. |
+| [TabRivet #77](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77) | Pool uneven groups | Reduce each block of measurements to its minimum, mean, maximum and count. Keep empty blocks distinct from observed zeros and check memory limits before allocation. |
 | [TabRivet #76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | An optional second forecast | Fit a weight on independent calibration data. Keep the main prediction when the other forecast is unavailable. |
-| [Scikit-learn in Rust #859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | A different prior for each forecast | Allow weighted history to shrink toward each query’s own estimate. Carry the estimate through unchanged when training weight is zero. |
-| [Scikit-learn in Rust #836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Weight behind an estimate | Return training weight for each category, excluding the row’s entire fold before each training estimate. |
 | [TabRivet #75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Model choice for new queries | Use only the model that excluded a familiar group, with votes from every model for a genuinely new group. |
-| [Scikit-learn in Rust #835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Sparse logistic fits | Test whether implicit centering and scaling reduce solver evaluations while preserving the loss and gradient in the original units. |
 | [TabRivet #74](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74) | Separate unfamiliar teams | Keep whole cases together and drop cases involving both groups when testing on a chosen set of people. |
 | [TabRivet #72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Fixed probability blends | Remove each member in turn and compare ranking, Brier score and log loss at the original weights after renormalization. |
-| [Scikit-learn in Rust #828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Repeated customers | Resample the same whole customers for both probability losses, including single-class draws. |
 | [TabRivet #69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Simulator comparisons | Check whether removing one building in one climate changes the result, even with unequal weights. |
 | [TabRivet #67](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67) | Employee Attrition | Separate pairs that share a fitted model from pairs scored in different folds. |
 | [TabRivet #68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Choosing a small set of methods | Compare the actual cost of the best options tried under an equal budget. |
@@ -68,6 +66,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#74](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74) | Add a whole-case holdout that drops mixed memberships for a predefined set of people | Open |
 | [#75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Let a grouped ensemble use only the models that excluded each query group | Open |
 | [#76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | Fit a bounded weight for an optional second regression forecast on held-out data | Open |
+| [#77](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77) | Reduce variable-length groups of DenseMatrix rows to one bounded feature row per case | Open |
 
 ## Scikit-learn in Rust
 
@@ -104,10 +103,11 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#821](https://github.com/dmoliveira/scikit-learn-in-rust/issues/821) | Expose the contribution of within-group and between-group pairs to paired ROC AUC changes | [Merged in #823](https://github.com/dmoliveira/scikit-learn-in-rust/pull/823) |
 | [#822](https://github.com/dmoliveira/scikit-learn-in-rust/issues/822) | Measure realized cost and regret for a decision or top-k shortlist using per-row action costs | [Merged in #825](https://github.com/dmoliveira/scikit-learn-in-rust/pull/825) |
 | [#824](https://github.com/dmoliveira/scikit-learn-in-rust/issues/824) | Report the effect of leaving out one observed intersection in paired regression | [Merged in #826](https://github.com/dmoliveira/scikit-learn-in-rust/pull/826) |
-| [#828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Resample whole groups once for paired binary log loss and Brier score changes | Open |
+| [#828](https://github.com/dmoliveira/scikit-learn-in-rust/issues/828) | Resample whole groups once for paired binary log loss and Brier score changes | [Merged in #833](https://github.com/dmoliveira/scikit-learn-in-rust/pull/833) |
 | [#832](https://github.com/dmoliveira/scikit-learn-in-rust/issues/832) | TargetEncoder: support sample weights for fixed-smoothing regression with assigned folds | [Merged in #834](https://github.com/dmoliveira/scikit-learn-in-rust/pull/834) |
-| [#835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Explore implicit centering and diagonal scaling for sparse L2 logistic regression | Open |
-| [#836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Expose per-category training weight alongside assigned-fold target encodings | Open |
-| [#859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | Support a per-query prior for fixed-smoothing continuous TargetEncoder maps | Open |
+| [#835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Explore implicit centering and diagonal scaling for sparse L2 logistic regression | [Merged in #889](https://github.com/dmoliveira/scikit-learn-in-rust/pull/889) |
+| [#836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Expose per-category training weight alongside assigned-fold target encodings | [Merged in #888](https://github.com/dmoliveira/scikit-learn-in-rust/pull/888) |
+| [#859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | Support a per-query prior for fixed-smoothing continuous TargetEncoder maps | [Merged in #888](https://github.com/dmoliveira/scikit-learn-in-rust/pull/888) |
+| [#980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Return category frequencies outside each assigned fold without requiring a target | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

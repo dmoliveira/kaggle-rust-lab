@@ -2,6 +2,29 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Can a kit count itself?
+
+[Field note 29](https://dmoliveira.github.io/kaggle-rust-lab/kits.html) and its [illustrated notebook](kits.ipynb) count adapters from other visits. The example includes one repeated part, one empty visit and one checked zero. Change West’s quantity and watch how the two lines from North respond.
+
+| Quantity in West | North sees elsewhere | West sees elsewhere | New kit sees |
+|---:|---:|---:|---:|
+| 0 | 0 | 3 | 3 |
+| 3 | 3 | 3 | 6 |
+| 9 | 9 | 3 | 12 |
+
+From the repository root, check all ten integer settings in Rust and JavaScript. Python also verifies the notebook against independent calculations.
+
+~~~sh
+rustc --edition 2024 -D warnings --test reproductions/checks/kits.rs -o check-kits
+./check-kits
+node --test tests/kits.test.js tests/evidence.test.js
+python3 -m unittest discover -s tests -p 'test_kits.py'
+~~~
+
+### Read the paired fold chart
+
+The [journal](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-gains) gives all 35 aggregate changes in a table. Each value subtracts the new error from the original error. Sort five changes within one row. Count values above zero, take the middle value and average the four smallest. The last calculation describes sensitivity to the best fold. We kept every fold for the submission decision. Housing uses MSE. Track popularity uses RMSE, so the mean change across folds can differ from the change in pooled RMSE.
+
 ## When a better blend gets worse
 
 [Field note 28](https://dmoliveira.github.io/kaggle-rust-lab/meter.html) tracks a single forecast weight through two batches. Run the [illustrated notebook](meter.ipynb) from top to bottom in a Python 3.12 kernel with IPython and Matplotlib. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7. The notebook contains seven fictional electricity readings, two charts and two tables.

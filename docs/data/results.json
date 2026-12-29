@@ -7,10 +7,10 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:56Z",
-    "publicLeader": 0.84773,
-    "place": 2057,
-    "teams": 3230,
+    "boardAt": "2026-12-29T23:37:46Z",
+    "publicLeader": 0.8481,
+    "place": 2105,
+    "teams": 3296,
     "precision": 5,
     "split": "Five stratified folds, seed 42. Each model saw the same held-out rows. TabRivet used an inner split for stopping. We show mean ± sample standard deviation. We used these folds to select models, so this is a development estimate.",
     "learning": "The blend gained 0.00022 AUC over the stronger library on average, improving on all five folds. Its public gain was 0.00032. The public leaderboard uses about one fifth of the test set. The private ranking could change.",
@@ -85,7 +85,7 @@
         "url": "https://www.kaggle.com/competitions/playground-series-s6e12/discussion/770649"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:20Z",
+    "teamsAt": "2026-12-29T23:38:52Z",
     "sameScore": 11
   },
   {
@@ -96,7 +96,7 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:17Z",
+    "boardAt": "2026-12-29T23:36:15Z",
     "publicLeader": 0.83063,
     "place": 1,
     "teams": 24,
@@ -251,7 +251,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:25Z",
+    "teamsAt": "2026-12-29T23:38:58Z",
     "sameScore": 1
   },
   {
@@ -262,10 +262,10 @@
     "metric": "Host score",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:46Z",
-    "publicLeader": 0.21533,
-    "place": 246,
-    "teams": 348,
+    "boardAt": "2026-12-29T23:36:22Z",
+    "publicLeader": 0.21546,
+    "place": 261,
+    "teams": 372,
     "precision": 5,
     "split": "Kaggle shows public scores. The host keeps the formula private. We keep code, competition files and local results private under the event rules.",
     "learning": "The combined entry gained 0.00129 over our stronger individual entry. It still trailed tenth by 0.01488. About 37% of test rows count toward this public board. The remaining rows can change the order.",
@@ -299,7 +299,7 @@
         "url": "https://www.kaggle.com/competitions/strela-challenge/discussion/771983"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:11Z",
+    "teamsAt": "2026-12-29T23:38:44Z",
     "sameScore": 1
   },
   {
@@ -310,10 +310,10 @@
     "metric": "RMSLE",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:45Z",
+    "boardAt": "2026-12-29T23:38:41Z",
     "publicLeader": 0.0,
-    "place": 473,
-    "teams": 4111,
+    "place": 478,
+    "teams": 4095,
     "precision": 5,
     "split": "Five folds per seed, with seeds 42, 73 and 101. The first row, 42/5, was reserved before model selection. The other folds overlap with development. Every validation home counts. We report root mean squared log error with log1p. Using log instead changed each mean by less than 0.000001.",
     "learning": "Our first blend lost to TabRivet on the reserved split. We submitted the two libraries separately. A later model combined those forecasts with two corrections. It won 14 of 15 matched folds and improved two of three later years. The combined entry scored 0.11892 on Kaggle, which uses the full test set here. Several teams display 0.00000. We are 0.01276 above the separately reported 0.10616 in Feiyang Chen’s write-up.",
@@ -454,7 +454,7 @@
         "library": "Combined"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:30Z",
+    "teamsAt": "2026-12-29T23:39:02Z",
     "sameScore": 2
   },
   {
@@ -465,10 +465,10 @@
     "metric": "Accuracy",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:31Z",
+    "boardAt": "2026-12-29T23:36:58Z",
     "publicLeader": 0.96539,
-    "place": 367,
-    "teams": 2259,
+    "place": 366,
+    "teams": 2258,
     "precision": 5,
     "split": "Five folds of whole travel parties, repeated with seeds 42, 73 and 101. We held 42/5 out of model selection. The other folds overlap with development. Every submission used the same probability cutoff of 0.5.",
     "learning": "The blend won on the reserved split and on 8 of 15 folds against Scikit-learn in Rust. On the full Kaggle test set, the two submissions differed on 52 decisions. Their scores imply a net gain of four correct predictions. The public leader’s method is unknown.",
@@ -587,7 +587,7 @@
         "url": "https://github.com/jclopezsDS/kaggle-spaceship-titanic"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:34Z",
+    "teamsAt": "2026-12-29T23:39:06Z",
     "sameScore": 17
   },
   {
@@ -598,7 +598,7 @@
     "metric": "Mean AUC",
     "direction": "higher",
     "privateWinner": 0.99132,
-    "boardAt": "2026-12-29T09:12:23Z",
+    "boardAt": "2026-12-29T23:36:26Z",
     "publicLeader": 0.99251,
     "place": 140,
     "teams": 294,
@@ -681,7 +681,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:38Z",
+    "teamsAt": "2026-12-29T23:39:11Z",
     "sameScore": 1,
     "privatePlace": 146,
     "privateTeams": 294,
@@ -706,10 +706,10 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:21Z",
+    "boardAt": "2026-12-29T23:36:17Z",
     "publicLeader": 0.92486,
-    "place": 31,
-    "teams": 42,
+    "place": 32,
+    "teams": 44,
     "precision": 5,
     "split": "The host supplies labels for the public portion. Both submissions were fixed before the validation check. The other half determines the final ranking.",
     "learning": "Our first two entries scored 0.91904 with TabRivet and 0.91818 with Scikit-learn in Rust. Combining them in Cross V2 raised our public best by 0.00072, taking us from 34th to 28th of 39. At 01:06 UTC on December 28, tenth scored 0.92238, second scored 0.92486 and first scored 1.00000. By 12:08 UTC the displayed leader had changed to 0.92486. Our score stayed constant. Only the public scores are reported here.",
@@ -757,7 +757,7 @@
         "library": "Combined"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:43Z",
+    "teamsAt": "2026-12-29T23:39:15Z",
     "sameScore": 1
   },
   {
@@ -768,10 +768,10 @@
     "metric": "ROC AUC",
     "direction": "higher",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:18Z",
+    "boardAt": "2026-12-29T23:36:13Z",
     "publicLeader": 0.92838,
     "place": 6,
-    "teams": 16,
+    "teams": 19,
     "precision": 5,
     "split": "Five folds grouped by customer ID, repeated with seeds 8827, 107 and 211. We reserved 8827/1 before model selection. Other folds overlap development. We excluded identifiers and names. The public leaderboard covers about 20% of the test set.",
     "learning": "Scikit-learn in Rust led the reserved split by 0.000134. Removing two related rows reversed the order by 0.000007. The blend missed our mean and pooled checks, so we submitted both libraries separately. The initial submissions left us 0.00014 behind fifth. Wave V2 then gained 0.00003 on the public board, moving us up to sixth. Shape V3 beat Wave V2 on ten local folds but lost 0.00040 on the public board. The original validation scores above compare the first models. The current leader’s method is unverified.",
@@ -920,7 +920,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:47Z",
+    "teamsAt": "2026-12-29T23:39:20Z",
     "sameScore": 1
   },
   {
@@ -932,13 +932,13 @@
     "metric": "RMSE (min)",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:21Z",
-    "publicLeader": 1.29001,
+    "boardAt": "2026-12-29T23:36:14Z",
+    "publicLeader": 1.28969,
     "place": 2,
-    "teams": 12,
+    "teams": 13,
     "precision": 5,
     "split": "Five pairs of whole schedule intervals. We reserved the 1,198 trips in the pair nearest the gap before model selection. The other four pairs overlap development. We refit for test predictions. The public board scores 1,200 of 4,000 trips.",
-    "learning": "On December 27 we shared the best displayed score of 1.29003. On December 29 a new score of 1.29001 moved us to second. On the reserved pair, a histogram model improved from 235.77 to 1.43 minutes when we predicted the delay and added the schedule back. Ridge led the reserved comparison. The blend beat it on one of five folds, so we kept the two independent entries.",
+    "learning": "On December 27 we shared the best displayed score of 1.29003. On December 29 a score of 1.29001 moved us to second. The leader later reached 1.28969, leaving a gap of 0.00034 minutes. On the reserved pair, a histogram model improved from 235.77 to 1.43 minutes when we predicted the delay and added the schedule back. Ridge led the reserved comparison. The blend beat it on one of five folds, so we kept the two independent entries.",
     "models": [
       {
         "name": "TabRivet",
@@ -1010,7 +1010,7 @@
         "url": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/19"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:52Z",
+    "teamsAt": "2026-12-29T23:39:24Z",
     "sameScore": 2
   },
   {
@@ -1021,7 +1021,7 @@
     "metric": "RMSE (°C)",
     "direction": "lower",
     "privateWinner": null,
-    "boardAt": "2026-12-29T09:12:19Z",
+    "boardAt": "2026-12-29T23:36:16Z",
     "publicLeader": 0.80748,
     "place": 2,
     "teams": 18,
@@ -1098,7 +1098,7 @@
         "library": "Scikit-learn in Rust"
       }
     ],
-    "teamsAt": "2026-12-29T09:13:56Z",
+    "teamsAt": "2026-12-29T23:39:29Z",
     "sameScore": 1
   }
 ]

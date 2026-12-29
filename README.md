@@ -10,9 +10,13 @@
 
 **How close can TabRivet and Scikit-learn in Rust get to the best solution in each Kaggle competition?** We measure the gap for each library, study what the winning teams publish and test which ideas make our Rust libraries better.
 
-**[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
+**[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
 **[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 16 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
+
+[Can a kit count itself?](https://dmoliveira.github.io/kaggle-rust-lab/kits.html) · Five invented lines show why removing a single row can still leak information. Change one quantity, then [run the illustrated notebook](reproductions/kits.ipynb) or [check the Rust example](reproductions/checks/kits.rs).
+
+[Did one lucky fold carry the result?](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-gains) · Compare the five changes in each of seven validation splits. See the median and the mean after setting aside the biggest gain.
 
 [When a better blend gets worse](https://dmoliveira.github.io/kaggle-rust-lab/meter.html) · A 61% drop in error turns into a 44% increase on seven invented readings. [Try the notebook](reproductions/meter.ipynb) or [check the arithmetic in Rust](reproductions/README.md#when-a-better-blend-gets-worse).
 
@@ -40,19 +44,19 @@ The December 29 snapshot records rank and the time of each team count separately
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
-**Ranks changed on 3 boards while our ten scores stayed the same.** Between the 07:53 and 09:13 UTC checks on December 29, SECOM stayed first. Schedule Delay moved to second, 0.00002 minutes behind first. GPU Hotspot stayed second.
+**Five ranks changed across our first ten competitions while all ten scores held.** At the December 29 evening check, SECOM was first of 24. Schedule Delay was second of 13, just 0.00034 minutes behind. GPU Hotspot was second of 18.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
-| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84773](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01043 |
+| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84810](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01080 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
-| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21533](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01831 |
+| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21546](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01844 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.99251](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.88558 | 0.88463 | 0.10693 |
 | [HackIEEE ML Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#hack-07) | ROC AUC ↑ | [0.92486](https://www.kaggle.com/competitions/hack-ieee-ml-challenge/leaderboard) | 0.91904 | 0.91818 | 0.91976 | 0.00510 |
 | [Bank Churn](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#bank-08) | ROC AUC ↑ | [0.92838](https://www.kaggle.com/competitions/the-bank-churn-prediction-challenge/leaderboard) | 0.92548 | 0.92568 | — | 0.00270 |
-| [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.29001](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00002 |
+| [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#delay-09) | RMSE (min) ↓ | [1.28969](https://www.kaggle.com/competitions/schedule-delay/leaderboard) | 1.29265 | 1.29003 | — | 0.00034 |
 | [GPU Hotspot](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thermal-10) | RMSE (°C) ↓ | [0.80748](https://www.kaggle.com/competitions/sefixzaglotask/leaderboard) | — | 0.81118 | — | 0.00370 |
 
 Arrows mark the direction of improvement. A dash means there is no reviewed score to report. Each column shows the best submission in its category. We track changes to a single library’s model in its own column. The combined column covers cross-library blends and the original Dal ensembles. The gap uses our strongest entry and the public leader at the precision shown by Kaggle. [See each new score, including ties and misses](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html#history).
@@ -61,15 +65,17 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🛠️ From winning ideas to better Rust libraries
 
-**[Track popularity · third submission](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-calibration)** · The third submission lowered RMSE from 6.80310 to 6.74420. That puts us 29.8% below our opening score of 9.60782. We stayed sixth of 20 at 09:28 UTC. Fifth place was 0.01722 away. First place scored 6.21457. The change only affects cases with a matching history.
+**[Housing rose from sixth to third](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-distance)** · MSE fell 10.56%, from 7.87103 to 7.03999. One fold accounted for most of the gain when we held out similar areas together. The other four averaged a smaller improvement.
+
+**[Track popularity rose from sixth to fifth](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#guest-credits)** · The fourth entry lowered public RMSE from 6.74420 to 6.69005, down 30.4% from 9.60782. Our largest unanswered question concerns artists with no history. Their predictions stayed the same.
 
 [Why the first big improvement held up](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) · We moved from 12th of 19 to sixth of 20 on our second attempt. On unseen recording families, the revised tree scored 8.40451 locally. Adding TabRivet reduced RMSE to 8.36145.
 
-[Additional public scores](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) cover seven competitions beyond the original ten. Bank Churn · Zhenliu reached 0.93192 ROC AUC, against 0.94083 in first place. Housing · 2026 reached 7.87103 MSE, against 0.00000 in first place.
+[Seven more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94094 in first place. Our latest classification trial lost all five folds, so we kept the existing submission.
 
-**[Why we kept our Housing entry](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two other checks](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#two-decisions) cover Bank Churn and Employee Attrition.
+**[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two other checks](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#two-decisions) cover Bank Churn and Employee Attrition.
 
-**[Follow all 70 library issues](LIBRARY-ISSUES.md)** · By 09:19 UTC on December 29, merged pull requests had resolved 55 issues. The register links each fix to its code and describes the 15 questions still open. We check score gains separately on the same validation rows.
+**[Follow all 72 library issues](LIBRARY-ISSUES.md)** · At 23:36 UTC on December 29, 35 merged pull requests had resolved 59 of them. The register links each fix to its code and describes the 13 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.
@@ -109,19 +115,19 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🔭 What fits?
 
-On December 29 at 00:05 UTC, Kaggle listed **23 main and 481 community events** under Active and Open to Everyone. We matched 500 with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) and checked four newer listings on Kaggle. [Six events appeared](https://dmoliveira.github.io/kaggle-rust-lab/?new=1#explore) and eight closed since December 27. The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
+On December 29 at 23:16 UTC, Kaggle listed **23 main and 483 community events** under Active and Open to Everyone. We matched 502 with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) and checked four newer listings on Kaggle. [Four events appeared](https://dmoliveira.github.io/kaggle-rust-lab/?new=1#explore) and two closed since the 00:05 UTC check. The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
 
 | One competition at a time | Listings | Interpretation |
 |---|---:|---|
-| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 465 | At most 24 GiB |
+| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 467 | At most 24 GiB |
 | [Stage](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Stage&order=large#explore) | 3 | Over 24 and up to 48 GiB. Measure memory on one fold first. |
 | [Over budget](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Over+budget&order=large#explore) | 3 | AudioSet 95.74 GiB, ELIVA26 Ink 76.16 GiB, Decoding Phantom Sounds 48.27 GiB |
 | [Unverified size](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Unknown#explore) | 33 | Missing or placeholder file sizes |
 
-The planning estimate is **archive + 2 × extracted bytes**. Even the largest known extracted set fits alone on the reference share. Full staging, extra datasets, model weights and peak RAM are separate considerations. The explorer lets you adjust the budget and export any selection as CSV.
+The planning estimate is **archive + 2 × extracted bytes**. The reference budget describes one run at a time. Check current free space before committing to a run. Full staging, extra datasets, model weights and peak RAM are separate considerations. The explorer lets you adjust the budget and export any selection as CSV.
 
-- [132 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 131 small fits and one larger staged run. Five more candidates have unverified sizes.
-- [Check 33 scoring rules](https://dmoliveira.github.io/kaggle-rust-lab/?source=verify#explore) before fitting. In 18 cases the index and host description disagree. Another 15 need formula checks. Each catalog entry gives the task, metric and direction of improvement.
+- [133 direct Rust candidates within budget](https://dmoliveira.github.io/kaggle-rust-lab/?fit=Direct&access=candidates&storage=Within+budget#explore) include 132 small fits and one larger staged run. Four more candidates have unverified sizes.
+- [Check 35 scoring rules](https://dmoliveira.github.io/kaggle-rust-lab/?source=verify#explore) before fitting. In 19 cases the index and host describe the metric differently. Another 16 need formula checks. Each catalog entry gives the task, metric and direction of improvement.
 - [Participation holds](https://dmoliveira.github.io/kaggle-rust-lab/?access=Hold#explore) and [course checks](https://dmoliveira.github.io/kaggle-rust-lab/?access=Course+check#explore) are separate from disk limits.
 - [Methods and sources](SOURCES.md) describe the dates, classification judgments and limitations.
 
