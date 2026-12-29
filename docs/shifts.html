@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The morning that changed the winner · Kaggle Rust Lab</title>
+    <meta name="description" content="A new forecast wins even if you omit any one shop or shift. See which group reverses the result, change the customer count and reproduce every comparison in Rust.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/shifts.css?v=8e27e6ca0c9a">
+    <script defer src="assets/shifts.js?v=7ebac274bd7a"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article shifts">
+      <p class="eyebrow">Field note 24 &nbsp; / &nbsp; Regression &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>The morning that changed the winner</h1>
+      <p class="standfirst">A new wait-time forecast cuts the average error by a minute. Drop any one shop and it still wins. Drop any shift and it wins again. Take out eight customers at one shop on one morning and the old forecast pulls ahead.</p>
+      <div class="jump"><a href="#rota">Try the shifts</a><a href="#why">Account for the swing</a><a href="#verify">Check the Rust results</a></div>
+      <section id="rota">
+        <h2>Who carries the improvement?</h2>
+        <p>In this invented example every customer waited 30 minutes. Each square gives the number of customers and the two forecasts in minutes, old → new. Empty squares have no observations. Everyone gets one vote.</p>
+        <p>Try removing the <strong>North</strong> shop, then the <strong>Morning</strong> shift. Finally, select the square where they meet. Each choice replaces the last one. The forecasts stay fixed.</p>
+        <noscript><p>The original numbers appear below. Read on for the result of each comparison.</p></noscript>
+        <figure id="shifts-lab">
+          <figcaption>01 &nbsp; / &nbsp; Omit a shop, a shift or one group of customers</figcaption>
+          <div class="rota" role="group" aria-label="Choose one part of the schedule to omit">
+            <button type="button" data-omit="all" disabled aria-pressed="true">Keep all</button>
+            <button type="button" data-omit="t0" disabled aria-pressed="false" aria-label="Omit morning shift">Morning</button>
+            <button type="button" data-omit="t1" disabled aria-pressed="false" aria-label="Omit afternoon shift"><span class="wide">Afternoon</span><span class="tiny">Aft.</span></button>
+            <button type="button" data-omit="t2" disabled aria-pressed="false" aria-label="Omit evening shift">Evening</button>
+            <button type="button" disabled data-omit="s0" aria-pressed="false" aria-label="Omit North shop">North</button>
+            <button type="button" class="case" data-omit="c00" disabled aria-pressed="false" data-a="37" data-b="32" aria-label="North morning, 8 customers, old 37, new 32 minutes"><b id="north-am">8</b><small>37 → 32</small></button>
+            <button type="button" class="case" data-omit="c01" disabled aria-pressed="false" data-a="32" data-b="36" aria-label="North afternoon, 4 customers, old 32, new 36 minutes"><b>4</b><small>32 → 36</small></button>
+            <span class="no-rows" aria-label="No observations">—</span>
+            <button type="button" disabled data-omit="s1" aria-pressed="false" aria-label="Omit South shop">South</button>
+            <button type="button" class="case" data-omit="c10" disabled aria-pressed="false" data-a="32" data-b="36" aria-label="South morning, 4 customers, old 32, new 36 minutes"><b>4</b><small>32 → 36</small></button>
+            <button type="button" class="case" data-omit="c11" disabled aria-pressed="false" data-a="37" data-b="32" aria-label="South afternoon, 4 customers, old 37, new 32 minutes"><b>4</b><small>37 → 32</small></button>
+            <button type="button" class="case" data-omit="c12" disabled aria-pressed="false" data-a="32" data-b="32" aria-label="South evening, 4 customers, old 32, new 32 minutes"><b>4</b><small>32 → 32</small></button>
+            <button type="button" disabled data-omit="s2" aria-pressed="false" aria-label="Omit West shop">West</button>
+            <span class="no-rows" aria-label="No observations">—</span>
+            <button type="button" class="case" data-omit="c21" disabled aria-pressed="false" data-a="32" data-b="32" aria-label="West afternoon, 4 customers, old 32, new 32 minutes"><b>4</b><small>32 → 32</small></button>
+            <span class="no-rows" aria-label="No observations">—</span>
+          </div>
+          <div class="volume">
+            <label for="north-count">North morning <output id="count" for="north-count">8 customers</output></label>
+            <input type="range" min="0" max="16" step="1" value="8" id="north-count" disabled>
+          </div>
+          <div class="examples">
+            <button type="button" data-demo="8,all" disabled>Reset</button>
+            <button type="button" data-demo="8,c00" disabled>Omit North morning</button>
+            <button type="button" data-demo="2,all" disabled>Try two customers</button>
+          </div>
+          <div class="scoreboard">
+            <div class="heading"><strong id="subset">All customers</strong><span id="included">28 of 28 customers</span></div>
+            <div class="measurements">
+              <div class="measure">
+                <h3>MAE <span id="mae-gain" data-direction="1">+1.00</span></h3>
+                <div class="band"><span>Old</span><div aria-hidden="true"><i id="mae-old-bar" style="width:59.18367%"></i></div><b id="mae-old">4.14</b></div>
+                <div class="band"><span>New</span><div aria-hidden="true"><i id="mae-next-bar" style="width:44.89796%"></i></div><b id="mae-new">3.14</b></div>
+              </div>
+              <div class="measure">
+                <h3>RMSE <span id="rmse-gain" data-direction="1">+1.20</span></h3>
+                <div class="band"><span>Old</span><div aria-hidden="true"><i id="rmse-old-bar" style="width:68.93611%"></i></div><b id="rmse-old">4.83</b></div>
+                <div class="band"><span>New</span><div aria-hidden="true"><i id="rmse-next-bar" style="width:51.79011%"></i></div><b id="rmse-new">3.63</b></div>
+              </div>
+            </div>
+            <div class="ruling"><b id="winner">New wins both</b><span>Minutes · Shorter bars win</span></div>
+            <p id="arithmetic">Old minus new totals for these customers give +28.00 min of absolute error and +284.00 min² of squared error.</p>
+            <span class="report-only" role="status" aria-atomic="true" id="status"></span>
+          </div>
+        </figure>
+        <p>The gain is the old error minus the new error, measured before rounding. Positive values favor the new forecast. Mean absolute error (MAE) counts minutes missed. Root mean squared error (RMSE) gives larger misses more influence.</p>
+      </section>
+      <section id="why">
+        <h2>Follow the 40 minutes</h2>
+        <p>On North mornings, a seven-minute miss becomes a two-minute miss. Eight customers each save five minutes of forecast error. That accounts for <strong>40 minutes</strong> of improvement, even though the net gain across all 28 customers is only 28 minutes.</p>
+        <figure class="receipt">
+          <figcaption>02 &nbsp; / &nbsp; Absolute error at the original customer counts</figcaption>
+          <div><span>North morning</span><span>8 × 5</span><strong>+40 min</strong></div>
+          <div><span>North afternoon</span><span>4 × −4</span><strong>−16 min</strong></div>
+          <div><span>South morning</span><span>4 × −4</span><strong>−16 min</strong></div>
+          <div><span>South afternoon</span><span>4 × 5</span><strong>+20 min</strong></div>
+          <div><span>Two tied shifts</span><span>8 × 0</span><strong>0 min</strong></div>
+          <div><span>All customers</span><span>28</span><strong>+28 min</strong></div>
+        </figure>
+        <p>Remove all of North and you remove its bad afternoon as well. The new forecast keeps a four-minute advantage. Remove all mornings and South’s morning losses disappear too. Again, four minutes remain. Removing North morning alone leaves a <strong>12-minute deficit</strong> across 20 customers, or 0.60 extra minutes of error per customer.</p>
+        <aside><strong>Try two customers.</strong> North morning now saves just ten minutes. The old forecast wins on MAE. The new one still wins on RMSE because each reduction from seven minutes to two saves 45 squared minutes. Two such reductions cover the other groups’ 76 squared minutes of extra error.</aside>
+        <h2>What would you trust next week?</h2>
+        <p>If Monday brings two people to North instead of eight, the answer depends on the cost of a large miss. Choose that cost and the expected customer mix before comparing forecasts. If the busiest shift drives the gain, collect another morning there and test the forecasts again.</p>
+        <p>The same question comes up when we compare controllers in a simulator. A benefit can depend on one building in one climate. Checking each building and each climate separately can miss it. Deleting groups here measures how much fixed predictions depend on the sample. To test a model on an unseen building, <a href="crossed.html">hold it out before fitting</a>.</p>
+      </section>
+      <section id="verify">
+        <h2>Check all 17 customer counts</h2>
+        <p>Each count from zero to sixteen has three shop checks and three shift checks. It has six shop–shift checks except at zero, when North morning is empty. Across all 17 counts that gives <strong>203 omissions</strong> and 17 full comparisons.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/826">Scikit-learn in Rust</a> now reports the effect of leaving out each observed intersection. We checked both metrics with one row per customer, then repeated every check in reverse order. The <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69">TabRivet proposal</a> asks for the same comparison on weighted batches, where a shift’s customers can be split across files.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#the-morning-that-changed-the-winner">Run both Rust checks and the browser tests →</a></p>
+      </section>
+    </main>
+    <footer><a href="choices.html">← Four hits, a bigger archive</a> · <a href="crossed.html">Crossed holdouts</a> · <a href="journal.html#results">Results</a></footer>
+  </body>
+</html>

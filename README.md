@@ -12,7 +12,9 @@
 
 **[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html)** · What does one wrong choice cost? Give a ranker two attempts per file and the result flips. Then find the comparisons behind a misleading AUC gain. [Check the arithmetic in Rust](reproductions/README.md#four-hits-a-bigger-archive).
+**[The morning that changed the winner](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html)** · One shop on one shift accounts for more than the entire improvement. Try changing the customer count, then [check all 203 omissions in Rust](reproductions/README.md#the-morning-that-changed-the-winner).
+
+[Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) · What does one wrong choice cost? Give a ranker two attempts per file and the result flips. Then find the comparisons behind a misleading AUC gain. [Check the arithmetic in Rust](reproductions/README.md#four-hits-a-bigger-archive).
 
 [One stop on both sides](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) · Can a stop appear in training and validation when both columns look clean? Connect six trips, then change the mix of networks to see which forecast leads. [Check both Rust libraries](reproductions/README.md#one-stop-on-both-sides).
 
@@ -24,15 +26,17 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-The December 28 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We compare the private scores separately when Kaggle releases them.
+The December 29 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We compare the private scores separately when Kaggle releases them.
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
+
+**Since the December 28 check, four ranks changed without a score change.** By 02:35 UTC on December 29, House Prices rose one place. Employee Attrition fell twelve, Strela nine and HackIEEE one. SECOM stayed first, Schedule Delay shared the best displayed score and GPU Hotspot stayed second.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
 | [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84773](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01043 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
-| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21509](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01807 |
+| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21533](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01831 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.99251](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.88558 | 0.88463 | 0.10693 |
@@ -46,6 +50,8 @@ Arrows mark the direction of improvement. A dash means there is no reviewed scor
 A leaderboard tells us **how far behind we are**. A published solution can tell us **what to try next**. We distinguish the authors’ claims from our own results and leave undisclosed methods unknown. [Initial public targets](docs/data/targets.json) · [Comparison protocol](EXPERIMENTS.md#how-we-measure-the-gap) · [Results JSON](docs/data/results.json) · [First 26 scores as CSV](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/public-scores.csv) · [Original 70 paired folds](https://github.com/dmoliveira/kaggle-rust-lab/releases/download/v0.6.0/paired-folds.csv)
 
 ## 🛠️ From winning ideas to better Rust libraries
+
+**[Follow all 61 library issues](LIBRARY-ISSUES.md)** · By 02:34 UTC on December 29, merged pull requests had resolved 53 issues. The register links each fix to its code and describes the 8 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

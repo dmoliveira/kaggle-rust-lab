@@ -2,6 +2,40 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## The morning that changed the winner
+
+[Field note 24](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html) asks how much one shop on one morning changes the result. Each customer counts once. The standalone Rust program uses customer counts as weights and keeps the two North morning batches separate. The browser tests expand one row per customer. Both check every positive shop, shift and intersection at counts from zero to sixteen.
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/shifts.rs -o shifts
+./shifts
+node --test tests/shifts.test.js
+~~~
+
+The standalone program checks 17 full comparisons and 203 omissions in two orders. At eight customers the new forecast saves 28 minutes of absolute error. Omitting North morning makes it 12 minutes worse. Two customers produce the only full comparison where MAE and RMSE disagree.
+
+### Match the library by customer
+
+The [second program](checks/shifts_library.rs) runs the new [Scikit-learn in Rust intersection iterator](https://github.com/dmoliveira/scikit-learn-in-rust/pull/826) with one row per customer. It checks the omitted and retained counts, the signs and the numerical differences to within 1e-12. The zero-weight batch produces no customer. The [TabRivet proposal](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) asks for direct weight support across batches.
+
+Run from the lab root. The following commands fetch a fixed upstream revision in a fresh directory. Cargo may need to fetch dependencies the first time.
+
+~~~sh
+(
+  set -eu
+  checkout="$(mktemp -d)"
+  git -C "$checkout" init -q
+  git -C "$checkout" fetch -q --depth 1 https://github.com/dmoliveira/scikit-learn-in-rust.git 6c15d8ee7f15977888bc03b60e515d55dd9efdd9
+  git -C "$checkout" checkout -q --detach FETCH_HEAD
+  mkdir "$checkout/examples/lab_shifts"
+  cp reproductions/checks/shifts.rs "$checkout/examples/lab_shifts/"
+  cp reproductions/checks/shifts_library.rs "$checkout/examples/lab_shifts/main.rs"
+  cargo run --manifest-path "$checkout/Cargo.toml" --locked --example lab_shifts
+)
+~~~
+
+Expected output is `Matched 34 full comparisons and 406 omissions across two orders.`
+
 ## Four hits, a bigger archive
 
 [Field note 23](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) asks two questions about model selection. How much does the worst decision cost? How much of an AUC change comes from pairs scored by separate fits?

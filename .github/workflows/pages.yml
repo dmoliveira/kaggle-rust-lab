@@ -28,6 +28,7 @@ jobs:
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/paired_regression.rs -o "$RUNNER_TEMP/paired_regression" && "$RUNNER_TEMP/paired_regression"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/repeated.rs -o "$RUNNER_TEMP/repeated" && "$RUNNER_TEMP/repeated"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/choices.rs -o "$RUNNER_TEMP/choices" && "$RUNNER_TEMP/choices"
+      - run: rustc --edition 2024 -D warnings --test reproductions/checks/shifts.rs -o "$RUNNER_TEMP/shifts" && "$RUNNER_TEMP/shifts"
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

@@ -116,7 +116,7 @@
       </section>
       <section id="rust">
         <h2>Check the two libraries together</h2>
-        <p>Scikit-learn in Rust’s <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/820"><code>endpoint_groups</code></a> assigns a group before we split. TabRivet’s <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/64"><code>WeightedBinaryScores</code></a> gives each journey the number of copies of its network as a weight.</p>
+        <p>Scikit-learn in Rust’s <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/820"><code>endpoint_groups</code></a> assigns a group before we split. TabRivet’s <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/70"><code>from_linked_csv_with_spaces</code></a> also lets the two stop columns share one set of identifiers. A stop can be a destination on one row and an origin on the next. TabRivet’s <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/64"><code>WeightedBinaryScores</code></a> gives each journey the number of copies of its network as a weight.</p>
         <p>From the repository root, run the example with Python, Git and Rust installed.</p>
         <pre><code>python3 scripts/verify_extensions.py --example transfers</code></pre>
         <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/previews/transfers.rs">Rust example</a> counts rows at each cutoff independently, then checks the difference between the two scores against Scikit-learn in Rust’s paired average precision calculation. It tests all 27 draws, including the undefined one.</p>

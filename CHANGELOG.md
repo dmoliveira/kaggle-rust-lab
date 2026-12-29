@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.21.0 · 2026-12-29
+
+- The [library register](LIBRARY-ISSUES.md) traces 61 issues from our experiments to 53 fixes in merged pull requests and 8 open questions.
+- [The morning that changed the winner](https://dmoliveira.github.io/kaggle-rust-lab/shifts.html) shows how a group can reverse a forecast comparison even when deleting a shop or a shift never changes the winner.
+- [Reproduce the full sweep](reproductions/README.md#the-morning-that-changed-the-winner) with Rust and JavaScript. Compare weighted totals to the [merged intersection check](https://github.com/dmoliveira/scikit-learn-in-rust/pull/826) at all 17 customer counts and in both orders.
+- The [score register](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) updates the standings for the original ten competitions. Four ranks moved without a change in score. The [earlier comparison](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten) retains its original dates.
+
 ## v0.20.0 · 2026-12-29
 
 - [Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) compares two compression policies at equal budgets. A second example separates the change in ROC AUC into 12 pairs within folds and 24 across folds.
