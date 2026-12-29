@@ -41,10 +41,10 @@ class TestSurvey(unittest.TestCase):
 
     def test_directory(self):
         self.assertEqual(len(self.slugs), len(self.rows))
-        self.assertEqual(len(self.rows), 507)
+        self.assertEqual(len(self.rows), 504)
         self.assertEqual(scan.fingerprint(self.rows), self.data["directoryCheck"])
-        self.assertEqual(self.data["directoryCheck"], 3673249926)
-        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 484)
+        self.assertEqual(self.data["directoryCheck"], 3147543968)
+        self.assertEqual(sum(r["category"] == "Community" for r in self.rows), 481)
         self.assertEqual(sum(r["format"] == "Hackathon" for r in self.rows), 29)
         self.assertEqual(sum(r["tier"] for r in self.rows), 5)
         self.assertEqual(
@@ -70,19 +70,19 @@ class TestSurvey(unittest.TestCase):
         new = {r["slug"] for r in self.rows if r.get("new")}
         old = set(self.data["expired"])
         self.assertEqual(new, set(self.data["added"]))
-        self.assertEqual((len(new), len(old)), (6, 5))
+        self.assertEqual((len(new), len(old)), (6, 8))
         self.assertTrue(self.slugs.isdisjoint(old))
         self.assertIn("dal-tabular-turing", old)
         self.assertEqual(sum(r["archive"] is None and r["slug"] in new for r in self.rows), 4)
         indexed = [r for r in self.rows if r["slug"] not in new or r["archive"] is not None]
-        self.assertEqual((len(indexed), scan.fingerprint(indexed)), (503, 521675507))
+        self.assertEqual((len(indexed), scan.fingerprint(indexed)), (500, 2035246215))
         self.assertEqual(self.data["indexRows"], len(indexed))
         self.assertEqual(self.data["indexCheck"], scan.fingerprint(indexed))
-        self.assertEqual(self.data["asOf"], "2026-12-28T21:59:51Z")
+        self.assertEqual(self.data["asOf"], "2026-12-29T00:05:29Z")
 
     def test_objectives(self):
         self.assertEqual(Counter(r["direction"] for r in self.rows),
-                         {"Maximise": 352, "Minimise": 123, "Judged": 30, "Unknown": 2})
+                         {"Maximise": 349, "Minimise": 123, "Judged": 30, "Unknown": 2})
         flags = Counter(r["metricSource"] for r in self.rows)
         self.assertEqual((flags["Check conflict"], flags["Check formula"]), (18, 15))
         for row in self.rows:
@@ -109,7 +109,7 @@ class TestSurvey(unittest.TestCase):
     def test_sizes(self):
         self.assertEqual(
             Counter(r["storage"] for r in self.rows),
-            {"Fits": 468, "Stage": 3, "Over budget": 3, "Unknown": 33},
+            {"Fits": 465, "Stage": 3, "Over budget": 3, "Unknown": 33},
         )
         self.assertEqual(self.data["budgetGiB"] * workspace.GIB, workspace.CAP)
         self.assertEqual(self.data["reserveGiB"] * workspace.GIB, workspace.RESERVE)
@@ -423,6 +423,9 @@ class TestSurvey(unittest.TestCase):
             "references.html",
             "assets/references.css",
             "assets/references.js",
+            "choices.html",
+            "assets/choices.css",
+            "assets/choices.js",
             "transfers.html",
             "assets/transfers.css",
             "assets/transfers.js",

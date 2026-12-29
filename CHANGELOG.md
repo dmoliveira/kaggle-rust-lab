@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.20.0 · 2026-12-29
+
+- [Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) compares two compression policies at equal budgets. A second example separates the change in ROC AUC into 12 pairs within folds and 24 across folds.
+- [The Rust checks](reproductions/README.md#four-hits-a-bigger-archive) cover all 306 size and budget settings and all five shifts. Separate JavaScript tests check the totals against closed forms and average ranks.
+- [Run the same examples](reproductions/README.md#run-the-same-cases-with-the-library) through the merged Scikit-learn in Rust methods for [decision costs](https://github.com/dmoliveira/scikit-learn-in-rust/pull/825) and [AUC by group pair](https://github.com/dmoliveira/scikit-learn-in-rust/pull/823). The check keeps both methods on the same tie rule.
+- The [catalog](CATALOG.md) covers 504 listings as of December 29 at 00:05 UTC. Three events closed since the last survey.
+
 ## v0.19.0 · 2026-12-29
 
 - [One stop on both sides](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) follows six invented bus journeys. Find three shared stops that escape separate column checks, then try a transfer that makes three disjoint folds impossible.

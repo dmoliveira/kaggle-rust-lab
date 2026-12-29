@@ -1,6 +1,6 @@
 # Competition register
 
-**507 public listings · 2026-12-28 UTC** · [Interactive explorer](https://dmoliveira.github.io/kaggle-rust-lab/) · [How we screened them](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#method)
+**504 public listings · 2026-12-29 UTC** · [Interactive explorer](https://dmoliveira.github.io/kaggle-rust-lab/) · [How we screened them](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#method)
 
 Each competition appears once. Storage exceptions come before participation flags. See the entry column for both. The shortlist follows research priority. Over-budget rows run largest first. Other sections follow the earliest known cutoff.
 
@@ -8,7 +8,7 @@ Each competition appears once. Storage exceptions come before participation flag
 
 Working space is the archive plus twice the extracted bytes, with a 48 GiB cap. Stage means more than half the cap. A dash flags missing or placeholder information. Dates are UTC. Ongoing follows the Kaggle UI. A missing entry date is inconclusive. Check host rules before acting.
 
-[Ranked shortlist (22)](#ranked-shortlist) · [Over budget (3)](#over-budget) · [Unknown size (33)](#unknown-size) · [Participation on hold (21)](#participation-on-hold) · [Check course or cohort (151)](#check-course-or-cohort) · [Other direct fits (120)](#other-direct-fits) · [Needs adaptation (59)](#needs-adaptation) · [Specialist approach (90)](#specialist-approach) · [Needs task review (8)](#needs-task-review)
+[Ranked shortlist (22)](#ranked-shortlist) · [Over budget (3)](#over-budget) · [Unknown size (33)](#unknown-size) · [Participation on hold (21)](#participation-on-hold) · [Check course or cohort (150)](#check-course-or-cohort) · [Other direct fits (120)](#other-direct-fits) · [Needs adaptation (59)](#needs-adaptation) · [Specialist approach (88)](#specialist-approach) · [Needs task review (8)](#needs-task-review)
 
 ## Ranked shortlist
 
@@ -113,7 +113,6 @@ Working space is the archive plus twice the extracted bytes, with a 48 GiB cap. 
 
 | Competition | Task | Metric | Enter by | Final | Teams | Archive | Extracted | Working | Rust | Entry |
 |---|---|---|---|---|---:|---:|---:|---:|---|---|
-| [2026级医学图像分割竞赛](https://www.kaggle.com/competitions/medicalsegmentation2026) | Image segmentation | Segmentation IoU ↑ | — | 2026-12-29 | 11 | 675 B | 992 B | 2.60 KiB | Specialist | [Course check](https://www.kaggle.com/competitions/medicalsegmentation2026/rules) |
 | [26-2 기초 딥러닝 자연어처리 프로젝트](https://www.kaggle.com/competitions/26-2-intro2deeplearning-project) | Text classification | Accuracy ↑ | — | 2026-12-29 | 27 | 24.87 MiB | 63.21 MiB | 151.28 MiB | Specialist | [Course check](https://www.kaggle.com/competitions/26-2-intro2deeplearning-project/rules) |
 | [EXP7-2026](https://www.kaggle.com/competitions/exp-7-2026) | Image restoration | MSE ↓ | — | 2026-12-29 | 72 | 234.28 MiB | 231.44 MiB | 697.17 MiB | Adapt | [Course check](https://www.kaggle.com/competitions/exp-7-2026/rules) |
 | [\[ai-team-msk\]: Молекула по двум спектрам](https://www.kaggle.com/competitions/ai-team-msk-molecular-spectra) | Scientific prediction | Molecular Spectra Hit at 3 ↑ | — | 2026-12-29 | 11 | 8.70 MiB | 22.49 MiB | 53.69 MiB | Specialist | [Course check](https://www.kaggle.com/competitions/ai-team-msk-molecular-spectra/rules) |
@@ -458,8 +457,6 @@ Working space is the archive plus twice the extracted bytes, with a 48 GiB cap. 
 
 | Competition | Task | Metric | Enter by | Final | Teams | Archive | Extracted | Working | Rust | Entry |
 |---|---|---|---|---|---:|---:|---:|---:|---|---|
-| [DialFork-Audio Challenge 2026: Hallucination Localization](https://www.kaggle.com/competitions/dialfork-audio-hallucination-localization-2026) | Audio / speech | DialFork composite ↑ | — | 2026-12-28 | 28 | 12.28 KiB | 27.82 KiB | 67.91 KiB | Specialist | [Review rules](https://www.kaggle.com/competitions/dialfork-audio-hallucination-localization-2026/rules) |
-| [DialFork-Audio Challenge 2026: Procedural Dialog Distance](https://www.kaggle.com/competitions/dialfork-audio-procedural-dialog-distance-2026) | Audio / speech | Kendall tau ↑ | — | 2026-12-28 | 1 | 12.41 KiB | 32.84 KiB | 78.09 KiB | Specialist | [Review rules](https://www.kaggle.com/competitions/dialfork-audio-procedural-dialog-distance-2026/rules) |
 | [Three-Dimensional Full Waveform Inversion Optimization](https://www.kaggle.com/competitions/three-dimensional-full-waveform-inversion-optimization) | Judged project | Judged | — | 2026-12-30 | 2 | 106.14 MiB | 114.09 MiB | 334.33 MiB | Specialist | [Review rules](https://www.kaggle.com/competitions/three-dimensional-full-waveform-inversion-optimization/rules) |
 | [ELIVA26-ImageRestoration](https://www.kaggle.com/competitions/eliva-26-image-restoration) | Image restoration | metric\_psnr\_ssim ↑ | — | 2026-12-30 | 20 | 1.68 MiB | 1.83 MiB | 5.34 MiB | Specialist | [Review rules](https://www.kaggle.com/competitions/eliva-26-image-restoration/rules) |
 | [The FLOPpy Diet Challenge: How Lean Can You Get?](https://www.kaggle.com/competitions/floppy-diet-challenge) | Algorithms / reasoning | Efficiency Score ↑ | — | 2026-12-30 | 2 | 160.71 MiB | 177.67 MiB | 516.05 MiB | Specialist | [Review rules](https://www.kaggle.com/competitions/floppy-diet-challenge/rules) |

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Four hits, a bigger archive · Kaggle Rust Lab</title>
+    <meta name="description" content="Give two compression policies the same budget. See what one miss costs, then find which pairs account for a misleading gain in ROC AUC.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/choices.css?v=369eea169557">
+    <script defer src="assets/choices.js?v=58e1ff088e1d"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="journal.html#results">Results</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article choices">
+      <p class="eyebrow">Field note 23 &nbsp; / &nbsp; Model selection &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>Four hits, a bigger archive</h1>
+      <p class="standfirst">A model picks the smallest file four times out of five. One fixed setting gets it right twice. Why does the fixed setting save 74 KiB?</p>
+      <div class="jump"><a href="#files">Pack five files</a><a href="#folds">Inspect a score gain</a><a href="#verify">Run both checks</a></div>
+      <noscript><p>The examples show the original settings. The text explains what changes when you try a second codec or shift the fold scores.</p></noscript>
+      <section id="files">
+        <h2>What does one miss cost?</h2>
+        <p>Imagine choosing a compression algorithm for each of five files. We know the size of every possible output because we tried all three algorithms on these examples. A fixed list tries A, then B, then C. A ranker chooses the order for each file. Give both the same number of attempts and keep the smallest file each produces.</p>
+        <figure id="archive">
+          <figcaption>01 &nbsp; / &nbsp; Compressed size in KiB &nbsp; · &nbsp; Smaller wins</figcaption>
+          <div class="knobs">
+            <label for="limit">Attempts per file
+              <select id="limit" disabled><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select>
+            </label>
+            <div>
+              <label for="fifth">File 5 with B <output for="fifth" id="file-size">100 KiB</output></label>
+              <input type="range" min="19" max="120" value="100" step="1" id="fifth" disabled>
+            </div>
+          </div>
+          <div class="presets">
+            <button type="button" disabled data-recipe="1,100">Original</button>
+            <button type="button" disabled data-recipe="1,26">Find the tie</button>
+            <button type="button" disabled data-recipe="2,100">Try two</button>
+          </div>
+          <div class="sizes">
+            <div class="size-row">
+              <div class="bill"><strong>Fixed</strong><span id="fixed-hits">2 of 5 smallest</span><b id="fixed-total">48 KiB</b></div>
+              <div class="rail" aria-hidden="true"><div id="fixed-bar"><i style="width:6.66667%"></i><i style="width:4.00000%"></i><i style="width:5.33333%"></i><i style="width:2.66667%"></i><i style="width:13.33333%"></i></div></div>
+              <div class="bill"><small>Files 1 to 5</small><small id="fixed-extra">7 extra</small></div>
+            </div>
+            <div class="size-row">
+              <div class="bill"><strong>Ranked</strong><span id="ranked-hits">4 of 5 smallest</span><b id="ranked-total">122 KiB</b></div>
+              <div class="rail" aria-hidden="true"><div id="ranked-bar"><i style="width:6.66667%"></i><i style="width:3.33333%"></i><i style="width:2.00000%"></i><i style="width:2.66667%"></i><i style="width:66.66667%"></i></div></div>
+              <div class="bill"><small>Files 1 to 5</small><small id="ranked-extra">81 extra</small></div>
+            </div>
+          </div>
+          <div class="invoice" aria-live="polite"><b id="verdict">The ranker keeps 74 KiB more.</b> <span id="runs">5 attempts per policy</span></div>
+          <table class="decisions">
+            <caption>Available sizes and what each policy kept</caption>
+            <thead><tr><th scope="col">File</th><th scope="col">A · B · C</th><th scope="col">Fixed</th><th scope="col">Ranked</th></tr></thead>
+            <tbody>
+              <tr id="kept-0"><th scope="row">1</th><td>10 · 11 · 17</td><td><small>A</small> <b>10</b></td><td><small>A</small> <b>10</b></td></tr>
+              <tr id="kept-1"><th scope="row">2</th><td>6 · 5 · 12</td><td class="miss"><small>A</small> <b>6</b></td><td><small>B</small> <b>5</b></td></tr>
+              <tr id="kept-2"><th scope="row">3</th><td>8 · 9 · 3</td><td class="miss"><small>A</small> <b>8</b></td><td><small>C</small> <b>3</b></td></tr>
+              <tr id="kept-3"><th scope="row">4</th><td>4 · 4 · 8</td><td><small>A</small> <b>4</b></td><td><small>A</small> <b>4</b></td></tr>
+              <tr id="kept-4"><th scope="row">5</th><td>20 · <span id="last-size">100</span> · 19</td><td class="miss"><small>A</small> <b>20</b></td><td class="miss"><small>B</small> <b>100</b></td></tr>
+            </tbody>
+          </table>
+          <p class="how">The ranker’s full order is ACB, BCA, CBA, ABC and BCA for files 1 through 5. Letters in each result show the attempts used. A number with an underline means the policy missed a smaller output. The striped segment is file 5. Both bars use a 150 KiB scale. Extra KiB measure the gap from the smallest possible archive.</p>
+        </figure>
+        <p>At the original settings the smallest possible archive is 41 KiB. The fixed choice wastes 1 KiB on file 2, 5 on file 3 and 1 on file 5. That adds up to 7. The ranker spends all of its excess on file 5, where B produces 100 KiB and C produces 19. That single mistake costs 81 KiB.</p>
+        <p>The gap from the best available result is called <strong>regret</strong>. The difference in total regret is 81 − 7 = 74 KiB. Move B to 26 KiB. The two archives now tie at 48 KiB even though the ranker still has twice as many hits. At 19 KiB, B and C tie for smallest and both count as a hit.</p>
+        <p>With two attempts per file, the fixed list gets to 47 KiB and the ranker gets to 41. That takes ten attempts each. With three, both reach 41. We count attempts here. If compute is expensive, time each codec on the same files and set a runtime budget before choosing a policy.</p>
+        <aside>On file 4 the ranker gives A and B the same score. We resolve prediction ties alphabetically before looking at file sizes. When two outputs tie for smallest, either is equally good.</aside>
+      </section>
+      <section id="folds">
+        <h2>Would a higher AUC convince you?</h2>
+        <p>A different team ranks files by how likely they are to compress well. They test two models on the same twelve invented files. Each file gets one prediction from a model trained on the other two folds. Every fold has two files that compress well and two that don’t.</p>
+        <p>ROC AUC counts how often a positive scores above a negative. A tie earns half a point. Which comparisons improved? Read down the rows for the positive file’s fold and across the columns for the negative file’s fold.</p>
+        <figure id="ledger">
+          <figcaption>02 &nbsp; / &nbsp; Change in pair credits &nbsp; · &nbsp; New minus old</figcaption>
+          <label for="shift">Shift new scores by fold <output id="shift-value" for="shift">0 / 0 / 0</output></label>
+          <input type="range" id="shift" min="0" max="4" value="0" step="1" disabled>
+          <div class="ledger-grid">
+            <table class="grid">
+              <caption>Four pairs per cell</caption>
+              <thead><tr><th scope="col">+ / −</th><th scope="col">I</th><th scope="col">II</th><th scope="col">III</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">I</th><td id="cell-00" class="same" data-sign="0">0</td><td id="cell-01" data-sign="1">+3.5</td><td id="cell-02" data-sign="1">+3.5</td></tr>
+                <tr><th scope="row">II</th><td id="cell-10" data-sign="-1">−0.5</td><td id="cell-11" class="same" data-sign="-1">−1</td><td id="cell-12" data-sign="1">+3</td></tr>
+                <tr><th scope="row">III</th><td id="cell-20" data-sign="-1">−0.5</td><td id="cell-21" data-sign="-1">−1</td><td id="cell-22" class="same" data-sign="-1">−1</td></tr>
+              </tbody>
+            </table>
+            <div class="ledger-sum">
+              <p><span>Within folds</span><b>−2</b></p>
+              <p><span>Across folds</span><b id="across">+8</b></p>
+              <p><span>All 36 pairs</span><b id="change">+6</b></p>
+            </div>
+          </div>
+          <div class="invoice" aria-live="polite"><b id="summary">Pooled AUC rises.</b> <span>0.6667 → <strong id="all-pairs">0.8333</strong></span></div>
+          <table class="fold-scores">
+            <caption>Scores in each fold, positives first</caption>
+            <thead><tr><th scope="col">Fold</th><th scope="col">Old</th><th scope="col">New</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">I</th><td>4 · 3 · 2 · 1</td><td id="new-0">4 · 3 · 2 · 1</td></tr>
+              <tr><th scope="row">II</th><td>8 · 7 · 6 · 5</td><td id="new-1">4 · 2 · 3 · 1</td></tr>
+              <tr><th scope="row">III</th><td>12 · 11 · 10 · 9</td><td id="new-2">4 · 2 · 3 · 1</td></tr>
+            </tbody>
+          </table>
+          <p class="how">Outlined cells compare files scored by the same fitted model. Their total stays at −2 for every setting.</p>
+        </figure>
+        <p>Start at zero. In the top middle cell, the old positives 4 and 3 lose to both negatives 6 and 5. With new negatives 3 and 1, the same positives now win three pairs and tie once. That cell alone gains 3½ points.</p>
+        <p>The twelve pairs within folds lose two points. Their AUC falls from 12/12 to 10/12. The other 24 pairs gain eight. Pooling all 36 gives a net gain of six points, so AUC rises from 24/36 to 30/36.</p>
+        <p>Slide all the way right. The new scores in the second fold go up by four and those in the third go up by eight. No two files within a fold trade places. The gain across folds disappears and pooled AUC falls to 22/36.</p>
+        <aside>The first example asks how costly each miss is. The second asks which pairs a model will have to order together. Before changing a submission, check both the size of the gain and where it came from. If the improvement depends on comparing scores from separate fits, test one frozen model on a fresh holdout.</aside>
+      </section>
+      <section id="verify">
+        <h2>Check the arithmetic</h2>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/choices.rs">standalone Rust example</a> has no dependencies. It checks all 306 combinations of file size and budget and all five shifts. From the lab checkout, run</p>
+        <pre><code>rustc --edition 2024 reproductions/checks/choices.rs -o choices
+./choices
+node --test tests/choices.test.js</code></pre>
+        <p>We ran the same examples through two merged Scikit-learn in Rust changes, <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/825">ranked decision costs</a> and <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/823">AUC by group pair</a>. The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/choices_library.rs">library check</a> matches all 612 shortlist results and all 45 cells across five shifts.</p>
+        <p>TabRivet tracks <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68">ranked lists in CSV files</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67">predictions across folds</a>. Both examples use invented data.</p>
+      </section>
+    </main>
+    <footer><a href="transfers.html">← One stop on both sides</a> · <a href="auc.html">More on ROC AUC</a> · <a href="journal.html#results">Lab results</a></footer>
+  </body>
+</html>

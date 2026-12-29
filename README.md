@@ -10,9 +10,11 @@
 
 **How close can TabRivet and Scikit-learn in Rust get to the best solution in each Kaggle competition?** We measure the gap for each library, study what the winning teams publish and test which ideas make our Rust libraries better.
 
-**[Explore 507 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
+**[Explore 504 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[One stop on both sides](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html)** · Can a stop appear in training and validation when both columns look clean? Connect six trips, then change the mix of networks to see which forecast leads. [Check both Rust libraries](reproductions/README.md#one-stop-on-both-sides).
+**[Four hits, a bigger archive](https://dmoliveira.github.io/kaggle-rust-lab/choices.html)** · What does one wrong choice cost? Give a ranker two attempts per file and the result flips. Then find the comparisons behind a misleading AUC gain. [Check the arithmetic in Rust](reproductions/README.md#four-hits-a-bigger-archive).
+
+[One stop on both sides](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) · Can a stop appear in training and validation when both columns look clean? Connect six trips, then change the mix of networks to see which forecast leads. [Check both Rust libraries](reproductions/README.md#one-stop-on-both-sides).
 
 [The row that vanished](https://dmoliveira.github.io/kaggle-rust-lab/references.html) · Move one reading without changing the centered training matrix. See why the next reading gets a different score, then try a change of units that should leave every coordinate alone. [Run the Rust checks](reproductions/README.md#fitted-references-and-two-resampling-checks).
 
@@ -83,11 +85,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 ## 🔭 What fits?
 
-On December 28 at 21:59 UTC, Kaggle listed **23 main and 484 community events** under Active and Open to Everyone. We matched 503 with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) and checked four newer listings on Kaggle. [Six events appeared](https://dmoliveira.github.io/kaggle-rust-lab/?new=1#explore) and five closed since the previous survey. The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
+On December 29 at 00:05 UTC, Kaggle listed **23 main and 481 community events** under Active and Open to Everyone. We matched 500 with [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) and checked four newer listings on Kaggle. [Six events appeared](https://dmoliveira.github.io/kaggle-rust-lab/?new=1#explore) and eight closed since December 27. The snapshot includes hackathons and course listings. A public listing gives no guarantee of enrollment or prize eligibility.
 
 | One competition at a time | Listings | Interpretation |
 |---|---:|---|
-| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 468 | At most 24 GiB |
+| [Fits](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Fits#explore) | 465 | At most 24 GiB |
 | [Stage](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Stage&order=large#explore) | 3 | Over 24 and up to 48 GiB. Measure memory on one fold first. |
 | [Over budget](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Over+budget&order=large#explore) | 3 | AudioSet 95.74 GiB, ELIVA26 Ink 76.16 GiB, Decoding Phantom Sounds 48.27 GiB |
 | [Unverified size](https://dmoliveira.github.io/kaggle-rust-lab/?storage=Unknown#explore) | 33 | Missing or placeholder file sizes |

@@ -2,6 +2,40 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Four hits, a bigger archive
+
+[Field note 23](https://dmoliveira.github.io/kaggle-rust-lab/choices.html) asks two questions about model selection. How much does the worst decision cost? How much of an AUC change comes from pairs scored by separate fits?
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/choices.rs -o choices
+./choices
+node --test tests/choices.test.js
+~~~
+
+At one attempt per file the ranker keeps 122 KiB and the fixed method keeps 48. At two attempts the ranker keeps 41 and the fixed method keeps 47. With no fold shift the classifier gains six pair credits overall and loses two within folds. The test suite checks every slider setting. The Rust program uses only the standard library. The JavaScript check also calculates AUC from average ranks.
+
+Scikit-learn in Rust merged [decision costs in #825](https://github.com/dmoliveira/scikit-learn-in-rust/pull/825) and [pair credits in #823](https://github.com/dmoliveira/scikit-learn-in-rust/pull/823). TabRivet tracks [ranked lists](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) and [out-of-fold predictions](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67).
+
+### Run the same cases with the library
+
+The optional [library check](checks/choices_library.rs) exercises the merged methods on the same invented inputs. It covers two methods for 306 budget and size combinations, then checks all nine cells under five fold shifts. A positive AUC change favors the candidate. The library resolves a score tie toward the higher column index. Both cost and score columns are stored as C, B, A so the original A-first tie rule survives. The outcome of the tied file never determines which attempt to run.
+
+Run this from the lab root. It fetches a fixed upstream revision into a fresh folder. Cargo may download dependencies the first time.
+
+~~~sh
+(
+  set -eu
+  checkout="$(mktemp -d)"
+  git -C "$checkout" init -q
+  git -C "$checkout" fetch -q --depth 1 https://github.com/dmoliveira/scikit-learn-in-rust.git 5a63344fbbe14c3e3805ae5540b34a6a24a337f7
+  git -C "$checkout" checkout -q --detach FETCH_HEAD
+  cp reproductions/checks/choices_library.rs "$checkout/examples/lab_choices.rs"
+  cargo run --manifest-path "$checkout/Cargo.toml" --locked --example lab_choices
+)
+~~~
+
+Expected output is `Matched 612 shortlist results, 5 AUC changes and 45 ordered fold pairs.`
+
 ## One stop on both sides
 
 [Field note 22](https://dmoliveira.github.io/kaggle-rust-lab/transfers.html) uses six invented bus routes. A transfer stop can be the end of a training route and the start of a validation route. Checking the columns separately misses all three shared stops.
