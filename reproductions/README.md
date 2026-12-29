@@ -2,6 +2,39 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## When a better blend gets worse
+
+[Field note 28](https://dmoliveira.github.io/kaggle-rust-lab/meter.html) tracks a single forecast weight through two batches. Run the [illustrated notebook](meter.ipynb) from top to bottom in a Python 3.12 kernel with IPython and Matplotlib. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7. The notebook contains seven fictional electricity readings, two charts and two tables.
+
+Use these commands from the root of the repository to repeat the checks in Rust 2024 and Node. No external crates, packages or data are needed.
+
+~~~sh
+rustc --edition 2024 -D warnings reproductions/checks/meter.rs -o meter
+./meter
+rustc --edition 2024 -D warnings --test reproductions/checks/meter.rs -o check-meter
+./check-meter
+node --test tests/meter.test.js
+~~~
+
+| Method | Station weight for A | Station weight for B | Total weighted squared error |
+|---|---:|---:|---:|
+| Main forecast | 0% | 0% | 16 |
+| Equal when available | 50% | 50% | 8 |
+| Fit and score on both | 35% | 35% | 6.2 |
+| Fit on the other batch | 75% | 25% | 23 |
+
+Python checks the two loss curves with fractions, Rust tests availability and held-out outcomes, and JavaScript checks every pair of integer weights. The fitted rule and the evaluation must use separate data. The example illustrates a reversal, without estimating how often it occurs.
+
+### Reconstruct the Schedule Delay comparison
+
+[The Schedule Delay check](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#schedule-check) needs only three validation RMSEs per window from [results.json](../docs/data/results.json). The five window sizes are 1,198, 1,232, 1,184, 1,191 and 1,195. Square the scores, weight by the number of trips, then divide by 6,000 to obtain each pooled mean squared error.
+
+For weight w on the second forecast, the mean squared error has the form c + bw + aw². Use the Ridge error for c, the TabRivet error for the value at 1 and the recorded blend error for the value at 0.1. These three points determine the curve. The test checks the printed coefficients and an upper bound on what could have improved across the five windows. It uses rounded public aggregates and cannot reproduce the paired block resamples. Those require the private predictions.
+
+~~~sh
+python3 -m unittest discover -s tests -p 'test_meter.py'
+~~~
+
 ## Which models get a vote?
 
 [Field note 27](https://dmoliveira.github.io/kaggle-rust-lab/depots.html) asks which forecasts match a dispatcher's question. The [executed notebook](depots.ipynb) contains four fictional trips, nine workshop records, two figures and two result tables. Open the notebook in a Python 3.12 kernel with IPython and Matplotlib and run all cells. We used Python 3.12.16, IPython 9.19.1 and Matplotlib 3.10.7.

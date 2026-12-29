@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>When a better blend gets worse · Kaggle Rust Lab</title>
+    <meta name="description" content="Fit a forecast on two batches, then hold each one out. Seven invented readings show how a 61% decrease in error can become a 44% increase.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/meter.css?v=c7903a2f6067">
+    <script defer src="assets/meter.js?v=9a338a70e059"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article meter-note">
+      <p class="eyebrow">Field note 28 &nbsp; / &nbsp; Evaluating a forecast &nbsp; / &nbsp; 29 December 2026</p>
+      <h1>When a better blend gets worse</h1>
+      <p class="standfirst">A second forecast appears to cut error by 61%. Score each batch with a weight learned on the other batch and error rises by 44%. What changed?</p>
+      <div class="jump"><a href="#experiment">Try a weight</a><a href="#swap">Switch batches</a><a href="#readings">Check the readings</a><a href="#run">Run the notebook</a></div>
+
+      <section id="experiment">
+        <h2>How much do you trust the station?</h2>
+        <p>Imagine forecasting electricity use. We always have a weather model. A local station sometimes supplies a second estimate. Giving it 35% of the forecast turns 10 and 14 kWh into 11.4 kWh. If the station is offline, we keep the original 10.</p>
+        <figure class="console">
+          <figcaption>01 &nbsp; / &nbsp; Seven invented readings &nbsp; · &nbsp; Lower error is better</figcaption>
+          <div class="panel">
+            <div class="dial">
+              <div><label for="fraction">Station weight</label><b id="amount">35%</b></div>
+              <input id="fraction" type="range" min="0" step="1" max="100" value="35" aria-valuetext="35% station" aria-describedby="hint" disabled>
+              <div class="ends"><span>Model only</span><span>Station if online</span></div>
+              <div class="presets" role="group" aria-label="Set the station weight">
+                <button type="button" data-pick="25" aria-pressed="false" disabled>Best for A</button>
+                <button type="button" data-pick="75" aria-pressed="false" disabled>Best for B</button>
+                <button type="button" data-pick="50" aria-pressed="false" disabled>Equal split</button>
+                <button type="button" data-pick="35" aria-pressed="true" disabled>Best combined</button>
+              </div>
+            </div>
+            <div class="envelope">
+              <svg viewBox="-12 -10 424 248" role="img" aria-labelledby="curve-title curve-description">
+                <title id="curve-title">Total weighted squared error for one shared station weight</title>
+                <desc id="curve-description">The curve starts at 16, reaches 6.2 at 35 percent, then rises to 40. The dot marks the selected weight.</desc>
+                <path class="grid" d="M0 0H400 M0 200H400"/>
+                <path class="fill" d="M0 120Q200 260 400 0V200H0Z"/>
+                <path class="curve" d="M0 120Q200 260 400 0"/>
+                <path class="reference" d="M0 120H400"/>
+                <g class="ticks"><text y="23" x="0">40</text><text y="89" x="133" text-anchor="middle">Main model · 16</text>
+                  <text y="228" x="0">0%</text><text y="228" x="200" text-anchor="middle">50%</text><text y="228" x="400" text-anchor="end">100%</text></g>
+                <circle id="selected" cx="140" cy="169" r="8"/>
+              </svg>
+            </div>
+          </div>
+          <div class="totals">
+            <div>Batch A<strong id="batch-a">2.64</strong></div>
+            <div>Batch B<strong id="batch-b">3.56</strong></div>
+            <div>Combined<strong id="total">6.20</strong></div>
+          </div>
+          <p id="message" role="status">At 35%, the total is 6.20. That saves 9.80 compared with the main forecast.</p>
+          <p id="hint">Use the slider or try a preset. The line shows the sum of the weighted squared errors on A and B. Values round separately. Every setting reuses both batches for scoring.</p>
+          <noscript>The chart shows the minimum. The comparisons below work without scripts.</noscript>
+        </figure>
+        <p>At 25%, the station works best for A. At 75%, it works best for B. The combined minimum is closer to A because the two forecasts differ by four units on A’s informative readings and only two on B’s. Squaring those differences gives A four times the influence.</p>
+      </section>
+
+      <section id="swap">
+        <h2>Make the decision before seeing the answer</h2>
+        <p>To measure transfer, we hide A’s outcomes while we choose the weight for A. That gives us B’s 75%. Then we reverse the roles. B gets A’s 25%. The weather model and the station forecasts stay fixed.</p>
+        <figure class="exchange">
+          <figcaption>02 &nbsp; / &nbsp; Same readings, different access to outcomes</figcaption>
+          <div class="barrow">
+            <span>Main forecast<small>0% for both</small></span><div><i style="width:66.6667%"></i></div><b>16.0</b>
+            <span>Fit on both<small>35% for both</small></span><div><i style="width:25.8333%"></i></div><b>6.2</b>
+            <span>Fit on the other batch<small>75% for A · 25% for B</small></span><div><i style="width:95.8333%"></i></div><b>23.0</b>
+          </div>
+          <p>All bars start at zero. The scale ends at 24 units of weighted squared error.</p>
+        </figure>
+        <p>Look at reading 1. The 35% blend predicts 11.4 against an actual 11. Its squared error is 0.16. The 75% blend predicts 13, for a squared error of 4. Across A we get 18. Across B we get 5.</p>
+        <aside><b>The improvement depended on how we evaluated it.</b> The fixed 50% blend scores 8 here. Choosing it after seeing both batches would leave us needing fresh data to measure its performance. Two batches tell us little about how often either choice would win.</aside>
+      </section>
+
+      <section id="readings">
+        <h2>Where the seven readings go</h2>
+        <p>All forecasts and readings are in kWh. Multiply each squared error by the row weight. The last row is an instrument test with zero weight. A missing reading and a genuine zero mean different things.</p>
+        <table>
+          <caption>Fictional electricity readings</caption>
+          <thead><tr><th scope="col">Row</th><th scope="col">Batch</th><th scope="col">Model</th><th scope="col">Station</th><th scope="col">Actual</th><th scope="col">Weight</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>A</td><td>10</td><td>14</td><td>11</td><td>1</td></tr>
+            <tr><th scope="row">2</th><td>B</td><td>7</td><td>9</td><td>8.5</td><td>2</td></tr>
+            <tr><th scope="row">3</th><td>A</td><td>16</td><td>12</td><td>15</td><td>3</td></tr>
+            <tr><th scope="row">4</th><td>B</td><td>10</td><td>12</td><td>11.5</td><td>2</td></tr>
+            <tr><th scope="row">5</th><td>A</td><td>7</td><td>Offline</td><td>8</td><td>2</td></tr>
+            <tr><th scope="row">6</th><td>B</td><td>5</td><td>5</td><td>6</td><td>1</td></tr>
+            <tr><th scope="row">7</th><td>B</td><td>0</td><td>1000</td><td>1000</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Readings 5 and 6 each contribute error at every setting. Neither can change the best weight. Entering a zero for the outage on row 5 would pull the fitted weight from 35% to 7.87%.</p>
+      </section>
+      <section id="run">
+        <h2>Use the same test on a competition</h2>
+        <p>Choose what must be unfamiliar at prediction time. Keep that entire group out of feature fitting, early stopping and weight selection. Train the two forecasts without that group, learn the weight on a separate calibration sample and only then score the group. Count the cases where a second forecast was available.</p>
+        <p>We used that separation in the <a href="journal.html#track-calibration">Track popularity experiment</a>. For <a href="journal.html#schedule-check">Schedule Delay</a> we checked the entire curve for a fixed pair of forecasts. The station example uses invented numbers and a different error measure.</p>
+        <p>Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/meter.ipynb">illustrated notebook</a> or the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/meter.rs">Rust checks</a>. The example motivated <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76">TabRivet #76</a>. For the related question of which prediction to use when a category has no history, see <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/859">Scikit-learn in Rust #859</a>.</p>
+      </section>
+    </main>
+    <footer><a href="depots.html">← Which models get a vote?</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+.meter-note h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.meter-note figure {
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 24px;
+}
+.meter-note figcaption {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.panel {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+  padding: 12px 0 20px;
+}
+.dial > div:first-child, .ends {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+}
+.dial label {
+  font-size: 16px;
+  font-weight: 680;
+}
+#amount {
+  font: 700 24px var(--mono);
+  color: var(--sea);
+}
+#fraction {
+  accent-color: var(--sea);
+  cursor: pointer;
+  height: 30px;
+  margin: 6px 0 0;
+  width: 100%;
+}
+.ends {
+  color: var(--muted);
+  font-size: 13px;
+  margin: -3px 0 14px;
+}
+.presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.presets button {
+  padding: 8px 4px;
+  min-height: 41px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.presets button:hover {
+  border-color: var(--sea);
+}
+.presets button[aria-pressed="true"] {
+  color: white;
+  background: var(--sea);
+  border-color: var(--sea);
+}
+.console :disabled {
+  cursor: default;
+}
+.console :focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 2px;
+}
+.envelope svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.envelope path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.envelope .fill {
+  fill: #ddf1e9;
+  stroke: none;
+}
+.envelope .curve {
+  stroke: var(--sea);
+  stroke-width: 4;
+}
+.envelope .reference {
+  stroke: var(--muted);
+  stroke-dasharray: 7 7;
+  stroke-width: 2;
+}
+.envelope .ticks {
+  fill: var(--ink);
+  font: 19px var(--mono);
+}
+#selected {
+  fill: var(--rust);
+  stroke: var(--paper);
+  stroke-width: 3;
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 2px;
+  background: var(--paper);
+  margin-bottom: 16px;
+}
+.totals > div {
+  padding: 12px 14px;
+  color: var(--muted);
+  background: #e5f1ed;
+  font-size: 15px;
+}
+.totals > div:last-child {
+  color: white;
+  background: var(--ink);
+}
+.totals strong {
+  display: block;
+  font: 650 clamp(19px, 4vw, 30px)/1.4 var(--mono);
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.totals > div:last-child strong {
+  color: white;
+}
+.console #message {
+  font-size: 17px;
+  font-weight: 620;
+  margin-bottom: 6px;
+}
+.console #hint, .exchange p, .console noscript {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 0;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: minmax(130px, 28%) 1fr auto;
+  gap: 18px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 630;
+  margin-block: 20px;
+}
+.barrow span small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.barrow div {
+  background: #e7ede9;
+  height: 22px;
+}
+.barrow i {
+  display: block;
+  background: var(--ink);
+  height: 100%;
+}
+.barrow div:nth-of-type(2) i {
+  background: var(--sea);
+}
+.barrow div:nth-of-type(3) i {
+  background: var(--rust);
+}
+.barrow b {
+  font: 700 20px var(--mono);
+  text-align: right;
+}
+.meter-note table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  background: var(--paper);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 20px;
+}
+.meter-note caption {
+  text-align: left;
+  font: 600 14px var(--mono);
+  margin-bottom: 10px;
+}
+.meter-note :is(th,td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.meter-note thead {
+  background: var(--ink);
+  color: white;
+}
+.meter-note tbody tr:nth-child(odd) {
+  background: #e5f1ed;
+}
+.meter-note tbody tr:last-child {
+  background: #e6e9e8;
+  color: var(--muted);
+}
+@media (max-width: 715px) {
+  .panel {
+    grid-template-columns: 1fr;
+    padding: 0 0 16px;
+    gap: 19px;
+  }
+  .envelope {
+    width: min(100%, 410px);
+    margin: 0 auto;
+  }
+  .meter-note :is(th,td) {
+    padding: 9px 5px;
+    font-size: 14px;
+  }
+  .barrow {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    margin-block: 12px;
+  }
+  .barrow div {
+    grid-column: 1 / -1;
+    height: 17px;
+    margin-bottom: 9px;
+  }
+  .barrow b {
+    grid-column: 2;
+  }
+  .barrow b:nth-of-type(1) { grid-row: 1; }
+  .barrow b:nth-of-type(2) { grid-row: 3; }
+  .barrow b:nth-of-type(3) { grid-row: 5; }
+}
+@media (max-width: 480px) {
+  .meter-note :is(th,td) {
+    font-size: clamp(11px, 3.2vw, 14px);
+    padding-inline: 2px;
+    text-align: center;
+  }
+  .meter-note figure {
+    padding: 14px 12px;
+  }
+  .totals > div {
+    padding: 9px 4px;
+    font-size: 13px;
+    text-align: center;
+  }
+}

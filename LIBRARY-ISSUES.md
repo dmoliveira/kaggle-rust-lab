@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 08:30 UTC
+GitHub snapshot · 2026-12-29 09:19 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 33 | 23 | 10 | 12 |
+| TabRivet | 34 | 23 | 11 | 12 |
 | Scikit-learn in Rust | 36 | 32 | 4 | 20 |
-| All | 69 | 55 | 14 | 32 |
+| All | 70 | 55 | 15 | 32 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | An optional second forecast | Fit a weight on independent calibration data. Keep the main prediction when the other forecast is unavailable. |
 | [Scikit-learn in Rust #859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | A different prior for each forecast | Allow weighted history to shrink toward each query’s own estimate. Carry the estimate through unchanged when training weight is zero. |
 | [Scikit-learn in Rust #836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Weight behind an estimate | Return training weight for each category, excluding the row’s entire fold before each training estimate. |
 | [TabRivet #75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Model choice for new queries | Use only the model that excluded a familiar group, with votes from every model for a genuinely new group. |
@@ -66,6 +67,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#72](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72) | Show what each member contributes to a fixed blend of binary probability exports | Open |
 | [#74](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/74) | Add a whole-case holdout that drops mixed memberships for a predefined set of people | Open |
 | [#75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Let a grouped ensemble use only the models that excluded each query group | Open |
+| [#76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | Fit a bounded weight for an optional second regression forecast on held-out data | Open |
 
 ## Scikit-learn in Rust
 

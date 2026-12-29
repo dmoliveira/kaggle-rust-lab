@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.26.0 · 2026-12-29
+
+- [When a better blend gets worse](https://dmoliveira.github.io/kaggle-rust-lab/meter.html) follows seven fictional readings. Compare fitting and scoring together with holding out each batch. Try 101 weights or repeat the calculation in the [notebook](reproductions/meter.ipynb) and [Rust](reproductions/checks/meter.rs).
+- [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-calibration) separates the effect of matching history from performance on new recording families. The third submission improved on the second by 0.05890. Our best RMSE fell 29.8% from 9.60782 to 6.74420.
+- [Schedule Delay](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#schedule-check) moved to second, 0.00002 minutes behind. Replaying the original forecasts across 6,000 trips ruled out a simple change of weights on those windows.
+- [Standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) refresh the ranks and field sizes for 16 open public boards. The [issue register](LIBRARY-ISSUES.md) links 55 of 70 library issues to merged changes.
+
 ## v0.25.0 · 2026-12-29
 
 - [Where we stand](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) puts opening scores and the latest rankings alongside the leader on 16 public boards. Filter by field size, deadlines and top-ten places or use the [dated CSV](docs/data/standings.csv). DAL has a separate final result.

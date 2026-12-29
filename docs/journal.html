@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <script defer src="assets/results.js?v=47bb122ebd60"></script>
+    <script defer src="assets/results.js?v=348553dc26c6"></script>
   </head>
   <body>
     <header>
@@ -409,11 +409,16 @@
           <a href="iterations.html#dal">Why we left a submission unused →</a>
         </p>
       </section>
+      <section id="meter">
+        <h2>When a better blend gets worse</h2>
+        <p>We fitted a weight on two batches of meter readings. The apparent 61% improvement turned into a 44% loss when we held out each batch. <a href="meter.html">Move the weight and watch the error curve →</a></p>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/meter.ipynb">illustrated notebook</a> checks 101 settings and follows one outage. Its seven readings are fictional. We return to competition data in the <a href="#track-calibration">Track popularity comparison</a>.</p>
+      </section>
       <section id="depots">
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 69 questions to their issues and fixes</a>. Merged pull requests resolve 55. Each open issue describes a test we can run.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 70 questions to their issues and fixes</a>. Merged pull requests resolve 55. Each open issue describes a test we can run.</p>
       </section>
       <section id="tickets">
         <h2>Three scans, one repair</h2>
@@ -448,15 +453,15 @@
       <section id="other-boards">
         <h2>Other public scores</h2>
         <p><a href="standings.html">Compare opening scores, current leaders and field sizes →</a> The standings also separate the final DAL result from the public rankings.</p>
-        <p>Each row shows our best public score in that competition. We checked these standings on December 29 between 07:53 and 07:54 UTC. Smart Buildings measures <a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation">absolute error against zero</a> across simulated buildings and weather conditions. The two EEG tasks have separate training data and separate leaderboards. The question in one is whether a classifier works for an unfamiliar participant. In the other we calibrate for the same person.</p>
+        <p>Each row shows our best public score in that competition. We checked these standings on December 29 between 09:14 and 09:28 UTC. Smart Buildings measures <a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation">absolute error against zero</a> across simulated buildings and weather conditions. The two EEG tasks have separate training data and separate leaderboards. The question in one is whether a classifier works for an unfamiliar participant. In the other we calibrate for the same person.</p>
         <div class="progress-boards">
           <table>
             <thead><tr><th scope="col">Competition</th><th scope="col">Our score</th><th scope="col">First</th><th scope="col">Rank</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu/leaderboard">Bank Churn · Zhenliu</a><small>ROC AUC ↑</small></td><td>0.93192</td><td>0.94080</td><td>17 / 85</td></tr>
+              <tr><td><a href="https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu/leaderboard">Bank Churn · Zhenliu</a><small>ROC AUC ↑</small></td><td>0.93192</td><td>0.94083</td><td>17 / 85</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/housing-price-prediction-2026/leaderboard">Housing · 2026</a><small>MSE ↓</small></td><td>7.87103</td><td>0.00000</td><td>6 / 13</td></tr>
-              <tr><td><a href="https://www.kaggle.com/competitions/predict-spotify-track-popularity/leaderboard">Track popularity</a><small>RMSE ↓</small></td><td>6.80310</td><td>6.21457</td><td>6 / 20</td></tr>
-              <tr><td><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/leaderboard">Smart Buildings</a><small>MAE ↓</small></td><td>0.01067</td><td>0.00760</td><td>1,186 / 1,605</td></tr>
+              <tr><td><a href="https://www.kaggle.com/competitions/predict-spotify-track-popularity/leaderboard">Track popularity</a><small>RMSE ↓</small></td><td>6.74420</td><td>6.21457</td><td>6 / 20</td></tr>
+              <tr><td><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings/leaderboard">Smart Buildings</a><small>MAE ↓</small></td><td>0.01067</td><td>0.00760</td><td>1,187 / 1,607</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/mesogeos-plus-one/leaderboard">MeDiTwin</a><small>Average precision ↑</small></td><td>0.84535</td><td>0.94208</td><td>243 / 250</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab/leaderboard">EEG · same participant</a><small>Accuracy ↑</small></td><td>0.82</td><td>0.94</td><td>118 / 219</td></tr>
               <tr><td><a href="https://www.kaggle.com/competitions/low-cost-motor-imagery-decoding-for-rehab-cross-subject/leaderboard">EEG · new participant</a><small>Accuracy ↑</small></td><td>0.65</td><td>0.97</td><td>164 / 189</td></tr>
@@ -465,7 +470,7 @@
         </div>
         <p>For the historical housing benchmark, we left out the race-derived feature and the row identifier. Our validation error rose from 12.09 to 17.52 MSE when we kept similar areas together. The groups approximate local conditions. We use the comparison to study validation, without drawing conclusions about property values today.</p>
         <p>The EEG scores alone cannot isolate the effect of calibration. The examples and conditions differ between the two tasks. We compare alternatives within a task and keep complete participants or later recordings together during validation.</p>
-        <h3 id="track-popularity">What cut the error by 29.2%?</h3>
+        <h3 id="track-popularity">What cut the error by 29.2% on the second attempt?</h3>
         <p>Our first Track popularity submission scored 9.60782 RMSE, placing 12th of 19. The second scored 6.80310, placing 6th of 20. Lower is better. First place at the second check was 6.21457. These are public scores on part of the test set.</p>
         <p>The revised model distinguishes different releases of the same recording. To check whether the improvement depended entirely on seeing a related recording, we kept recording families together in five folds. We applied no repeat adjustment in the following comparisons.</p>
         <ul>
@@ -505,6 +510,18 @@
           <li>With entire recording families held out, the reduction was 0.01014 across 91,200 rows.</li>
         </ul>
         <p>We had required a reduction of 0.040 in both checks. Both resampling ranges included zero. A different split raised RMSE by 0.00608. We left this change out of the submission.</p>
+        <h3 id="track-calibration">Does the same weight work on a different group?</h3>
+        <p>We tested how much influence to give earlier observations when a matching history was available. Within each split, we estimated one weight on a separate calibration group. We simulated partial history by excluding each observation and the other rows in its part before calculating a historical average.</p>
+        <p>Across 91,200 predictions, 24,979 had usable history in the first simulation. With the previous adjustment we measured 7.29008 RMSE. With the fitted weight we measured 7.24683. All five folds improved. The middle 95% of 2,000 paired resamples of lead performers put the reduction between +0.0369 and +0.0489.</p>
+        <p>Before fitting, we required a reduction of at least 0.025 on each of two assignments of history to observations. The reductions were +0.04326 and +0.04095. Both comparisons reuse training data and keep predictions fixed during resampling.</p>
+        <p>When each recording family counted equally, RMSE also improved from 7.95457 to 7.93497 in the first simulation. Without matching history, predictions stayed unchanged. The separate check on unseen recording families still gave 8.36145 RMSE.</p>
+        <p><b>On the public board.</b> The third submission lowered RMSE from 6.80310 to 6.74420. That puts us 29.8% below our opening score of 9.60782. We stayed sixth of 20 at 09:28 UTC. Fifth place was 0.01722 away. First place scored 6.21457. This measures part of the hidden test set. We changed 7,082 of 22,800 predictions. A single public score cannot tell us which changes helped.</p>
+        <h3 id="schedule-check">Could a different blend close the gap?</h3>
+        <p>On December 29, the <a href="https://www.kaggle.com/competitions/schedule-delay/leaderboard">Schedule Delay leaderboard</a> moved us to second of 12. The leading RMSE fell to 1.29001 minutes. Ours stayed at 1.29003. The public board covers 1,200 trips. Another 2,800 determine the final order.</p>
+        <p>We went back to the 6,000 training trips. We reconstructed 45 sets of held-out predictions across five <a href="offset.html#board">timetable windows</a>. For each window we checked eight TabRivet runs and one Ridge fit. Ridge alone scored 1.299964 RMSE. Giving the average TabRivet forecast 10% of the weight raised RMSE to 1.300204.</p>
+        <p>The <a href="meter.html#experiment">loss curve</a> answers the question for every fixed weight. Let <em>w</em> be the TabRivet share between zero and one. On these observations the change in <b>mean squared error</b> was approximately <code>0.00544796w + 0.00788379w²</code>. Both terms are positive for any positive share. Taking the square root preserves that ordering.</p>
+        <p>Only one window could improve. Even choosing the best weight separately after seeing each window would cut the mean of the five RMSEs by at most 0.000023 minutes. We had required 0.0001 and at least three wins. We made no new submission. <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/README.md#reconstruct-the-schedule-delay-comparison">Check the bound from the published scores →</a></p>
+        <p>For the original 10% blend, the middle 95% of 4,000 paired resamples gave an RMSE increase of 0.000032 to 0.000451 minutes. We resampled 55 ten-minute blocks within their service windows and kept predictions fixed. These results describe this particular pair of forecasts on the observed hours. The missing midday period could behave differently.</p>
         <h3 id="two-decisions">Two more changes we kept off the leaderboard</h3>
         <ul>
           <li><b>Bank Churn · Zhenliu.</b> Across 6,246 customer groups, the candidate improved log loss and Brier score. It won three of five folds on ROC AUC, the competition metric, but pooled ROC AUC fell from 0.93556444 to 0.93556203.</li>
@@ -515,7 +532,7 @@
         <h2>Lab results</h2>
         <p>
           <a href="progress.html#ten">Compare the December 27 and 28 results</a> or compare each library with first place below. Public rank
-          belongs to our best entry at the time shown. The ten scores stayed the same between the two December 29 checks. Choose a competition for the scores
+          belongs to our best entry at the time shown. The ten scores stayed the same between our latest two checks on December 29. Choose a competition for the scores
           from each library and any additional entries. Dal also has a separate private result. Expand the folds where the rules permit.
         </p>
         <div id="resultIndex" aria-label="Best public entry by competition" role="navigation" hidden></div>
@@ -532,53 +549,53 @@
           <!-- Reviewed score summaries -->
           <article id="attrition-01" class="entry-card">
             <h3>Employee Attrition</h3>
-            <p>ROC AUC ↑ · Rank 2,053 of 3,222 · 2026-12-29 07:52:43 UTC · Team count at 2026-12-29 07:52:52 UTC</p>
+            <p>ROC AUC ↑ · Rank 2,057 of 3,230 · 2026-12-29 09:12:56 UTC · Team count at 2026-12-29 09:13:20 UTC</p>
             <p>Public leader <b>0.84773</b> · TabRivet <b>0.83678</b> · Scikit-learn in Rust <b>0.83698</b> · Combined entry <b>0.83730</b></p>
           </article>
           <article id="secom-02" class="entry-card">
             <h3>SECOM Defects</h3>
-            <p>ROC AUC ↑ · Rank 1 of 24 · 2026-12-29 07:52:05 UTC · Team count at 2026-12-29 07:52:58 UTC</p>
+            <p>ROC AUC ↑ · Rank 1 of 24 · 2026-12-29 09:12:17 UTC · Team count at 2026-12-29 09:13:25 UTC</p>
             <p>Public leader <b>0.83063</b> · TabRivet <b>0.73536</b> · Scikit-learn in Rust <b>0.80136</b> · Combined entry <b>0.78019</b> · Scikit-learn in Rust · Batch V2 <b>0.80884</b> · Scikit-learn in Rust · Near V3 <b>0.83063</b></p>
           </article>
           <article id="strela-03" class="entry-card">
             <h3>Strela Challenge</h3>
-            <p>Host score ↑ · Rank 244 of 346 · 2026-12-29 07:52:32 UTC · Team count at 2026-12-29 07:52:42 UTC</p>
+            <p>Host score ↑ · Rank 246 of 348 · 2026-12-29 09:12:46 UTC · Team count at 2026-12-29 09:13:11 UTC</p>
             <p>Public leader <b>0.21533</b> · TabRivet <b>0.19319</b> · Scikit-learn in Rust <b>0.19573</b> · Combined entry <b>0.19702</b></p>
           </article>
           <article id="house-04" class="entry-card">
             <h3>House Prices</h3>
-            <p>RMSLE ↓ · Rank 473 of 4,126 · 2026-12-29 07:52:30 UTC · Team count at 2026-12-29 07:53:02 UTC</p>
+            <p>RMSLE ↓ · Rank 473 of 4,111 · 2026-12-29 09:12:45 UTC · Team count at 2026-12-29 09:13:30 UTC</p>
             <p>Public leader <b>0.00000</b> · TabRivet <b>0.12464</b> · Scikit-learn in Rust <b>0.11995</b> · Combined · Group and ordinal V2 <b>0.11892</b></p>
           </article>
           <article id="space-05" class="entry-card">
             <h3>Spaceship Titanic</h3>
-            <p>Accuracy ↑ · Rank 367 of 2,300 · 2026-12-29 07:52:19 UTC · Team count at 2026-12-29 07:53:09 UTC</p>
+            <p>Accuracy ↑ · Rank 367 of 2,259 · 2026-12-29 09:12:31 UTC · Team count at 2026-12-29 09:13:34 UTC</p>
             <p>Public leader <b>0.96539</b> · TabRivet <b>0.80664</b> · Scikit-learn in Rust <b>0.80897</b> · Combined entry <b>0.80991</b></p>
           </article>
           <article id="dal-06" class="entry-card">
             <h3>Dal Tabular Turing Test</h3>
-            <p>Mean AUC ↑ · Rank 140 of 294 · 2026-12-29 07:52:12 UTC · Team count at 2026-12-29 07:53:13 UTC</p>
+            <p>Mean AUC ↑ · Rank 140 of 294 · 2026-12-29 09:12:23 UTC · Team count at 2026-12-29 09:13:38 UTC</p>
             <p>Public leader <b>0.99251</b> · Scikit-learn in Rust <b>0.87424</b> · Rust ensemble B <b>0.88263</b> · Rust ensemble C <b>0.88463</b> · Scikit-learn in Rust · Scope D <b>0.88558</b> · Scikit-learn in Rust · Focus F <b>0.87265</b></p>
             <p>Private rank 146 of 294 · Scikit-learn in Rust · Scope D <b>0.88003</b> · Private leader <b>0.99132</b></p>
           </article>
           <article id="hack-07" class="entry-card">
             <h3>HackIEEE ML Challenge</h3>
-            <p>ROC AUC ↑ · Rank 31 of 42 · 2026-12-29 07:52:11 UTC · Team count at 2026-12-29 07:53:17 UTC</p>
+            <p>ROC AUC ↑ · Rank 31 of 42 · 2026-12-29 09:12:21 UTC · Team count at 2026-12-29 09:13:43 UTC</p>
             <p>Public leader <b>0.92486</b> · TabRivet <b>0.91904</b> · Scikit-learn in Rust <b>0.91818</b> · Combined · Cross V2 <b>0.91976</b></p>
           </article>
           <article id="bank-08" class="entry-card">
             <h3>Bank Churn</h3>
-            <p>ROC AUC ↑ · Rank 6 of 16 · 2026-12-29 07:52:07 UTC · Team count at 2026-12-29 07:53:22 UTC</p>
+            <p>ROC AUC ↑ · Rank 6 of 16 · 2026-12-29 09:12:18 UTC · Team count at 2026-12-29 09:13:47 UTC</p>
             <p>Public leader <b>0.92838</b> · TabRivet <b>0.92548</b> · Scikit-learn in Rust <b>0.92565</b> · Scikit-learn in Rust · Wave V2 <b>0.92568</b> · Scikit-learn in Rust · Shape V3 <b>0.92528</b></p>
           </article>
           <article id="delay-09" class="entry-card">
             <h3>Schedule Delay</h3>
-            <p>RMSE (min) ↓ · Rank 1 of 12 · 2026-12-29 07:52:10 UTC · Team count at 2026-12-29 07:53:26 UTC</p>
-            <p>Public leader <b>1.29003</b> · TabRivet <b>1.29265</b> · Scikit-learn in Rust <b>1.29003</b></p>
+            <p>RMSE (min) ↓ · Rank 2 of 12 · 2026-12-29 09:12:21 UTC · Team count at 2026-12-29 09:13:52 UTC</p>
+            <p>Public leader <b>1.29001</b> · TabRivet <b>1.29265</b> · Scikit-learn in Rust <b>1.29003</b></p>
           </article>
           <article id="thermal-10" class="entry-card">
             <h3>GPU Hotspot</h3>
-            <p>RMSE (°C) ↓ · Rank 2 of 18 · 2026-12-29 07:52:09 UTC · Team count at 2026-12-29 07:53:30 UTC</p>
+            <p>RMSE (°C) ↓ · Rank 2 of 18 · 2026-12-29 09:12:19 UTC · Team count at 2026-12-29 09:13:56 UTC</p>
             <p>Public leader <b>0.80748</b> · Scikit-learn in Rust <b>0.81693</b> · Scikit-learn in Rust · entry 1 <b>5.05112</b> · Scikit-learn in Rust · entry 2 <b>5.01451</b> · Scikit-learn in Rust · Pulse V3 <b>0.81464</b> · Scikit-learn in Rust · Cycle V4 <b>0.81118</b></p>
           </article>
           <!-- End score summaries -->
@@ -593,7 +610,7 @@
     <footer>
       <a href="./">← Competition explorer</a> ·
       <a href="data/targets.json?v=b1a7c9db4afe">Board snapshot</a> ·
-      <a href="data/results.json?v=b8106c9682f7">Lab results JSON</a> · Independent research,
+      <a href="data/results.json?v=c7c45b0df2c2">Lab results JSON</a> · Independent research,
       unaffiliated with Kaggle
     </footer>
   </body>
