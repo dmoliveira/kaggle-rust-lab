@@ -65,7 +65,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[Why we kept our Housing entry](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two other checks](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#two-decisions) cover Bank Churn and Employee Attrition.
 
-**[Follow all 68 library issues](LIBRARY-ISSUES.md)** · By 07:15 UTC on December 29, merged pull requests had resolved 55 issues. The register links each fix to its code and describes the 13 questions still open. We check score gains separately on the same validation rows.
+**[Follow all 69 library issues](LIBRARY-ISSUES.md)** · By 08:30 UTC on December 29, merged pull requests had resolved 55 issues. The register links each fix to its code and describes the 14 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

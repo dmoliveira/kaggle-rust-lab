@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 07:15 UTC
+GitHub snapshot · 2026-12-29 08:30 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 33 | 23 | 10 | 12 |
-| Scikit-learn in Rust | 35 | 32 | 3 | 20 |
-| All | 68 | 55 | 13 | 32 |
+| Scikit-learn in Rust | 36 | 32 | 4 | 20 |
+| All | 69 | 55 | 14 | 32 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | A different prior for each forecast | Allow weighted history to shrink toward each query’s own estimate. Carry the estimate through unchanged when training weight is zero. |
 | [Scikit-learn in Rust #836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Weight behind an estimate | Return training weight for each category, excluding the row’s entire fold before each training estimate. |
 | [TabRivet #75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Model choice for new queries | Use only the model that excluded a familiar group, with votes from every model for a genuinely new group. |
 | [Scikit-learn in Rust #835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Sparse logistic fits | Test whether implicit centering and scaling reduce solver evaluations while preserving the loss and gradient in the original units. |
@@ -105,5 +106,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#832](https://github.com/dmoliveira/scikit-learn-in-rust/issues/832) | TargetEncoder: support sample weights for fixed-smoothing regression with assigned folds | [Merged in #834](https://github.com/dmoliveira/scikit-learn-in-rust/pull/834) |
 | [#835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Explore implicit centering and diagonal scaling for sparse L2 logistic regression | Open |
 | [#836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Expose per-category training weight alongside assigned-fold target encodings | Open |
+| [#859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | Support a per-query prior for fixed-smoothing continuous TargetEncoder maps | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

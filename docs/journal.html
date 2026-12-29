@@ -413,7 +413,7 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 68 questions to their issues and fixes</a>. Merged pull requests resolve 55. Each open issue describes a test we can run.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 69 questions to their issues and fixes</a>. Merged pull requests resolve 55. Each open issue describes a test we can run.</p>
       </section>
       <section id="tickets">
         <h2>Three scans, one repair</h2>
@@ -497,6 +497,7 @@
         </div>
         <p><b>We kept the original entry.</b> Average error fell by 0.86% and 7.23%, yet the trial lost five of the ten fold comparisons. Both ranges include a loss. Each range covers the middle 95% of 4,000 paired resamples with predictions fixed. Both splits reuse the same 355 rows.</p>
         <p>In a separate check, every group was new to the model. The two methods gave identical predictions on all 355 rows. Even a convincing gain on familiar groups would say little about performance in a new setting.</p>
+        <p><b>What would help the library?</b> Imagine two repairs for the same part. Before either job starts, the shop estimates 8 hours for one and 12 for the other. The part’s weighted history averages 3.5 hours. Giving each forecast and the history equal weight yields 5.75 and 7.75 hours. An unseen part would keep its own estimate. <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/859">Try the Rust example with two different priors ↗</a></p>
         <h3 id="catalog-check">Do more complete counts explain the gain?</h3>
         <p>The second Track popularity model used information about repeated observations. We tested one possible refinement by changing which catalog counts were available during training. Both methods used the same observations for scoring.</p>
         <ul>
