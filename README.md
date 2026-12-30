@@ -14,6 +14,8 @@
 
 **[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 16 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
 
+[Can we fit the same model in fewer steps?](https://dmoliveira.github.io/kaggle-rust-lab/steps.html) · Two sparse logistic fits used 234 evaluations instead of 735. Inspect the [four training runs](docs/data/solver.csv) in the [illustrated notebook](reproductions/steps.ipynb) or [run a synthetic Rust example](reproductions/paired/src/bin/paired.rs).
+
 [Can a kit count itself?](https://dmoliveira.github.io/kaggle-rust-lab/kits.html) · Five invented lines show why removing a single row can still leak information. Change one quantity, then [run the illustrated notebook](reproductions/kits.ipynb) or [check the Rust example](reproductions/checks/kits.rs).
 
 [Did one lucky fold carry the result?](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-gains) · Compare the five changes in each of seven validation splits. See the median and the mean after setting aside the biggest gain.
@@ -40,15 +42,15 @@
 
 We prioritise smaller datasets so we can test more ideas and improve both Rust libraries faster.
 
-The December 29 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We compare the private scores separately when Kaggle releases them.
+The December 30 snapshot records rank and the time of each team count separately in the [results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results). The table compares each Rust library with **first place on the same public leaderboard**. Follow the competition name for the standings and, where we can share them, fold scores and resource use. We compare the private scores separately when Kaggle releases them.
 
 **[How did our first ten competitions go?](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#ten)** Five competitions improved between the December 27 and 28 checks. Four of those moved up. In [Dal’s final results](https://dmoliveira.github.io/kaggle-rust-lab/progress.html#dal), Scope D placed **146th of 294** with 0.88003 against 0.99132 for first. The gap was 0.11129. The same five files kept their order on both boards.
 
-**Five ranks changed across our first ten competitions while all ten scores held.** At the December 29 evening check, SECOM was first of 24. Schedule Delay was second of 13, just 0.00034 minutes behind. GPU Hotspot was second of 18.
+**[Employee Attrition gained 0.00051 ROC AUC](https://dmoliveira.github.io/kaggle-rust-lab/steps.html#outcome)** · Between the December 29 evening check and December 30 at 02:16 UTC, our public rank improved from 2,105th to 1,708th. All five validation folds improved. The [paired scores](docs/data/attrition-checks.csv) show why we submitted one new combination. Nine other scores in the opening ten held steady.
 
 | Competition | Metric | First | TabRivet | Scikit-learn in Rust | Combined | Smallest gap |
 |---|---|---:|---:|---:|---:|---:|
-| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84810](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83730 | 0.01080 |
+| [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84810](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83781 | 0.01029 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
 | [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21546](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01844 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
@@ -71,11 +73,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 [Why the first big improvement held up](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) · We moved from 12th of 19 to sixth of 20 on our second attempt. On unseen recording families, the revised tree scored 8.40451 locally. Adding TabRivet reduced RMSE to 8.36145.
 
-[Seven more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94094 in first place. Our latest classification trial lost all five folds, so we kept the existing submission.
+[Seven more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94095 in first place. Our count features lost all five folds, so we kept the existing submission.
 
-**[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two other checks](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#two-decisions) cover Bank Churn and Employee Attrition.
+**[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two recent tests](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#held-back) explain why we kept our Bank Churn and Schedule Delay entries.
 
-**[Follow all 72 library issues](LIBRARY-ISSUES.md)** · At 23:36 UTC on December 29, 35 merged pull requests had resolved 59 of them. The register links each fix to its code and describes the 13 questions still open. We check score gains separately on the same validation rows.
+**[Follow all 74 library issues](LIBRARY-ISSUES.md)** · At 01:13 UTC on December 30, 36 merged pull requests had resolved 60 of them. The register links each fix to its code and describes the 14 questions still open. We check score gains separately on the same validation rows.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

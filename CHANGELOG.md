@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.28.0 · 2026-12-30
+
+- [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/steps.html#outcome) improved from 0.83730 to 0.83781 ROC AUC. The [five folds](docs/data/attrition-checks.csv) and the public leaderboard favored the new blend. The [standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) show each score beside the previous release.
+- [Can we fit the same model in fewer steps?](https://dmoliveira.github.io/kaggle-rust-lab/steps.html) shows where a different search direction saved 501 objective evaluations. Move the frequency slider, rerun the [illustrated notebook](reproductions/steps.ipynb) or try the [Rust example](reproductions/paired/src/bin/paired.rs).
+- [Two changes stayed out](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#held-back) after tests on whole customers and successive time windows. The [issue register](LIBRARY-ISSUES.md) traces 60 of 74 reports to 36 merged pull requests.
+
 ## v0.27.0 · 2026-12-29
 
 - [Housing](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-distance) moved from sixth to third and [track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#guest-credits) from sixth to fifth. The [fold chart](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-gains) shows how much each result depends on one large improvement. All 35 changes are available without JavaScript.

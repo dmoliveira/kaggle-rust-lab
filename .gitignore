@@ -7,8 +7,10 @@ __pycache__/
 .venv/
 target/
 *.csv
-# Only the reviewed public leaderboard table belongs in Pages.
+# Only these reviewed public scores and aggregate measurements belong in Pages.
 !/docs/data/standings.csv
+!/docs/data/solver.csv
+!/docs/data/attrition-checks.csv
 *.parquet
 *.arrow
 *.zip

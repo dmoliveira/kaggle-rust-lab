@@ -1,20 +1,21 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-29 23:36 UTC
+GitHub snapshot · 2026-12-30 01:13 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 35 | 23 | 12 | 12 |
-| Scikit-learn in Rust | 37 | 36 | 1 | 23 |
-| All | 72 | 59 | 13 | 35 |
+| Scikit-learn in Rust | 39 | 37 | 2 | 24 |
+| All | 74 | 60 | 14 | 36 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
-| [Scikit-learn in Rust #980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Counts with no target column | Fit a category frequency table without supplying dummy labels. Subtract every row in the assigned fold, including repeated groups, and retain a separate full lookup for new queries. |
+| [Scikit-learn in Rust #991](https://github.com/dmoliveira/scikit-learn-in-rust/issues/991) | Equal weight per group in spatial filters | Fit common spatial patterns on training recordings. Repeating one group’s entire session should leave the balanced solution unchanged. |
+| [Scikit-learn in Rust #988](https://github.com/dmoliveira/scikit-learn-in-rust/issues/988) | Resample sequences within each window | Sample contiguous time blocks. Preserve simultaneous measurements and keep each window at its original length. |
 | [TabRivet #77](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77) | Pool uneven groups | Reduce each block of measurements to its minimum, mean, maximum and count. Keep empty blocks distinct from observed zeros and check memory limits before allocation. |
 | [TabRivet #76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | An optional second forecast | Fit a weight on independent calibration data. Keep the main prediction when the other forecast is unavailable. |
 | [TabRivet #75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Model choice for new queries | Use only the model that excluded a familiar group, with votes from every model for a genuinely new group. |
@@ -108,6 +109,8 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#835](https://github.com/dmoliveira/scikit-learn-in-rust/issues/835) | Explore implicit centering and diagonal scaling for sparse L2 logistic regression | [Merged in #889](https://github.com/dmoliveira/scikit-learn-in-rust/pull/889) |
 | [#836](https://github.com/dmoliveira/scikit-learn-in-rust/issues/836) | Expose per-category training weight alongside assigned-fold target encodings | [Merged in #888](https://github.com/dmoliveira/scikit-learn-in-rust/pull/888) |
 | [#859](https://github.com/dmoliveira/scikit-learn-in-rust/issues/859) | Support a per-query prior for fixed-smoothing continuous TargetEncoder maps | [Merged in #888](https://github.com/dmoliveira/scikit-learn-in-rust/pull/888) |
-| [#980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Return category frequencies outside each assigned fold without requiring a target | Open |
+| [#980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Return category frequencies outside each assigned fold without requiring a target | [Merged in #984](https://github.com/dmoliveira/scikit-learn-in-rust/pull/984) |
+| [#988](https://github.com/dmoliveira/scikit-learn-in-rust/issues/988) | model_selection · Generate stratified circular block draws for paired regression bootstraps | Open |
+| [#991](https://github.com/dmoliveira/scikit-learn-in-rust/issues/991) | decomposition · Add binary common spatial patterns with group-balanced class covariances | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

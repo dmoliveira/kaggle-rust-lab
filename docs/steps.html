@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Can we fit the same model in fewer steps? · Kaggle Rust Lab</title>
+    <meta name="description" content="Two paired Rust fits used 501 fewer loss evaluations. Explore the role of centering in a sparse search and check the four training objectives.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/steps.css?v=7aa4522a0aa6">
+    <script defer src="assets/steps.js?v=4cbba1dc0250"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article steps-note">
+      <p class="eyebrow">Field note 30 &nbsp; / &nbsp; Sparse logistic regression</p>
+      <h1>Can we fit the same model in fewer steps?</h1>
+      <p class="standfirst">Two training samples took 735 evaluations of the objective. Changing how the Rust solver chose a direction brought the total to 234. We kept the data, penalty and stopping rule fixed.</p>
+      <div class="jump">
+        <a href="#counts">See the measurements</a>
+        <a href="#shape">Move the slider</a>
+        <a href="#check">Check convergence</a>
+        <a href="#outcome">See the AUC gains</a>
+        <a href="#repeat">Run the example</a>
+      </div>
+
+      <section id="counts">
+        <h2>Where the work went</h2>
+        <p>A logistic regression fit tries to reduce a loss. The optimizer can try several step lengths before it accepts one update. Counting each evaluation captures the work spent on rejected steps too.</p>
+        <figure class="step-bars">
+          <figcaption>Objective evaluations &nbsp; / &nbsp; Two samples · shared scale</figcaption>
+          <div class="step-total"><b>501</b> fewer evaluations <strong>−68.2%</strong></div>
+          <div class="step-row"><b>A</b><span>Original</span><div><i style="width:97%"></i></div><strong>388</strong></div>
+          <div class="step-row after"><b></b><span>Centered</span><div><i style="width:29.5%"></i></div><strong>118</strong></div>
+          <div class="step-row"><b>B</b><span>Original</span><div><i style="width:86.75%"></i></div><strong>347</strong></div>
+          <div class="step-row after"><b></b><span>Centered</span><div><i style="width:29%"></i></div><strong>116</strong></div>
+          <div class="step-axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+        </figure>
+        <p>In our Employee Attrition study, each row had 52 inputs. We learned the category list on the training rows of each sample and stored a one for each active category. The rest of the 7,401 or 7,402 columns were implicit zeros.</p>
+        <p>The two training samples overlap. We ran each method once per sample, starting fresh each time. The original method went first on A and second on B. This small comparison checks how much work these fits took. It cannot tell us how either method ranks on Kaggle.</p>
+      </section>
+
+      <section id="shape">
+        <h2>Why common categories are hard</h2>
+        <p>Imagine a switch that is on for 900 of 1,000 rows. Increasing its coefficient and decreasing the intercept by the same amount leaves those 900 predictions unchanged. The remaining 100 rows and the penalty have to tell those two effects apart.</p>
+        <figure class="landscape" aria-describedby="description">
+          <figcaption>Illustration &nbsp; / &nbsp; One switch and an intercept</figcaption>
+          <div class="dial">
+            <label for="frequency">Rows with the switch on</label>
+            <output for="frequency" id="readout">900 / 1,000</output>
+          </div>
+          <input id="frequency" type="range" min="1" max="999" step="1" value="900" disabled>
+          <div class="presets">
+            <button type="button" data-frequency="10" aria-pressed="false" disabled>Rare · 10</button>
+            <button type="button" data-frequency="500" aria-pressed="false" disabled>Half · 500</button>
+            <button type="button" data-frequency="900" aria-pressed="true" disabled>Common · 900</button>
+          </div>
+          <div class="panels">
+          <div class="panel raw">
+            <div class="panel-name">Original <b id="raw-ratio">19.37×</b></div>
+            <svg viewBox="0 0 240 208" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="raw-grid" width="24" height="24" patternUnits="userSpaceOnUse" y="8">
+                  <path d="M24 0H0V24" fill="none" stroke="#385362"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="208" fill="url(#raw-grid)"/>
+              <path d="M0 104H240 M120 0V208" stroke="#76929e" stroke-dasharray="4 4"/>
+              <g fill="none" stroke="currentColor" stroke-width="2" id="raw-contours" transform="translate(120 104) rotate(-45.063661872443696)">
+                <ellipse data-radius="1" rx="18.63260631" ry="82" />
+                <ellipse data-radius="0.75" rx="13.97445474" ry="61.5" />
+                <ellipse data-radius="0.5" rx="9.31630316" ry="41" />
+                <ellipse data-radius="0.25" rx="4.65815158" ry="20.5" />
+              </g>
+              <circle cx="120" cy="104" r="3.5" fill="#fffef8"/>
+            </svg>
+            <small>Slope × intercept</small>
+          </div>
+          <div class="panel centered">
+            <div class="panel-name">Centered <b id="centered-ratio">1.10×</b></div>
+            <svg viewBox="0 0 240 208" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="centered-grid" width="24" height="24" patternUnits="userSpaceOnUse" y="8">
+                  <path d="M24 0H0V24" fill="none" stroke="#385362"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="208" fill="url(#centered-grid)"/>
+              <path d="M0 104H240 M120 0V208" stroke="#76929e" stroke-dasharray="4 4"/>
+              <g fill="none" stroke="currentColor" stroke-width="2" id="centered-contours" transform="translate(120 104) rotate(0)">
+                <ellipse data-radius="1" rx="78.32647379" ry="82" />
+                <ellipse data-radius="0.75" rx="58.74485534" ry="61.5" />
+                <ellipse data-radius="0.5" rx="39.16323689" ry="41" />
+                <ellipse data-radius="0.25" rx="19.58161845" ry="20.5" />
+              </g>
+              <circle cx="120" cy="104" r="3.5" fill="#fffef8"/>
+            </svg>
+            <small>New search coordinates</small>
+          </div>
+          </div>
+          <p class="reading" id="description" aria-live="polite" aria-atomic="true">900 rows share the category. The ratio of steepest to flattest curvature changes from 19.37 to 1.10.</p>
+          <noscript>The illustration is fixed at 900 rows. Enable JavaScript to try other frequencies.</noscript>
+        </figure>
+        <p>Each oval traces an equal increase in the local quadratic approximation around its center, with the linear term removed. A narrow oval means a step in one direction costs much more than the same step in another. We draw the two outer ovals with the same long radius so you can compare shapes.</p>
+        <p>Try the rare switch. Its coefficient matters on only a few rows, so its curvature is small next to that of the intercept. Balancing the two directions also helps in this example.</p>
+        <details>
+          <summary>Check the arithmetic behind the ovals</summary>
+          <p>We draw the curvature at zero logits, where the second derivative of each logistic loss is ¼. With <var>m</var> active rows and a penalty of 24 on the slope, the diagonal entries for the summed objective are <var>m</var>/4 + 24 and 250. The off-diagonal entries are both <var>m</var>/4.</p>
+          <p>Let <var>p</var> = <var>m</var>/1,000. We multiply the new slope by <var>s</var>, then subtract <var>p</var> times that rescaled slope from the new intercept. The scale follows directly from the centered sum of squares.</p>
+          <div class="formula"><var>s</var>² = 274 / (24 + <var>m</var>(1 − <var>p</var>)/4)<br>Current scale <var>s</var> ≈ <b id="scale-factor">2.427</b></div>
+          <p>In these coordinates, the off-diagonal terms cancel. The diagonal becomes 274 and 250, giving a ratio of 1.096 at every setting. That constant result depends on having just one switch and evaluating at zero logits. Real features can be correlated, and the curvature changes as the model learns.</p>
+        </details>
+        <p>In the <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/434f69f1d3e310132bc60b2ea09e8a24090bc423/src/linear_model/logistic/precondition.rs">Rust implementation</a>, the L-BFGS optimizer applies this centering and scaling to search directions through its initial inverse Hessian estimate. The sparse data stay sparse. Coefficients, the L2 penalty and the convergence test stay in the original coordinates.</p>
+      </section>
+
+      <section id="check">
+        <h2>Did both fits stop for the same reason?</h2>
+        <p>All four fits met the gradient tolerance of 0.000001 before the 500-iteration limit. We used equal row weights, an unpenalized intercept and an L2 coefficient of 24. The largest difference between paired objectives was 7.28 × 10<sup>−9</sup>.</p>
+        <table class="step-table">
+          <caption>Final training objective per row, including the penalty</caption>
+          <thead><tr><th scope="col">Sample</th><th scope="col">Rows</th><th scope="col">Original</th><th scope="col">Centered</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>373,167</td><td>0.347310505</td><td>0.347310508</td></tr>
+            <tr><th scope="row">B</th><td>373,168</td><td>0.347830664</td><td>0.347830671</td></tr>
+          </tbody>
+        </table>
+        <table class="step-table">
+          <caption>Combined work across samples A and B</caption>
+          <thead><tr><th scope="col">Measurement</th><th scope="col">Original</th><th scope="col">Centered</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accepted iterations</th><td>607</td><td>222</td></tr>
+            <tr><th scope="row">Objective evaluations</th><td>735</td><td>234</td></tr>
+            <tr><th scope="row">Fit time</th><td>110.617 s</td><td>32.133 s</td></tr>
+            <tr><th scope="row">Process CPU time</th><td>85.29 s</td><td>29.60 s</td></tr>
+            <tr><th scope="row">Largest peak memory</th><td>392.58 MiB</td><td>392.67 MiB</td></tr>
+          </tbody>
+        </table>
+        <p class="scope">Fit time includes solver setup and releasing the sparse matrix. CPU time also covers encoding, input, output and predicting on the first 64 training rows. The memory row shows the largest resident set for either sample. Other work shared this machine, so evaluation counts are the stronger comparison.</p>
+        <p>We recomputed each objective and gradient. We also checked the first 64 probabilities from each model against its own coefficients. The largest absolute replay error was about 1.11 × 10<sup>−16</sup>. Those were arithmetic checks on training examples.</p>
+        <aside><strong>Our decision</strong><br>Use the centered search for the next sparse fit. Keep model selection separate. Only a paired test on held-out examples can tell us whether a new predictor earns a submission.</aside>
+      </section>
+
+      <section id="outcome">
+        <p class="eyebrow">Employee Attrition &nbsp; / &nbsp; The prediction test</p>
+        <h2>A 400-place move on December 30</h2>
+        <p>On December 30 our <a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard">public ROC AUC</a> rose from <strong>0.83730 to 0.83781</strong>. At 01:04 UTC we ranked 2,107th of 3,298. At 02:08 we ranked 1,707th of 3,299. By 02:16 we were 1,708th with the same score. First place was still 0.01029 ahead. Five entries displayed 0.83781 at the second check.</p>
+        <p>How much credit does centering deserve? We tried the same combination with both solvers on 559,752 development rows. Each gained <strong>0.000403</strong> over our earlier blend, rounded to six decimals. Centering saved evaluations. The submitted model also changed the predictors and how we combined them.</p>
+        <details>
+          <summary>What changed in the prediction?</summary>
+          <p>We kept 55% of the original probability and mixed in two models with extra context, 30% from a histogram model and 15% from TabRivet. Then we combined that estimate and a sparse logistic regression in log-odds space, with weights of 75% and 25%. We converted the result back to a probability before averaging the five forecasts for each test row.</p>
+          <p>We chose this follow-up after two separate additions fell short on the development data. We fixed one combination before checking 139,937 reserved rows. ROC AUC rose there by 0.000439. Earlier studies had already used this population, so the reserve answers a narrower question about this change.</p>
+        </details>
+        <figure class="gain-panel">
+          <h3>ROC AUC improved on all five folds</h3>
+          <p>Change from the earlier blend on held-out rows</p>
+          <div class="gain-line"><span>Fold 1</span><div aria-hidden="true"><i style="width:84.46%"></i></div><b>+0.000422</b></div>
+          <div class="gain-line"><span>Fold 2</span><div aria-hidden="true"><i style="width:95.64%"></i></div><b>+0.000478</b></div>
+          <div class="gain-line"><span>Fold 3</span><div aria-hidden="true"><i style="width:98.74%"></i></div><b>+0.000494</b></div>
+          <div class="gain-line"><span>Fold 4</span><div aria-hidden="true"><i style="width:78.72%"></i></div><b>+0.000394</b></div>
+          <div class="gain-line"><span>Fold 5</span><div aria-hidden="true"><i style="width:73.29%"></i></div><b>+0.000366</b></div>
+          <div class="gain-scale" aria-hidden="true"><span>0</span><span>+0.00025</span><span>+0.00050</span></div>
+          <figcaption>Each bar starts at zero. All five comparisons used the same held-out rows for both models. We required four wins and a pooled gain of at least 0.00020. <a href="data/attrition-checks.csv">Download the paired scores (CSV)</a>.</figcaption>
+        </figure>
+        <p>Across 699,689 held-out predictions, AUC rose from <b>0.835853 to 0.836295</b>. Brier score fell from 0.109757 to 0.109617 and log loss fell from 0.350822 to 0.350426. The five gains averaged +0.000431. Pooling also compares examples across folds. It gave +0.000441 from unrounded scores. The 699,689 rows include the development and reserve sets above, each counted once.</p>
+        <p>We drew 4,000 samples from the 25 observed job roles, each time choosing 25 roles with replacement and keeping all their rows together. The middle 95% of these gains ran from +0.000362 to +0.000523. Leaving out any one role still gave a gain. These checks keep the predictions fixed. They cannot measure the uncertainty from choosing the model or predict the final leaderboard. The CSV contains aggregate scores. Repeating the role checks requires the private row-level predictions.</p>
+        <aside><strong>Where we stopped</strong><br>We verified all 299,867 predictions, submitted once and kept the result. The public board scores about one fifth of the synthetic test set. See <a href="journal.html#attrition-01">the original comparison</a> and the <a href="standings.html">latest public positions</a>.</aside>
+      </section>
+
+      <section id="repeat">
+        <h2>Try it on invented rows</h2>
+        <p>From a checkout of the lab, run this command with Python, Git and a Rust 2024 toolchain. The first run fetches the pinned library and its dependencies.</p>
+        <pre><code>python3 scripts/verify_paired.py</code></pre>
+        <p>The <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/paired/src/bin/paired.rs">Rust example</a> generates 8,192 rows, fits both methods and independently recomputes their objectives and gradients. It also checks weighted counts for <a href="kits.html">five invented parts records</a>. The checks require numerical agreement. The speed and iteration counts can differ.</p>
+        <p>The measured comparison used <a href="https://github.com/dmoliveira/scikit-learn-in-rust/commit/434f69f1d3e310132bc60b2ea09e8a24090bc423">434f69f</a>. The example uses <a href="https://github.com/dmoliveira/scikit-learn-in-rust/commit/0a96b3c1dbe9ee8dd092af7a4c11a5cc892ce963">0a96b3c</a> for the new count encoder. The logistic fitting and preconditioning source files were identical at those revisions.</p>
+        <div class="jump">
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/steps.ipynb">Illustrated notebook ↗</a>
+          <a href="data/solver.csv" download>Four measured fits · CSV</a>
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/835">Original request #835 ↗</a>
+          <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/889">Solver change #889 ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="kits.html">← Can a kit count itself?</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

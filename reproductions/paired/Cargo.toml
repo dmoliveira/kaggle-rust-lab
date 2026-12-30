@@ -1,0 +1,16 @@
+[package]
+name = "lab-paired-replay"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+sklearn_rust = { package = "scikit-learn-in-rust", path = "../pinned/sk" }
+
+[profile.release]
+debug = 0
+opt-level = 1
+strip = "symbols"
+codegen-units = 32
+incremental = false
+panic = "abort"

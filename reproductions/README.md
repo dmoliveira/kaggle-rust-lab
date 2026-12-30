@@ -2,6 +2,23 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## How much work does one fit take?
+
+[Field note 30](https://dmoliveira.github.io/kaggle-rust-lab/steps.html) follows two pairs of fits with and without the centered search in [Scikit-learn in Rust #889](https://github.com/dmoliveira/scikit-learn-in-rust/pull/889). The [four aggregate measurements](../docs/data/solver.csv) compare the work done before the same stopping rule was satisfied. The two training samples overlap. Open the [executed notebook](steps.ipynb) to see both charts and the per-fit checks. With Python 3.11+, NumPy, Matplotlib and IPython, change `active_rows` from 900 to 10 and rerun. The measurements are embedded and the notebook needs no network access.
+
+The [paired Rust example](paired/src/bin/paired.rs) uses invented data throughout. It checks two changes in one checkout.
+
+- **Counting visits** · Vary one quantity from 0 to 9. Require the new [count encoder](https://github.com/dmoliveira/scikit-learn-in-rust/pull/984) to match counts from all other visits and distinguish a checked zero from a missing part. Verify ordinary counts against the older support calculation.
+- **Fitting a sparse model** · Generate 8,192 rows with 12 inputs. Require both optimizers to honor the requested mode and converge. Reconstruct the penalized logistic objective and its largest absolute gradient component from the returned coefficients. Report evaluations separately from accepted iterations.
+
+Run from the repository root with Git, Python 3.11+ and Rust with edition 2024 support. The script checks out [0a96b3c](https://github.com/dmoliveira/scikit-learn-in-rust/commit/0a96b3c1dbe9ee8dd092af7a4c11a5cc892ce963) into a temporary folder and builds one binary with the committed lockfile. The first run needs access to GitHub and the Cargo registry.
+
+```sh
+python3 scripts/verify_paired.py
+```
+
+With the commit already present in a local Git repository and the dependency cache populated, use `python3 scripts/verify_paired.py --offline --sk /path/to/checkout`. The script leaves the source checkout untouched. The example checks agreement to within 0.000001 in the final objective per row. Its iteration counts can differ from those of the larger experiment.
+
 ## Can a kit count itself?
 
 [Field note 29](https://dmoliveira.github.io/kaggle-rust-lab/kits.html) and its [illustrated notebook](kits.ipynb) count adapters from other visits. The example includes one repeated part, one empty visit and one checked zero. Change West’s quantity and watch how the two lines from North respond.

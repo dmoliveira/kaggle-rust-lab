@@ -152,10 +152,12 @@
         <p>The cable and dial both give zero, even though only the cable was checked. To tell those cases apart, keep track of which parts were checked. This example assumes whole visits are available together. For a forecast, use only records available when you make it.</p>
         <h2>How would this affect a model?</h2>
         <p>Suppose each customer has several orders. If the goal is to predict for a new customer, hiding one order can leave the same customer in the training counts. Give every order from one customer the same fold. Build each lookup from the other folds, then score the same held-out customers with and without the new counts.</p>
-        <p>We tried this type of count in a classification study. Even after checking every count, the model lost on all five folds. The arithmetic worked. The feature stayed out.</p>
-        <p>Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/kits.rs">Rust checks</a> or explore the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/kits.ipynb">worked notebook</a> and the proposals in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/980">Scikit-learn in Rust #980</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77">TabRivet #77</a>.</p>
+        <h3 id="verification">7,750,000 counts, five losses</h3>
+        <p>We compared a direct count encoder with the older method, which needed a dummy target. Across five customer-disjoint splits, both agreed with an independent sort and count on all 7,750,000 checks. Giving every observation weight one returned exactly the same counts.</p>
+        <p>That verifies the implementation. In the separate prediction test, adding the counts reduced ROC AUC on every fold. We kept the prediction file we already had.</p>
+        <p>Run the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/kits.rs">Rust checks</a> or explore the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/kits.ipynb">worked notebook</a>. The request in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/980">Scikit-learn in Rust #980</a> led to the <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/984">new count encoder</a>. <a href="steps.html#repeat">Test it in Rust</a> for all ten quantities. The grouped summary proposal is in <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77">TabRivet #77</a>.</p>
       </section>
     </main>
-    <footer><a href="meter.html">← When a better blend gets worse</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+    <footer><a href="meter.html">← When a better blend gets worse</a> · <a href="steps.html">Can we fit the same model in fewer steps? →</a></footer>
   </body>
 </html>
