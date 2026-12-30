@@ -12,7 +12,9 @@
 
 **[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 16 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
+**[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 18 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
+
+[One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) · A timetable and a weather forecast put the chance of a late ferry at 45%. Copy one column and the estimate changes to 52% or 38%. [Explore the notebook](reproductions/ferry.ipynb) or [check all 195 settings](reproductions/README.md#can-a-copied-forecast-change-a-decision).
 
 [Can we fit the same model in fewer steps?](https://dmoliveira.github.io/kaggle-rust-lab/steps.html) · Two sparse logistic fits used 234 evaluations instead of 735. Inspect the [four training runs](docs/data/solver.csv) in the [illustrated notebook](reproductions/steps.ipynb) or [run a synthetic Rust example](reproductions/paired/src/bin/paired.rs).
 
@@ -52,7 +54,7 @@ The December 30 snapshot records rank and the time of each team count separately
 |---|---|---:|---:|---:|---:|---:|
 | [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#attrition-01) | ROC AUC ↑ | [0.84810](https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard) | 0.83678 | 0.83698 | 0.83781 | 0.01029 |
 | [SECOM Defects](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#secom-02) | ROC AUC ↑ | [0.83063](https://www.kaggle.com/competitions/secom-defect-detection-challenge/leaderboard) | 0.73536 | 0.83063 | 0.78019 | 0.00000 |
-| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21546](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01844 |
+| [Strela Challenge](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#strela-03) | Host score ↑ | [0.21699](https://www.kaggle.com/competitions/strela-challenge/leaderboard) | 0.19319 | 0.19573 | 0.19702 | 0.01997 |
 | [House Prices](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#house-04) | RMSLE ↓ | [0.00000](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/leaderboard) | 0.12464 | 0.11995 | 0.11892 | 0.11892 |
 | [Spaceship Titanic](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#space-05) | Accuracy ↑ | [0.96539](https://www.kaggle.com/competitions/spaceship-titanic/leaderboard) | 0.80664 | 0.80897 | 0.80991 | 0.15548 |
 | [Dal Tabular Turing Test](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#dal-06) | Mean AUC ↑ | [0.99251](https://www.kaggle.com/competitions/dal-tabular-turing/leaderboard) | — | 0.88558 | 0.88463 | 0.10693 |
@@ -73,11 +75,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 [Why the first big improvement held up](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) · We moved from 12th of 19 to sixth of 20 on our second attempt. On unseen recording families, the revised tree scored 8.40451 locally. Adding TabRivet reduced RMSE to 8.36145.
 
-[Seven more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94095 in first place. Our count features lost all five folds, so we kept the existing submission.
+[Nine more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94095 in first place. Our count features lost all five folds, so we kept the existing submission.
 
 **[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two recent tests](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#held-back) explain why we kept our Bank Churn and Schedule Delay entries.
 
-**[Follow all 74 library issues](LIBRARY-ISSUES.md)** · At 01:13 UTC on December 30, 36 merged pull requests had resolved 60 of them. The register links each fix to its code and describes the 14 questions still open. We check score gains separately on the same validation rows.
+**[Follow all 82 library issues](LIBRARY-ISSUES.md)** · As of December 30 at 04:49 UTC, 40 merged pull requests had resolved 64 issues. The register links each fix and describes the checks for the 18 open requests.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

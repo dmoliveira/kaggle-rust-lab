@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>One forecast, two votes · Kaggle Rust Lab</title>
+    <meta name="description" content="A copied ferry forecast turns 45% into 52%. Change the weight penalty, trace a decision and reproduce four invented crossings in Python and Rust.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/ferry.css?v=7b963271b954">
+    <script defer src="assets/ferry.js?v=6caab740d0b4"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article ferry">
+      <p class="eyebrow">Field note 31 &nbsp; / &nbsp; Combining predictions</p>
+      <h1>One forecast, two votes</h1>
+      <p class="standfirst">A bus meets the evening ferry. At a 45% chance of delay, the bus departs. Copy one forecast and the estimate rises to 52%. Now the bus waits. How did a second copy change the decision?</p>
+      <figure class="terminal" aria-labelledby="board-caption">
+        <div class="trip waiting" id="trip-summary">
+          <div class="departure">
+            <figcaption id="board-caption">Evening crossing &nbsp;/&nbsp; Invented example</figcaption>
+            <div class="reading"><strong id="trip-score">52.0%</strong><span>chance of a<br> late ferry</span></div>
+            <b id="trip-call">Hold the bus</b>
+            <p id="trip-gap">7.0 points higher than the original forecast.</p>
+          </div>
+          <svg class="ferry-scene" aria-hidden="true" viewBox="0 0 325 198" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="215" cy="72" r="57" fill="#ffae75"/>
+            <path d="M0 100 41 83 82 96 135 70 205 104 267 78 325 90V119H0Z" fill="#24616b"/>
+            <path d="m0 87 57 19 47-12 55 14 57-9 34 5 75-24v41H0Z" fill="#0b404e"/>
+            <path d="M0 119H325M15 136H54M220 132H304M0 152H29M257 170H295M69 184H129" stroke="#4c9291" stroke-width="2"/>
+            <path d="M278 76 283 39H291L295 76Z" fill="#fcf8e9"/>
+            <path d="M281 52H293L294 59H280Z" fill="#d5502d"/>
+            <path d="M277 39H297M281 34H293" stroke="#fcf8e9" stroke-width="3"/>
+            <path d="M282 33 287 27 292 33Z" fill="#ffae75"/>
+            <path d="M80 82H185L207 102H73Z" fill="#a6ddd1"/>
+            <path d="M94 62H163L177 82H88Z" fill="#fcf8e9"/>
+            <path d="M87 61H166M127 60V41M117 46H137" stroke="#a6ddd1" stroke-width="3"/>
+            <path d="M129 40H151L145 46 151 51H129Z" fill="#ff834f"/>
+            <path d="M101 68H114V76H101ZM119 68H132V76H119ZM137 68H150V76H137ZM155 68H161L167 76H155Z" fill="#114151"/>
+            <path d="M78 92H188" stroke="#114151" stroke-width="8" stroke-dasharray="11 5"/>
+            <path d="M51 100H195L226 95 209 123H73Z" fill="#fdf9ed"/>
+            <path d="M63 113H215L209 124H73Z" fill="#f77643"/>
+            <path d="M31 126H220M46 140H89M155 140H198M108 153H184M194 162H242M52 171H101" stroke="#85e4d7" stroke-width="3" stroke-linecap="round"/>
+            <path d="M43 42Q49 41 53 47 57 41 63 42M64 30Q70 30 73 35 76 30 82 30" stroke="#c5efe4" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="panel">
+          <p class="given">Tonight the timetable says <strong>80%</strong> and the weather feed says <strong>10%</strong>. The bus waits at <strong>50% or higher</strong>.</p>
+          <form id="feed-controls" hidden>
+            <fieldset>
+              <legend>Which feed arrives twice?</legend>
+              <div class="feed-options">
+                <label><input type="radio" name="feed" value="none">Neither</label>
+                <label><input type="radio" name="feed" value="timetable" checked>Timetable</label>
+                <label><input type="radio" name="feed" value="weather">Weather</label>
+              </div>
+            </fieldset>
+            <div class="control-pair">
+              <label for="strength">Pull toward equal column weights</label>
+              <output for="strength" id="penalty-value">0.16</output>
+            </div>
+            <input type="range" id="strength" min="0" max="64" step="1" value="16">
+            <div class="extent"><span>0 · No pull</span><span>0.64 · Stronger pull</span></div>
+            <div class="press">
+              <button type="button" id="threshold-demo">Find the tipping point</button>
+              <button type="button" id="distinct-demo">Keep one of each</button>
+              <button type="reset">Reset</button>
+            </div>
+          </form>
+          <p class="sr" role="status" id="spoken-summary"></p>
+          <noscript>These figures show the timetable copied at a penalty of 0.16. The arithmetic below works offline.</noscript>
+          <div class="readout">
+            <span>Same crossings, three choices</span>
+            <span class="mark">Hold at 50%</span>
+          </div>
+          <div class="scenario" id="original">
+            <strong>Two sources</strong><div><i id="original-bar" style="width:45%"></i></div>
+            <b id="original-value">45.0%</b><span id="original-decision">Depart</span>
+          </div>
+          <div class="scenario chosen crossed" id="extra-time">
+            <strong>Copy timetable</strong><div><i id="extra-time-bar" style="width:52%"></i></div>
+            <b id="extra-time-value">52.0%</b><span id="extra-time-decision">Hold</span>
+          </div>
+          <div class="scenario" id="extra-sky">
+            <strong>Copy weather</strong><div><i id="extra-sky-bar" style="width:38%"></i></div>
+            <b id="extra-sky-value">38.0%</b><span id="extra-sky-decision">Depart</span>
+          </div>
+        </div>
+      </figure>
+      <section id="weights">
+        <h2>Where did the extra influence come from?</h2>
+        <p>We combine the two estimates using nonnegative weights that sum to one. The fitting rule rewards accurate probabilities on four past trips. It also charges a penalty for moving each column away from an equal share.</p>
+        <figure class="account">
+          <figcaption>Weight per column <span id="column-count">3 columns</span></figcaption>
+          <div id="shares" class="share-line" role="img" aria-label="Timetable 30%, Weather 40%, Timetable copy 30%">
+            <span class="timetable" style="width:30%">30.0%</span><span class="weather" style="width:40%">40.0%</span><span class="timetable duplicate" style="width:30%">30.0%</span>
+          </div>
+          <div id="share-names" class="share-line" aria-hidden="true">
+            <span style="width:30%">Timetable</span><span style="width:40%">Weather</span><span style="width:30%">Timetable copy</span>
+          </div>
+          <dl class="totals">
+            <div><dt>Timetable total</dt><dd id="total-time">60.0%</dd></div>
+            <div><dt>Weather total</dt><dd id="total-sky">40.0%</dd></div>
+            <div><dt>Training Brier</dt><dd id="learning-loss">0.0916</dd></div>
+          </dl>
+          <p id="why-now">The equal-weight penalty pulls the two timetable columns toward a combined two thirds. The four trips pull them back toward one half.</p>
+        </figure>
+        <p>At the starting penalty of 0.16, each timetable column gets 30%. Together they get 60%. The resulting chance of delay is <strong>0.60 × 80% + 0.40 × 10% = 52%</strong>. With just one of each feed, the inputs split the vote and give 45%.</p>
+      </section>
+      <section id="trips">
+        <h2>Four trips teach the weights</h2>
+        <p>Each forecast is closer on two trips. The Brier score averages the squared distance between a prediction and the outcome, with 1 for late and 0 for on time. A lower score means a smaller error.</p>
+        <div class="crossing-table">
+          <table>
+            <caption>Invented crossings used to fit the blend</caption>
+            <thead><tr><th>Trip</th><th>Timetable</th><th>Weather</th><th>Equal mix</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>10%</td><td>50%</td><td>30%</td><td>On time</td></tr>
+              <tr><th scope="row">2</th><td>50%</td><td>10%</td><td>30%</td><td>On time</td></tr>
+              <tr><th scope="row">3</th><td>90%</td><td>50%</td><td>70%</td><td>Late</td></tr>
+              <tr><th scope="row">4</th><td>50%</td><td>90%</td><td>70%</td><td>Late</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Brier</th><td>0.13</td><td>0.13</td><td>0.09</td><td>—</td></tr></tfoot>
+          </table>
+        </div>
+        <p>The equal mix misses by 0.30 on each trip. Squaring gives 0.09. Repeating the timetable changes the penalty, even though every historical outcome stays the same.</p>
+        <details>
+          <summary>Why does the bus start waiting at 0.08?</summary>
+          <p>Call the total timetable weight <i>s</i>. The four errors give a mean square of <b>0.09 + 0.16(s − 0.5)²</b>. For a given total, splitting equally between the two copies minimizes the penalty. With shares <i>s/2</i>, <i>1 − s</i> and <i>s/2</i>, the penalty adds <b>1.5λ(s − 2/3)²</b>.</p>
+          <p>Set the derivative of the sum to zero. The timetable share is <b>(0.08 + λ) / (0.16 + 1.5λ)</b>. At λ = 0.08 this gives 4/7. Tonight’s estimate reaches <b>10% + 70% × 4/7 = 50%</b>.</p>
+          <p>At zero penalty the split between copies can vary. Only the total affects the prediction.</p>
+        </details>
+      </section>
+      <section id="replay">
+        <h2>What would we change in a real pipeline?</h2>
+        <p>Carry the identity of each source through the pipeline. If a known copy arrives, verify that its historical and current values agree before removing it. Two independent forecasters can agree on a short history by chance.</p>
+        <aside><b>Which bus decision was better?</b> We have no outcome for tonight. The example shows how the decision changed. To measure accuracy, learn the weights on out-of-fold predictions, then evaluate the complete rule on a separate period.</aside>
+        <p>The Rust example uses exact fractions to decide whether the bus waits. The notebook finds the minimum from three measurements of the four-trip loss and checks the result against the formula. You can follow the proposed library API in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/994">Scikit-learn in Rust #994</a>.</p>
+        <div class="jump">
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/ferry.ipynb">Illustrated notebook ↗</a>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/ferry.rs">Rust reference ↗</a>
+          <a href="meter.html">Try a separate validation period →</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="steps.html">← Sparse logistic regression</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

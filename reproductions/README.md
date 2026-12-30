@@ -2,6 +2,28 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Can a copied forecast change a decision?
+
+[Field note 31](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) asks whether the last bus should wait for a ferry. A delay probability of 50% or more means it waits. All four past trips and the next forecast are invented.
+
+Run [the notebook](ferry.ipynb) from top to bottom in a Python 3.12 kernel with NumPy, Matplotlib and IPython. Set `penalty` to 0.04, 0.16 or 0.32 in the first code cell and rerun the whole notebook. It fits the weights from three evaluations of a quadratic loss. The last check removes exact copies from the same source and rejects a conflicting copy.
+
+From the repository root, use Rust 2024, Node and Python 3.11 or later. These checks use the saved notebook outputs and need no third-party packages.
+
+```sh
+work="$(mktemp -d)"
+rustc --edition 2024 -D warnings --test reproductions/checks/ferry.rs -o "$work/test-ferry"
+"$work/test-ferry"
+rustc --edition 2024 -D warnings reproductions/checks/ferry.rs -o "$work/ferry"
+"$work/ferry" | node reproductions/checks/ferry_compare.js
+node --test tests/ferry.test.js
+python3 -m unittest discover -s tests -p test_ferry.py
+```
+
+At 0.16 the two sources predict a 45% chance of delay. Repeat the timetable column and the estimate rises to 52%. Repeat the weather column instead and it drops to 38%. The first copy changes the bus decision, even though the historical outcomes stay fixed. No outcome is available for the next crossing.
+
+The [Rust example](checks/ferry.rs) decides the boundary with exact fractions. The [comparison](checks/ferry_compare.js) checks the share, probability, training Brier score and decision against the [interactive calculation](../docs/assets/ferry.js) for all 65 penalty settings and three column layouts. Zero is a reference case. The [library proposal](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) uses a strictly positive penalty for a unique optimum.
+
 ## How much work does one fit take?
 
 [Field note 30](https://dmoliveira.github.io/kaggle-rust-lab/steps.html) follows two pairs of fits with and without the centered search in [Scikit-learn in Rust #889](https://github.com/dmoliveira/scikit-learn-in-rust/pull/889). The [four aggregate measurements](../docs/data/solver.csv) compare the work done before the same stopping rule was satisfied. The two training samples overlap. Open the [executed notebook](steps.ipynb) to see both charts and the per-fit checks. With Python 3.11+, NumPy, Matplotlib and IPython, change `active_rows` from 900 to 10 and rerun. The measurements are embedded and the notebook needs no network access.

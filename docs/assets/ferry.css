@@ -1,0 +1,429 @@
+.ferry {
+  font-variant-numeric: tabular-nums;
+  --sky: #a9e5d5;
+  --dusk: #ffb17d;
+}
+.ferry h1, .ferry h2 {
+  text-wrap: balance;
+}
+.ferry figure.terminal {
+  margin: 28px 0;
+  padding: 0;
+}
+.ferry .trip {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(16px, 3.5vw, 30px);
+  border-top: 4px solid var(--sea);
+}
+.ferry .trip.waiting {
+  border-color: #e16a3c;
+}
+.ferry .trip figcaption {
+  font: 600 12px/1.55 var(--mono);
+  color: #bcd5d6;
+  letter-spacing: .025em;
+  margin-bottom: 8px;
+}
+.ferry .reading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 10px 0;
+}
+.ferry .reading strong {
+  font-size: clamp(44px, 8.3vw, 76px);
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.ferry .departure b {
+  font-size: 23px;
+  color: var(--sky);
+  letter-spacing: -.025em;
+}
+.ferry .waiting .departure b {
+  color: var(--dusk);
+}
+.ferry .trip p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #d1e6e3;
+}
+.ferry-scene {
+  width: 100%;
+  height: auto;
+  justify-self: end;
+}
+.ferry .panel {
+  padding: clamp(13px, 3.4vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 0;
+  font-size: 16px;
+}
+.ferry .given {
+  max-width: 660px;
+}
+.ferry form {
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+}
+.ferry fieldset {
+  min-inline-size: 0;
+  border: none;
+  margin: 0 0 19px;
+  padding: 0;
+}
+.ferry legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-size: inherit;
+  font-weight: 700;
+}
+.ferry .feed-options, .ferry .press {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ferry .feed-options label {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 11px 10px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ferry .feed-options label:has(:checked) {
+  background: #ddf2e8;
+  border-color: var(--sea);
+  color: #004e46;
+  box-shadow: inset 0 0 0 1px var(--sea);
+}
+.ferry input[type=radio] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--sea);
+}
+.ferry .control-pair, .ferry .extent, .ferry .readout, .ferry .account figcaption {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.ferry .control-pair label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ferry output {
+  padding: 4px 7px;
+  font: 700 16px var(--mono);
+  color: #044d47;
+  background: #def0e7;
+  border-radius: 4px;
+}
+.ferry input[type=range] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--sea);
+  cursor: pointer;
+}
+.ferry .extent {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ferry .press {
+  margin-top: 14px;
+}
+.ferry .press button {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 5px;
+  border: 1px solid var(--sea);
+  color: var(--sea);
+  background: var(--paper);
+  cursor: pointer;
+}
+.ferry .press button:hover {
+  color: var(--paper);
+  background: var(--sea);
+}
+.ferry button[type=reset] {
+  margin-left: auto;
+  color: var(--muted);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ferry .readout {
+  font-size: 14px;
+  margin: 16px 0 8px;
+  color: var(--muted);
+}
+.ferry .mark {
+  text-align: right;
+}
+.ferry .scenario {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr) 60px 55px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  padding: 10px 7px;
+  border-left: 3px solid transparent;
+}
+.ferry .scenario.chosen {
+  background: #eff2e9;
+  border-color: var(--ink);
+}
+.ferry .scenario div {
+  height: 14px;
+  background: linear-gradient(to right, #d7e6df 50%, #f3ded0 50%);
+  position: relative;
+}
+.ferry .scenario div::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid var(--ink);
+}
+.ferry .scenario i {
+  display: block;
+  height: 100%;
+  background: var(--sea);
+}
+.ferry .scenario.crossed i {
+  background: var(--rust);
+}
+.ferry .scenario b, .ferry .scenario span {
+  text-align: right;
+  color: var(--sea);
+}
+.ferry .crossed b, .ferry .crossed span {
+  color: var(--rust);
+}
+.ferry .account {
+  border-top: 4px solid var(--sea);
+  box-shadow: 0 1px 0 var(--line);
+  padding: clamp(12px, 3vw, 24px);
+}
+.ferry .share-line {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  text-align: center;
+}
+.ferry #shares {
+  line-height: 48px;
+  font-size: 18px;
+  color: white;
+}
+.ferry #shares span {
+  font-weight: 700;
+}
+.ferry #shares .timetable {
+  background-color: var(--sea);
+}
+.ferry #shares .weather {
+  background-color: var(--ink);
+}
+.ferry #shares .duplicate {
+  background-image: repeating-linear-gradient(-45deg, #ffffff1c 0 5px, transparent 5px 10px);
+}
+.ferry #share-names {
+  line-height: 1.25;
+  font-size: 14px;
+  margin-top: 9px;
+  color: var(--muted);
+}
+.ferry .totals {
+  margin: 22px 0 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.ferry .totals div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.ferry dt {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.ferry dd {
+  margin: 3px 0 0;
+  font-size: clamp(17px, 3vw, 26px);
+  font-weight: 700;
+}
+.ferry #why-now {
+  font-size: 16px;
+  margin: 6px 0 0;
+}
+.ferry .crossing-table {
+  margin: 20px 0;
+}
+.ferry table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-size: 16px;
+}
+.ferry caption {
+  margin: 0 0 9px;
+  font-size: 14px;
+  text-align: left;
+  color: var(--muted);
+}
+.ferry th, .ferry td {
+  position: static;
+  text-align: right;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  font: inherit;
+}
+.ferry th, .ferry tfoot {
+  font-weight: 700;
+}
+.ferry tr > :first-child {
+  text-align: left;
+}
+.ferry tbody th {
+  background: transparent;
+  color: var(--ink);
+}
+.ferry thead th {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ferry tfoot, .ferry tfoot th {
+  background: #dfefe7;
+  color: #104c4b;
+}
+.ferry details {
+  background: var(--paper);
+  padding: 16px 20px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+}
+.ferry summary {
+  cursor: pointer;
+  color: var(--sea);
+  font-weight: 700;
+}
+.ferry details p {
+  margin: 12px 0 0;
+}
+@media (max-width: 680px) {
+  .ferry .trip {
+    grid-template-columns: minmax(0, 1fr) 29%;
+    column-gap: 10px;
+  }
+  .ferry .reading strong {
+    font-size: clamp(42px, 10vw, 64px);
+  }
+  .ferry .ferry-scene {
+    width: 100%;
+  }
+  .ferry .scenario {
+    grid-template-columns: minmax(0, 1fr) 56px 52px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .ferry .scenario div {
+    grid-area: 2 / 1 / 3 / -1;
+    height: 10px;
+  }
+  .ferry .feed-options label {
+    padding: 10px 6px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ferry th, .ferry td {
+    padding: 10px 4px;
+  }
+  .ferry table {
+    font-size: 14px;
+  }
+}
+@media (max-width: 475px) {
+  .ferry .trip {
+    grid-template-columns: minmax(0, 1fr) 45%;
+  }
+  .ferry .departure {
+    display: contents;
+  }
+  .ferry .departure > :is(figcaption, b, p) {
+    grid-column: 1 / -1;
+  }
+  .ferry .ferry-scene {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ferry .reading {
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .ferry .reading strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: clamp(36px, 12.5vw, 54px);
+  }
+  .ferry .reading br {
+    display: none;
+  }
+  .ferry .readout, .ferry .extent, .ferry #share-names, .ferry dt {
+    font-size: 12px;
+  }
+  .ferry .feed-options label {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding-left: 14px;
+  }
+  .ferry .press button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .ferry .scenario {
+    font-size: 13px;
+  }
+  .ferry #shares {
+    line-height: 38px;
+    font-size: 15px;
+  }
+  .ferry table {
+    font-size: clamp(11px, 3.25vw, 14px);
+  }
+  .ferry th, .ferry td {
+    padding: 10px 2px;
+  }
+}

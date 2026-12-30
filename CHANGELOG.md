@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.29.0 · 2026-12-30
+
+- [One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) follows a bus waiting for a ferry. Copying one forecast changes a decision without adding any observations. Try the slider, then replay the [notebook](reproductions/ferry.ipynb) and the Rust and JavaScript checks.
+- [Standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) compare 18 open competitions with the early December 30 snapshot. Our best score in each of the first ten competitions stayed the same. Our rank changed in 5 of them. A dash marks the first results for Salary prediction and Tabular Arena.
+- The [library register](LIBRARY-ISSUES.md) tracks 82 reproducible issues. 40 merged pull requests resolved 64 of them, leaving 18 open.
+
 ## v0.28.0 · 2026-12-30
 
 - [Employee Attrition](https://dmoliveira.github.io/kaggle-rust-lab/steps.html#outcome) improved from 0.83730 to 0.83781 ROC AUC. The [five folds](docs/data/attrition-checks.csv) and the public leaderboard favored the new blend. The [standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) show each score beside the previous release.
