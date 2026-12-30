@@ -12,7 +12,9 @@
 
 **[Explore 506 competitions →](https://dmoliveira.github.io/kaggle-rust-lab/)** · [Ordered catalog](CATALOG.md) · [Field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html) · [Results](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#results) · [Iterations](https://dmoliveira.github.io/kaggle-rust-lab/iterations.html) · [Releases](https://github.com/dmoliveira/kaggle-rust-lab/releases)
 
-**[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 18 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
+**[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 21 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
+
+[The sound stayed the same](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) · Two recording setups give the same 0.820 variance share. Giving every device one vote brings just one of them back to 0.500. [Change the recording log](reproductions/takes.ipynb) or [run the Rust checks](reproductions/README.md#which-recorders-appear-in-both-takes).
 
 [One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) · A timetable and a weather forecast put the chance of a late ferry at 45%. Copy one column and the estimate changes to 52% or 38%. [Explore the notebook](reproductions/ferry.ipynb) or [check all 195 settings](reproductions/README.md#can-a-copied-forecast-change-a-decision).
 
@@ -75,11 +77,11 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 [Why the first big improvement held up](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#track-popularity) · We moved from 12th of 19 to sixth of 20 on our second attempt. On unseen recording families, the revised tree scored 8.40451 locally. Adding TabRivet reduced RMSE to 8.36145.
 
-[Nine more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94095 in first place. Our count features lost all five folds, so we kept the existing submission.
+[Twelve more public boards](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#other-boards) include Bank Churn · Zhenliu at 0.93192 ROC AUC against 0.94095 in first place. Our count features lost all five folds, so we kept the existing submission.
 
 **[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two recent tests](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#held-back) explain why we kept our Bank Churn and Schedule Delay entries.
 
-**[Follow all 82 library issues](LIBRARY-ISSUES.md)** · As of December 30 at 04:49 UTC, 40 merged pull requests had resolved 64 issues. The register links each fix and describes the checks for the 18 open requests.
+**[Follow all 93 library issues](LIBRARY-ISSUES.md)** · As of December 30 at 07:32 UTC, 42 merged pull requests had resolved 66 issues. The register links each fix and describes the checks for the 27 open requests.
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

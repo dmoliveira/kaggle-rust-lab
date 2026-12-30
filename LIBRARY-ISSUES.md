@@ -1,19 +1,30 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-30 04:49 UTC
+GitHub snapshot · 2026-12-30 07:32 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 37 | 25 | 12 | 14 |
-| Scikit-learn in Rust | 45 | 39 | 6 | 26 |
-| All | 82 | 64 | 18 | 40 |
+| TabRivet | 43 | 26 | 17 | 15 |
+| Scikit-learn in Rust | 50 | 40 | 10 | 27 |
+| All | 93 | 66 | 27 | 42 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #87](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/87) | Show distance to a fitted logit cutoff | Return the raw score with a thresholded decision. Saturated probabilities can hide which side of the cutoff a score was on, or how close it was. |
+| [Scikit-learn in Rust #1016](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1016) | Flag decisions that can change within a score interval | Use the exact fitted cutoff and caller-supplied score bounds to distinguish a stable label from a possible flip. Keep the original prediction. |
+| [Scikit-learn in Rust #1013](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1013) | Scale Ridge using merged statistics | Use the training variances already implicit in a merged cross-product matrix to standardize the Ridge penalty without reading all original rows a second time. |
+| [TabRivet #86](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/86) | Track intermittent measurements | Count valid readings while keeping missing readings in the time window. Track elapsed ticks since the last observed value separately from a break in the timeline. |
+| [Scikit-learn in Rust #1011](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1011) | Hash tokens without splitting them again | Reuse the same tokens for vocabulary and streaming text hashing, preserving signed collisions, binary occupancy and row normalization. |
+| [TabRivet #85](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/85) | Keep terms exactly as supplied | Fit, restore and apply a bounded binary vocabulary to rows of literal strings. Retain one phrase as one term and count each term once per document. |
+| [Scikit-learn in Rust #1009](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1009) | Measure changes in macro F1 by group | Resample whole groups together and report missing-class draws separately. Pool class counts before calculating the score. |
+| [TabRivet #84](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/84) | Track macro F1 during training | Keep the epoch with the best mean class F1 and retain validation history to compare against log loss. |
+| [Scikit-learn in Rust #1007](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1007) | Score assigned pairs directly | Return cosine similarity for selected dense or sparse rows in input order. Avoid building a full matrix of unrelated comparisons. |
+| [TabRivet #83](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/83) | Keep one weight per event | Build connected groups from a separate table of links while counting each original observation once. Retain events with no links. |
+| [TabRivet #82](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/82) | Render an ordinal probability formula | Protect the subscript from rustdoc link parsing and rerun the strict documentation check. |
 | [Scikit-learn in Rust #1005](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1005) | Check how many groups occur in both classes | Expose the overlap that equal group weights can conceal when different groups contribute to each class. |
 | [Scikit-learn in Rust #1003](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1003) | Compare paired changes in MSE | Use the same whole-item resamples and the sampled row count to measure a change in squared units. |
 | [Scikit-learn in Rust #1002](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1002) | Audit spatial filter selection | Inspect nearly tied eigenvalues at the cutoff before trusting an individual projected feature. |
@@ -21,7 +32,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [TabRivet #80](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/80) | Restore fitted column weights | Keep the full document count and selected frequencies so a fresh inference process reproduces the same sparse feature values. |
 | [Scikit-learn in Rust #998](https://github.com/dmoliveira/scikit-learn-in-rust/issues/998) | Join sparse feature blocks | Combine fitted text and numeric features without densifying. Preserve the width of a blank block and rows that have no values. |
 | [TabRivet #79](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/79) | Separate familiar and new cases | For each chronological test window, check whether a case or its parent appeared during fitting or checkpoint selection. |
-| [Scikit-learn in Rust #994](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) | Learn voting weights | Combine out-of-fold probabilities with nonnegative weights that sum to one. Verify the decision on a separate group split. |
 | [TabRivet #77](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77) | Pool uneven groups | Reduce each block of measurements to its minimum, mean, maximum and count. Keep empty blocks distinct from observed zeros and check memory limits before allocation. |
 | [TabRivet #76](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/76) | An optional second forecast | Fit a weight on independent calibration data. Keep the main prediction when the other forecast is unavailable. |
 | [TabRivet #75](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/75) | Model choice for new queries | Use only the model that excluded a familiar group, with votes from every model for a genuinely new group. |
@@ -30,7 +40,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [TabRivet #69](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/69) | Simulator comparisons | Check whether removing one building in one climate changes the result, even with unequal weights. |
 | [TabRivet #67](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67) | Employee Attrition | Separate pairs that share a fitted model from pairs scored in different folds. |
 | [TabRivet #68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Choosing a small set of methods | Compare the actual cost of the best options tried under an equal budget. |
-| [TabRivet #62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) | New buildings and weather | Exclude both groups before fitting, with no reuse of either group. |
 | [TabRivet #57](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57) | Time to an event | Create valid ranking pairs when the end of observation precedes the event. |
 
 ## TabRivet
@@ -62,7 +71,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#59](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/59) | Add robust column centering for complete groups in DenseMatrix | [Merged in #71](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/71) |
 | [#60](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/60) | Provide gap-aware sliding windows across chunks of ordered events | [Merged in #73](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/73) |
 | [#61](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/61) | Fit a bounded column filter and frequency weights on existing CSR count matrices | [Merged in #78](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/78) |
-| [#62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) | Add a two-way holdout plan for testing two unseen groups on sparse tables | Open |
+| [#62](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/62) | Add a two-way holdout plan for testing two unseen groups on sparse tables | [Merged in #81](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/81) |
 | [#65](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/65) | Let linked CSV folds treat several ID columns as the same kind of entity | [Merged in #70](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/pull/70) |
 | [#67](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/67) | Audit binary out-of-fold ROC AUC across two aligned exports and identify fold offset reversals | Open |
 | [#68](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/68) | Evaluate a ranked shortlist on the realized cost column of each grouped CSV query | Open |
@@ -74,6 +83,12 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#77](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/77) | Reduce variable-length groups of DenseMatrix rows to one bounded feature row per case | Open |
 | [#79](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/79) | Report which test entities and cases appeared in fitting or checkpoint selection for each time window | Open |
 | [#80](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/80) | Restore a fitted CSR frequency filter from validated training statistics | Open |
+| [#82](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/82) | Fix the broken rustdoc link in the ordinal probability expression | Open |
+| [#83](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/83) | Balance linked folds by original observations when associations come from a separate table | Open |
+| [#84](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/84) | Select the best multiclass matrix checkpoint by macro F1 | Open |
+| [#85](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/85) | Fit and restore a bounded binary vocabulary from caller-supplied tokens | Open |
+| [#86](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/86) | Summarize intermittent readings in rolling windows without rescanning every tick | Open |
+| [#87](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/87) | Expose the raw logit and signed distance for a thresholded binary prediction | Open |
 
 ## Scikit-learn in Rust
 
@@ -118,11 +133,16 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#980](https://github.com/dmoliveira/scikit-learn-in-rust/issues/980) | Return category frequencies outside each assigned fold without requiring a target | [Merged in #984](https://github.com/dmoliveira/scikit-learn-in-rust/pull/984) |
 | [#988](https://github.com/dmoliveira/scikit-learn-in-rust/issues/988) | model_selection · Generate stratified circular block draws for paired regression bootstraps | [Merged in #996](https://github.com/dmoliveira/scikit-learn-in-rust/pull/996) |
 | [#991](https://github.com/dmoliveira/scikit-learn-in-rust/issues/991) | decomposition · Add binary common spatial patterns with group-balanced class covariances | [Merged in #999](https://github.com/dmoliveira/scikit-learn-in-rust/pull/999) |
-| [#994](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) | Learn nonnegative soft-voting weights from out-of-fold binary probabilities | Open |
+| [#994](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) | Learn nonnegative soft-voting weights from out-of-fold binary probabilities | [Merged in #1010](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1010) |
 | [#998](https://github.com/dmoliveira/scikit-learn-in-rust/issues/998) | Join fitted text, categorical and numeric feature blocks directly into a finite CSR matrix | Open |
 | [#1001](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1001) | Fit and score indicator Ridge directly from compact categorical codes | Open |
 | [#1002](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1002) | Report eigenvalue gaps at common spatial pattern selection boundaries | Open |
 | [#1003](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1003) | Expose row-weighted MSE changes on paired whole-item regression draws | Open |
 | [#1005](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1005) | Expose group overlap by class for fitted common spatial patterns | Open |
+| [#1007](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1007) | Compute cosine similarity for specified dense or CSR row pairs without the full kernel matrix | Open |
+| [#1009](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1009) | Compare paired macro F1 by resampling whole groups with fixed class coverage | Open |
+| [#1011](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1011) | Hash a stream of literal tokens with the same binary and normalization options as documents | Open |
+| [#1013](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1013) | Solve standardized Ridge from merged training statistics without replaying the original rows | Open |
+| [#1016](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1016) | Report when a bounded score change can flip a fitted binary decision | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

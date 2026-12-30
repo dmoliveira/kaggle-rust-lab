@@ -1,5 +1,12 @@
 # Release notes
 
+## v0.30.0 · 2026-12-30
+
+- [The sound stayed the same](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) shows how an equipment change can look like a difference between recordings. The [notebook](reproductions/takes.ipynb) and Rust checks cover 81 settings with three ways to count the same clips.
+- [One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) now includes a [check with the merged estimator](reproductions/README.md#run-the-optional-library-checks). All 192 positive-penalty settings matched the formula within 0.000000000001. At the exact tie the floating-point answer landed just below one half on our run.
+- [Standings](https://dmoliveira.github.io/kaggle-rust-lab/standings.html) include first scores for K-IPTAB, Bangla and Blackout Transfer. We track 21 open public boards and the DAL final here. The ten public scores held steady since the 04:54 UTC update. Four ranks moved as other teams submitted.
+- The [library register](LIBRARY-ISSUES.md) tracks 93 issues. 42 merged pull requests resolved 66, leaving 27 open.
+
 ## v0.29.0 · 2026-12-30
 
 - [One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) follows a bus waiting for a ferry. Copying one forecast changes a decision without adding any observations. Try the slider, then replay the [notebook](reproductions/ferry.ipynb) and the Rust and JavaScript checks.

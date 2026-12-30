@@ -1,0 +1,319 @@
+/* Sound check, two fixed devices and two independent controls. */
+.takes {
+  --amp: #102f42;
+  --lamp: #9cf4cb;
+  --wire: #b2d9ff;
+  --gap: clamp(14px, 3vw, 25px);
+}
+.takes h1 {
+  text-wrap: balance;
+}
+.takes .mix-board {
+  padding: 0;
+  margin: 30px 0;
+  border: 1px solid #aabfbd;
+  border-radius: 14px;
+  box-shadow: 0 6px 0 #0625380b;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.mix-board figcaption,
+.bench {
+  background: var(--amp);
+  color: #e8f2f4;
+  padding: var(--gap);
+}
+.mix-board figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding-block: 14px;
+  margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #3c5c6c;
+  border-radius: 13px 13px 0 0;
+  font-size: 12px;
+}
+.mix-board figcaption span:last-child {
+  color: #aed0df;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  gap: 18px 5%;
+  padding-bottom: 16px;
+}
+.mix-board h2 {
+  font-size: 21px;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+.bench h2 {
+  font-size: 17px;
+  color: #f4fbfd;
+}
+.a { --accent: var(--lamp); --ch: 90%; }
+.b { --accent: var(--wire); --ch: 10%; }
+.recorder,
+.rack {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 69px;
+  padding-block: 8px;
+  border-top: 1px solid #395967;
+  color: var(--accent);
+}
+.recorder svg {
+  flex-shrink: 0;
+}
+.recorder .face,
+.slots {
+  flex: 1;
+}
+.face b,
+.rack span,
+.tally,
+.face span {
+  font: 600 13px/1.3 var(--mono);
+  white-space: nowrap;
+}
+.face span {
+  color: #c3dce8;
+  font-size: 11px;
+}
+.tally {
+  white-space: pre;
+  font-weight: 500;
+}
+.channels {
+  display: grid;
+  grid-template-columns: var(--ch) 1fr;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #375969;
+}
+.channels i:first-child,
+.slots .present {
+  background: var(--accent);
+}
+.rack { justify-content: space-between; }
+.slots {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+.slots i {
+  height: 30px;
+  border: 1px solid #638492;
+  border-radius: 3px;
+  position: relative;
+}
+.slots .present {
+  border-color: var(--accent);
+}
+.slots .present::after {
+  content: "";
+  position: absolute;
+  inset: 4px 17% auto;
+  height: 6px;
+  background: var(--amp);
+}
+.bench-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 16px;
+  grid-column: 1 / -1;
+  border-top: 1px solid #587685;
+  padding-top: 14px;
+  color: #c6e1ea;
+  font-size: 13px;
+}
+.bench-strip strong {
+  color: #fff3d7;
+  font: bold 16px var(--mono);
+}
+#take-controls,
+.strip-chart,
+.mix-board noscript p {
+  padding: var(--gap);
+}
+.presets,
+.dials {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.presets button {
+  font-size: 14px;
+  line-height: 1.25;
+  min-height: 44px;
+  padding-inline: 8px;
+  font-weight: 620;
+}
+.presets button[aria-pressed='true'] {
+  background: var(--sea);
+  color: #fff;
+  border-color: var(--sea);
+}
+.mix-board :focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.dials {
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 6%;
+  margin-top: 24px;
+}
+.dials label {
+  display: flex;
+  font-weight: 660;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.25;
+}
+.dials output {
+  font: bold 18px var(--mono);
+  color: var(--sea);
+  margin-left: 5px;
+}
+.dials input {
+  padding: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  display: block;
+  border: none;
+  cursor: pointer;
+}
+.dials p,
+.strip-chart p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+.strip-chart {
+  border-top: 1px solid var(--line);
+}
+.signal-line {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 9em 1fr 4.5em;
+  min-height: 41px;
+  gap: 4px 12px;
+}
+.signal-line strong {
+  font: bold 18px var(--mono);
+  text-align: right;
+}
+.ticks { min-height: 29px; margin-top: 12px; }
+.ticks span:nth-child(2) {
+  display: flex;
+  justify-content: space-between;
+}
+.ticks i {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.scale {
+  height: 11px;
+  position: relative;
+  background: #e1ebe8;
+  border-radius: 6px;
+}
+.scale::before,
+.scale::after,
+.scale i {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+.scale::before {
+  inset-block: -7px;
+  width: 2px;
+  background: #57797e;
+  transform: translateX(-50%);
+}
+.scale::after {
+  inset-block: 0;
+  width: calc(var(--position) - 50%);
+  background: #ce7454;
+}
+.scale i {
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: var(--position);
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  border: 2px solid var(--paper);
+  background: var(--rust);
+  z-index: 1;
+}
+#paired-bar i {
+  background: var(--sea);
+  border-radius: 4px;
+}
+#finding {
+  color: var(--ink);
+  background: #e3f0e9;
+  padding: 13px 16px;
+  margin-top: 13px;
+  border-radius: 7px;
+}
+.sr-takes {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.takes .formula {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+  text-align: center;
+  gap: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  font-size: 15px;
+}
+.formula b {
+  display: block;
+  font: 600 20px/1.7 var(--mono);
+}
+.formula div:last-child { color: var(--sea); }
+@media (max-width: 730px) {
+  .bench { grid-template-columns: 1fr; }
+  .presets, .bench-strip { display: grid; grid-template-columns: 1fr 1fr; }
+  .rack { min-height: 46px; }
+  .bench-strip { column-gap: 10px; }
+  .recorder { gap: 12px; }
+  .signal-line { font-size: 14px; }
+}
+@media (max-width: 550px) {
+  .dials { grid-template-columns: 1fr; }
+  .takes .formula { grid-template-columns: 1fr; }
+  .formula div { display: flex; justify-content: space-between; align-items: center; }
+  .formula b { font-size: 17px; line-height: 1.3; }
+  .strip-chart h2 { font-size: 19px; }
+  .signal-line { grid-template-columns: 6em 1fr 3.6em; line-height: 1.2; gap: 9px; }
+  .signal-line strong { font-size: 15px; }
+  .tally { font-size: 12px; }
+  .bench-strip { font-size: 12px; }
+  .mix-board figcaption { font-size: 11px; }
+  .recorder { gap: 9px; }
+  .tally { white-space: pre-line; width: 4em; line-height: 1.55; }
+}
+@media (forced-colors: active) {
+  .slots .present, .scale i { border: 3px solid CanvasText; }
+  .presets button[aria-pressed='true'] { border-width: 3px; }
+}

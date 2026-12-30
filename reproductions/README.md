@@ -2,6 +2,37 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Which recorders appear in both takes?
+
+[Field note 32](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) follows two recorders with fixed, two-channel variance profiles. The [illustrated notebook](takes.ipynb) builds a log of the clips, draws the overlap and computes both eigenvalues for each weighting rule. It uses invented matrices. No audio files or competition data are needed.
+
+Run in a Python 3.12 kernel with NumPy, Matplotlib and IPython. Change `extra` and `repeats` in the first code cell and run all cells. Two experiments give exactly the same result in the first column. Can you tell which is which before looking at the second column?
+
+| Extra recorders per take | Busy clips | Per clip | Per recorder | Shared recorders only |
+|---:|---:|---:|---:|---:|
+| 0 | 1 | 0.500 | 0.500 | 0.500 |
+| 0 | 9 | 0.820 | 0.500 | 0.500 |
+| 8 | 1 | 0.820 | 0.820 | 0.500 |
+| 4 | 1 | 0.767 | 0.767 | 0.500 |
+
+Each entry measures take A’s share of channel 1 variance. “Busy clips” counts the clips taken by recorder 01 in A and 02 in B. The other shared recorder contributes one clip. Every extra recorder appears once and in only one take. The final column gives an equal vote to each device in the intersection. A tie leaves the choice of spatial directions undetermined.
+
+From the repository root, check the full grid with a Rust 2024 compiler, Node and Python 3.11 or later. The commands below only need their standard libraries.
+
+```sh
+work="$(mktemp -d)"
+rustc --edition 2024 -D warnings --test reproductions/checks/takes.rs -o "$work/test-takes"
+"$work/test-takes"
+rustc --edition 2024 -D warnings reproductions/checks/takes.rs -o "$work/takes"
+"$work/takes" | node reproductions/checks/takes_compare.js
+node --test tests/takes.test.js
+python3 -m unittest discover -s tests -p test_takes.py
+rm -- "$work/test-takes" "$work/takes"
+rmdir "$work"
+```
+
+The [Rust check](checks/takes.rs) builds a log with each clip’s recorder and variance. The [browser comparison](checks/takes_compare.js) checks all 243 readings. For the optional library run below, Rust also fits common spatial patterns on synthetic covariance matrices and checks the eigenvalues. The library handles per-trial and per-group weighting. The example explicitly selects shared groups before the third fit.
+
 ## Can a copied forecast change a decision?
 
 [Field note 31](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) asks whether the last bus should wait for a ferry. A delay probability of 50% or more means it waits. All four past trips and the next forecast are invented.
@@ -22,7 +53,35 @@ python3 -m unittest discover -s tests -p test_ferry.py
 
 At 0.16 the two sources predict a 45% chance of delay. Repeat the timetable column and the estimate rises to 52%. Repeat the weather column instead and it drops to 38%. The first copy changes the bus decision, even though the historical outcomes stay fixed. No outcome is available for the next crossing.
 
-The [Rust example](checks/ferry.rs) decides the boundary with exact fractions. The [comparison](checks/ferry_compare.js) checks the share, probability, training Brier score and decision against the [interactive calculation](../docs/assets/ferry.js) for all 65 penalty settings and three column layouts. Zero is a reference case. The [library proposal](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) uses a strictly positive penalty for a unique optimum.
+The [Rust example](checks/ferry.rs) decides the boundary with exact fractions. The [comparison](checks/ferry_compare.js) checks the share, probability, training Brier score and decision against the [interactive calculation](../docs/assets/ferry.js) for all 65 penalty settings and three column layouts. Zero is a reference case. The [fitted voting estimator](https://github.com/dmoliveira/scikit-learn-in-rust/issues/994) uses a strictly positive penalty for a unique optimum.
+
+## Run the optional library checks
+
+We checked the recorder and ferry examples with [this revision of Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust/commit/4924381eca3b6df121feeab2362ba4ed35243f7b). To run both examples, start at the lab repository root. The temporary Cargo project fetches that revision and its dependencies. Its examples use only the synthetic data in this directory.
+
+```sh
+work="$(mktemp -d)"
+mkdir -p "$work/examples" "$work/src"
+touch "$work/src/lib.rs"
+cp reproductions/checks/takes.rs reproductions/checks/ferry_weights.rs "$work/examples/"
+cat >"$work/Cargo.toml" <<'TOML'
+[package]
+name = "kaggle-lab-checks"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+sklearn_rust = { package = "scikit-learn-in-rust", git = "https://github.com/dmoliveira/scikit-learn-in-rust.git", rev = "4924381eca3b6df121feeab2362ba4ed35243f7b", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(with_csp)"] }
+TOML
+cargo rustc --target-dir "$work/target" --manifest-path "$work/Cargo.toml" --example takes -- --cfg with_csp
+"$work/target/debug/examples/takes" | node reproductions/checks/takes_compare.js
+cargo run --target-dir "$work/target" --manifest-path "$work/Cargo.toml" --example ferry_weights
+```
+
+The [voting check](checks/ferry_weights.rs) fits all 192 positive-penalty cases. The three unpenalized cases stay in the standalone reference. At a penalty of 0.08, copying the timetable puts the exact result right at the threshold. The check reports the floating-point result and verifies its distance from one half. The last bit can vary by platform and build. The bus policy treats an exact tie as a wait.
 
 ## How much work does one fit take?
 

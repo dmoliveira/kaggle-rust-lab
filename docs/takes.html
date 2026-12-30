@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The sound stayed the same · Kaggle Rust Lab</title>
+    <meta name="description" content="Give each recording device a vote, then change which devices appear in each take. Explore a synthetic example of common spatial patterns in Rust and Python.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/takes.css?v=745f863f9a2a">
+    <script defer src="assets/takes.js?v=86962c6c8975"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article takes">
+      <p class="eyebrow">Field note 32 &nbsp; / &nbsp; Repeated measurements</p>
+      <h1>The sound stayed the same</h1>
+      <p class="standfirst">Two recorders capture both takes of a sound check. Neither recorder changes. Add a few devices that hear only one take and a filter finds a difference. Where did it come from?</p>
+      <figure class="mix-board" aria-labelledby="take-caption">
+        <figcaption id="take-caption"><span>Sound check &nbsp; / &nbsp; simulated</span><span>Two channels</span></figcaption>
+        <div class="bench">
+          <div class="devices">
+            <h2>Heard both takes</h2>
+            <div class="recorder a">
+              <svg viewBox="0 0 34 49" aria-hidden="true" width="34" height="49" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 14V5l6-3 5 10m15 2V5l-6-3-5 10M3 13h28v33H3z" fill="#143947"/><path d="M7 18h20v10H7zM10 22h10m-10 3h5"/><circle cx="17" cy="36" r="4"/><path d="M7 36h3m14 0h3"/></svg>
+              <div class="face"><b>Recorder 01</b><div class="channels" aria-hidden="true"><i></i><i></i></div><span>CH 1 &nbsp;90%</span></div>
+              <span class="tally" id="a-recorder">A × 1   B × 1</span>
+            </div>
+            <div class="recorder b">
+              <svg viewBox="0 0 34 49" aria-hidden="true" width="34" height="49" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 14V5l6-3 5 10m15 2V5l-6-3-5 10M3 13h28v33H3z" fill="#143947"/><path d="M7 18h20v10H7zM10 22h10m-10 3h5"/><circle cx="17" cy="36" r="4"/><path d="M7 36h3m14 0h3"/></svg>
+              <div class="face"><b>Recorder 02</b><div class="channels" aria-hidden="true"><i></i><i></i></div><span>CH 1 &nbsp;10%</span></div>
+              <span class="tally" id="b-recorder">A × 1   B × 1</span>
+            </div>
+          </div>
+          <div class="rack-group">
+            <h2>Heard one take</h2>
+            <div class="rack a"><span id="extra-a">4 only in A</span>
+              <span class="slots" aria-hidden="true"><i data-slot="1" class="present"></i><i data-slot="2" class="present"></i><i data-slot="3" class="present"></i><i data-slot="4" class="present"></i><i data-slot="5"></i><i data-slot="6"></i><i data-slot="7"></i><i data-slot="8"></i></span>
+            </div>
+            <div class="rack b"><span id="extra-b">4 only in B</span>
+              <span class="slots" aria-hidden="true"><i data-slot="1" class="present"></i><i data-slot="2" class="present"></i><i data-slot="3" class="present"></i><i data-slot="4" class="present"></i><i data-slot="5"></i><i data-slot="6"></i><i data-slot="7"></i><i data-slot="8"></i></span>
+            </div>
+          </div>
+          <div class="bench-strip">
+            <span><strong id="all-n">10</strong> recorders total</span>
+            <span><strong id="rec-n">6</strong> per take</span>
+            <span><strong id="per-n">6</strong> clips per take</span>
+            <span><strong id="overlap">33%</strong> of each set shared</span>
+          </div>
+        </div>
+        <div id="take-controls" hidden>
+          <div class="presets" role="group" aria-label="Sound check examples">
+            <button type="button" data-mix="4,1" aria-pressed="true">Different recorders</button>
+            <button type="button" data-mix="0,9" aria-pressed="false">Uneven repeats</button>
+            <button type="button" data-mix="4,9" aria-pressed="false">Both effects</button>
+            <button type="button" data-mix="0,1" aria-pressed="false">Matched pair</button>
+          </div>
+          <div class="dials">
+            <div>
+              <label for="extra">Extra recorders per take <output for="extra" id="extra-n">4</output></label>
+              <input type="range" id="extra" min="0" max="8" step="1" value="4" aria-describedby="explain-extra">
+              <p id="explain-extra">Add copies of 01’s profile to A and 02’s profile to B. Each new device records one clip.</p>
+            </div>
+            <div>
+              <label for="repeats">Clips on the busy side <output for="repeats" id="repeat-n">1</output></label>
+              <input type="range" id="repeats" min="1" max="9" step="1" value="1" aria-describedby="explain-repeats">
+              <p id="explain-repeats">Set 01’s clips in A and 02’s clips in B. Each still records one clip in the other take.</p>
+            </div>
+          </div>
+        </div>
+        <noscript><p>These readings show four one-take recorders on each side, with one clip per device and take. The calculations below also work without JavaScript.</p></noscript>
+        <div class="strip-chart">
+          <h2>Take A’s share of channel 1 variance</h2>
+          <p>The first row counts clips. The next two give each recorder one vote per take. The last row includes only recorders present in both takes. A tie reads 0.500.</p>
+          <div class="signal-line ticks" aria-hidden="true"><span></span><span><i>0</i><i>0.5</i><i>1</i></span><span></span></div>
+          <div class="signal-line">
+            <b>Every clip</b><span class="scale" id="weighted-bar" aria-hidden="true" style="--position:76.66666666666667%"><i></i></span>
+            <strong id="weighted-share">0.767</strong>
+          </div>
+          <div class="signal-line">
+            <b>Every recorder</b><span class="scale" id="equal-bar" aria-hidden="true" style="--position:76.66666666666667%"><i></i></span>
+            <strong id="equal-share">0.767</strong>
+          </div>
+          <div class="signal-line">
+            <b>Shared recorders</b><span class="scale" id="paired-bar" aria-hidden="true" style="--position:50%"><i></i></span>
+            <strong id="paired-share">0.500</strong>
+          </div>
+          <p id="finding">Each recorder contributes once. Equal weighting leaves the difference intact because the sets of recorders differ.</p>
+          <span class="sr-takes" id="spoken" role="status" aria-atomic="true"></span>
+        </div>
+      </figure>
+      <section>
+        <h2>Trace one reading</h2>
+        <p>Recorder 01 puts nine tenths of its measured variance on channel 1. Recorder 02 puts one tenth there. Their channels have zero covariance, and each recorder’s total variance is one. Those profiles stay fixed for both takes.</p>
+        <p>Give each device one vote within its take. First average channel 1 across the recorders in A, then do the same for B. Divide A’s average by the sum of the two averages.</p>
+        <div class="formula" aria-label="Calculation using one vote per recorder in each take">
+          <div>Take A mean<b id="part-a">46 / 60</b></div>
+          <div>Take B mean<b id="part-b">14 / 60</b></div>
+          <div>A ÷ (A + B)<b id="equal-answer">0.767</b></div>
+        </div>
+        <p>In the default example, each take has four extra recorders. A has five devices like 01 and one like 02. B has the reverse. We can get <strong>0.767</strong> without any device changing between takes. Restrict both averages to devices 01 and 02, weight each equally, and both means return to 0.500.</p>
+      </section>
+      <section>
+        <h2>Two ways to get a misleading result</h2>
+        <ol>
+          <li><strong>Uneven repeats.</strong> Keep the original two devices. Let 01 record nine clips in A and one in B. Reverse those counts for 02. Counting clips produces 0.820. Giving each device one vote restores 0.500.</li>
+          <li><strong>Different participants.</strong> Even with one vote per device, one take can contain more of a particular kind of recorder. Comparing the same devices asks a narrower question about the devices present in both takes.</li>
+        </ol>
+        <aside><strong>What does 0.767 measure?</strong> It is a variance share. Here it is also the common spatial patterns eigenvalue for channel 1. It cannot tell us the percentage of future recordings we will classify correctly.</aside>
+        <p>Common spatial patterns (CSP) finds channel combinations that separate two classes by relative variance. With these diagonal, complementary covariance matrices, the two channel axes already solve the problem. The second share is one minus the first. At a tie every direction has the same share, so comparing the exact filter vectors would be misleading.</p>
+      </section>
+      <section>
+        <h2>Before fitting on repeated measurements</h2>
+        <p>Within each training fold, count how many distinct contributors appear in each class, how many occur in both, and how many trials remain on that intersection. Fit once with every contributor weighted equally within class. Then, if the study question permits, repeat on the common population and report how much evidence remains.</p>
+        <p>Keep every clip from a recorder in the same split, including clips from both takes. Count how many held-out recorders cover both takes. Keeping only the shared set can make a comparison fairer for that set while excluding much of the intended population. When no group is shared, the data cannot support this paired comparison.</p>
+        <p>The <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/999">Rust CSP implementation</a> supports per-trial and per-group weighting. We asked for a <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1005">coverage report</a> so a change of contributors is visible during fitting. All examples here use invented covariance matrices.</p>
+        <div class="jump">
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/takes.ipynb">Illustrated notebook ↗</a>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/takes.rs">Rust check ↗</a>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#which-recorders-appear-in-both-takes">Reproduce all 81 settings ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="ferry.html">← One forecast, two votes</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>
