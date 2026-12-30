@@ -2,6 +2,39 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Where did the unit go?
+
+[TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) asks why a group with residuals 2⁶⁰, 1 and −2⁶⁰ can have a reported bias of zero. [Run the six orders, reference checks and storage comparison](tr-89/). The checks use synthetic values and include an ordinary weighted sample for context.
+
+## One minute, seven gains
+
+For [Scikit-learn in Rust #1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020), imagine three train services. A has delays of 0 and 2 minutes, B has 10 and C has 102. Compare two invented sets of predictions. The first is one minute too high at every stop and the second is exact. We use these fixed predictions to isolate the score calculation.
+
+Draw three services independently with equal probability. Repeating a service repeats every stop on it. MAE and RMSE each improve by one minute on all 27 ordered draws. On a draw with *n* stops, the R² gain equals *n* divided by the sum of squared deviations from that draw’s mean delay. The [Rust check](checks/draws.rs) computes the denominator from pairs of stops.
+
+| Services in any order | Ordered draws | R² gain |
+|---|---:|---:|
+| ACC | 3 | 4/10203 |
+| BBC or BCC | 6 | 9/16928 |
+| ABC | 6 | 4/7259 |
+| AAC | 3 | 25/40824 |
+| ABB | 3 | 4/83 |
+| AAB | 3 | 25/344 |
+| AAA | 1 | 1 |
+| BBB or CCC | 2 | Undefined |
+
+The median of the 25 defined gains is 4/7259. Count the permutations to find the thirteenth draw. A repeated three times still has two different delays. B or C alone has zero target variance, so we keep those two draws separate. These frequencies describe the invented example only.
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 --test reproductions/checks/draws.rs -o "$work/tests"
+"$work/tests"
+rustc --edition 2024 reproductions/checks/draws.rs -o "$work/draws"
+"$work/draws" | awk -F, 'NR == 1 || ($1 == 102 && $2 == 1)'
+~~~
+
+The full output varies C from 10 to 150 minutes and the first forecast's error from 0 to 3. A denominator of zero marks an undefined score. The Rust check runs without a library checkout. The issue links the separate library example.
+
 ## Which recorders appear in both takes?
 
 [Field note 32](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) follows two recorders with fixed, two-channel variance profiles. The [illustrated notebook](takes.ipynb) builds a log of the clips, draws the overlap and computes both eigenvalues for each weighting rule. It uses invented matrices. No audio files or competition data are needed.

@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Reproduce [a grouped bias that changes with row order](reproductions/tr-89/). Check 31,431 synthetic inputs against an independent rational calculation and compare 17,245 of them with the pinned TabRivet API.
+- Enumerate [all 27 whole-service draws](reproductions/#one-minute-seven-gains) for a paired R² comparison. Two draws have constant targets.
+- Link four new reports in the [issue register](LIBRARY-ISSUES.md). The December 30 snapshot at 08:26 UTC covers 97 issues, with 66 resolved and 31 open.
+
 ## v0.30.0 · 2026-12-30
 
 - [The sound stayed the same](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) shows how an equipment change can look like a difference between recordings. The [notebook](reproductions/takes.ipynb) and Rust checks cover 81 settings with three ways to count the same clips.

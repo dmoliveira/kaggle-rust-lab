@@ -1,19 +1,23 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-30 07:32 UTC
+GitHub snapshot · 2026-12-30 08:26 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 43 | 26 | 17 | 15 |
-| Scikit-learn in Rust | 50 | 40 | 10 | 27 |
-| All | 93 | 66 | 27 | 42 |
+| TabRivet | 45 | 26 | 19 | 15 |
+| Scikit-learn in Rust | 52 | 40 | 12 | 27 |
+| All | 97 | 66 | 31 | 42 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020) | [Recompute R² for each draw](reproductions/#one-minute-seven-gains) | Measure how target variance changes when whole groups repeat. Report constant draws separately. |
+| [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | [Preserve small group biases](reproductions/tr-89/) | Permute two opposite residuals and a unit residual. Every order should return a bias RMS of one third. |
+| [Scikit-learn in Rust #1019](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1019) | Check alternate measurements before filling gaps | Keep the first valid source and show which readings disagree. |
+| [TabRivet #88](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/88) | Detect unfamiliar combinations of gaps | Count unseen patterns of missing inputs even when each column looks familiar. |
 | [TabRivet #87](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/87) | Show distance to a fitted logit cutoff | Return the raw score with a thresholded decision. Saturated probabilities can hide which side of the cutoff a score was on, or how close it was. |
 | [Scikit-learn in Rust #1016](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1016) | Flag decisions that can change within a score interval | Use the exact fitted cutoff and caller-supplied score bounds to distinguish a stable label from a possible flip. Keep the original prediction. |
 | [Scikit-learn in Rust #1013](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1013) | Scale Ridge using merged statistics | Use the training variances already implicit in a merged cross-product matrix to standardize the Ridge penalty without reading all original rows a second time. |
@@ -89,6 +93,8 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#85](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/85) | Fit and restore a bounded binary vocabulary from caller-supplied tokens | Open |
 | [#86](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/86) | Summarize intermittent readings in rolling windows without rescanning every tick | Open |
 | [#87](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/87) | Expose the raw logit and signed distance for a thresholded binary prediction | Open |
+| [#88](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/88) | Count new combinations of missing inputs in a comparison CSV | Open |
+| [#89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | GroupedRegressionScores can lose a nonzero bias in four of six row orders | Open |
 
 ## Scikit-learn in Rust
 
@@ -144,5 +150,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1011](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1011) | Hash a stream of literal tokens with the same binary and normalization options as documents | Open |
 | [#1013](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1013) | Solve standardized Ridge from merged training statistics without replaying the original rows | Open |
 | [#1016](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1016) | Report when a bounded score change can flip a fitted binary decision | Open |
+| [#1019](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1019) | Select a reading from ordered backup columns before imputation and flag disagreements | Open |
+| [#1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020) | Report paired R² changes with each resampled group draw’s own target variance | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)
