@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>One minute, seven gains · Kaggle Rust Lab</title>
+    <meta name="description" content="Compare fixed delay forecasts, draw whole trains and find out why R² changes when the improvement in minutes stays the same.">
+    <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71">
+    <link rel="stylesheet" href="assets/draws.css?v=a16bb578af81">
+    <script defer src="assets/draws.js?v=e87daecd583a"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><span aria-hidden="true">◢</span> Kaggle Rust Lab</a>
+        <a href="./#explore">Explorer</a>
+        <a href="journal.html" aria-current="page">Field notes</a>
+        <a href="standings.html">Standings</a>
+        <a href="https://github.com/dmoliveira/kaggle-rust-lab">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="article draws">
+      <p class="eyebrow">Field note 33 &nbsp; / &nbsp; Grouped regression</p>
+      <h1>One minute, seven gains</h1>
+      <p class="standfirst">A forecast puts every train one minute later than it arrives. A correction makes every prediction exact. How much does R² improve? On three invented train services, there are seven answers.</p>
+
+      <figure class="board" aria-labelledby="schedule-caption">
+        <figcaption id="schedule-caption">
+          <span>
+            <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="2" width="16" height="16" rx="4"/>
+              <path d="M3 11h16M11 2v9M5 21h12M4 23l4-5m6 0 4 5"/>
+              <circle cx="7.5" cy="14.5" r="1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor"/>
+            </svg>
+            Service delays
+          </span>
+          <span>Simulated &nbsp; / &nbsp; minutes</span>
+        </figcaption>
+        <div class="timetable">
+          <div class="line a"><b>A</b><div class="rail"><span>0</span><span>2</span></div><small>Two stops</small></div>
+          <div class="line b"><b>B</b><div class="rail"><span>10</span></div><small>One stop</small></div>
+          <div class="line c"><b>C</b><div class="rail"><span id="time-c">102</span></div><small>One stop</small></div>
+        </div>
+        <div id="controls" hidden>
+          <div class="sliders">
+            <label>Delay on C <output id="minutes" for="delay">102 min</output>
+              <input type="range" id="delay" min="10" max="150" step="1" value="102" aria-label="Service C delay in minutes">
+            </label>
+            <label>Old forecast error <output id="bias" for="offset">1 min</output>
+              <input type="range" id="offset" min="0" max="3" step="1" value="1" aria-label="Old forecast error in minutes">
+            </label>
+          </div>
+          <fieldset>
+            <legend>Pick three services with replacement</legend>
+            <div class="switches">
+              <div class="tickets">
+                <label>Pick 1
+                  <select aria-label="Service for pick 1"><option selected>A</option><option>B</option><option>C</option></select>
+                </label>
+                <label>Pick 2
+                  <select aria-label="Service for pick 2"><option>A</option><option selected>B</option><option>C</option></select>
+                </label>
+                <label>Pick 3
+                  <select aria-label="Service for pick 3"><option>A</option><option>B</option><option selected>C</option></select>
+                </label>
+              </div>
+              <div class="examples">
+                <button type="button" data-route="ABC">ABC</button>
+                <button type="button" data-route="ABB">ABB</button>
+                <button type="button" data-route="AAA">AAA</button>
+                <button type="button" data-route="BBB">BBB</button>
+                <button type="button" id="reset">Reset</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <noscript><p>These figures show the original timetable. Enable JavaScript to change the delays and the draw.</p></noscript>
+        <div class="report">
+          <p class="stub"><strong id="chosen">ABC</strong> <span id="stop-count">4 stops</span><span id="stops">0 · 2 · 10 · 102 min</span></p>
+          <dl>
+            <div><dt>MAE and RMSE drop</dt><dd id="unit-gain">1 min</dd></div>
+            <div><dt>MSE drop</dt><dd id="mse-gain">1 min²</dd></div>
+            <div><dt>R² gain</dt><dd id="gain">0.000551</dd></div>
+          </dl>
+          <p><b id="divide">4 ÷ 7259 = 4/7259</b></p>
+          <p id="route-note">The current gain occurs in 6 of the 27 equally likely draws.</p>
+          <span id="spoken" class="silent" role="status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </figure>
+      <section>
+        <h2>The late train sets the scale</h2>
+        <p>Start with one of each service, <strong>ABC</strong>. The four delays average 28½ minutes. The sum of squared distances from that mean is 7,259. Correcting the four forecasts removes four squared minutes of error. Divide 4 by 7,259 and the R² gain rounds to 0.000551.</p>
+        <p>Now choose <strong>ABB</strong>. You still have four stops and save the same four squared minutes. The delays now span just 0 to 10 minutes, so their squared distances add to 83. The gain jumps to 4/83, about 87 times as large.</p>
+        <aside><strong>Try it.</strong> Start on ABC and move C toward 10. Watch the gain grow while the correction stays at one minute. Choose ABB and move C again. With C out of the draw, the result stays put.</aside>
+        <p>For any draw with varying delays, R² is one minus the squared prediction error divided by the squared error of that draw’s mean forecast. The better forecast here has zero error. The old one misses by the same amount at each stop.</p>
+        <p class="rule"><b>R² gain</b> = stops × error² ÷ sum of squared distances from the draw’s mean</p>
+      </section>
+      <section>
+        <h2>Count the orders, keep the stops</h2>
+        <p>Draw a service three times, independently, with equal probability each time. Every time A appears, it brings both of its stops. ABC and BAC are different draws with the same result. In fact, there are six ways to draw one of each service.</p>
+        <figure class="distribution" aria-labelledby="chart-caption">
+          <figcaption id="chart-caption">All 27 draws &nbsp; / &nbsp; one dot per order</figcaption>
+          <p><strong id="varied">7</strong> <span id="count-label">distinct gains</span> across <strong id="defined">25</strong> draws. The other <strong id="omitted">2</strong> have zero spread.</p>
+          <table>
+            <thead><tr><th scope="col">Any order</th><th scope="col">Draws</th><th scope="col">R² gain</th></tr></thead>
+            <tbody id="groups">
+              <tr><th scope="row">ACC</th><td><strong>3</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></td><td>4/10203</td></tr>
+              <tr><th scope="row">BBC · BCC</th><td><strong>6</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td>9/16928</td></tr>
+              <tr class="selected"><th scope="row">ABC<small>Selected</small></th><td><strong>6</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td>4/7259</td></tr>
+              <tr><th scope="row">AAC</th><td><strong>3</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></td><td>25/40824</td></tr>
+              <tr><th scope="row">ABB</th><td><strong>3</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></td><td>4/83</td></tr>
+              <tr><th scope="row">AAB</th><td><strong>3</strong><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></td><td>25/344</td></tr>
+              <tr><th scope="row">AAA</th><td><strong>1</strong><span class="dots" aria-hidden="true"><i></i></span></td><td>1</td></tr>
+              <tr class="constant"><th scope="row">BBB · CCC</th><td><strong>2</strong><span class="dots" aria-hidden="true"><i></i><i></i></span></td><td>Undefined</td></tr>
+            </tbody>
+          </table>
+          <div class="quantile"><b>Median of defined gains</b> <span id="location">13th of 25</span> <strong id="median">4/7259</strong></div>
+        </figure>
+        <p>At the original settings, the six ABC orders occupy positions 10 through 15. The thirteenth value gives the median. Counting each distinct gain once would give a different answer.</p>
+        <h3>When R² is undefined</h3>
+        <p>BBB and CCC each repeat a single delay. The mean already predicts it exactly, so the denominator is zero. We count these draws and leave their R² undefined. At C = 10, all eight draws made entirely from B and C have this problem. AAA still has two different delays.</p>
+        <p>A gain above one is possible. Set the error to two minutes on AAA. The old forecast scores −3 and the new one scores 1, a gain of 4.</p>
+      </section>
+      <section>
+        <h2>What we would report</h2>
+        <p>Give readers the change in minutes alongside R². State what was sampled, how many draws had zero spread and which draws entered the median. The 27 outcomes here describe the sensitivity of two fixed forecasts. They tell us nothing about how a refitted model would perform on future services.</p>
+        <p>The <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/1025">paired MSE methods</a> in Scikit-learn in Rust measure the error saved per stop. To compare R², we also need the spread of the delays in each draw. We requested that calculation in <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020">issue #1020</a>.</p>
+        <p>We replayed all 15,228 combinations of delay, error and service order. On the 14,076 draws with positive spread, the scores from explicitly repeated rows agreed with the formula. The remaining 1,152 had constant targets.</p>
+        <div class="jump">
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/draws.ipynb">Illustrated notebook ↗</a>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/draws_library.rs">Rust library check ↗</a>
+          <a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#one-minute-seven-gains">Reproduce all 15,228 draws ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><a href="takes.html">← The sound stayed the same</a> · <a href="standings.html">Standings</a> · <a href="journal.html">Field notes</a></footer>
+  </body>
+</html>

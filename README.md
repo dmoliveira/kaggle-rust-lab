@@ -14,6 +14,8 @@
 
 **[Where we stand →](https://dmoliveira.github.io/kaggle-rust-lab/standings.html)** · Compare opening scores, current ranks and gaps to the leader across 21 open competitions. Switch to fields of 100 or more teams, sort by deadline or [download the dated scores](docs/data/standings.csv). The final DAL result is shown separately.
 
+[One minute, seven gains](https://dmoliveira.github.io/kaggle-rust-lab/draws.html) · Draw three train services and see why a one-minute correction can have seven different effects on R². [Illustrated notebook](reproductions/draws.ipynb) · [Rust check](reproductions/checks/draws_library.rs)
+
 [The sound stayed the same](https://dmoliveira.github.io/kaggle-rust-lab/takes.html) · Two recording setups give the same 0.820 variance share. Giving every device one vote brings just one of them back to 0.500. [Change the recording log](reproductions/takes.ipynb) or [run the Rust checks](reproductions/README.md#which-recorders-appear-in-both-takes).
 
 [One forecast, two votes](https://dmoliveira.github.io/kaggle-rust-lab/ferry.html) · A timetable and a weather forecast put the chance of a late ferry at 45%. Copy one column and the estimate changes to 52% or 38%. [Explore the notebook](reproductions/ferry.ipynb) or [check all 195 settings](reproductions/README.md#can-a-copied-forecast-change-a-decision).
@@ -81,7 +83,7 @@ A leaderboard tells us **how far behind we are**. A published solution can tell 
 
 **[Why we skipped an earlier Housing forecast](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#housing-decision)** · Average error fell on both splits. Only five of ten folds improved, and resampling entire groups left room for a loss. [Track popularity](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#catalog-check) missed both thresholds in a separate trial. [Two recent tests](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#held-back) explain why we kept our Bank Churn and Schedule Delay entries.
 
-**[Follow all 97 library issues](LIBRARY-ISSUES.md)** · As of December 30 at 08:26 UTC, 42 merged pull requests had resolved 66 issues. The register links each fix and describes the checks for the 31 open requests. [Reproduce a lost group mean](reproductions/tr-89/) or [check how a repeated service changes R²](reproductions/#one-minute-seven-gains).
+**[Follow all 97 library issues](LIBRARY-ISSUES.md)** · As of December 31 at 04:36 UTC, 47 merged pull requests had resolved 71 issues. The register links each fix and describes the checks for the 26 open requests. [Reproduce a lost group mean](reproductions/tr-89/) or [check how a repeated service changes R²](reproductions/#one-minute-seven-gains).
 
 1. **Study the best solution.** Read the team’s write-up or permitted notebook. Identify one technique worth testing, such as how it handles missing readings, categories or validation splits.
 2. **Isolate the effect.** Run each library before and after that change on identical folds, seeds and compute budgets. Track score, training time and peak memory. Keep local validation separate from Kaggle scores.

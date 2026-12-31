@@ -8,6 +8,22 @@ Use these small, synthetic examples to check the behavior described in the GitHu
 
 ## One minute, seven gains
 
+[Interactive timetable](https://dmoliveira.github.io/kaggle-rust-lab/draws.html) · [Illustrated notebook](draws.ipynb)
+
+From the lab root, run the Rust and browser implementations on the same inputs. The library example uses a disposable checkout at the tested revision.
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 reproductions/checks/draws.rs -o "$work/draws"
+"$work/draws" | node reproductions/checks/draws_compare.js
+git clone https://github.com/dmoliveira/scikit-learn-in-rust.git "$work/library"
+git -C "$work/library" checkout --detach c15c72619c6d2f5c852caf976512f68825c35f37
+cp reproductions/checks/draws_library.rs "$work/library/examples/"
+(cd "$work/library" && cargo run --locked -p scikit-learn-in-rust --no-default-features --example draws_library)
+~~~
+
+Expect 14,076 defined gains and 1,152 undefined draws. The library example also checks 162 draws with unequal errors, swapped forecasts, shifts and rescaling.
+
 For [Scikit-learn in Rust #1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020), imagine three train services. A has delays of 0 and 2 minutes, B has 10 and C has 102. Compare two invented sets of predictions. The first is one minute too high at every stop and the second is exact. We use these fixed predictions to isolate the score calculation.
 
 Draw three services independently with equal probability. Repeating a service repeats every stop on it. MAE and RMSE each improve by one minute on all 27 ordered draws. On a draw with *n* stops, the R² gain equals *n* divided by the sum of squared deviations from that draw’s mean delay. The [Rust check](checks/draws.rs) computes the denominator from pairs of stops.

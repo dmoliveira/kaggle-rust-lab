@@ -451,6 +451,7 @@ class TestSurvey(unittest.TestCase):
             "assets/standings.js",
             "assets/standings.css",
             "data/standings.csv",
+            "draws.html", "assets/draws.js", "assets/draws.css",
             "takes.html",
             "assets/takes.js",
             "assets/takes.css",
