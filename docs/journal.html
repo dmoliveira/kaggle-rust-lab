@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=32e46515ba79" />
+    <link rel="stylesheet" href="assets/evidence.css?v=fd025b112662" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -501,7 +501,25 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 97 questions to their issues and fixes</a>. By 04:36 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 26 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 98 questions to their issues and fixes</a>. By 05:42 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 27 open questions.</p>
+      </section>
+      <section id="thread-shares">
+        <h2>Which queue comes second?</h2>
+        <p>Six fictional messages arrive in three support threads. A classifier routes the first thread to Billing twice and Delivery once. Both messages in the second go to Delivery. The last thread contains one message for Returns.</p>
+        <div class="progress-boards comparison">
+          <table>
+            <caption>Share of predicted routes</caption>
+            <thead><tr><th scope="col">Queue</th><th scope="col">Per message</th><th scope="col">Per thread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Delivery</th><td>50.0%</td><td>44.4%</td></tr>
+              <tr><th scope="row">Billing</th><td>33.3%</td><td>22.2%</td></tr>
+              <tr><th scope="row">Returns</th><td>16.7%</td><td>33.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Billing and Returns swap places.</strong> Billing wins two of six messages. Give each thread one vote and Billing gets two thirds of the first vote, then zero twice. That leaves it with two ninths overall. Returns gets one full vote out of three.</p>
+        <p>Count messages to estimate routing volume. Average within each thread first to describe a typical conversation. One of the two longer threads has mixed predictions. A change of topic could explain that split. We would need labels to measure errors.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/shares.rs">Run the Rust example</a> or see the proposed <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046">grouped prediction report</a>. Duplicate every message in the first thread and the per-thread shares stay fixed.</p>
       </section>
       <section id="tickets">
         <h2>Three scans, one repair</h2>

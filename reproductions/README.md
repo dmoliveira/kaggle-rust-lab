@@ -2,6 +2,20 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Which queue comes second?
+
+[Read the example](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thread-shares) · [Scikit-learn in Rust #1046](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046)
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 reproductions/checks/shares.rs -o "$work/shares"
+"$work/shares"
+rustc --edition 2024 --test reproductions/checks/shares.rs -o "$work/check"
+"$work/check"
+~~~
+
+Billing receives 33.3% of messages and 22.2% of the equally weighted thread votes. Five tests cover exact fractions for both probabilities and winning classes, repeated messages, row order, ties and malformed scores.
+
 ## Where did the unit go?
 
 [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) asks why a group with residuals 2⁶⁰, 1 and −2⁶⁰ can have a reported bias of zero. [Run the six orders, reference checks and storage comparison](tr-89/). The checks use synthetic values and include an ordinary weighted sample for context.

@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2026-12-31 04:36 UTC
+GitHub snapshot · 2026-12-31 05:42 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 45 | 26 | 19 | 15 |
-| Scikit-learn in Rust | 52 | 45 | 7 | 32 |
-| All | 97 | 71 | 26 | 47 |
+| Scikit-learn in Rust | 53 | 45 | 8 | 32 |
+| All | 98 | 71 | 27 | 47 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1046](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046) | Count each family once | Compare class probabilities and top predictions with one vote per row or per family. Count repeated families with multiple predicted classes. |
 | [Scikit-learn in Rust #1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020) | Recompute R² for each draw | Account for changes in the range of the target when whole groups repeat. |
 | [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | Preserve small group biases | Three large and small residuals gave two different bias values when reordered. |
 | [Scikit-learn in Rust #1019](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1019) | Check alternate measurements before filling gaps | Keep the first valid source and show which readings disagree. |
@@ -147,5 +148,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1016](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1016) | Report when a bounded score change can flip a fitted binary decision | Open |
 | [#1019](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1019) | Select a reading from ordered backup columns before imputation and flag disagreements | Open |
 | [#1020](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1020) | Report paired R² changes with each resampled group draw’s own target variance | Open |
+| [#1046](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046) | Report multiclass prediction shares by row and by group with within-group disagreement counts | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Which queue comes second?](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thread-shares) uses six fictional messages to show how class shares change when each conversation gets one vote. The [register](LIBRARY-ISSUES.md) tracks 98 issues, with 71 resolved and 27 open at 05:42 UTC on December 31.
+
 - Reproduce [a grouped bias that changes with row order](reproductions/tr-89/). Check 31,431 synthetic inputs against an independent rational calculation and compare 17,245 of them with the pinned TabRivet API.
 - Enumerate [all 27 whole-service draws](reproductions/#one-minute-seven-gains) for a paired R² comparison. Two draws have constant targets.
 - Link four new reports in the [issue register](LIBRARY-ISSUES.md). The December 30 snapshot at 08:26 UTC covers 97 issues, with 66 resolved and 31 open.

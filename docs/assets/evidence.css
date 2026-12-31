@@ -80,3 +80,12 @@
   #fold-contrast .fold-lane, #fold-contrast .fold-axis { font-size: 12px; gap: 5px; grid-template-columns: 3.7em minmax(0, 1fr) 5.8em; }
   #fold-contrast .fold-axis > span { font-size: 11px; }
 }
+
+#thread-shares caption { text-align: left; padding: 10px 0; font-weight: 600; }
+#thread-shares tbody th { background: #e3efe9; color: var(--ink); }
+@media (max-width: 630px) {
+  #thread-shares caption { display: block; padding: 10px 8px; }
+  #thread-shares tbody th { grid-column: 1 / -1; padding: 8px; }
+  #thread-shares td:nth-child(2)::before { content: 'Per message'; }
+  #thread-shares td:nth-child(3)::before { content: 'Per thread'; }
+}
