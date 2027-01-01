@@ -2,6 +2,31 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Does each reading or each site count equally?
+
+[Interactive example](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#site-pairs) · [Scikit-learn in Rust #1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) · [Merged implementation](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083) · [Rust source](checks/site_weights.rs)
+
+Five invented sites supply six readings. The new model fixes both errors at the busiest site. The preferred model depends on how much influence that site has.
+
+| Unit with equal weight | Original RMSE | New RMSE | Winner reversals | Tied on either side | Same winner |
+|---|---:|---:|---:|---:|---:|
+| Reading | 2.236 kW | 1.871 kW | 7 | 2 | 1 |
+| Site | 1.871 kW | 2.049 kW | 8 | 2 | 0 |
+
+The RMSE columns cover all five sites. For each of the ten ways to select two sites, the Rust example also checks whether the winner on those sites wins on the remaining three. It verifies both sides against direct sums of absolute and squared errors and checks ties before rounding the roots.
+
+To give each site equal weight, we count each one-reading site twice and leave both readings of site A in place. This gives each site two rows while keeping the five original site IDs. The extra copies change the weights without adding evidence. For unequal site sizes in general, average each site’s mean squared error and take one square root.
+
+Run from the lab root with Git, Cargo and Rust 2024 support.
+
+~~~sh
+work=$(mktemp -d)
+git clone --quiet https://github.com/dmoliveira/scikit-learn-in-rust.git "$work/library"
+git -C "$work/library" checkout --quiet --detach ef46da31fcac2633385e569d8895e724eeca1f25
+cp reproductions/checks/site_weights.rs "$work/library/examples/"
+(cd "$work/library" && cargo run --locked -p scikit-learn-in-rust --no-default-features --example site_weights)
+~~~
+
 ## Does the same forecast win at every site?
 
 [Scikit-learn in Rust #1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) · [Merged implementation](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1079) · [Source](checks/auc_mixes.rs)

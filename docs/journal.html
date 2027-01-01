@@ -501,7 +501,7 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 107 questions to their issues and fixes</a>. By 07:13 UTC on January 1, 60 merged pull requests had resolved 84 issues. We describe a test for each of the 23 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 109 questions to their issues and fixes</a>. By 08:22 UTC on January 1, 63 merged pull requests had resolved 87 issues. We describe a test for each of the 22 open questions.</p>
       </section>
       <section id="site-pairs">
         <h2>Can two sites pick the wrong forecast?</h2>
@@ -746,7 +746,29 @@
           <p>Square the errors, add them and divide by the number of readings before taking the square root. For B and C, the original scores √(1 / 2) and the new model scores √(17 / 2). For the other three sites, the original scores √(29 / 4) and the new model scores √(4 / 4).</p>
         </details>
         <p>Use this check to see whether a decision depends on which sites we observe. Seven out of ten describes this example alone. To estimate how well a new model generalizes, keep separate sites out of both training and model selection.</p>
-        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080">Reproduce every split and review the proposed Rust interface</a></p>
+        <h3 id="site-weight">Which errors should count twice?</h3>
+        <p>Keep all five sites. Site A supplies two readings and the new model gets both right. Counting each reading equally gives A twice the influence of B. Give every site one vote and the winner changes.</p>
+        <div class="site-meters" id="weight-results">
+          <div>
+            <b>Each reading counts equally</b>
+            <div>Original <strong>2.236 kW</strong></div>
+            <span aria-hidden="true" style="width:55.902%"></span>
+            <div>New <strong>1.871 kW</strong></div>
+            <span aria-hidden="true" style="width:46.771%"></span>
+            <div><b>New wins</b></div>
+          </div>
+          <div>
+            <b>Each site counts equally</b>
+            <div>Original <strong>1.871 kW</strong></div>
+            <span aria-hidden="true" style="width:46.771%"></span>
+            <div>New <strong>2.049 kW</strong></div>
+            <span aria-hidden="true" style="width:51.235%"></span>
+            <div><b>Original wins</b></div>
+          </div>
+        </div>
+        <p>For equal site weights, find the mean squared error at each site first. Average those five values, then take one square root. The original forecast’s mean squared error at A is (9 + 16) / 2 = 12.5. Its five-site RMSE is √((12.5 + 0 + 1 + 4 + 0) / 5) = 1.871 kW.</p>
+        <p>Use the first measure when a random reading is the unit you care about. Use the second when each site should have equal influence. Choose before comparing the forecasts.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/tree/main/reproductions#does-each-reading-or-each-site-count-equally">Check all 20 comparisons in Rust</a> · <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083">Merged implementation</a></p>
       </section>
       <section id="center-pair">
         <h2>Can a prediction change with its neighbors?</h2>

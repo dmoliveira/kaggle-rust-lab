@@ -1,22 +1,21 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 07:13 UTC
+GitHub snapshot · 2027-01-01 08:22 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 46 | 26 | 20 | 15 |
-| Scikit-learn in Rust | 61 | 58 | 3 | 45 |
-| All | 107 | 84 | 23 | 60 |
+| TabRivet | 47 | 26 | 21 | 15 |
+| Scikit-learn in Rust | 62 | 61 | 1 | 48 |
+| All | 109 | 87 | 22 | 63 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
-| [Scikit-learn in Rust #1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Test a subset and its complement | Compare two forecasts on whole groups and then on the remaining groups. Count ties separately from reversals. |
-| [Scikit-learn in Rust #1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Fit selected spline interactions | Combine two basis blocks by row and retain their training means for validation and inference. |
-| [Scikit-learn in Rust #1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Combine class probabilities in square-root space | Compare arithmetic and square-root pooling on the same aligned models, weights and validation rows. |
+| [Scikit-learn in Rust #1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Match each item once | Choose distinct rows and columns from a rectangular score matrix. Verify the best total against exhaustive search on 682 small examples. |
+| [TabRivet #91](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/91) | Exclude every row for an entity | Compute the category mean, support and prior with the same entity removed. Changing all its labels must leave its own training features unchanged. |
 | [TabRivet #90](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/90) | Explain fixed regression blends | Measure prediction disagreement and the change in RMSE when each member is omitted. |
 | [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | Preserve small group biases | Three large and small residuals gave two different bias values when reordered. |
 | [TabRivet #88](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/88) | Detect unfamiliar combinations of gaps | Flag new patterns of missing inputs even when each column looks familiar. |
@@ -88,6 +87,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#88](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/88) | Count new combinations of missing inputs in a comparison CSV | Open |
 | [#89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | GroupedRegressionScores can lose a nonzero bias in four of six row orders | Open |
 | [#90](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/90) | Explain fixed regression blends with squared-error decomposition and member omission | Open |
+| [#91](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/91) | Encode binary category means with the entire entity excluded from both support and prior | Open |
 
 ## Scikit-learn in Rust
 
@@ -151,8 +151,9 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1061](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1061) | model_selection · Exclude nearby training points from fixed geographic validation splits | [Merged in #1069](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1069) |
 | [#1064](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1064) | metrics · Count fixes, regressions and changed errors between paired multiclass predictions | [Merged in #1077](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1077) |
 | [#1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) | metrics · Reuse ordered ROC AUC pairs to compare two rankings under changing group weights | [Merged in #1079](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1079) |
-| [#1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Support optional square-root (Hellinger) pooling of aligned class probabilities | Open |
-| [#1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Preprocessing: build selected tensor-product spline interactions with optional training-only centering | Open |
-| [#1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Compare paired regression losses on a subset of groups and its complement | Open |
+| [#1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Support optional square-root (Hellinger) pooling of aligned class probabilities | [Merged in #1082](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1082) |
+| [#1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Preprocessing: build selected tensor-product spline interactions with optional training-only centering | [Merged in #1084](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1084) |
+| [#1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Compare paired regression losses on a subset of groups and its complement | [Merged in #1083](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083) |
+| [#1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Find an optimal one-to-one assignment in a rectangular pairwise score matrix | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)
