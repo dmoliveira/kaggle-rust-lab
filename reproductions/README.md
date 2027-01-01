@@ -989,3 +989,17 @@ python3 reproductions/target_mix.py
 ```
 
 The check compares 80 group mixes with repeated observations in both input orders. It rejects unsupported groups with positive target mass. [TabRivet #95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) proposes the same comparison for streaming forecasts. The calculation assumes errors within each group transfer to the new setting. It cannot tell us whether that assumption holds.
+
+## Do eight more readings mean eight more independent observations?
+
+[Scikit-learn in Rust #1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) · [Synthetic Python example](group_calibration.py)
+
+Run `python3 reproductions/group_calibration.py`. Four participants each have forecasts of 1/3 and 2/3. The average forecast and observed rate agree at 50%. The two observed rates are 25% and 75%, so both forecasts sit too close to the mean.
+
+| Scenario | Participants | Rows | Calibration slope | Slope variance |
+|---|---:|---:|---:|---:|
+| Original | 4 | 8 | 1.585 | 0.925 |
+| Repeat each reading | 4 | 16 | 1.585 | 0.925 |
+| Assign the copies to new groups | 8 | 16 | 1.585 | 0.463 |
+
+The example checks the uncorrected cluster sandwich covariance (CR0). Changing group IDs changes the assumed independence of the observations. Copies cannot supply new evidence. This tiny fixture tests arithmetic only.

@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 22:54 UTC
+GitHub snapshot · 2027-01-01 23:03 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 51 | 26 | 25 | 15 |
-| Scikit-learn in Rust | 67 | 65 | 2 | 52 |
-| All | 118 | 91 | 27 | 67 |
+| Scikit-learn in Rust | 68 | 65 | 3 | 52 |
+| All | 119 | 91 | 28 | 67 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Check calibration for repeated observations | Recover a known slope and intercept, then check how uncertainty changes when repeated measurements belong to the same participant. |
 | [TabRivet #95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) | Compare forecasts at a different group mix | Pool losses under specified group weights, flag missing groups and check the winner against repeated rows. |
 | [Scikit-learn in Rust #1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Stress-test group weights | Find the lowest and highest paired mean when some groups can count up to twice as much as others. |
 | [Scikit-learn in Rust #1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Correct a frozen classifier | Fit a logistic correction with known baseline log odds. Verify probabilities against a six-row example. |
@@ -169,5 +170,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1092](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1092) | Report corrected, lost and tied positive–negative pairs when comparing two ROC AUC rankings | [Merged in #1098](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1098) |
 | [#1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Support fixed per-row logit offsets for binary logistic regression | Open |
 | [#1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Bound paired mean score changes under limited group reweighting | Open |
+| [#1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Report logistic calibration intercept and slope with cluster-robust uncertainty | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)
