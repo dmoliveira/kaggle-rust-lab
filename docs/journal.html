@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=fd025b112662" />
+    <link rel="stylesheet" href="assets/evidence.css?v=5dadc8eb8414" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,7 +30,7 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
@@ -503,6 +503,48 @@
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
         <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 98 questions to their issues and fixes</a>. By 05:42 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 27 open questions.</p>
       </section>
+      <section id="paired-labels">
+        <h2>Same score, different mistakes</h2>
+        <p>Imagine a help desk replacing its routing model. Match each ticket to the same ticket under both models. A correct route can break, a mistake can be fixed, or one wrong queue can replace another.</p>
+        <fieldset class="routes">
+          <legend>Choose a synthetic example</legend>
+          <input type="radio" id="routes-flat" name="routes" checked><label for="routes-flat">Same score</label>
+          <input type="radio" id="routes-tilt" name="routes"><label for="routes-tilt">Uneven classes</label>
+          <div class="route-case flat">
+            <h3>Four routes change. Both models get two of six right.</h3>
+            <div class="route-grid">
+              <div><strong>33.3% → 33.3%</strong>Accuracy</div>
+              <div><strong>33.3% → 33.3%</strong>Balanced accuracy</div>
+            </div>
+            <p>Ticket and correct queue · Before → After · Outcome</p>
+            <dl>
+              <div><dt>1 · Billing</dt><dd>Billing → Delivery</dd><dd class="broken">Broken</dd></div>
+              <div><dt>2 · Billing</dt><dd>Delivery → Billing</dd><dd class="fixed">Fixed</dd></div>
+              <div><dt>3 · Delivery</dt><dd>Delivery → Delivery</dd><dd>Kept correct</dd></div>
+              <div><dt>4 · Delivery</dt><dd>Returns → Returns</dd><dd>Same error</dd></div>
+              <div><dt>5 · Returns</dt><dd>Billing → Delivery</dd><dd>Different error</dd></div>
+              <div><dt>6 · Returns</dt><dd>Delivery → Billing</dd><dd>Different error</dd></div>
+            </dl>
+            <p>The two Billing tickets trade places. The two Returns tickets swap wrong queues. Even the confusion matrix stays identical because each true queue sends the same number of tickets to each destination.</p>
+          </div>
+          <div class="route-case tilt">
+            <h3>Two fixes cost the only correct Delivery route.</h3>
+            <div class="route-grid">
+              <div><strong>50% → 75%</strong>Accuracy</div>
+              <div><strong>66.7% → 50%</strong>Balanced accuracy</div>
+            </div>
+            <p>Ticket and correct queue · Before → After · Outcome</p>
+            <dl>
+              <div><dt>1 · Billing</dt><dd>Delivery → Billing</dd><dd class="fixed">Fixed</dd></div>
+              <div><dt>2 · Billing</dt><dd>Delivery → Billing</dd><dd class="fixed">Fixed</dd></div>
+              <div><dt>3 · Billing</dt><dd>Billing → Billing</dd><dd>Kept correct</dd></div>
+              <div><dt>4 · Delivery</dt><dd>Delivery → Billing</dd><dd class="broken">Broken</dd></div>
+            </dl>
+            <p>Billing recall climbs from one third to 100%. Delivery recall falls from 100% to zero. Giving each queue equal weight cuts the score by 16.7 percentage points, even as one more ticket goes to the right place.</p>
+          </div>
+        </fieldset>
+        <p>Before accepting an update, check which classes lose correct decisions. <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/changes.rs">Run both examples in Rust</a> or see <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1064">the proposed paired comparison</a>. These counts describe the observed tickets. They cannot establish a reliable gain on new ones.</p>
+      </section>
       <section id="thread-shares">
         <h2>Which queue comes second?</h2>
         <p>Six fictional messages arrive in three support threads. A classifier routes the first thread to Billing twice and Delivery once. Both messages in the second go to Delivery. The last thread contains one message for Returns.</p>
@@ -519,7 +561,7 @@
         </div>
         <p><strong>Billing and Returns swap places.</strong> Billing wins two of six messages. Give each thread one vote and Billing gets two thirds of the first vote, then zero twice. That leaves it with two ninths overall. Returns gets one full vote out of three.</p>
         <p>Count messages to estimate routing volume. Average within each thread first to describe a typical conversation. One of the two longer threads has mixed predictions. A change of topic could explain that split. We would need labels to measure errors.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/shares.rs">Run the Rust example</a> or see the proposed <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046">grouped prediction report</a>. Duplicate every message in the first thread and the per-thread shares stay fixed.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/shares.rs">Run the Rust example</a> or see the merged <a href="https://github.com/dmoliveira/scikit-learn-in-rust/pull/1062">grouped prediction report</a>. Duplicate every message in the first thread and the per-thread shares stay fixed.</p>
       </section>
       <section id="tickets">
         <h2>Three scans, one repair</h2>

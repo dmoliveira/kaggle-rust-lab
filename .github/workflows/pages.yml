@@ -37,6 +37,7 @@ jobs:
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/ferry.rs -o "$RUNNER_TEMP/ferry" && "$RUNNER_TEMP/ferry"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/takes.rs -o "$RUNNER_TEMP/takes" && "$RUNNER_TEMP/takes"
       - run: rustc --edition 2024 -D warnings --test reproductions/checks/shares.rs -o "$RUNNER_TEMP/shares" && "$RUNNER_TEMP/shares"
+      - run: rustc --edition 2024 -D warnings --test reproductions/checks/changes.rs -o "$RUNNER_TEMP/changes" && "$RUNNER_TEMP/changes"
       - name: Check signed group means against rational arithmetic
         run: python3 reproductions/tr-89/check.py
       - name: Check paired R² on whole services

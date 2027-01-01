@@ -1,8 +1,12 @@
 # Release notes
 
-## Unreleased
+## v0.32.0 · 2027-01-01
 
-- [Which queue comes second?](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thread-shares) uses six fictional messages to show how class shares change when each conversation gets one vote. The [register](LIBRARY-ISSUES.md) tracks 98 issues, with 71 resolved and 27 open at 05:42 UTC on December 31.
+- Explore [paired classification changes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-labels) and reproduce both examples in Rust. The January 1 snapshot tracks 103 issues, with 80 resolved by merged pull requests and 23 open.
+
+- [Which queue comes second?](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thread-shares) uses six fictional messages to show how class shares change when each conversation gets one vote.
+
+## v0.31.0 · 2026-12-31
 
 - Reproduce [a grouped bias that changes with row order](reproductions/tr-89/). Check 31,431 synthetic inputs against an independent rational calculation and compare 17,245 of them with the pinned TabRivet API.
 - Enumerate [all 27 whole-service draws](reproductions/#one-minute-seven-gains) for a paired R² comparison. Two draws have constant targets.

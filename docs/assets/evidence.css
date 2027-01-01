@@ -89,3 +89,26 @@
   #thread-shares td:nth-child(2)::before { content: 'Per message'; }
   #thread-shares td:nth-child(3)::before { content: 'Per thread'; }
 }
+
+/* Paired classification examples also work offline without JavaScript. */
+.routes { min-width: 0; margin: 1.5rem 0; padding: clamp(10px, 2vw, 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+.routes legend { padding: 0 6px; font-weight: 700; }
+.routes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.routes label { display: inline-block; cursor: pointer; padding: 9px 12px; border-radius: 8px; font-size: 15px; font-weight: 650; margin-bottom: 4px; }
+.routes input:focus-visible + label { outline: 3px solid var(--rust); outline-offset: 2px; }
+.routes input:checked + label { background: var(--ink); color: var(--paper); }
+.route-case { font-size: 15px; font-variant-numeric: tabular-nums; }
+#routes-flat:checked ~ .tilt, #routes-tilt:checked ~ .flat { display: none; }
+.route-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 6px; }
+.route-grid div { background: #e3efe9; padding: 12px; border-radius: 8px; color: var(--sea); }
+.route-grid strong { display: block; font-size: 20px; color: var(--ink); }
+.route-case dl { margin: 1rem 0; }
+.route-case dl > div { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.route-case dd { margin: 0; }
+.route-case dt { font-weight: 650; }
+.route-case .fixed { color: var(--sea); font-weight: bold; }
+.route-case .broken { color: var(--rust); font-weight: bold; }
+@media (max-width: 640px) {
+  .route-case dl > div { grid-template-columns: 1fr auto; }
+  .route-case dt { grid-column: 1 / -1; }
+}

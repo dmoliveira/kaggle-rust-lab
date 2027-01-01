@@ -2,6 +2,20 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Same score, different mistakes
+
+[Explore both examples](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-labels) · [Scikit-learn in Rust #1064](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1064)
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings reproductions/checks/changes.rs -o "$work/changes"
+"$work/changes"
+rustc --edition 2024 -D warnings --test reproductions/checks/changes.rs -o "$work/check"
+"$work/check"
+~~~
+
+Two six-ticket confusion matrices match exactly. One decision improves, one regresses and two switch between wrong labels. On four imbalanced tickets, accuracy gains 25 percentage points while balanced accuracy loses 16.67 points. The standalone reference uses only observed true classes in the balanced denominator. Tests include all 19,683 ordered three-row combinations of truth and two predictions over three labels.
+
 ## Which queue comes second?
 
 [Read the example](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#thread-shares) · [Scikit-learn in Rust #1046](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1046)
