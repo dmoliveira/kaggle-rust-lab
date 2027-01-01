@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 22:37 UTC
+GitHub snapshot · 2027-01-01 22:54 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 50 | 26 | 24 | 15 |
+| TabRivet | 51 | 26 | 25 | 15 |
 | Scikit-learn in Rust | 67 | 65 | 2 | 52 |
-| All | 117 | 91 | 26 | 67 |
+| All | 118 | 91 | 27 | 67 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) | Compare forecasts at a different group mix | Pool losses under specified group weights, flag missing groups and check the winner against repeated rows. |
 | [Scikit-learn in Rust #1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Stress-test group weights | Find the lowest and highest paired mean when some groups can count up to twice as much as others. |
 | [Scikit-learn in Rust #1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Correct a frozen classifier | Fit a logistic correction with known baseline log odds. Verify probabilities against a six-row example. |
 | [TabRivet #94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Measure error by coverage | Keep tied uncertainty scores together and report MAE and RMSE as coverage rises. |
@@ -95,6 +96,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Support a bounded-memory disagreement penalty for repeated views in matrix Ridge | Open |
 | [#93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare grouped classification accuracy with exact paired swaps for small group counts | Open |
 | [#94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Report regression error by retained coverage with tied uncertainty scores kept together | Open |
+| [#95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) | Compare paired regression forecasts at a caller-specified mix of groups | Open |
 
 ## Scikit-learn in Rust
 

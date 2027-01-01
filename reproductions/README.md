@@ -970,3 +970,22 @@ node --test tests/followup.test.js
 | Equal pairs | 28,800 | 8,640 | 46,080 | 855 | 84,375 |
 
 [Scikit-learn in Rust #805](https://github.com/dmoliveira/scikit-learn-in-rust/pull/805) supplies the grouped concordance calculation. Check the site coverage with `require_complete()` before reading the strict average. The Rust example also reconstructs event comparisons from risk sets and passes each failure and its eligible opponents to TabRivet’s `ranknet_pairs`. We compare the exact list of pairs for both risk scores, including repeated rows. The sampler covers these small queries completely. It can omit pairs in larger queries. [TabRivet #57](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/57) describes the library opportunity.
+
+## What happens when long outages become more common?
+
+A sensor forecast can win on the validation set and lose when the mix of outages changes. In this synthetic example three short outages each produce absolute errors of 1 for forecast A and 2 for B. One long outage produces errors of 4 for A and 3 for B.
+
+| Share of long outages | RMSE for A ↓ | RMSE for B ↓ | Lower error |
+|---|---:|---:|---|
+| 25% | **2.179** | 2.291 | A |
+| 50% | 2.915 | **2.550** | B |
+
+At equal shares, averaging the group RMSEs gives 2.5 for both forecasts. That hides B’s advantage. Pool the **squared** errors first, then take one square root. A scores √((1² + 4²) / 2), while B scores √((2² + 3²) / 2).
+
+Run the [Python example](target_mix.py) from the repository root with Python 3.10 or newer.
+
+```sh
+python3 reproductions/target_mix.py
+```
+
+The check compares 80 group mixes with repeated observations in both input orders. It rejects unsupported groups with positive target mass. [TabRivet #95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) proposes the same comparison for streaming forecasts. The calculation assumes errors within each group transfer to the new setting. It cannot tell us whether that assumption holds.
