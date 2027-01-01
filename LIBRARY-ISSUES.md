@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 21:39 UTC
+GitHub snapshot · 2027-01-01 22:37 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 50 | 26 | 24 | 15 |
-| Scikit-learn in Rust | 66 | 65 | 1 | 52 |
-| All | 116 | 91 | 25 | 67 |
+| Scikit-learn in Rust | 67 | 65 | 2 | 52 |
+| All | 117 | 91 | 26 | 67 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Stress-test group weights | Find the lowest and highest paired mean when some groups can count up to twice as much as others. |
 | [Scikit-learn in Rust #1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Correct a frozen classifier | Fit a logistic correction with known baseline log odds. Verify probabilities against a six-row example. |
 | [TabRivet #94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Measure error by coverage | Keep tied uncertainty scores together and report MAE and RMSE as coverage rises. |
 | [TabRivet #93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare classifiers by participant | Count every possible whole-group swap for two predictions on the same observations. Show when row and participant averages disagree. |
@@ -165,5 +166,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Measure how much squared error comes from the largest residuals, including cutoff ties | [Merged in #1091](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1091) |
 | [#1092](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1092) | Report corrected, lost and tied positive–negative pairs when comparing two ROC AUC rankings | [Merged in #1098](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1098) |
 | [#1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Support fixed per-row logit offsets for binary logistic regression | Open |
+| [#1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Bound paired mean score changes under limited group reweighting | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)
