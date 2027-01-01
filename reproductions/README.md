@@ -1022,3 +1022,19 @@ The four positive–negative pairs give one win, one tie and two losses. The glo
 Now split the timeline into three-day blocks and repeat for each possible starting day. Pool the credits and counts across those splits. The tie appears three times, the win twice and the remaining loss once. That gives **7/12**. Each pair contributes once for every block origin that keeps both observations together.
 
 Run `python3 reproductions/local_auc.py` from the repository root. It checks 6,480 cases against explicit block shifts, including ties and empty comparisons. These results describe the same scores under different timing rules. Testing performance on future days requires a separate training split.
+
+## Does a better average hide a worse peak?
+
+[Scikit-learn in Rust #1121](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1121) · [Exact Python example](worst_days.py)
+
+A controller can reduce average cost while making its worst day more expensive. Sort each controller’s daily costs from highest to lowest, then average its first *k* costs. The two controllers may have their worst days on different dates.
+
+| Daily costs | Worst day | Worst two mean | Worst three mean | All four mean |
+|---|---:|---:|---:|---:|
+| Baseline · 9, 5, 1, 1 | 9 | 7 | 5 | 4 |
+| A · 8, 4, 2, 0 | 8 | 6 | 4.67 | 3.5 |
+| B · 10, 2, 1, 0 | 10 | 6 | 4.33 | 3.25 |
+
+B has the lowest average and the highest peak. A improves on the baseline at every cutoff, even though its third most expensive day costs more.
+
+Run `python3 reproductions/worst_days.py` from the repository root. It compares 22,251 sample pairs using exact fractions. A second check calculates the cost above every observed threshold. Both checks agree on whether the candidate is at least as good throughout. The cutoffs reuse the same days, so they cannot be counted as independent trials.
