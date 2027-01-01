@@ -129,3 +129,21 @@
 #centers-1:checked ~ .center-1 { display:block }
 #centers-4:checked ~ .center-4 { display:block }
 #centers-12:checked ~ .center-12 { display:block }
+
+#site-pairs .site-result { display:none; font-variant-numeric:tabular-nums }
+#site-pairs .site-meters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; margin-top:12px }
+#site-pairs .site-meters>div { background:#edf3f1; padding:16px; border-radius:10px; color:var(--ink) }
+#site-pairs .site-meters div div { display:flex; justify-content:space-between; gap:.5em; margin-top:10px; font-size:15px }
+#site-pairs .site-meters span { display:block; height:8px; border-radius:5px; margin-top:4px }
+#site-pairs .site-meters span:first-of-type { background:var(--rust) }
+#site-pairs .site-meters span:last-of-type { background:var(--sea) }
+#see-AB:checked ~ .pair-AB { display:block }
+#see-AC:checked ~ .pair-AC { display:block }
+#see-AD:checked ~ .pair-AD { display:block }
+#see-AE:checked ~ .pair-AE { display:block }
+#see-BC:checked ~ .pair-BC { display:block }
+#see-BD:checked ~ .pair-BD { display:block }
+#see-BE:checked ~ .pair-BE { display:block }
+#see-CD:checked ~ .pair-CD { display:block }
+#see-CE:checked ~ .pair-CE { display:block }
+#see-DE:checked ~ .pair-DE { display:block }

@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=3863ad815e79" />
+    <link rel="stylesheet" href="assets/evidence.css?v=f02fcdf94b63" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,7 +30,7 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#site-pairs">Choosing sites</a><a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
@@ -501,7 +501,252 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 98 questions to their issues and fixes</a>. By 05:42 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 27 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 107 questions to their issues and fixes</a>. By 06:59 UTC on January 1, 59 merged pull requests had resolved 83 issues. We describe a test for each of the 24 open questions.</p>
+      </section>
+      <section id="site-pairs">
+        <h2>Can two sites pick the wrong forecast?</h2>
+        <p>Imagine forecasting power demand at five sites. The new model wins across all six readings. It cuts root mean squared error from <strong>2.24 to 1.87 kW</strong>. Would we pick the same model if we could see just two sites?</p>
+        <fieldset class="routes">
+          <legend>Choose the two sites we can see</legend>
+          <input type="radio" name="subsets" id="see-AB"><label for="see-AB">A + B</label>
+          <input type="radio" name="subsets" id="see-AC"><label for="see-AC">A + C</label>
+          <input type="radio" name="subsets" id="see-AD"><label for="see-AD">A + D</label>
+          <input type="radio" name="subsets" id="see-AE"><label for="see-AE">A + E</label>
+          <input type="radio" name="subsets" id="see-BC" checked><label for="see-BC">B + C</label>
+          <input type="radio" name="subsets" id="see-BD"><label for="see-BD">B + D</label>
+          <input type="radio" name="subsets" id="see-BE"><label for="see-BE">B + E</label>
+          <input type="radio" name="subsets" id="see-CD"><label for="see-CD">C + D</label>
+          <input type="radio" name="subsets" id="see-CE"><label for="see-CE">C + E</label>
+          <input type="radio" name="subsets" id="see-DE"><label for="see-DE">D + E</label>
+          <div class="site-result pair-AB">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>A + B · 3 readings</b>
+                <div>Original <strong>2.89 kW</strong></div>
+                <span aria-hidden="true" style="width:72.169%"></span>
+                <div>New <strong>2.31 kW</strong></div>
+                <span aria-hidden="true" style="width:57.735%"></span>
+                <div><b>New wins</b></div>
+              </div>
+              <div>
+                <b>C + D + E · 3 readings</b>
+                <div>Original <strong>1.29 kW</strong></div>
+                <span aria-hidden="true" style="width:32.275%"></span>
+                <div>New <strong>1.29 kW</strong></div>
+                <span aria-hidden="true" style="width:32.275%"></span>
+                <div><b>Tie</b></div>
+              </div>
+            </div>
+            <p>One side is tied. Count it separately from a change in winner.</p>
+          </div>
+          <div class="site-result pair-AC">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>A + C · 3 readings</b>
+                <div>Original <strong>2.94 kW</strong></div>
+                <span aria-hidden="true" style="width:73.598%"></span>
+                <div>New <strong>0.58 kW</strong></div>
+                <span aria-hidden="true" style="width:14.434%"></span>
+                <div><b>New wins</b></div>
+              </div>
+              <div>
+                <b>B + D + E · 3 readings</b>
+                <div>Original <strong>1.15 kW</strong></div>
+                <span aria-hidden="true" style="width:28.868%"></span>
+                <div>New <strong>2.58 kW</strong></div>
+                <span aria-hidden="true" style="width:64.550%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the new forecast. The remaining sites favor the original. The new model still wins overall.</p>
+          </div>
+          <div class="site-result pair-AD">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>A + D · 3 readings</b>
+                <div>Original <strong>3.11 kW</strong></div>
+                <span aria-hidden="true" style="width:77.728%"></span>
+                <div>New <strong>0.00 kW</strong></div>
+                <span aria-hidden="true" style="width:0.000%"></span>
+                <div><b>New wins</b></div>
+              </div>
+              <div>
+                <b>B + C + E · 3 readings</b>
+                <div>Original <strong>0.58 kW</strong></div>
+                <span aria-hidden="true" style="width:14.434%"></span>
+                <div>New <strong>2.65 kW</strong></div>
+                <span aria-hidden="true" style="width:66.144%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the new forecast. The remaining sites favor the original. The new model still wins overall.</p>
+          </div>
+          <div class="site-result pair-AE">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>A + E · 3 readings</b>
+                <div>Original <strong>2.89 kW</strong></div>
+                <span aria-hidden="true" style="width:72.169%"></span>
+                <div>New <strong>1.15 kW</strong></div>
+                <span aria-hidden="true" style="width:28.868%"></span>
+                <div><b>New wins</b></div>
+              </div>
+              <div>
+                <b>B + C + D · 3 readings</b>
+                <div>Original <strong>1.29 kW</strong></div>
+                <span aria-hidden="true" style="width:32.275%"></span>
+                <div>New <strong>2.38 kW</strong></div>
+                <span aria-hidden="true" style="width:59.512%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the new forecast. The remaining sites favor the original. The new model still wins overall.</p>
+          </div>
+          <div class="site-result pair-BC">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>B + C · 2 readings</b>
+                <div>Original <strong>0.71 kW</strong></div>
+                <span aria-hidden="true" style="width:17.678%"></span>
+                <div>New <strong>2.92 kW</strong></div>
+                <span aria-hidden="true" style="width:72.887%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+              <div>
+                <b>A + D + E · 4 readings</b>
+                <div>Original <strong>2.69 kW</strong></div>
+                <span aria-hidden="true" style="width:67.315%"></span>
+                <div>New <strong>1.00 kW</strong></div>
+                <span aria-hidden="true" style="width:25.000%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the original. The other three sites and the complete sample favor the new model.</p>
+          </div>
+          <div class="site-result pair-BD">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>B + D · 2 readings</b>
+                <div>Original <strong>1.41 kW</strong></div>
+                <span aria-hidden="true" style="width:35.355%"></span>
+                <div>New <strong>2.83 kW</strong></div>
+                <span aria-hidden="true" style="width:70.711%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+              <div>
+                <b>A + C + E · 4 readings</b>
+                <div>Original <strong>2.55 kW</strong></div>
+                <span aria-hidden="true" style="width:63.738%"></span>
+                <div>New <strong>1.12 kW</strong></div>
+                <span aria-hidden="true" style="width:27.951%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the original. The other three sites and the complete sample favor the new model.</p>
+          </div>
+          <div class="site-result pair-BE">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>B + E · 2 readings</b>
+                <div>Original <strong>0.00 kW</strong></div>
+                <span aria-hidden="true" style="width:0.000%"></span>
+                <div>New <strong>3.16 kW</strong></div>
+                <span aria-hidden="true" style="width:79.057%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+              <div>
+                <b>A + C + D · 4 readings</b>
+                <div>Original <strong>2.74 kW</strong></div>
+                <span aria-hidden="true" style="width:68.465%"></span>
+                <div>New <strong>0.50 kW</strong></div>
+                <span aria-hidden="true" style="width:12.500%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the original. The other three sites and the complete sample favor the new model.</p>
+          </div>
+          <div class="site-result pair-CD">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>C + D · 2 readings</b>
+                <div>Original <strong>1.58 kW</strong></div>
+                <span aria-hidden="true" style="width:39.528%"></span>
+                <div>New <strong>0.71 kW</strong></div>
+                <span aria-hidden="true" style="width:17.678%"></span>
+                <div><b>New wins</b></div>
+              </div>
+              <div>
+                <b>A + B + E · 4 readings</b>
+                <div>Original <strong>2.50 kW</strong></div>
+                <span aria-hidden="true" style="width:62.500%"></span>
+                <div>New <strong>2.24 kW</strong></div>
+                <span aria-hidden="true" style="width:55.902%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>Both sides favor the new forecast. Only this pair gives the same outright winner on both sides.</p>
+          </div>
+          <div class="site-result pair-CE">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>C + E · 2 readings</b>
+                <div>Original <strong>0.71 kW</strong></div>
+                <span aria-hidden="true" style="width:17.678%"></span>
+                <div>New <strong>1.58 kW</strong></div>
+                <span aria-hidden="true" style="width:39.528%"></span>
+                <div><b>Original wins</b></div>
+              </div>
+              <div>
+                <b>A + B + D · 4 readings</b>
+                <div>Original <strong>2.69 kW</strong></div>
+                <span aria-hidden="true" style="width:67.315%"></span>
+                <div>New <strong>2.00 kW</strong></div>
+                <span aria-hidden="true" style="width:50.000%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>The visible pair favors the original. The other three sites and the complete sample favor the new model.</p>
+          </div>
+          <div class="site-result pair-DE">
+            <h3>RMSE · lower is better</h3>
+            <div class="site-meters">
+              <div>
+                <b>D + E · 2 readings</b>
+                <div>Original <strong>1.41 kW</strong></div>
+                <span aria-hidden="true" style="width:35.355%"></span>
+                <div>New <strong>1.41 kW</strong></div>
+                <span aria-hidden="true" style="width:35.355%"></span>
+                <div><b>Tie</b></div>
+              </div>
+              <div>
+                <b>A + B + C · 4 readings</b>
+                <div>Original <strong>2.55 kW</strong></div>
+                <span aria-hidden="true" style="width:63.738%"></span>
+                <div>New <strong>2.06 kW</strong></div>
+                <span aria-hidden="true" style="width:51.539%"></span>
+                <div><b>New wins</b></div>
+              </div>
+            </div>
+            <p>One side is tied. Count it separately from a change in winner.</p>
+          </div>
+        </fieldset>
+        <p>Across all ten pairs, <strong>seven pick a different winner from the remaining three sites</strong>. Two splits have a tie and one favors the new forecast on both sides. The forecasts never change. Moving just one site moves all of its errors together.</p>
+        <details>
+          <summary>Check the arithmetic</summary>
+          <p>These are invented absolute errors in kW, with the original forecast first in each pair. Site A has (3, 0) and (4, 0). The others have one reading each. B has (0, 4), C has (1, 1), D has (2, 0) and E has (0, 2).</p>
+          <p>Square the errors, add them and divide by the number of readings before taking the square root. For B and C, the original scores √(1 / 2) and the new model scores √(17 / 2). For the other three sites, the original scores √(29 / 4) and the new model scores √(4 / 4).</p>
+        </details>
+        <p>Use this check to see whether a decision depends on which sites we observe. Seven out of ten describes this example alone. To estimate how well a new model generalizes, keep separate sites out of both training and model selection.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080">Reproduce every split and review the proposed Rust interface</a></p>
       </section>
       <section id="center-pair">
         <h2>Can a prediction change with its neighbors?</h2>
