@@ -1,19 +1,21 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 08:52 UTC
+GitHub snapshot · 2027-01-01 09:52 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 48 | 26 | 22 | 15 |
-| Scikit-learn in Rust | 63 | 61 | 2 | 48 |
-| All | 111 | 87 | 24 | 63 |
+| TabRivet | 49 | 26 | 23 | 15 |
+| Scikit-learn in Rust | 64 | 61 | 3 | 48 |
+| All | 113 | 87 | 26 | 63 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Locate the largest errors | Measure the share of total squared error from large misses and expensive outcomes. Split tied cutoff weights evenly. |
+| [TabRivet #93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare classifiers by participant | Count every possible whole-group swap for two predictions on the same observations. Show when row and participant averages disagree. |
 | [Scikit-learn in Rust #1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Penalize shared feature shifts | Compare a Ridge penalty on the sum of two slopes with one on their difference using the same inputs and penalty size. |
 | [TabRivet #92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Keep predictions consistent across views | Use the repeated views of each record during Ridge fitting. Check sparse predictions against an independent dense calculation. |
 | [Scikit-learn in Rust #1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Match each item once | Choose distinct rows and columns from a rectangular score matrix. Verify the best total against exhaustive search on 682 small examples. |
@@ -91,6 +93,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#90](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/90) | Explain fixed regression blends with squared-error decomposition and member omission | Open |
 | [#91](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/91) | Encode binary category means with the entire entity excluded from both support and prior | Open |
 | [#92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Support a bounded-memory disagreement penalty for repeated views in matrix Ridge | Open |
+| [#93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare grouped classification accuracy with exact paired swaps for small group counts | Open |
 
 ## Scikit-learn in Rust
 
@@ -159,5 +162,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Compare paired regression losses on a subset of groups and its complement | [Merged in #1083](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083) |
 | [#1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Find an optimal one-to-one assignment in a rectangular pairwise score matrix | Open |
 | [#1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Fit dense Ridge with a rectangular penalty factor for correlated feature shifts | Open |
+| [#1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Measure how much squared error comes from the largest residuals, including cutoff ties | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

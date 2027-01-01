@@ -178,3 +178,41 @@
 #drift-1:checked ~ .show-1,
 #drift-2:checked ~ .show-2,
 #drift-3:checked ~ .show-3 { display: block }
+
+#error-share .share-case {
+  display: none;
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+#error-share .share-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem;
+  margin-top: .8rem;
+}
+#error-share .share-bar {
+  display: block;
+  height: .85rem;
+  background: var(--line);
+  margin-top: .25rem;
+  border-radius: 4px;
+}
+#error-share .share-bar i {
+  display: block;
+  height: 100%;
+  background: var(--rust);
+  border-radius: inherit;
+}
+#error-share .by-price i { background: var(--sea) }
+#error-share table { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+#error-share th, #error-share td { text-align: right; padding: .35rem .4rem; white-space: normal; }
+#error-share th:first-child { text-align: left }
+@media (max-width: 480px) {
+  #error-share th, #error-share td { padding: .25rem .12rem; font-size: .79rem; }
+}
+#share-1:checked ~ .pick-1,
+#share-2:checked ~ .pick-2,
+#share-3:checked ~ .pick-3,
+#share-4:checked ~ .pick-4,
+#share-5:checked ~ .pick-5 { display: block }

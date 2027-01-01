@@ -2,6 +2,22 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Where does the error come from?
+
+[Explore the five sales](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#error-share) · [Scikit-learn in Rust #1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087)
+
+The [Rust example](checks/error_share.rs) ranks the same five invented sales by price and absolute error. Use Rust with edition 2024 support. No dependencies or downloads are needed.
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings reproductions/checks/error_share.rs -o "$work/share"
+"$work/share"
+rustc --edition 2024 --test reproductions/checks/error_share.rs -o "$work/share-test"
+"$work/share-test"
+~~~
+
+At two rows, the largest misses account for 71.4% of the squared error. The highest prices account for 51.4%. A tie for the last slot splits its weight across the two rows, so one row’s worth of weight is common to both lists. The example uses small integers for transparent arithmetic. A production implementation would also need to handle extreme scales and a zero total.
+
 ## What if both sensors drift together?
 
 [Try the controls](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#shared-drift) · [Scikit-learn in Rust #1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) · [TabRivet #92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92)
