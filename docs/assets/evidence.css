@@ -122,3 +122,10 @@
 #mix-10:checked ~ .mix-10 { display:block; }
 #mix-50:checked ~ .mix-50 { display:block; }
 #mix-100:checked ~ .mix-100 { display:block; }
+
+#center-pair .centering { display:none }
+#center-pair meter { width:100%; height:1.6em }
+#centers-0:checked ~ .center-0 { display:block }
+#centers-1:checked ~ .center-1 { display:block }
+#centers-4:checked ~ .center-4 { display:block }
+#centers-12:checked ~ .center-12 { display:block }

@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=7eb548b7e0a3" />
+    <link rel="stylesheet" href="assets/evidence.css?v=3863ad815e79" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,7 +30,7 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
@@ -502,6 +502,65 @@
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
         <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 98 questions to their issues and fixes</a>. By 05:42 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 27 open questions.</p>
+      </section>
+      <section id="center-pair">
+        <h2>Can a prediction change with its neighbors?</h2>
+        <p>A parcel has a load score of 0.75 and a distance score of 0.25. We want its prediction to stay the same whether we score it alone or in a batch. Even a step that never reads a label can break that promise.</p>
+        <p>Four invented training parcels cover all combinations of 0 and 1 for the two scores. Both training means are 0.50. To measure how load and distance vary together, subtract each mean and multiply the two differences. For our parcel, (0.75 − 0.50) × (0.25 − 0.50) gives <strong>−0.0625</strong>.</p>
+        <fieldset class="routes">
+          <legend>Which parcels set the means?</legend>
+          <input type="radio" name="centers" id="centers-0" checked><label for="centers-0">Training only</label>
+          <input type="radio" name="centers" id="centers-1"><label for="centers-1">Add one copy</label>
+          <input type="radio" name="centers" id="centers-4"><label for="centers-4">Add four copies</label>
+          <input type="radio" name="centers" id="centers-12"><label for="centers-12">Add twelve copies</label>
+          <div class="centering center-0">
+            <h3>4 rows used to compute the means</h3>
+            <div class="route-grid">
+              <div><strong>0.5000</strong>Mean load</div>
+              <div><strong>0.5000</strong>Mean distance</div>
+              <div><strong>−0.06250000</strong>Product</div>
+            </div>
+            <p>Original magnitude retained · 100%</p>
+            <meter aria-label="Percent of original magnitude retained" min="0" max="100" value="100">100%</meter>
+            <p>Keep both means fixed. The parcel can now travel through any batch with the same feature value.</p>
+          </div>
+          <div class="centering center-1">
+            <h3>5 rows used to compute the means</h3>
+            <div class="route-grid">
+              <div><strong>0.5500</strong>Mean load</div>
+              <div><strong>0.4500</strong>Mean distance</div>
+              <div><strong>−0.04000000</strong>Product</div>
+            </div>
+            <p>Original magnitude retained · 64%</p>
+            <meter aria-label="Percent of original magnitude retained" min="0" max="100" value="64">64%</meter>
+            <p>Including the query in the fit moves both means toward it. The product loses 36% of its magnitude.</p>
+          </div>
+          <div class="centering center-4">
+            <h3>8 rows used to compute the means</h3>
+            <div class="route-grid">
+              <div><strong>0.6250</strong>Mean load</div>
+              <div><strong>0.3750</strong>Mean distance</div>
+              <div><strong>−0.01562500</strong>Product</div>
+            </div>
+            <p>Original magnitude retained · 25%</p>
+            <meter aria-label="Percent of original magnitude retained" min="0" max="100" value="25">25%</meter>
+            <p>Half the rows now describe the query. Each difference halves, so the product falls to a quarter of its original magnitude.</p>
+          </div>
+          <div class="centering center-12">
+            <h3>16 rows used to compute the means</h3>
+            <div class="route-grid">
+              <div><strong>0.6875</strong>Mean load</div>
+              <div><strong>0.3125</strong>Mean distance</div>
+              <div><strong>−0.00390625</strong>Product</div>
+            </div>
+            <p>Original magnitude retained · 6.25%</p>
+            <meter aria-label="Percent of original magnitude retained" min="0" max="100" value="6.25">6.25%</meter>
+            <p>The same parcel now produces just one sixteenth of the original signal. Only the batch composition changed.</p>
+          </div>
+        </fieldset>
+        <p>For a model that scores each parcel independently, fit the means inside each training fold and save them with the model. Test one query twice, first alone and then alongside unrelated queries. Its features should match exactly in this example.</p>
+        <p>The product is one entry of a larger interaction between two sets of spline features. Seven functions for load and six for distance give 42 products. Centering the inputs does not guarantee that the products average to zero when the inputs are correlated.</p>
+        <p><a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076">Run the synthetic example and review the proposed Rust interface</a></p>
       </section>
       <section id="blend-order">
         <h2>When better probabilities hurt ranking</h2>
