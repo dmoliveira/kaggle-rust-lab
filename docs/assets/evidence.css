@@ -216,3 +216,19 @@
 #share-3:checked ~ .pick-3,
 #share-4:checked ~ .pick-4,
 #share-5:checked ~ .pick-5 { display: block }
+
+/* Closing ranks and private results */
+#january-finals table { width:100%; border-collapse:collapse; font: 14px/1.5 var(--mono); font-variant-numeric:tabular-nums; }
+#january-finals :is(th,td) { text-align:right; padding:12px 8px; border-bottom:1px solid #cad6d2; }
+#january-finals th:first-child { text-align:left; }
+#january-finals thead { background:var(--ink); color:white; }
+#january-finals td:nth-child(3) { background:#daf0e6; }
+@media (max-width:760px) {
+  #january-finals thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  #january-finals :is(table,tbody) { display:block; }
+  #january-finals tbody tr { display:grid; grid-template-columns:1fr 1fr; margin:16px 0; border:1px solid #cad6d2; }
+  #january-finals tbody th { grid-column:1/-1; background:var(--ink); }
+  #january-finals th a { color:white; }
+  #january-finals td { font-size:13px; text-align:left; }
+  #january-finals td::before { display:block; content:attr(data-label); font:600 12px/1.6 system-ui; color:#47615b; }
+}

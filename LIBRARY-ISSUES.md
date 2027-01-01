@@ -1,24 +1,22 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 09:52 UTC
+GitHub snapshot · 2027-01-01 21:20 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 49 | 26 | 23 | 15 |
-| Scikit-learn in Rust | 64 | 61 | 3 | 48 |
-| All | 113 | 87 | 26 | 63 |
+| TabRivet | 50 | 26 | 24 | 15 |
+| Scikit-learn in Rust | 65 | 65 | 0 | 52 |
+| All | 115 | 91 | 24 | 67 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
-| [Scikit-learn in Rust #1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Locate the largest errors | Measure the share of total squared error from large misses and expensive outcomes. Split tied cutoff weights evenly. |
+| [TabRivet #94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Measure error by coverage | Keep tied uncertainty scores together and report MAE and RMSE as coverage rises. |
 | [TabRivet #93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare classifiers by participant | Count every possible whole-group swap for two predictions on the same observations. Show when row and participant averages disagree. |
-| [Scikit-learn in Rust #1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Penalize shared feature shifts | Compare a Ridge penalty on the sum of two slopes with one on their difference using the same inputs and penalty size. |
 | [TabRivet #92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Keep predictions consistent across views | Use the repeated views of each record during Ridge fitting. Check sparse predictions against an independent dense calculation. |
-| [Scikit-learn in Rust #1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Match each item once | Choose distinct rows and columns from a rectangular score matrix. Verify the best total against exhaustive search on 682 small examples. |
 | [TabRivet #91](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/91) | Exclude every row for an entity | Compute the category mean, support and prior with the same entity removed. Changing all its labels must leave its own training features unchanged. |
 | [TabRivet #90](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/90) | Explain fixed regression blends | Measure prediction disagreement and the change in RMSE when each member is omitted. |
 | [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | Preserve small group biases | Three large and small residuals gave two different bias values when reordered. |
@@ -94,6 +92,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#91](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/91) | Encode binary category means with the entire entity excluded from both support and prior | Open |
 | [#92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Support a bounded-memory disagreement penalty for repeated views in matrix Ridge | Open |
 | [#93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare grouped classification accuracy with exact paired swaps for small group counts | Open |
+| [#94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Report regression error by retained coverage with tied uncertainty scores kept together | Open |
 
 ## Scikit-learn in Rust
 
@@ -160,8 +159,9 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Support optional square-root (Hellinger) pooling of aligned class probabilities | [Merged in #1082](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1082) |
 | [#1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Preprocessing: build selected tensor-product spline interactions with optional training-only centering | [Merged in #1084](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1084) |
 | [#1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Compare paired regression losses on a subset of groups and its complement | [Merged in #1083](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083) |
-| [#1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Find an optimal one-to-one assignment in a rectangular pairwise score matrix | Open |
-| [#1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Fit dense Ridge with a rectangular penalty factor for correlated feature shifts | Open |
-| [#1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Measure how much squared error comes from the largest residuals, including cutoff ties | Open |
+| [#1085](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1085) | Find an optimal one-to-one assignment in a rectangular pairwise score matrix | [Merged in #1088](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1088) |
+| [#1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Fit dense Ridge with a rectangular penalty factor for correlated feature shifts | [Merged in #1090](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1090) |
+| [#1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Measure how much squared error comes from the largest residuals, including cutoff ties | [Merged in #1091](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1091) |
+| [#1092](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1092) | Report corrected, lost and tied positive–negative pairs when comparing two ROC AUC rankings | [Merged in #1098](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1098) |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

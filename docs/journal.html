@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=a3af5d4903a9" />
+    <link rel="stylesheet" href="assets/evidence.css?v=3d62fe1db865" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,9 +30,27 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="#error-share">Largest errors</a><a href="#shared-drift">Sensor drift</a><a href="#site-pairs">Choosing sites</a><a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#january-finals">January finals</a><a href="#error-share">Largest errors</a><a href="#shared-drift">Sensor drift</a><a href="#site-pairs">Choosing sites</a><a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
+      <section id="january-finals">
+        <p class="eyebrow">1 January 2027 · Final results</p>
+        <h2>How close was third place?</h2>
+        <p>Our Schedule Delay entry finished <strong>third of 16</strong>. Second and third both display 1.30567 RMSE on Kaggle. The winner scored 1.30550, a gap of just 0.00017 minutes in RMSE. We use Kaggle’s official order when the displayed scores match.</p>
+        <div class="final-results">
+          <table aria-label="Closing public ranks and final private scores">
+            <thead><tr><th scope="col">Competition</th><th scope="col">Public rank</th><th scope="col">Final rank</th><th scope="col">Our final score</th><th scope="col">Winner</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://www.kaggle.com/competitions/schedule-delay/leaderboard">Schedule Delay</a></th><td data-label="Public rank">2 / 16</td><td data-label="Final rank"><strong>3 / 16</strong></td><td data-label="Our final score">1.30567 RMSE ↓</td><td data-label="Winner">1.30550</td></tr>
+              <tr><th scope="row"><a href="https://www.kaggle.com/competitions/playground-series-s6e12/leaderboard">Employee Attrition</a></th><td data-label="Public rank">1,834 / 3,513</td><td data-label="Final rank"><strong>1,767 / 3,513</strong></td><td data-label="Our final score">0.83749 AUC ↑</td><td data-label="Winner">0.83952</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Employee Attrition moved up 67 places even as our AUC fell from 0.83781 to 0.83749. The private board evaluated a different set of employees. The rank tells us how the entry compared with other teams on that set.</p>
+        <h3>Why we kept the original forecast</h3>
+        <p>For Schedule Delay, adding a morning rush-hour effect helped four of five time windows. The loss in the fourth window outweighed all four gains. Pooled RMSE rose from 1.29996 to 1.30005. A separate forward test favored the change, but its uncertainty interval included zero. We kept the existing entries.</p>
+        <p class="muted">We checked both final boards at 21:17 UTC. Public ranks use the closing field sizes. Lower RMSE and higher AUC are better.</p>
+      </section>
       <section id="boards">
         <h2>Where we started</h2>
         <p>
@@ -501,7 +519,7 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 113 questions to their issues and fixes</a>. By 09:52 UTC on January 1, 63 merged pull requests had resolved 87 issues. We describe a test for each of the 26 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 115 questions to their issues and fixes</a>. By 21:20 UTC on January 1, 67 merged pull requests had resolved 91 issues. We describe a test for each of the 24 open questions.</p>
       </section>
       <section id="error-share">
         <h2>Where does the error come from?</h2>
