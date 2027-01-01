@@ -1,14 +1,14 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 06:59 UTC
+GitHub snapshot · 2027-01-01 07:13 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 46 | 26 | 20 | 15 |
-| Scikit-learn in Rust | 61 | 57 | 4 | 44 |
-| All | 107 | 83 | 24 | 59 |
+| Scikit-learn in Rust | 61 | 58 | 3 | 45 |
+| All | 107 | 84 | 23 | 60 |
 
 ## Open experiments
 
@@ -17,7 +17,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [Scikit-learn in Rust #1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Test a subset and its complement | Compare two forecasts on whole groups and then on the remaining groups. Count ties separately from reversals. |
 | [Scikit-learn in Rust #1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Fit selected spline interactions | Combine two basis blocks by row and retain their training means for validation and inference. |
 | [Scikit-learn in Rust #1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Combine class probabilities in square-root space | Compare arithmetic and square-root pooling on the same aligned models, weights and validation rows. |
-| [Scikit-learn in Rust #1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) | Compare rankings under different group weights | Check how repeated observations change the relative performance of two rankings. |
 | [TabRivet #90](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/90) | Explain fixed regression blends | Measure prediction disagreement and the change in RMSE when each member is omitted. |
 | [TabRivet #89](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/89) | Preserve small group biases | Three large and small residuals gave two different bias values when reordered. |
 | [TabRivet #88](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/88) | Detect unfamiliar combinations of gaps | Flag new patterns of missing inputs even when each column looks familiar. |
@@ -151,7 +150,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1059](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1059) | metrics: report how paired mean loss changes when each group is omitted | [Merged in #1063](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1063) |
 | [#1061](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1061) | model_selection · Exclude nearby training points from fixed geographic validation splits | [Merged in #1069](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1069) |
 | [#1064](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1064) | metrics · Count fixes, regressions and changed errors between paired multiclass predictions | [Merged in #1077](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1077) |
-| [#1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) | metrics · Reuse ordered ROC AUC pairs to compare two rankings under changing group weights | Open |
+| [#1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) | metrics · Reuse ordered ROC AUC pairs to compare two rankings under changing group weights | [Merged in #1079](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1079) |
 | [#1074](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1074) | Support optional square-root (Hellinger) pooling of aligned class probabilities | Open |
 | [#1076](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1076) | Preprocessing: build selected tensor-product spline interactions with optional training-only centering | Open |
 | [#1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) | Compare paired regression losses on a subset of groups and its complement | Open |

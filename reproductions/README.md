@@ -2,6 +2,26 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## Does the same forecast win at every site?
+
+[Scikit-learn in Rust #1068](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1068) · [Merged implementation](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1079) · [Source](checks/auc_mixes.rs)
+
+Four invented sites each have one positive and one negative example. We keep two sets of predictions fixed and vary how much each site counts. A weight of zero leaves a site out. A weight of two counts both of its examples twice.
+
+The [Rust example](checks/auc_mixes.rs) checks each result against a direct count of positive–negative pairs. A tied pair gets half credit. Two cases from the same site give the square of that site’s weight. The example subtracts the integer credits before division to check the reported AUC difference.
+
+Run from the lab root with Git, Cargo and Rust 2024 support. The temporary checkout uses the revision we tested.
+
+~~~sh
+work=$(mktemp -d)
+git clone --quiet https://github.com/dmoliveira/scikit-learn-in-rust.git "$work/library"
+git -C "$work/library" checkout --quiet --detach 6b9e7c0ff10fcea473f7426db15b8119a07dabdd
+cp reproductions/checks/auc_mixes.rs "$work/library/examples/"
+(cd "$work/library" && cargo run --locked -p scikit-learn-in-rust --no-default-features --example auc_mixes)
+~~~
+
+Of the 625 combinations of weights from 0 to 4, the first ranking wins 297, the second wins 297 and 30 tie. All four weights are zero in the remaining case, so AUC is undefined. These counts describe this particular grid. They do not predict how often either model will win on future data.
+
 ## Same score, different mistakes
 
 [Explore both examples](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#paired-labels) · [Scikit-learn in Rust #1064](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1064)

@@ -501,11 +501,11 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 107 questions to their issues and fixes</a>. By 06:59 UTC on January 1, 59 merged pull requests had resolved 83 issues. We describe a test for each of the 24 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 107 questions to their issues and fixes</a>. By 07:13 UTC on January 1, 60 merged pull requests had resolved 84 issues. We describe a test for each of the 23 open questions.</p>
       </section>
       <section id="site-pairs">
         <h2>Can two sites pick the wrong forecast?</h2>
-        <p>Imagine forecasting power demand at five sites. The new model wins across all six readings. It cuts root mean squared error from <strong>2.24 to 1.87 kW</strong>. Would we pick the same model if we could see just two sites?</p>
+        <p>Imagine forecasting power demand at five sites. The new model wins when we pool all six readings. It cuts root mean squared error from <strong>2.24 to 1.87 kW</strong>. Would we pick the same model if we could see just two sites?</p>
         <fieldset class="routes">
           <legend>Choose the two sites we can see</legend>
           <input type="radio" name="subsets" id="see-AB"><label for="see-AB">A + B</label>
