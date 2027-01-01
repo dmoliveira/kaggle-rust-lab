@@ -112,3 +112,13 @@
   .route-case dl > div { grid-template-columns: 1fr auto; }
   .route-case dt { grid-column: 1 / -1; }
 }
+
+/* The synthetic score strip remains usable without a script or network. */
+#blend-order .blend-panel { display:none; font-size:15px; font-variant-numeric:tabular-nums; }
+#blend-order meter { width:100%; height:1.25em; }
+#blend-order .pair { display:grid; grid-template-columns: 5em 1fr 3.5em; gap:0.5em; align-items:center; margin:0.6em 0; }
+#blend-order .pair b { font-family:var(--mono); text-align:right; }
+#mix-0:checked ~ .mix-0 { display:block; }
+#mix-10:checked ~ .mix-10 { display:block; }
+#mix-50:checked ~ .mix-50 { display:block; }
+#mix-100:checked ~ .mix-100 { display:block; }

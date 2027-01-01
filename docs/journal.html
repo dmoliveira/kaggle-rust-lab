@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=5dadc8eb8414" />
+    <link rel="stylesheet" href="assets/evidence.css?v=7eb548b7e0a3" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,7 +30,7 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
@@ -502,6 +502,76 @@
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
         <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 98 questions to their issues and fixes</a>. By 05:42 UTC on December 31, 47 merged pull requests had resolved 71 issues. We describe a test for each of the 27 open questions.</p>
+      </section>
+      <section id="blend-order">
+        <h2>When better probabilities hurt ranking</h2>
+        <p>Imagine four subscriptions. Two customers stay and two leave. Model A is confident about the first and last customers. Model B puts the middle pair in the right order. How much of B does the blend need?</p>
+        <fieldset class="routes">
+          <legend>Choose model B’s share of the blend</legend>
+          <input type="radio" id="mix-0" name="mix"><label for="mix-0">0% B</label>
+          <input type="radio" id="mix-10" name="mix"><label for="mix-10">10% B</label>
+          <input type="radio" id="mix-50" name="mix" checked><label for="mix-50">50% B</label>
+          <input type="radio" id="mix-100" name="mix"><label for="mix-100">100% B</label>
+          <div class="blend-panel mix-0">
+            <h3>3 of 4 pairs in the right order</h3>
+            <div class="route-grid">
+              <div><strong>0.75</strong>ROC AUC ↑</div>
+              <div><strong>0.130250</strong>Brier score ↓</div>
+              <div><strong>0.366776</strong>Log loss ↓</div>
+            </div>
+            <p>Predicted probability of leaving</p>
+            <div class="pair"><span>1 stays</span><meter min="0" max="1" value="0.02" aria-label="Leaving probability for customer 1"></meter><b>0.020</b></div>
+            <div class="pair"><span>2 stays</span><meter min="0" max="1" value="0.51" aria-label="Leaving probability for customer 2"></meter><b>0.510</b></div>
+            <div class="pair"><span>3 leaves</span><meter min="0" max="1" value="0.49" aria-label="Leaving probability for customer 3"></meter><b>0.490</b></div>
+            <div class="pair"><span>4 leaves</span><meter min="0" max="1" value="0.98" aria-label="Leaving probability for customer 4"></meter><b>0.980</b></div>
+            <p>The second customer stays but gets a higher risk score than the third, who leaves. Three of four pairs are ordered correctly.</p>
+          </div>
+          <div class="blend-panel mix-10">
+            <h3>4 of 4 pairs in the right order</h3>
+            <div class="route-grid">
+              <div><strong>1.00</strong>ROC AUC ↑</div>
+              <div><strong>0.126745</strong>Brier score ↓</div>
+              <div><strong>0.380250</strong>Log loss ↓</div>
+            </div>
+            <p>Predicted probability of leaving</p>
+            <div class="pair"><span>1 stays</span><meter min="0" max="1" value="0.067" aria-label="Leaving probability for customer 1"></meter><b>0.067</b></div>
+            <div class="pair"><span>2 stays</span><meter min="0" max="1" value="0.499" aria-label="Leaving probability for customer 2"></meter><b>0.499</b></div>
+            <div class="pair"><span>3 leaves</span><meter min="0" max="1" value="0.501" aria-label="Leaving probability for customer 3"></meter><b>0.501</b></div>
+            <div class="pair"><span>4 leaves</span><meter min="0" max="1" value="0.933" aria-label="Leaving probability for customer 4"></meter><b>0.933</b></div>
+            <p>The middle pair switches order. All four comparisons are correct, although the middle scores are only 0.002 apart.</p>
+          </div>
+          <div class="blend-panel mix-50">
+            <h3>4 of 4 pairs in the right order</h3>
+            <div class="route-grid">
+              <div><strong>1.00</strong>ROC AUC ↑</div>
+              <div><strong>0.136025</strong>Brier score ↓</div>
+              <div><strong>0.450670</strong>Log loss ↓</div>
+            </div>
+            <p>Predicted probability of leaving</p>
+            <div class="pair"><span>1 stays</span><meter min="0" max="1" value="0.255" aria-label="Leaving probability for customer 1"></meter><b>0.255</b></div>
+            <div class="pair"><span>2 stays</span><meter min="0" max="1" value="0.455" aria-label="Leaving probability for customer 2"></meter><b>0.455</b></div>
+            <div class="pair"><span>3 leaves</span><meter min="0" max="1" value="0.545" aria-label="Leaving probability for customer 3"></meter><b>0.545</b></div>
+            <div class="pair"><span>4 leaves</span><meter min="0" max="1" value="0.745" aria-label="Leaving probability for customer 4"></meter><b>0.745</b></div>
+            <p>The middle pair is easier to separate. Compared with A alone, both outer predictions move further from the truth. Both average losses rise.</p>
+          </div>
+          <div class="blend-panel mix-100">
+            <h3>4 of 4 pairs in the right order</h3>
+            <div class="route-grid">
+              <div><strong>1.00</strong>ROC AUC ↑</div>
+              <div><strong>0.200050</strong>Brier score ↓</div>
+              <div><strong>0.592085</strong>Log loss ↓</div>
+            </div>
+            <p>Predicted probability of leaving</p>
+            <div class="pair"><span>1 stays</span><meter min="0" max="1" value="0.49" aria-label="Leaving probability for customer 1"></meter><b>0.490</b></div>
+            <div class="pair"><span>2 stays</span><meter min="0" max="1" value="0.4" aria-label="Leaving probability for customer 2"></meter><b>0.400</b></div>
+            <div class="pair"><span>3 leaves</span><meter min="0" max="1" value="0.6" aria-label="Leaving probability for customer 3"></meter><b>0.600</b></div>
+            <div class="pair"><span>4 leaves</span><meter min="0" max="1" value="0.51" aria-label="Leaving probability for customer 4"></meter><b>0.510</b></div>
+            <p>B still ranks all four pairs correctly, yet it assigns the two easiest customers almost even odds. AUC cannot distinguish this from the 10% blend.</p>
+          </div>
+        </fieldset>
+        <p>Try moving from 50% B to 0%. The Brier score and log loss both improve, but AUC falls from 1.00 to 0.75. AUC compares each customer who leaves with each customer who stays. The losses also measure how far the probabilities are from the outcomes.</p>
+        <p>The middle scores tie when B has exactly 1/11 of the weight. A tie earns half credit, giving AUC 0.875. In a real competition, choose weights on development data and confirm on separate customers. These four invented observations illustrate the metrics, not a recommended weight.</p>
+        <p><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/72#issuecomment-8273898775">Reproduce the two endpoints of the omission test in TabRivet issue 72</a></p>
       </section>
       <section id="paired-labels">
         <h2>Same score, different mistakes</h2>
