@@ -1003,3 +1003,22 @@ Run `python3 reproductions/group_calibration.py`. Four participants each have fo
 | Assign the copies to new groups | 8 | 16 | 1.585 | 0.463 |
 
 The example checks the uncorrected cluster sandwich covariance (CR0). Changing group IDs changes the assumed independence of the observations. Copies cannot supply new evidence. This tiny fixture tests arithmetic only.
+
+## How does timing change AUC?
+
+[Scikit-learn in Rust #1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) · [Run the synthetic comparison](local_auc.py)
+
+A fixed calendar boundary can put consecutive days in different weeks. What happens if we limit the distance between observations instead?
+
+| Day | Outcome | Score |
+|---:|---|---:|
+| 0 | Positive | 4 |
+| 0 | Negative | 4 |
+| 1 | Negative | 3 |
+| 3 | Positive | 2 |
+
+The four positive–negative pairs give one win, one tie and two losses. The global AUC is **3/8**. Excluding pairs three or more days apart removes one loss and raises the AUC to **1/2**.
+
+Now split the timeline into three-day blocks and repeat for each possible starting day. Pool the credits and counts across those splits. The tie appears three times, the win twice and the remaining loss once. That gives **7/12**. Each pair contributes once for every block origin that keeps both observations together.
+
+Run `python3 reproductions/local_auc.py` from the repository root. It checks 6,480 cases against explicit block shifts, including ties and empty comparisons. These results describe the same scores under different timing rules. Testing performance on future days requires a separate training split.
