@@ -10,7 +10,7 @@
     />
     <link rel="stylesheet" href="assets/lab.css?v=e9857097ce71" />
     <link rel="stylesheet" href="assets/progress.css?v=2736a2a16692" />
-    <link rel="stylesheet" href="assets/evidence.css?v=f02fcdf94b63" />
+    <link rel="stylesheet" href="assets/evidence.css?v=4cc1f427dfeb" />
     <script defer src="assets/evidence.js?v=6731c0354d8c"></script>
     <script defer src="assets/results.js?v=52611411ae39"></script>
   </head>
@@ -30,7 +30,7 @@
         Some contests give us a day to test an idea. Others give us months. We started with ten and kept a record of what each experiment taught us.
       </p>
       <div class="jump">
-        <a href="#site-pairs">Choosing sites</a><a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
+        <a href="#shared-drift">Sensor drift</a><a href="#site-pairs">Choosing sites</a><a href="#center-pair">Batch effects</a><a href="#blend-order">Probability and rank</a><a href="#paired-labels">Same score, different mistakes</a><a href="draws.html">One minute, seven gains</a><a href="takes.html">The sound stayed the same</a><a href="ferry.html">One forecast, two votes</a><a href="steps.html">Measure a fit</a><a href="#paired-gains">Did one fold carry the result?</a><a href="kits.html">Count other kits</a><a href="#boards">Public targets</a><a href="#method">Storage &amp; method</a
         ><a href="#experiment">Experiment</a><a href="blends.html">Ten-event review</a><a href="iterations.html">Iterations</a><a href="progress.html">Scores and ranks</a><a href="#sports">Judged entries</a><a href="#results">Lab results</a>
       </div>
       <section id="boards">
@@ -501,7 +501,50 @@
         <h2>Which models get a vote?</h2>
         <p>Three forecasts average six minutes. Only one model has never seen the depot. Its forecast is twelve minutes. <a href="depots.html">Change the forecasts and test the first day at a new depot →</a></p>
         <p>In the <a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/depots.ipynb">illustrated notebook</a>, remove one report at a time. Then follow five identical estimates back to five different parts and inspect the training weight behind each one.</p>
-        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 109 questions to their issues and fixes</a>. By 08:22 UTC on January 1, 63 merged pull requests had resolved 87 issues. We describe a test for each of the 22 open questions.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/LIBRARY-ISSUES.md">Trace 111 questions to their issues and fixes</a>. By 08:52 UTC on January 1, 63 merged pull requests had resolved 87 issues. We describe a test for each of the 24 open questions.</p>
+      </section>
+      <section id="shared-drift">
+        <h2>What if both sensors drift together?</h2>
+        <p>Two sensors share a power supply. When its voltage changes, both readings rise even though the quantity we want to predict stays the same. How much drift would it take for a less sensitive model to win?</p>
+        <p>We fitted two regressions to four invented pairs of readings. Plain Ridge adds 0.90 to its prediction for each extra unit on either sensor. A second fit penalizes the sum of the slopes, so each adds only 0.64. Move both sensors together and watch the root mean squared error (RMSE) change.</p>
+        <fieldset class="routes">
+          <legend>Add the same amount to both readings</legend>
+          <input type="radio" name="drift" id="drift-0"><label for="drift-0">None</label>
+          <input type="radio" name="drift" id="drift-1"><label for="drift-1">+0.5</label>
+          <input type="radio" name="drift" id="drift-2" checked><label for="drift-2">+1.0</label>
+          <input type="radio" name="drift" id="drift-3"><label for="drift-3">+1.5</label>
+          <div class="shift-score show-0">
+            <div class="shift-value">Plain Ridge<strong>0.300 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:10.0000%"></i></span>
+            <div class="shift-value">Shared penalty<strong>1.071 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:35.7143%"></i></span>
+            <p><strong>Plain Ridge wins by 0.771.</strong> Both bars run from zero to three. Shorter is better.</p>
+          </div>
+          <div class="shift-score show-1">
+            <div class="shift-value">Plain Ridge<strong>0.949 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:31.6228%"></i></span>
+            <div class="shift-value">Shared penalty<strong>1.249 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:41.6497%"></i></span>
+            <p><strong>Plain Ridge wins by 0.301.</strong> Both bars run from zero to three. Shorter is better.</p>
+          </div>
+          <div class="shift-score show-2">
+            <div class="shift-value">Plain Ridge<strong>1.825 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:60.8276%"></i></span>
+            <div class="shift-value">Shared penalty<strong>1.674 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:55.7875%"></i></span>
+            <p><strong>The shared penalty wins by 0.151.</strong> Both bars run from zero to three. Shorter is better.</p>
+          </div>
+          <div class="shift-score show-3">
+            <div class="shift-value">Plain Ridge<strong>2.717 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:90.5539%"></i></span>
+            <div class="shift-value">Shared penalty<strong>2.206 RMSE</strong></div>
+            <span class="shift-meter" aria-hidden="true"><i style="width:73.5402%"></i></span>
+            <p><strong>The shared penalty wins by 0.510.</strong> Both bars run from zero to three. Shorter is better.</p>
+          </div>
+        </fieldset>
+        <p><strong>The lead changes at 0.8165 units.</strong> With clean readings the second model pays for its smaller slopes. When both readings rise by one, the plain forecast moves by 1.80 and the second moves by 1.29. The smaller reaction now offsets the extra error on clean readings.</p>
+        <p>Direction matters. If one reading rises and the other falls by the same amount, the changes cancel in both models. These are the same four records at every setting. To decide between the fits on real equipment, keep every reading from a site together and test on other sites.</p>
+        <p><a href="https://github.com/dmoliveira/kaggle-rust-lab/blob/main/reproductions/checks/shared_drift.rs">Run the four-row Rust check</a> or see the two proposed interfaces for <a href="https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086">correlated shifts</a> and <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92">repeated measurements</a>.</p>
       </section>
       <section id="site-pairs">
         <h2>Can two sites pick the wrong forecast?</h2>

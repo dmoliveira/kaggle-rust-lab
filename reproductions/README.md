@@ -2,6 +2,24 @@
 
 Use these small, synthetic examples to check the behavior described in the GitHub issues. Each example has a fixed input or seed and a short expected output. All examples run locally without a Kaggle account, competition files or saved models.
 
+## What if both sensors drift together?
+
+[Try the controls](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#shared-drift) · [Scikit-learn in Rust #1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) · [TabRivet #92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92)
+
+The [standalone check](checks/shared_drift.rs) fits two slopes and an unpenalized intercept. It needs Rust 2024 support and no extra crates. Run it from the lab root.
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings reproductions/checks/shared_drift.rs -o "$work/drift"
+"$work/drift"
+~~~
+
+The four input pairs are (8, 9), (9, 8), (11, 12) and (12, 11). The targets are 2, 2, 8 and 8. Both fits add twice the sum of squared slopes to the sum of squared errors. One also adds four times the square of the sum of the slopes. A penalty on their difference would leave the plain fit unchanged because the slopes are equal here.
+
+For a shared shift d and equal slopes w, mean squared error is 9(1 − w)² + 4w²d². Put w = 9/10 and w = 9/14 into this expression. The errors meet when d² = 2/3. The Rust check obtains the slopes from the rows and measures each error directly.
+
+There is a second way to get the same fit in this example. Give each record two views with shared shifts of ±0.5, and add three times the sum of squared prediction deviations from each record’s mean. Multiplying the input deviations by √(1 + 3) gives the same objective with shifts of ±1. Double the scalar Ridge penalty to match the doubled row count. The check asserts agreement on both coefficients and the intercept. The repeated views still represent four records.
+
 ## Does each reading or each site count equally?
 
 [Interactive example](https://dmoliveira.github.io/kaggle-rust-lab/journal.html#site-pairs) · [Scikit-learn in Rust #1080](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1080) · [Merged implementation](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1083) · [Rust source](checks/site_weights.rs)

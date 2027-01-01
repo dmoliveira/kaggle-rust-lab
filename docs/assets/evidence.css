@@ -147,3 +147,34 @@
 #see-CD:checked ~ .pair-CD { display:block }
 #see-CE:checked ~ .pair-CE { display:block }
 #see-DE:checked ~ .pair-DE { display:block }
+
+#shared-drift .shift-score {
+  display: none;
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+#shared-drift .shift-value {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: .8rem;
+}
+#shared-drift .shift-meter {
+  display: block;
+  background: var(--line);
+  height: 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+}
+#shared-drift .shift-meter i {
+  border-radius: inherit;
+  height: 100%;
+  display: block;
+  background: var(--rust);
+}
+#shared-drift .shift-meter:last-of-type i { background: var(--sea) }
+#drift-0:checked ~ .show-0,
+#drift-1:checked ~ .show-1,
+#drift-2:checked ~ .show-2,
+#drift-3:checked ~ .show-3 { display: block }
