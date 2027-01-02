@@ -1,14 +1,14 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-02 01:17 UTC
+GitHub snapshot · 2027-01-02 01:29 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 52 | 26 | 26 | 15 |
-| Scikit-learn in Rust | 71 | 66 | 5 | 53 |
-| All | 123 | 92 | 31 | 68 |
+| Scikit-learn in Rust | 71 | 67 | 4 | 54 |
+| All | 123 | 93 | 30 | 69 |
 
 ## Open experiments
 
@@ -20,7 +20,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [Scikit-learn in Rust #1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) | Measure ranking over short time spans | Count only pairs less than a given number of days apart and check the results across every possible block start. |
 | [Scikit-learn in Rust #1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Check calibration for repeated observations | Recover a known slope and intercept, then check how uncertainty changes when repeated measurements belong to the same participant. |
 | [TabRivet #95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) | Compare forecasts at a different group mix | Pool losses under specified group weights, flag missing groups and check the winner against repeated rows. |
-| [Scikit-learn in Rust #1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Correct a frozen classifier | Fit a logistic correction with known baseline log odds. Verify probabilities against a six-row example. |
 | [TabRivet #94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Measure error by coverage | Keep tied uncertainty scores together and report MAE and RMSE as coverage rises. |
 | [TabRivet #93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare classifiers by participant | Count every possible whole-group swap for two predictions on the same observations. Show when row and participant averages disagree. |
 | [TabRivet #92](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/92) | Keep predictions consistent across views | Use the repeated views of each record during Ridge fitting. Check sparse predictions against an independent dense calculation. |
@@ -172,7 +171,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1086](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1086) | Fit dense Ridge with a rectangular penalty factor for correlated feature shifts | [Merged in #1090](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1090) |
 | [#1087](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1087) | Measure how much squared error comes from the largest residuals, including cutoff ties | [Merged in #1091](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1091) |
 | [#1092](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1092) | Report corrected, lost and tied positive–negative pairs when comparing two ROC AUC rankings | [Merged in #1098](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1098) |
-| [#1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Support fixed per-row logit offsets for binary logistic regression | Open |
+| [#1116](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1116) | Support fixed per-row logit offsets for binary logistic regression | [Merged in #1123](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1123) |
 | [#1117](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1117) | Bound paired mean score changes under limited group reweighting | [Merged in #1119](https://github.com/dmoliveira/scikit-learn-in-rust/pull/1119) |
 | [#1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Report logistic calibration intercept and slope with cluster-robust uncertainty | Open |
 | [#1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) | Measure binary ROC AUC for pairs within a specified time distance | Open |
