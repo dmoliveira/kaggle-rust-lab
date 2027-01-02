@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-02 04:01 UTC
+GitHub snapshot · 2027-01-02 04:10 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 52 | 26 | 26 | 15 |
-| Scikit-learn in Rust | 72 | 67 | 5 | 54 |
-| All | 124 | 93 | 31 | 69 |
+| Scikit-learn in Rust | 73 | 67 | 6 | 54 |
+| All | 125 | 93 | 32 | 69 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1125](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1125) | Sensor forecasting | Find how many whole sites must be omitted to erase a lead and how many would reverse it. |
 | [Scikit-learn in Rust #1124](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1124) | Smart Buildings | Find the first step after which one policy keeps a cumulative cost advantage through the rest of a window. |
 | [TabRivet #96](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/96) | Test unequal class proportions | Measure how batch balancing affects recall when the class mix changes and the individual scores stay fixed. |
 | [Scikit-learn in Rust #1122](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1122) | Locate AUC reversals | Find every change of winner as two groups receive different weights. Comparing only the endpoints can miss two reversals. |
@@ -179,5 +180,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1121](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1121) | Compare mean losses over every worst-k tail and report reversals | Open |
 | [#1122](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1122) | Find both ROC AUC ranking reversals across a range of two-group weights | Open |
 | [#1124](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1124) | Report when a paired cumulative loss advantage holds through the end of a window | Open |
+| [#1125](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1125) | Find the fewest whole-site omissions that erase or reverse a paired loss advantage | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)

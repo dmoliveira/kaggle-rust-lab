@@ -1051,3 +1051,29 @@ Run `python3 reproductions/class_mix.py` from the repository root. The four synt
 The balancing step gives both classes equal total probability before normalizing each row. In the second batch the positive example scored at 0.60 changes sides. Its original probability stays fixed. Positive recall falls to 0.50 while negative recall stays at 1.00.
 
 This example isolates the effect of batch composition. It makes no assumption about a hidden test set. See [TabRivet #96](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/96) for the proposed validation checks.
+
+## How many sites can change the winner?
+
+A forecast wins across five sites. Could one site account for its entire lead? The [standalone Rust example](checks/site_omissions.rs) for [scikit-learn in Rust #1125](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1125) separates a tie from a change of winner.
+
+| Synthetic site | Baseline squared error sum | Candidate squared error sum | Gain |
+|---|---:|---:|---:|
+| A | 10 | 3 | +7 |
+| B | 6 | 2 | +4 |
+| C | 7 | 4 | +3 |
+| D | 3 | 6 | −3 |
+| E | 1 | 5 | −4 |
+
+The candidate saves seven units overall. Remove A and the forecasts tie. Remove A and B and the baseline wins by four. The smallest counts are **one to erase the lead** and **two to reverse it**.
+
+~~~sh
+work=$(mktemp -d)
+rustc --edition 2024 -D warnings reproductions/checks/site_omissions.rs -o "$work/sites"
+"$work/sites"
+rustc --edition 2024 -D warnings --test -O reproductions/checks/site_omissions.rs -o "$work/sites-test"
+"$work/sites-test"
+~~~
+
+For a fixed number of omissions, removing the largest gains leaves the smallest total gain. Sort once and subtract each site's gain until the total reaches zero or falls below it. Always retain at least one site. The tests compare this shortcut with every nonempty subset for 19,530 small integer inputs.
+
+Both forecasts must use identical observations and weights. Each retained site must have positive weight. The sign of the total gain determines the order of pooled MSE and RMSE because the denominator is shared and the square root preserves order. This check keeps predictions fixed. It cannot predict performance at a new site.
