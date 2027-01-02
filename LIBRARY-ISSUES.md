@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-02 01:00 UTC
+GitHub snapshot · 2027-01-02 01:17 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
-| TabRivet | 51 | 26 | 25 | 15 |
+| TabRivet | 52 | 26 | 26 | 15 |
 | Scikit-learn in Rust | 71 | 66 | 5 | 53 |
-| All | 122 | 92 | 30 | 68 |
+| All | 123 | 92 | 31 | 68 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [TabRivet #96](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/96) | Test unequal class proportions | Measure how batch balancing affects recall when the class mix changes and the individual scores stay fixed. |
 | [Scikit-learn in Rust #1122](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1122) | Locate AUC reversals | Find every change of winner as two groups receive different weights. Comparing only the endpoints can miss two reversals. |
 | [Scikit-learn in Rust #1121](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1121) | Compare the worst days | Compare the two worst days, three worst days and every other tail size. Check when a lower average hides a worse peak. |
 | [Scikit-learn in Rust #1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) | Measure ranking over short time spans | Count only pairs less than a given number of days apart and check the results across every possible block start. |
@@ -100,6 +101,7 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#93](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/93) | Compare grouped classification accuracy with exact paired swaps for small group counts | Open |
 | [#94](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/94) | Report regression error by retained coverage with tied uncertainty scores kept together | Open |
 | [#95](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/95) | Compare paired regression forecasts at a caller-specified mix of groups | Open |
+| [#96](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/96) | Measure balanced accuracy sensitivity to the class mix under batch probability balancing | Open |
 
 ## Scikit-learn in Rust
 

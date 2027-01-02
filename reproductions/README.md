@@ -1038,3 +1038,16 @@ A controller can reduce average cost while making its worst day more expensive. 
 B has the lowest average and the highest peak. A improves on the baseline at every cutoff, even though its third most expensive day costs more.
 
 Run `python3 reproductions/worst_days.py` from the repository root. It compares 22,251 sample pairs using exact fractions. A second check calculates the cost above every observed threshold. Both checks agree on whether the candidate is at least as good throughout. The cutoffs reuse the same days, so they cannot be counted as independent trials.
+
+## Can the same passage receive a different prediction in another batch?
+
+Run `python3 reproductions/class_mix.py` from the repository root. The four synthetic examples have fixed scores. Each is classified correctly before balancing.
+
+| Positive to negative ratio | Mean positive probability | Balanced accuracy after one step | Decisions changed |
+|---|---:|---:|---:|
+| 1 to 1 | 0.50 | 1.00 | 0 |
+| 9 to 1 | 0.70 | 0.75 | 1 |
+
+The balancing step gives both classes equal total probability before normalizing each row. In the second batch the positive example scored at 0.60 changes sides. Its original probability stays fixed. Positive recall falls to 0.50 while negative recall stays at 1.00.
+
+This example isolates the effect of batch composition. It makes no assumption about a hidden test set. See [TabRivet #96](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/issues/96) for the proposed validation checks.
