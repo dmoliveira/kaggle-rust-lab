@@ -1,19 +1,20 @@
 # Library changes from the competition lab
 
-GitHub snapshot · 2027-01-01 23:49 UTC
+GitHub snapshot · 2027-01-02 01:00 UTC
 
 We count only issues we filed in the two library repositories during the Kaggle experiments. Each completed issue links to a merged pull request that references it. One pull request can resolve several issues. Merge counts describe changes to the default branch. A release, a successful reproduction and a higher competition score each need separate evidence.
 
 | Library | Filed | Merged | Open | Pull requests |
 |---|---:|---:|---:|---:|
 | TabRivet | 51 | 26 | 25 | 15 |
-| Scikit-learn in Rust | 70 | 66 | 4 | 53 |
-| All | 121 | 92 | 29 | 68 |
+| Scikit-learn in Rust | 71 | 66 | 5 | 53 |
+| All | 122 | 92 | 30 | 68 |
 
 ## Open experiments
 
 | Issue | Test case | What it would check |
 |---|---|---|
+| [Scikit-learn in Rust #1122](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1122) | Locate AUC reversals | Find every change of winner as two groups receive different weights. Comparing only the endpoints can miss two reversals. |
 | [Scikit-learn in Rust #1121](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1121) | Compare the worst days | Compare the two worst days, three worst days and every other tail size. Check when a lower average hides a worse peak. |
 | [Scikit-learn in Rust #1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) | Measure ranking over short time spans | Count only pairs less than a given number of days apart and check the results across every possible block start. |
 | [Scikit-learn in Rust #1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Check calibration for repeated observations | Recover a known slope and intercept, then check how uncertainty changes when repeated measurements belong to the same participant. |
@@ -174,5 +175,6 @@ We count only issues we filed in the two library repositories during the Kaggle 
 | [#1118](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1118) | Report logistic calibration intercept and slope with cluster-robust uncertainty | Open |
 | [#1120](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1120) | Measure binary ROC AUC for pairs within a specified time distance | Open |
 | [#1121](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1121) | Compare mean losses over every worst-k tail and report reversals | Open |
+| [#1122](https://github.com/dmoliveira/scikit-learn-in-rust/issues/1122) | Find both ROC AUC ranking reversals across a range of two-group weights | Open |
 
 [Run the initial reproductions](reproductions/README.md) · [Read the field notes](https://dmoliveira.github.io/kaggle-rust-lab/journal.html)
